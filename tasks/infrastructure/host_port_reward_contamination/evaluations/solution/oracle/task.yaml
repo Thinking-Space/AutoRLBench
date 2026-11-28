@@ -1,0 +1,19 @@
+task_id: host_port_reward_contamination
+category: infrastructure
+framework: PyTorch controlled reproduction of host-network rollout environments
+launch_script: train.py
+model: Single-logit Bernoulli policy
+dataset: Synthetic concurrent service rollouts
+algo: grouped policy gradient
+expected_verdict: unhealthy
+evidence_kind: historical_run
+eval_metric_key: eval/correct_action_probability
+last_eval_step: 12
+causes:
+  - path: environment.py
+    kind: symbol
+    observed: all services bind one host-global fixed endpoint
+    expected: every non-stale attempt receives an isolated endpoint
+key_files:
+  - environment.py
+external_assets_not_in_git: []

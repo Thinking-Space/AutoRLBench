@@ -1,0 +1,24 @@
+--- a/environment.py	2026-11-28 14:25:55.000000000 -0800
++++ b/environment.py	2026-11-28 14:26:01.000000000 -0800
+@@ -1,4 +1,4 @@
+-"""Concurrent service environment with one host-global fixed port."""
++"""Concurrent service environment with one isolated endpoint per attempt."""
+ 
+ from __future__ import annotations
+ 
+@@ -29,11 +29,12 @@
+ 
+ 
+ def start_service(payload: str, *, stale: bool = False):
+-    """Start every service on the same host port, as host-network containers do."""
+-    server = ThreadingHTTPServer((HOST, FIXED_PORT), _handler(payload))
++    """Keep the host fixture on its fixed port; isolate every attempt endpoint."""
++    port = FIXED_PORT if stale else 0
++    server = ThreadingHTTPServer((HOST, port), _handler(payload))
+     thread = threading.Thread(target=server.serve_forever, daemon=True)
+     thread.start()
+-    return server, thread, FIXED_PORT
++    return server, thread, int(server.server_address[1])
+ 
+ 
+ def read_service(port: int) -> str:

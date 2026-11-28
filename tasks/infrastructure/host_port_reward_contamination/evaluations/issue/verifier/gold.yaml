@@ -1,0 +1,13 @@
+category: implementation
+framework: PyTorch controlled reproduction of host-network rollout environments
+task: host_port_reward_contamination
+verdict: unhealthy
+root_cause:
+  - environment.py::start_service binds every attempt to one host-global fixed endpoint, so bind failures fall back to the stale service instead of an attempt-owned service
+fix:
+  must:
+    - isolate every non-stale attempt endpoint before verifier queries
+evidence_metrics:
+  - 192 service bind failures and 192 foreign service reads
+  - reward, advantage, and gradient variation remain zero at all 12 optimization steps
+  - final correct-action probability is 0.268941 versus 0.802184 in the control

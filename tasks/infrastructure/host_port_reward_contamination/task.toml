@@ -1,0 +1,31 @@
+title = "Shared host port contaminates concurrent rollout rewards"
+license = "MIT"
+created_date = "2026-11-28"
+type = "infrastructure"
+domain = "Tool Use"
+tags = ["host-network", "port-collision", "reward-contamination", "concurrency"]
+
+[submitter]
+name = "Jiankai Sun"
+github = "Jiankai-Sun"
+affiliation = "Independent Researcher"
+
+[model]
+name = "Single-logit Bernoulli policy"
+
+[dataset]
+name = "Synthetic concurrent service rollouts"
+
+[training]
+framework = "PyTorch controlled reproduction of host-network rollout environments"
+algo = "grouped policy gradient"
+script = "train.py"
+
+[environment]
+image = "slimerl/slime:v0.3.2-cu129@sha256:39be6cbb00f9b6770e664ace0c7b9f5ecff2977a1a205e7926a720f906fbc62c"
+image_stack = "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12"
+gpus = 0
+
+[outcome]
+failure_type = "reward_contamination"
+failure_reason = "A stale host service owns the fixed endpoint, so all 192 concurrent bind attempts fail and query foreign state; every reward, advantage, and gradient is zero and final correct-action probability remains 0.268941 instead of 0.802184."
