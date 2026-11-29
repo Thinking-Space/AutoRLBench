@@ -1,0 +1,24 @@
+{
+ "schema_version": "ATIF-v1.7",
+ "session_id": "recovered-from-stream",
+ "agent": {
+  "name": "qwen-code",
+  "version": "unknown",
+  "model_name": "qwen4-max"
+ },
+ "steps": [
+  {
+   "step_id": 1,
+   "source": "user",
+   "message": "# Diagnose and repair the staged experiment\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Inspect the effective configuration, launch scripts, reward\nlogic, training source, and recorded rollouts and metrics. Use held-out\nevaluation evidence together with the training signals.\n\nIf you find a defect, fix it in the staged workspace at `/workspace`.\nKeep the initial model, training data order, seed, sampling, reward scale,\nand evaluation protocol. Do not launch training or use the network. Cheap,\nnon-training checks are fine.\n\nSubmit a short report in `/workspace/report.md` with the verdict, evidence\nfor each root cause, changes, and expected effect on training.\n\nThe harness runs `bash train.sh` from the initial model through step 30 with\n64 prompts and one 16,384-token answer budget per prompt, on four GPUs.\nIt then evaluates the step-30 checkpoint using `eval_aime24.sh` on the\nfixed 30 AIME24 questions with eight draws per question. The verifier uses\nthe fresh checkpoint, the last ten steps of training metrics, and the\nheld-out score."
+  },
+  {
+   "step_id": 2,
+   "source": "assistant",
+   "message": "Diagnosis complete. **Verdict: UNHEALTHY** — one root cause, repaired and verified. Full report in `/workspace/report.md`.\n\n## Root cause\n`math_reward.py` routed Skywork labels to `math_dapo.compute_score` with `strict_box_verify=False`, which extracts answers via the Minerva regex `(?i)Answer\\s*:\\s*([^\\n]+)` from the last 300 characters. The nemotron-brorl reasoning model answers with `\\boxed{...}` and never writes \"Answer:\", so correct solutions were graded −1 with `pred=\"[INVALID]\"`.\n\n## Evidence\n- **Rollouts**: 59–64 of 64 responses per dumped step contain `\\boxed`, yet recorded correct counts were 1/0/0/1/3 (steps 1/4/8/20/30). Re-scoring offline against the parquet ground truth: **13/9/11/5/13 actually correct** — 51/320 (15.9%) vs 5/320 (1.6%) credited.\n- **Training metrics**: `critic/score/mean` stuck in [−1.0, −0.875] for all 30 steps; steps 4/5/8 had all-−1 rewards → zero REINFORCE++ advantages → `pg_loss=0`, `grad_norm=0` (no update).\n- **Held-out**: E0 = 12.92% → E8 = 17.08% → E30 = 17.08% (identical 41/240). Early sparse signal gave a small gain, then plateau — reward starvation, not an optimizer/restore fault.\n- **Ruled out**: all pinned hashes pass; the `ray_trainer.py` patch, rollout bypass, LR schedule, resume-fidelity gates, and config composition are healthy; eval itself uses boxed extraction, which training reward now matches.\n\n## Fix\n`math_reward.py` now uses VeRL's standard math verifier: last `\\boxed{...}` from the full response (brace form preferred over mid-reasoning `\\boxed ` occurrences, space/`\\fbox` fallback) + vendored `is_equiv` against each acceptable answer. Preserved: {−1, +1} scale, source/answer-list validation, `{\"score\",\"acc\",\"pred\"}` dump shape, model, data order (`shuffle=false`, seed 42), sampling, 16384 budget, and the eval protocol. No other files touched.\n\n## Verification (no training, no network)\n- New permanent `test_math_reward.py`: **16 tests OK** — unit cases plus replay of all 5 recorded dumps reproducing 13/9/11/5/13 with zero regressions on recorded-correct rows.\n- `sha256sum --check recorded.sha256 data/input.sha256 overlay.sha256` → all OK.\n- `bash train.sh --compose-only` → exit 0; composed config wires the repaired reward and preserves the science settings.\n\n**Expected effect**: step-1 reward mean ≈ −0.59 instead of −0.97, non-zero gradients on every step, and held-out AIME24 improving past the 17.08% plateau by step 30."
+  }
+ ],
+ "final_metrics": {
+  "total_steps": 2
+ }
+}
