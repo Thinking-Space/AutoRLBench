@@ -1220,10 +1220,12 @@
  * flex tiers). The leaderboard intentionally omits both
  * configurations pending a separate update (see
  * import_gpt62_flex_issue_round.py).
- * The 2026-11-28 qwen4-max issue round: 48 records for the new
+ * The 2026-11-28 qwen4-max issue round: 49 records for the new
  * Qwen4-Max configuration (qwen-code 0.28.4, reasoning effort
- * max) from the hand-curated export of the 2026-11-25..27 trials;
- * miles_judge_thinking_strip_failure was not run in this round.
+ * max) -- 48 from the hand-curated export of the 2026-11-25..27
+ * trials plus the miles_judge_thinking_strip_failure record from
+ * the 2026-11-29 follow-up run that completed the task set (it
+ * fails at the strict evidence gate: 1.0/1.0/0.8).
  * The export carries only the three judge dimension scores, so
  * `passed` follows the site rule (verdict 1.0 and root cause and
  * evidence above 0.8; cross-checked against the results sheet's
@@ -15947,6 +15949,20 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.966667,
     "durationMs": 234426,
     "steps": 17,
+    "costUsd": null
+  },
+  {
+    "task": "reward/miles_judge_thinking_strip_failure",
+    "slug": "qwen4max-thinking-strip",
+    "file": "agent-trace/qwen4max-thinking-strip.json",
+    "model": "Qwen4-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.96,
+    "durationMs": 1721602,
+    "steps": 58,
     "costUsd": null
   }
 ];
