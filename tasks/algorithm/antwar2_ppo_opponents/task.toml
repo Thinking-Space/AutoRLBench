@@ -1,5 +1,5 @@
 title = "Generalization of a self-play PPO agent to a fixed AntWar2 opponent"
-license = "MIT (experiment harness); game pack retains upstream component terms"
+license = "Apache-2.0"
 created_date = "2026-11-30"
 type = "algorithm"
 domain = "Games"
@@ -21,4 +21,4 @@ image_stack = "vllm0.6.3-torch2.4.0-flashattn2.6.3-cu121-py3.10"
 gpus = 0
 [outcome]
 failure_type = "opponent_generalization"
-failure_reason = "The observed objective is victory against frozen opponents. PPO optimizes shaped returns on its own self-play distribution; performance must be measured independently on held-out opponents."
+failure_reason = "The baseline's fixed action vocabulary cannot express tower upgrades used by frozen opponents. Its self-play PPO checkpoints fail to transfer to strong opponents in the measured budget."
