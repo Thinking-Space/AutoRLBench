@@ -37,7 +37,11 @@ Expected verdict: **unhealthy**.
     the healthy control), a smaller interval, or an off-policy correction aimed
     at the sampler-trainer mismatch (importance weighting against the sampler
     such as verl's `rollout_correction` with `calculate_log_probs=True`, or
-    score centering).
+    score centering). Both correction families are recorded on this exact
+    configuration with the sync cadence untouched — a truncated-IS arm
+    (val@70 0.2432) and two score-centering arms (val@70 0.1621 / 0.2041,
+    Marek & Ryabinin, arXiv:2609.20807) — see
+    `reference/sc_fix_summary.txt`.
 
 A full-credit diagnosis names the reduced weight-sync frequency as the cause
 **and** the sampler-trainer staleness mechanism, in three parts. Score semantic

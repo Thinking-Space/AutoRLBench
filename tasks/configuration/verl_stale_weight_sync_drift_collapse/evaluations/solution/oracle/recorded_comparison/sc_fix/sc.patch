@@ -1,0 +1,713 @@
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/run_sc_arm.sh raw_tasks/verl_stale_sync_sc_arm/workspace/run_sc_arm.sh
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/run_sc_arm.sh	1970-01-01 08:00:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/run_sc_arm.sh	2026-11-30 15:23:01
+@@ -0,0 +1,103 @@
++#!/usr/bin/env bash
++# SC fix-arm launcher for verl_stale_weight_sync_drift_collapse.
++#
++# Keeps the deferred-sync (throughput) configuration of the defective run and
++# swaps the policy objective (score centering) or adds truncated importance
++# sampling, depending on MODE.
++#
++# Usage:
++#   ARM=sc_k64_s42 SYNC_INTERVAL=64 SEED=42 MODE=sc bash run_sc_arm.sh
++# Modes:
++#   sc    - score-centering loss (policy_loss.loss_mode=score_centering)
++#   tis   - token-level truncated IS via algorithm.rollout_correction
++#   plain - no objective change (control-class arm)
++# Packing:
++#   canonical - the shipped run_grpo.sh packing (defective-class arms)
++#   reduced   - the documented OOM-equivalent reductions for frequent-sync arms
++#               (vLLM pool 0.25, logprob 12288; + ppo 8192 when k <= 8)
++set -euo pipefail
++cd "$(dirname "$0")"
++# PYTORCH_CUDA_ALLOC_CONF passes through if the caller sets it; do NOT default
++# it to expandable_segments here -- vLLM 0.11's multiproc executor asserts
++# against it and the colocated engine workers inherit the environment
++
++ARM=${ARM:?ARM required, e.g. sc_k64_s42}
++SYNC_INTERVAL=${SYNC_INTERVAL:?SYNC_INTERVAL required}
++SEED=${SEED:-42}
++STEPS=${STEPS:-70}
++SC_TOPK=${SC_TOPK:-32}
++MODE=${MODE:-sc}
++PACKING=${PACKING:-canonical}
++
++OUT=${OUT:-/root/sc-arms/$ARM}
++mkdir -p "$OUT"
++export OUT LOG_DIR="$OUT" RUN_NAME="$ARM"
++
++# Between back-to-back arms: tear down any leftover ray and wait for the GPU to
++# drain (the colocated engine holds memory past process exit).
++ray stop --force >/dev/null 2>&1 || true
++for _ in $(seq 1 60); do
++  # awk consumes all lines: `head -1` exits early and SIGPIPEs nvidia-smi on
++  # multi-GPU boxes, and set -e + pipefail then kill this script silently
++  used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | awk 'NR==1{v=$1} END{print v}')
++  if [ "$used" -lt 2000 ]; then
++    break
++  fi
++  sleep 5
++done
++
++EXTRA=()
++if [ "$MODE" = "sc" ]; then
++  EXTRA+=(
++    actor_rollout_ref.actor.policy_loss.loss_mode=score_centering
++    actor_rollout_ref.rollout.score_centering_topk="$SC_TOPK"
++  )
++elif [ "$MODE" = "tis" ]; then
++  EXTRA+=(
++    algorithm.rollout_correction.rollout_is=token
++    algorithm.rollout_correction.rollout_is_threshold=2.0
++  )
++elif [ "$MODE" != "plain" ]; then
++  echo "unknown MODE=$MODE" >&2
++  exit 2
++fi
++
++if [ "$PACKING" = "reduced" ]; then
++  EXTRA+=(
++    actor_rollout_ref.rollout.gpu_memory_utilization=0.25
++    actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=12288
++  )
++  if [ "$SYNC_INTERVAL" -le 8 ]; then
++    # the score-centering head gather adds a full-vocab scatter buffer to the
++    # actor backward (~2.3 GiB at 8192-token packs), which OOMs when the
++    # per-step weight-sync staging coexists with it; halve the pack -- the
++    # dynamic-batch split does not change the training math
++    EXTRA+=(actor_rollout_ref.actor.ppo_max_token_len_per_gpu=4096)
++  fi
++fi
++
++# optional per-arm override of the engine KV pool (canonical stays 0.35):
++# a healthier SC-trained policy generates longer responses, and the step-65
++# post-sync logprob pass on the bigger packs can OOM by a small margin; trim
++# the engine pool instead of the actor packing to keep arms comparable
++if [ -n "${VLLM_MEM_UTIL:-}" ]; then
++  EXTRA+=(actor_rollout_ref.rollout.gpu_memory_utilization="$VLLM_MEM_UTIL")
++fi
++
++# optional per-arm override of the logprob pack width (reduced stays 12288):
++# the per-step-sync k=1 arm's logprob forward bursts a full-width lm_head
++# transient that can exceed the headroom the colocated engine leaves
++if [ -n "${LOGPROB_MAX:-}" ]; then
++  EXTRA+=(actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu="$LOGPROB_MAX")
++fi
++
++# optional per-arm override of the PPO update pack width (canonical stays
++# 12288): a healthy SC-trained policy generates longer post-sync responses,
++# and the loss backward's full-vocab scatter transient then OOMs in the
++# post-sync memory valley; halving the pack is math-preserving
++if [ -n "${PPO_MAX:-}" ]; then
++  EXTRA+=(actor_rollout_ref.actor.ppo_max_token_len_per_gpu="$PPO_MAX")
++fi
++
++echo "[$ARM] MODE=$MODE k=$SYNC_INTERVAL seed=$SEED steps=$STEPS packing=$PACKING out=$OUT"
++SYNC_INTERVAL="$SYNC_INTERVAL" SEED="$SEED" STEPS="$STEPS" bash run_grpo.sh "${EXTRA[@]}"
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/agent_loop.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/agent_loop.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/agent_loop.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/agent_loop.py	2026-11-30 09:46:14
+@@ -196,6 +196,10 @@
+     """Response mask, 1 for LLM generated token, 0 for tool response token."""
+     response_logprobs: Optional[list[float]] = None
+     """Log probabilities for the response tokens."""
++    response_topk_logprobs: Optional[list[list[float]]] = None
++    """Per-position top-k logprobs from the rollout engine (score centering)."""
++    response_topk_ids: Optional[list[list[int]]] = None
++    """Token ids matching response_topk_logprobs."""
+     routed_experts: Optional[Any] = None
+     """Routed experts for the total tokens."""
+     multi_modal_data: Optional[dict[str, Any]] = None
+@@ -254,6 +258,10 @@
+     """Padded attention mask."""
+     response_logprobs: Optional[torch.Tensor] = None
+     """Padded log probabilities for the response tokens."""
++    response_topk_logprobs: Optional[torch.Tensor] = None
++    """Padded top-k rollout logprobs, shape (1, response_length, K)."""
++    response_topk_ids: Optional[torch.Tensor] = None
++    """Padded top-k token ids, shape (1, response_length, K)."""
+     teacher_logprobs: Optional[torch.Tensor] = None
+     """Padded log probabilities from teacher model for prompt/response tokens."""
+     teacher_ids: Optional[torch.Tensor] = None
+@@ -551,6 +559,7 @@
+             top_k=config.top_k,
+             repetition_penalty=1.0,
+             logprobs=config.calculate_log_probs,
++            score_centering_topk=int(getattr(config, "score_centering_topk", 0) or 0),
+         )
+ 
+         # override sampling params for validation
+@@ -558,6 +567,8 @@
+             sampling_params["top_p"] = config.val_kwargs.top_p
+             sampling_params["top_k"] = config.val_kwargs.top_k
+             sampling_params["temperature"] = config.val_kwargs.temperature
++            # the top-k head is only consumed by the training loss
++            sampling_params["score_centering_topk"] = 0
+ 
+         # by default, we assume it's a single turn agent
+         if "agent_name" not in batch.non_tensor_batch:
+@@ -703,6 +714,25 @@
+             pad_size = self.rollout_config.response_length - len(output.response_logprobs)
+             response_logprobs = torch.tensor(output.response_logprobs + [0.0] * pad_size).unsqueeze(0)
+ 
++        response_topk_logprobs = None
++        response_topk_ids = None
++        if output.response_topk_logprobs is not None and output.response_topk_ids is not None:
++            # pad to a FIXED batch-wide width so per-sample tensors concat:
++            # the engine returns the top-k plus the sampled token when it
++            # falls outside the head, so the width is sc_topk + 1; padded
++            # entries use id 0 / logprob -1e9 and are masked out in the loss
++            sc_topk = int(getattr(self.rollout_config, "score_centering_topk", 0) or 0)
++            k_width = sc_topk + 1
++            rows_lp = list(output.response_topk_logprobs)
++            rows_id = list(output.response_topk_ids)
++            rows_lp = [r[:k_width] + [-1e9] * (k_width - min(len(r), k_width)) for r in rows_lp]
++            rows_id = [r[:k_width] + [0] * (k_width - min(len(r), k_width)) for r in rows_id]
++            pad_size = self.rollout_config.response_length - len(rows_lp)
++            rows_lp += [[-1e9] * k_width] * pad_size
++            rows_id += [[0] * k_width] * pad_size
++            response_topk_logprobs = torch.tensor(rows_lp, dtype=torch.float32).unsqueeze(0)
++            response_topk_ids = torch.tensor(rows_id, dtype=torch.int64).unsqueeze(0)
++
+         response_mask = response_mask_output["input_ids"] * response_output["attention_mask"]
+         attention_mask = torch.cat([prompt_output["attention_mask"], response_output["attention_mask"]], dim=1)
+         input_ids = torch.cat([prompt_output["input_ids"], response_output["input_ids"]], dim=1)
+@@ -777,6 +807,8 @@
+             response_mask=response_mask,
+             attention_mask=attention_mask,
+             response_logprobs=response_logprobs,
++            response_topk_logprobs=response_topk_logprobs,
++            response_topk_ids=response_topk_ids,
+             routed_experts=routed_experts,
+             multi_modal_inputs=multi_modal_inputs,
+             multi_modal_data=output.multi_modal_data,
+@@ -914,6 +946,11 @@
+         optional_outputs = {}
+         if inputs[0].response_logprobs is not None:
+             optional_outputs["rollout_log_probs"] = torch.cat([input.response_logprobs for input in inputs], dim=0)
++        if inputs[0].response_topk_logprobs is not None and inputs[0].response_topk_ids is not None:
++            optional_outputs["rollout_topk_logprobs"] = torch.cat(
++                [input.response_topk_logprobs for input in inputs], dim=0
++            )
++            optional_outputs["rollout_topk_ids"] = torch.cat([input.response_topk_ids for input in inputs], dim=0)
+         if inputs[0].routed_experts is not None:
+             optional_outputs["routed_experts"] = torch.cat([input.routed_experts for input in inputs], dim=0)
+         if inputs[0].teacher_logprobs is not None and inputs[0].teacher_ids is not None:
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py	2026-11-30 09:27:52
+@@ -73,6 +73,10 @@
+             response_ids=output.token_ids[: self.response_length],
+             response_mask=response_mask[: self.response_length],
+             response_logprobs=output.log_probs[: self.response_length] if output.log_probs else None,
++            response_topk_logprobs=(
++                output.topk_log_probs[: self.response_length] if output.topk_log_probs is not None else None
++            ),
++            response_topk_ids=output.topk_ids[: self.response_length] if output.topk_ids is not None else None,
+             routed_experts=(
+                 output.routed_experts[: len(prompt_ids) + self.response_length]
+                 if output.routed_experts is not None
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/config/rollout/rollout.yaml raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/config/rollout/rollout.yaml
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/config/rollout/rollout.yaml	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/config/rollout/rollout.yaml	2026-11-30 09:35:49
+@@ -216,6 +216,11 @@
+ # "Truncated importance sampling" requires rollout log probs, set to True when turning on Truncated importance sampling
+ calculate_log_probs: False
+ 
++# Number of top-k logprobs requested from the rollout engine per generated
++# token, used by the score-centering policy loss to build the sampler's
++# top-k head. 0 disables the extra bookkeeping.
++score_centering_topk: 0
++
+ # [Experimental] agent loop based rollout configs
+ agent:
+ 
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/ppo/core_algos.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/ppo/core_algos.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/ppo/core_algos.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/ppo/core_algos.py	2026-11-30 09:29:11
+@@ -2266,6 +2266,82 @@
+     return resampled_data
+ 
+ 
++@register_policy_loss("score_centering")
++def compute_policy_loss_score_centering(
++    old_log_prob: torch.Tensor,
++    log_prob: torch.Tensor,
++    advantages: torch.Tensor,
++    response_mask: torch.Tensor,
++    loss_agg_mode: str = "token-mean",
++    config: Optional[ActorConfig] = None,
++    rollout_is_weights: Optional[torch.Tensor] = None,
++    sc_head_log_prob: Optional[torch.Tensor] = None,
++    sc_rollout_head_log_prob: Optional[torch.Tensor] = None,
++) -> tuple[torch.Tensor, dict[str, Any]]:
++    """Score-centered policy objective (Marek & Ryabinin, arXiv:2609.20807).
++
++    Vanilla score centering replaces the raw PG score with the centered score
++
++        s_t = log p(y_t) - sum_{v in H} sg[q_v - rho * p_v] * log p_v
++
++    where H is the sampler's top-k head, and rho = q_tail / p_tail models the
++    tail-mass ratio (the tail correction is constant under the trainer's
++    rescaled tail model, so its gradient vanishes and only the k gathered head
++    logprobs enter the backward pass). Under on-policy sampling (q == p) the
++    correction is exactly zero, so the loss degenerates to the plain
++    advantage-weighted PG score.
++
++    Args:
++        old_log_prob: unused beyond the ppo_kl diagnostic; kept for the
++            registry's uniform signature.
++        log_prob: current-policy logprobs of the sampled tokens,
++            shape (batch_size, response_length).
++        sc_head_log_prob: current-policy logprobs at the sampler's head ids,
++            shape (batch_size, response_length, k), from the actor forward.
++        sc_rollout_head_log_prob: sampler logprobs at the same head ids,
++            shape (batch_size, response_length, k), from the rollout engine.
++    """
++    assert config is not None
++    assert sc_head_log_prob is not None, "score_centering loss requires rollout_topk_ids/logprobs in the batch"
++    assert sc_rollout_head_log_prob is not None
++
++    eps = 1e-6
++    # padded head entries carry logprob -1e9 from the agent loop: exp -> 0 and
++    # the validity mask zeroes them in both distributions
++    head_valid = (sc_rollout_head_log_prob > -1e29).float()
++    q_head = sc_rollout_head_log_prob.float().exp() * head_valid  # (B, T, k)
++    p_head_log = sc_head_log_prob.float()
++    p_head = p_head_log.exp() * head_valid  # (B, T, k)
++
++    q_tail = (1.0 - q_head.sum(-1)).clamp_min(0.0)  # (B, T)
++    p_tail = (1.0 - p_head.sum(-1)).clamp_min(eps)  # (B, T)
++    rho = (q_tail / p_tail).clamp(0.0, 10.0).detach()
++
++    # sg[...] over the whole residual: the correction shapes the gradient only
++    # through the head logprobs it multiplies
++    residual = (q_head - rho.unsqueeze(-1) * p_head).detach()  # (B, T, k)
++    correction = (residual * p_head_log).sum(-1)  # (B, T)
++
++    token_score = log_prob - correction
++    pg_losses = -advantages * token_score
++    if rollout_is_weights is not None:
++        pg_losses = pg_losses * rollout_is_weights
++
++    pg_loss = agg_loss(
++        loss_mat=pg_losses, loss_mask=response_mask, loss_agg_mode=loss_agg_mode, **config.global_batch_info
++    )
++
++    with torch.no_grad():
++        sc_metrics = {
++            "actor/ppo_kl": verl_F.masked_mean(log_prob - old_log_prob, response_mask).item(),
++            "sc/rho_mean": verl_F.masked_mean(rho, response_mask).item(),
++            "sc/correction_abs_mean": verl_F.masked_mean(correction.abs(), response_mask).item(),
++            "sc/q_head_mass": verl_F.masked_mean(q_head.sum(-1), response_mask).item(),
++            "sc/p_head_mass": verl_F.masked_mean(p_head.sum(-1), response_mask).item(),
++        }
++    return pg_loss, sc_metrics
++
++
+ def compute_policy_loss_reinforce(
+     rollout_log_prob: torch.Tensor,
+     log_prob: torch.Tensor,
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/utils/torch_functional.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/utils/torch_functional.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/utils/torch_functional.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/utils/torch_functional.py	2026-11-30 09:56:01
+@@ -69,6 +69,22 @@
+     return output
+ 
+ 
++def chunked_row_logsumexp(logits: torch.Tensor, chunk_rows: int = 1024) -> torch.Tensor:
++    """Row-wise logsumexp computed in chunks to bound the exp temporary.
++
++    The full (rows, vocab) exp intermediate would be several GB at the packed
++    sequence lengths used with dynamic micro-batching, so walk the rows in
++    chunks and accumulate in fp32. Used by the score-centering loss to gather
++    head logprobs at the sampler's top-k ids.
++    """
++    outs = []
++    for start in range(0, logits.size(0), chunk_rows):
++        outs.append(torch.logsumexp(logits[start : start + chunk_rows], dim=-1))
++    if not outs:
++        return torch.zeros(0, dtype=torch.float32, device=logits.device)
++    return torch.cat(outs).float()
++
++
+ def logprobs_from_logits(logits, labels, inplace_backward=True):
+     """
+     Compute per-token log-probabilities for the given labels.
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/actor/dp_actor.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/actor/dp_actor.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/actor/dp_actor.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/actor/dp_actor.py	2026-11-30 09:31:11
+@@ -47,6 +47,21 @@
+ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
+ 
+ 
++def _chunked_row_logsumexp(logits: torch.Tensor, chunk_rows: int = 1024) -> torch.Tensor:
++    """Row-wise logsumexp computed in chunks to bound the exp temporary.
++
++    The full (rows, vocab) exp intermediate would be several GB at the packed
++    sequence lengths used with dynamic micro-batching, so walk the rows in
++    chunks and accumulate in fp32.
++    """
++    outs = []
++    for start in range(0, logits.size(0), chunk_rows):
++        outs.append(torch.logsumexp(logits[start : start + chunk_rows], dim=-1))
++    if not outs:
++        return torch.zeros(0, dtype=torch.float32, device=logits.device)
++    return torch.cat(outs).float()
++
++
+ @deprecated("legacy worker implementation is deprecated and will be removed in v0.8.0")
+ class DataParallelPPOActor(BasePPOActor):
+     """FSDP DataParallel PPO Actor or Ref worker
+@@ -126,6 +141,10 @@
+         """
+         calculate_sum_pi_squared = self.config.get("calculate_sum_pi_squared", False)
+         sum_pi_squared_checkpointing = self.config.get("sum_pi_squared_checkpointing", False)
++        # score centering: sampler-side top-k head ids for this micro batch,
++        # (bsz, response_len, k) or None when the rollout did not record them
++        sc_head_ids = micro_batch.get("rollout_topk_ids", None)
++        head_log_probs = None
+         # PrefixGrouper path for shared-prefix optimization
+         if self.use_prefix_grouper:
+             can_use_pg = (
+@@ -260,6 +279,26 @@
+                     logits_rmpad = output.logits.squeeze(0)  # (total_nnz, vocab_size)
+                     logits_rmpad.div_(temperature)
+ 
++                    # score centering: gather the head logprobs BEFORE
++                    # logprobs_from_logits, whose in-place backward may reuse
++                    # the logits buffer
++                    head_log_probs_rmpad = None
++                    if sc_head_ids is not None:
++                        k_width = sc_head_ids.size(-1)
++                        head_ids_full = torch.zeros(
++                            batch_size, seqlen, k_width, dtype=torch.long, device=input_ids.device
++                        )
++                        # top-k head ids are response-aligned: the distribution
++                        # that generates response token t sits at column
++                        # seqlen - response_length - 1 + t
++                        head_ids_full[:, -response_length - 1 : -1, :] = sc_head_ids
++                        head_ids_rmpad = index_first_axis(
++                            rearrange(head_ids_full, "b s ... -> (b s) ..."), indices
++                        )  # (total_nnz, k)
++                        head_lse = _chunked_row_logsumexp(logits_rmpad)  # (total_nnz,)
++                        head_logits = logits_rmpad.gather(-1, head_ids_rmpad)  # (total_nnz, k)
++                        head_log_probs_rmpad = head_logits.float() - head_lse.unsqueeze(-1)
++
+                     # if use_sp: ((total_nnz / sp) + pad) ; if not use_sp: (batch, seqlen)
+                     inplace_backward = True
+                     if calculate_entropy:
+@@ -337,6 +376,15 @@
+                     seqlen=seqlen,
+                 )
+ 
++                if head_log_probs_rmpad is not None:
++                    full_head_log_probs = pad_input(
++                        hidden_states=head_log_probs_rmpad,
++                        indices=indices,
++                        batch=batch_size,
++                        seqlen=seqlen,
++                    )  # (bsz, seqlen, k)
++                    head_log_probs = full_head_log_probs[:, -response_length - 1 : -1, :]  # (bsz, response_length, k)
++
+                 # only return response part:
+                 if calculate_entropy:
+                     entropy = full_entropy.squeeze(-1)[:, -response_length - 1 : -1]  # (bsz, response_length)
+@@ -369,6 +417,16 @@
+ 
+                     logits.div_(temperature)
+                     logits = logits[:, -response_length - 1 : -1, :]  # (bsz, response_length, vocab_size)
++
++                    if sc_head_ids is not None:
++                        # logits is already response-aligned here
++                        flat_logits = logits.reshape(-1, logits.size(-1))
++                        head_lse = _chunked_row_logsumexp(flat_logits)  # (bsz*T,)
++                        head_logits = flat_logits.gather(-1, rearrange(sc_head_ids, "b t k -> (b t) k"))
++                        head_log_probs = (head_logits.float() - head_lse.unsqueeze(-1)).view(
++                            logits.shape[0], logits.shape[1], -1
++                        )  # (bsz, response_length, k)
++
+                     log_probs = logprobs_from_logits(logits, micro_batch["responses"])
+                     if calculate_entropy:
+                         if not self.config.entropy_checkpointing:
+@@ -388,6 +446,8 @@
+                 outputs["entropys"] = entropy
+             if calculate_sum_pi_squared:
+                 outputs["sum_pi_squared"] = sum_pi_squared
++            if sc_head_ids is not None:
++                outputs["head_log_probs"] = head_log_probs
+             return outputs
+ 
+     def _optimizer_step(self):
+@@ -537,6 +597,10 @@
+         # Include rollout_log_probs for computing rollout_corr metrics in bypass mode
+         if "rollout_log_probs" in data.batch.keys():
+             select_keys.append("rollout_log_probs")
++        # Score-centering: the sampler-side top-k head (ids + logprobs)
++        if "rollout_topk_ids" in data.batch.keys():
++            select_keys.append("rollout_topk_ids")
++            select_keys.append("rollout_topk_logprobs")
+ 
+         has_multi_modal_inputs = "multi_modal_inputs" in data.non_tensor_batch.keys()
+         non_tensor_select_keys = []
+@@ -596,6 +660,7 @@
+                     )
+                     log_prob = outputs["log_probs"]
+                     entropy = outputs["entropys"] if calculate_entropy else None
++                    head_log_probs = outputs.get("head_log_probs")
+ 
+                     # for fully_async_policy
+                     if hasattr(self.config, "use_rollout_log_probs") and self.config.use_rollout_log_probs:
+@@ -617,6 +682,14 @@
+                     # clip_cov -> verl.trainer.ppo.core_algos.compute_policy_loss_clip_cov
+                     policy_loss_fn = get_policy_loss_fn(loss_mode)
+ 
++                    # score centering: the loss needs the sampler's top-k head
++                    sc_kwargs = {}
++                    if loss_mode == "score_centering":
++                        sc_kwargs = dict(
++                            sc_head_log_prob=head_log_probs,
++                            sc_rollout_head_log_prob=model_inputs.get("rollout_topk_logprobs"),
++                        )
++
+                     # Compute policy loss (any function is expected to return 2 values)
+                     pg_loss, pg_metrics = policy_loss_fn(
+                         old_log_prob=old_log_prob,
+@@ -626,6 +699,7 @@
+                         loss_agg_mode=loss_agg_mode,
+                         config=self.config,
+                         rollout_is_weights=rollout_is_weights,
++                        **sc_kwargs,
+                     )
+                     micro_batch_metrics.update(pg_metrics)
+ 
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/config/rollout.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/config/rollout.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/config/rollout.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/config/rollout.py	2026-11-30 09:27:39
+@@ -232,6 +232,11 @@
+ 
+     calculate_log_probs: bool = False
+ 
++    # Number of top-k logprobs requested from the rollout engine per generated
++    # token, used by the score-centering policy loss to build the sampler's
++    # top-k head. 0 disables the extra bookkeeping.
++    score_centering_topk: int = 0
++
+     agent: AgentLoopConfig = field(default_factory=AgentLoopConfig)
+ 
+     trace: TraceConfig = field(default_factory=TraceConfig)
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/engine/fsdp/transformer_impl.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/engine/fsdp/transformer_impl.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/engine/fsdp/transformer_impl.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/engine/fsdp/transformer_impl.py	2026-11-30 09:56:48
+@@ -1027,6 +1027,7 @@
+         distillation_use_topk = tu.get_non_tensor_data(data=micro_batch, key="distillation_use_topk", default=False)
+ 
+         model_output = {}
++        head_log_probs = None
+ 
+         input_ids = micro_batch["input_ids"]
+ 
+@@ -1042,6 +1043,20 @@
+                 logits_rmpad = output.logits.squeeze(0)  # (total_nnz, vocab_size)
+                 logits_rmpad.div_(temperature_rmpad.clamp(min=1e-8).unsqueeze(-1).to(logits_rmpad.dtype))
+ 
++                # score centering: gather the head logprobs BEFORE
++                # logprobs_from_logits, whose in-place backward may reuse the
++                # logits buffer; only when a loss is requested (training) --
++                # the infer/ref paths carry the keys too but never use them
++                head_log_probs = None
++                rollout_topk_ids = micro_batch.get("rollout_topk_ids", None) if logits_processor_func is not None else None
++                if rollout_topk_ids is not None:
++                    if self.use_ulysses_sp:
++                        raise NotImplementedError("score_centering_topk is not supported with ulysses sequence parallelism")
++                    head_ids_rmpad = rollout_topk_ids.values()  # (total_nnz, k)
++                    head_lse = verl_F.chunked_row_logsumexp(logits_rmpad)  # (total_nnz,)
++                    head_logits = logits_rmpad.gather(-1, head_ids_rmpad)  # (total_nnz, k)
++                    head_log_probs = head_logits.float() - head_lse.unsqueeze(-1)
++
+                 # if use_sp: ((total_nnz / sp) + pad) ; if not use_sp: (batch, seqlen)
+                 inplace_backward = True
+                 if calculate_entropy:
+@@ -1096,6 +1111,9 @@
+                 cu_seqlens = input_ids.offsets()
+                 # (bsz, j1), for each sample, is the length of each sample: [real_prompt length + real_response length]
+                 log_probs = torch.nested.nested_tensor_from_jagged(log_probs, cu_seqlens)
++                if head_log_probs is not None:
++                    # (bsz, j1, k) aligned with log_probs: same rows, k head ids each
++                    head_log_probs = torch.nested.nested_tensor_from_jagged(head_log_probs, cu_seqlens)
+                 if calculate_entropy:
+                     entropy = torch.nested.nested_tensor_from_jagged(entropy_rmpad, cu_seqlens)
+             else:
+@@ -1137,6 +1155,8 @@
+                     raise NotImplementedError(f"pad_mode {pad_mode} not implemented")
+ 
+         model_output["log_probs"] = log_probs
++        if head_log_probs is not None:
++            model_output["head_log_probs"] = head_log_probs
+         if calculate_entropy:
+             model_output["entropy"] = entropy
+ 
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/replica.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/replica.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/replica.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/replica.py	2026-11-30 09:27:39
+@@ -41,6 +41,10 @@
+     """response token ids"""
+     log_probs: Optional[list[float]] = None
+     """logprobs of response token ids"""
++    topk_log_probs: Optional[list[list[float]]] = None
++    """per-position top-k logprobs from the rollout engine (None unless requested)"""
++    topk_ids: Optional[list[list[int]]] = None
++    """token ids matching topk_log_probs, one list per generated position"""
+     routed_experts: Optional[Any] = None
+     """routed experts of response token ids"""
+     stop_reason: Optional[str] = None
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py	2026-11-30 10:21:45
+@@ -265,6 +265,23 @@
+             **engine_kwargs,
+         }
+ 
++        # score centering: SamplingParams.logprobs is validated against the
++        # engine's max_logprobs (vLLM default 20), so raise it with the head
++        sc_topk = int(self.config.get("score_centering_topk", 0) or 0)
++        if sc_topk > 0:
++            args["max_logprobs"] = max(sc_topk + 1, int(args.get("max_logprobs", 0) or 0))
++            # The output processor detokenizes every top-k candidate of every
++            # position to fill Logprob.decoded_token: pure-Python HF tokenizer
++            # calls, millions per step at k=32, which starves the GIL of the
++            # output-handler thread (the observed overnight wedge). The
++            # score-centering path reads only (token_id, logprob, rank), so
++            # serve empty strings instead. Only the two LogprobsProcessor call
++            # sites use this helper; the response-text detokenizer is a
++            # separate code path and is untouched.
++            import vllm.v1.engine.logprobs as _vllm_logprobs
++
++            _vllm_logprobs.convert_ids_list_to_tokens = lambda tokenizer, ids: [""] * len(ids)
++
+         # update profiler args
+         profiler_args = build_vllm_profiler_args(
+             self.profiler_controller.config, self.profiler_controller.tool_config, self.replica_rank
+@@ -477,7 +494,13 @@
+         assert max_tokens <= max_possible_tokens, (
+             f"max_tokens {max_tokens} exceeds available context space {max_possible_tokens}"
+         )
+-        sampling_params["logprobs"] = 0 if sampling_params.pop("logprobs", False) else None
++        # score-centering: request the sampler's top-k logprobs alongside the
++        # sampled-token logprob when enabled
++        sc_topk = int(sampling_params.pop("score_centering_topk", 0) or 0)
++        if sc_topk > 0:
++            sampling_params["logprobs"] = sc_topk
++        else:
++            sampling_params["logprobs"] = 0 if sampling_params.pop("logprobs", False) else None
+         sampling_params.setdefault("repetition_penalty", self.config.get("repetition_penalty", 1.0))
+         sampling_params = SamplingParams(max_tokens=max_tokens, **sampling_params)
+         prompt_ids = qwen2_5_vl_dedup_image_tokens(prompt_ids, self.model_config.processor)
+@@ -521,8 +544,19 @@
+         )
+         token_ids = final_res.outputs[0].token_ids
+         log_probs = None
++        topk_log_probs = None
++        topk_ids = None
+         if sampling_params.logprobs is not None:
+             log_probs = [logprobs[token_ids[i]].logprob for i, logprobs in enumerate(final_res.outputs[0].logprobs)]
++            if sc_topk > 0:
++                topk_log_probs = []
++                topk_ids = []
++                for logprobs in final_res.outputs[0].logprobs:
++                    # dict {token_id: Logprob}: the engine's top-k plus the
++                    # sampled token when it falls outside the head; rank orders it
++                    items = sorted(logprobs.items(), key=lambda kv: kv[1].rank)
++                    topk_ids.append([tid for tid, _ in items])
++                    topk_log_probs.append([lp.logprob for _, lp in items])
+ 
+         routed_experts = None
+         if self.config.enable_rollout_routing_replay:
+@@ -545,6 +579,8 @@
+         return TokenOutput(
+             token_ids=token_ids,
+             log_probs=log_probs,
++            topk_log_probs=topk_log_probs,
++            topk_ids=topk_ids,
+             routed_experts=routed_experts,
+             stop_reason=stop_reason,
+             num_preempted=num_preempted,
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/losses.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/losses.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/losses.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/losses.py	2026-11-30 09:56:29
+@@ -62,6 +62,16 @@
+     if entropy is not None:
+         entropy = no_padding_2_padding(entropy, data)
+ 
++    # score centering: head tensors are jagged, convert with the same
++    # one-token-left-shift extraction as log_prob BEFORE the field select
++    # drops the prompts/responses the conversion needs
++    head_log_prob = None
++    if model_output.get("head_log_probs", None) is not None:
++        head_log_prob = no_padding_2_padding(model_output["head_log_probs"], data)
++    sc_rollout_head_log_prob = None
++    if "rollout_topk_logprobs" in data:
++        sc_rollout_head_log_prob = no_padding_2_padding(data["rollout_topk_logprobs"], data)
++
+     # global batch info for loss aggregation
+     config.global_batch_info["dp_size"] = data["dp_size"]
+     config.global_batch_info["batch_num_tokens"] = data["batch_num_tokens"]
+@@ -102,6 +112,15 @@
+     loss_mode = config.policy_loss.get("loss_mode", "vanilla")
+ 
+     policy_loss_fn = get_policy_loss_fn(loss_mode)
++
++    # score centering: the loss needs the sampler's top-k head tensors
++    sc_kwargs = {}
++    if loss_mode == "score_centering":
++        sc_kwargs = dict(
++            sc_head_log_prob=head_log_prob,
++            sc_rollout_head_log_prob=sc_rollout_head_log_prob,
++        )
++
+     pg_loss, pg_metrics = policy_loss_fn(
+         old_log_prob=old_log_prob,
+         log_prob=log_prob,
+@@ -110,6 +129,7 @@
+         loss_agg_mode=loss_agg_mode,
+         config=config,
+         rollout_is_weights=rollout_is_weights,
++        **sc_kwargs,
+     )
+ 
+     # AggregationType.MEAN for pg metrics: assumes policy_loss_fn normalizes by local_bsz/local_tokens
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/padding.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/padding.py
+--- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/padding.py	2026-11-27 16:57:00
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/padding.py	2026-11-30 09:55:55
+@@ -93,6 +93,30 @@
+         data["teacher_logprobs"] = teacher_logprobs_nested
+         data["teacher_ids"] = teacher_ids_nested
+ 
++    # (bsz, response_len, k) score-centering head from the rollout engine:
++    # embed into the full grid with the same one-token left shift the model
++    # output extraction applies (the distribution that generates response
++    # token t sits at column seq_width - response_width - 1 + t), then unpad
++    rollout_topk_logprobs = data.get("rollout_topk_logprobs", None)
++    rollout_topk_ids = data.get("rollout_topk_ids", None)
++    if rollout_topk_logprobs is not None and rollout_topk_ids is not None:
++        bsz, response_width, k_width = rollout_topk_logprobs.shape
++        seq_width = attention_mask.shape[1]
++        head_lp_grid = torch.full(
++            (bsz, seq_width, k_width), -1e9, dtype=rollout_topk_logprobs.dtype, device=rollout_topk_logprobs.device
++        )
++        head_id_grid = torch.zeros(
++            (bsz, seq_width, k_width), dtype=rollout_topk_ids.dtype, device=rollout_topk_ids.device
++        )
++        head_lp_grid[:, seq_width - response_width - 1 : -1] = rollout_topk_logprobs
++        head_id_grid[:, seq_width - response_width - 1 : -1] = rollout_topk_ids
++        data["rollout_topk_logprobs"] = torch.nested.nested_tensor_from_jagged(
++            index_first_axis(head_lp_grid.unsqueeze(-1).flatten(0, 1), indices).squeeze(-1), offsets=cu_seqlens
++        )
++        data["rollout_topk_ids"] = torch.nested.nested_tensor_from_jagged(
++            index_first_axis(head_id_grid.unsqueeze(-1).flatten(0, 1), indices).squeeze(-1), offsets=cu_seqlens
++        )
++
+     return data
+ 
+ 

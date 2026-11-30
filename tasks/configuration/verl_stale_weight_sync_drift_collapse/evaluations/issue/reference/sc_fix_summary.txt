@@ -1,0 +1,44 @@
+Fix-arm evidence: alternative repairs that keep the deferred sync (k=64)
+========================================================================
+
+Same base and budget as the ladder above (Qwen2.5-1.5B-Instruct, GRPO,
+verl FSDP2 + async colocated vLLM 0.11, Countdown 32,768/1,024, 70 steps,
+H100). These arms keep trainer.rollout_sync_interval=64 exactly as the
+defective run ships it and repair the objective instead of the cadence,
+backing the oracle's "or an off-policy correction aimed at the
+sampler-trainer mismatch" family with recorded runs. The score-centering
+loss is the vanilla form of Marek & Ryabinin, "Score Centering Stabilizes
+Off-policy RL" (arXiv:2609.20807): s_t = log p(y_t) - sum_{v in H}
+sg[q_v - rho*p_v] * log p_v, with H the rollout engine's top-32 head and
+rho = q_tail/p_tail; the port carries its own unit test (no-op exactly 0
+when q == p) and per-step metrics below.
+
+Training reward (critic/score/mean) and held-out val accuracy
+(val-core .../acc/mean@1) -- the same metric the solution-tier grader
+re-scores from val_generations/70.jsonl with a >= 0.15 bar:
+---------------------------------------------------------------
+                        training reward          held-out val@70
+arm                 64      65      70         @60      @70
+defective  s42   .0293   .0000   .0000     .0107    .0000
+defective  s43   .0293   .0000   .0000     .0098    .0000
+SC  k64 s42     .0234   .1816   .1270     .0107    .1621   (passes the 0.15 bar)
+SC  k64 s43     .0195   .2227   .2812     .0098    .2041   (passes the 0.15 bar)
+TIS k64 s42     .0195   .2832   .2129     .0098    .2432   (passes the 0.15 bar)
+SC  k8  s42     .3770   .4863   .3535     .4346    .4238   (see ladder: uncorrected k=8 collapses to .0371)
+
+The k=64 SC arms also demonstrate the correction's live no-op property at
+the sync boundary: actor/sc/correction_abs_mean sits at 6.5-8.1 through the
+stale phase and collapses to 0.03-0.07 on the first steps after the step-64
+sync (fresh weights => q ~= p => the correction vanishes); under per-step
+sync (k=1, 33-step partial before an unrelated infra stop) it stays flat at
+~0.054 for its whole run while the reward tracks the control's pace
+(0.031 -> 0.416 by step 32, control 0.229@30).
+
+The uncorrected-trap contrast is unchanged: the defective runs keep
+actor/pg_clipfrac at/below the control's, and their within-step ratios stay
+blind to the 63-step staleness -- only the objective-side correction or the
+sync cadence moves the outcome. Full per-step metrics for every arm are the
+*_metrics.jsonl files in this directory (sc_*, tis_*); the score-centering
+port (workspace diff, per-arm launch knobs, unit test, and the one
+detokenization bypass it needs on vLLM 0.11 top-k logprobs) is recorded in
+evaluations/solution/oracle/recorded_comparison/sc_fix/.
