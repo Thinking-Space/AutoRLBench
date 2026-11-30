@@ -3,14 +3,36 @@
   <a href="https://thinking-space.github.io/AutoRLBench/"><img src="assets/logo.png" alt="AutoRLBench" width="360"></a>
 </p>
 
-<p align="center">
+<!-- <p align="center">
   <a href="https://thinking-space.github.io/AutoRLBench/"><img alt="Website" src="https://img.shields.io/badge/Website-thinking--space.github.io-4285F4?logo=googlechrome&logoColor=white"></a>
   <a href="https://thinking-space.github.io/AutoRLBench/#leaderboard"><img alt="Leaderboard" src="https://img.shields.io/badge/Leaderboard-0.1-FFB000?logo=trophy&logoColor=white"></a>
   <a href="https://thinking-space.github.io/AutoRLBench/#tasks"><img alt="Tasks" src="https://img.shields.io/badge/Tasks-6%20types-00C853?logo=stack&logoColor=white"></a>
   <a href="https://thinking-space.github.io/AutoRLBench/contribute.html"><img alt="Contribute" src="https://img.shields.io/badge/Contribute-a%20run-7B1FA2?logo=git-pull-request&logoColor=white"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0-D22128?logo=apache&logoColor=white"></a>
   <a href="README_zh.md"><img alt="Chinese (Simplified)" src="https://img.shields.io/badge/Chinese-Simplified-E74C3C"></a>
+</p> -->
+
+
+
+<p align="center">
+  <a href="https://thinking-space.github.io/AutoRLBench/">
+    <img alt="Homepage" src="https://img.shields.io/badge/Homepage-4F46E5?style=for-the-badge&logo=githubpages&logoColor=white">
+  </a>
+  <a href="https://x.com/HBX_hbx/status/2123058076014272788">
+    <img alt="Post" src="https://img.shields.io/badge/Post-000000?style=for-the-badge&logo=x&logoColor=white">
+  </a>
+  <a href="https://thinking-space.github.io/AutoRLBench/contribute.html">
+    <img alt="Contribute" src="https://img.shields.io/badge/Contribute-0891B2?style=for-the-badge&logo=git&logoColor=white">
+  </a>
+  <a href="https://github.com/Thinking-Space/AutoRLBench">
+    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-24292F?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+  <a href="https://thinking-space.github.io/AutoRLBench/blog.html">
+    <img alt="Blog" src="https://img.shields.io/badge/Blog-7C3AED?style=for-the-badge&logo=rss&logoColor=white">
+  </a>
 </p>
+
+
 
 A benchmark and open call for valuable, reproducible RL runs. Each task is a real training run that went wrong. The agent has to find the root cause (**issue**) and, where a repaired run exists, fix it and rerun (**solution**).
 
