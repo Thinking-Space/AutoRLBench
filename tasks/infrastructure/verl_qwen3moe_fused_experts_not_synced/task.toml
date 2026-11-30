@@ -1,0 +1,38 @@
+title = "Fused MoE experts never reach the rollout engine"
+license = "Apache-2.0"
+created_date = "2026-11-19"
+type = "infrastructure"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "moe", "weight-sync", "silent-skip", "version-skew", "issue-only"]
+
+[submitter]
+name = "Chuyan Zhou"
+github = "itsuitsuki"
+affiliation = "Institute of Science Tokyo"
+
+[model]
+name = "Qwen3-30B-A3B-Instruct-2507"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train (7,360 after a 500-character question filter) / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_grpo_gsm8k.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 4
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "verl's colocated weight sync passes the actor's transformers-5 state dict to vLLM unchanged; Qwen3-MoE experts arrive as fused mlp.experts.gate_up_proj / mlp.experts.down_proj tensors, which vLLM 0.24.0's Qwen3MoeModel.load_weights does not map and skips without an error, so every rollout and validation pass generates with routed expert weights that were never loaded: held-out GSM8K accuracy is 0.0 at steps 0, 5 and 10 and the training reward is 0.0 at every step, with every response clipped at 1,024 tokens, against 0.906 / 0.916 / 0.922 held-out accuracy for the control with the reference fix."
+
+[security]
+requires_isolated_stages = true

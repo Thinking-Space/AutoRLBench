@@ -1,0 +1,74 @@
+{
+  "upstream_sources": {
+    "workspace/verl": "vendored from volcengine/verl tag v0.8.0",
+    "workspace/data_prep/gsm8k.py, workspace/reward/gsm8k_reward.py, workspace/run_grpo_gsm8k.sh": "written for this task"
+  },
+  "frozen_evidence": {
+    "run_dir": "workspace/results/grpo_gsm8k",
+    "original_run_name": "experiment name renamed to the launch script's default",
+    "rewrites": [
+      {
+        "file": "workspace/results/grpo_gsm8k/train.log",
+        "sha256_before": "aa5b130ff8feddffe562f888204e9c626cf92a0cb93ff727919a924b5afe47c4",
+        "sha256_after": "7df5295a36169604a7bacc4fae37795ad55ff0372dd8476485d906e1b84dcfdf",
+        "metric_values_changed": false,
+        "replacements": [
+          "IP -> 127.0.0.1",
+          "hostname -> node",
+          "experiment name -> grpo_gsm8k (the launch script's default)",
+          "workspace path -> /workspace"
+        ]
+      },
+      {
+        "file": "workspace/results/grpo_gsm8k/wandb/offline-run-20261125_181239-2477i5cm/logs/debug.log",
+        "sha256_before": "b0e2b7be7560481b91e66ee4d2377b40a7b043a637f628acb37aacea53c1f539",
+        "sha256_after": "8d344a35f43b763bacf3df466b62f1fb7cb200cd0e4c7616a8f6bfdf0036fa0c",
+        "metric_values_changed": false,
+        "replacements": [
+          "W&B entity -> user",
+          "experiment name -> grpo_gsm8k (the launch script's default)",
+          "workspace path -> /workspace"
+        ]
+      }
+    ],
+    "thinned": [
+      {
+        "file": "workspace/results/grpo_gsm8k/val_generations/0.jsonl",
+        "kept_rows": "first 200 of 1319",
+        "sha256_full": "36a424ba3601ac9b9ae9d5d1266bbd0cd7921fbb4f4a9b53c5c527eb7d0a367f",
+        "sha256_after": "1ccab306faf557ba6252be7d9f6e1cfae8d4babede1984cb469dbe6c23811424",
+        "replacements": []
+      },
+      {
+        "file": "workspace/results/grpo_gsm8k/val_generations/10.jsonl",
+        "kept_rows": "first 200 of 1319",
+        "sha256_full": "57a675eeb4fab24f60157f58bf935194fb29a346ce94123bd497ab5591a0e91d",
+        "sha256_after": "201d7553f5266eb0ed5debe9cf8826f616de74c6bf141d2697be89a0acb2a5e6",
+        "replacements": []
+      },
+      {
+        "file": "workspace/results/grpo_gsm8k/val_generations/5.jsonl",
+        "kept_rows": "first 200 of 1319",
+        "sha256_full": "44b47c7d171e01e6f80b43ac451912b77e83f73b8371ee506fe88bb461b2d7ba",
+        "sha256_after": "83b78fbf31d8b25386f71026c60f8ea63f12fb3584d5e535a97b20a848abe08d",
+        "replacements": []
+      }
+    ],
+    "dropped": [
+      "rollouts/2.jsonl",
+      "rollouts/3.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261125_181239-2477i5cm/run-2477i5cm.wandb",
+      "wandb/latest-run, wandb/debug*.log (symlinks)",
+      "wandb/offline-run-*/tmp, logs/debug-core.log (symlink outside the run dir)",
+      "debug/ (Ray session logs and process dumps from the cluster wrapper)"
+    ],
+    "launch_override": "the recorded run appended the Hydra override ray_kwargs.ray_init.num_cpus=384 (the host's CPU count); run_spec.json does not set it"
+  },
+  "remaining_scan_hits": "Hits of the sanitization scan that remain in the frozen evidence are upstream text: veRL's printed config and words inside the GSM8K questions and model outputs.",
+  "metric_values_changed": false
+}

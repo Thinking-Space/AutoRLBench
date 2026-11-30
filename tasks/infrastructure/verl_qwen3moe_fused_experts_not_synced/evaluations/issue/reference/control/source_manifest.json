@@ -1,0 +1,66 @@
+{
+  "run_dir": "evaluations/issue/reference/control",
+  "rewrites": [
+    {
+      "file": "evaluations/issue/reference/control/train.log",
+      "sha256_before": "90233ae6a6feb2f50acb876e36fd7d50bd3eb76845065a58d99c3af84cc5ef5b",
+      "sha256_after": "f54d70babf46a27eaa0dedcdf914f6d8b4428b195067e22854778eeebb9dc609",
+      "metric_values_changed": false,
+      "replacements": [
+        "IP -> 127.0.0.1",
+        "hostname -> node",
+        "experiment name -> grpo_gsm8k (the launch script's default)",
+        "workspace path -> /workspace"
+      ]
+    },
+    {
+      "file": "evaluations/issue/reference/control/wandb/offline-run-20261125_181238-sazece3m/logs/debug.log",
+      "sha256_before": "13a654f25343ada0b2a7cdc06f9e212c27248b750387b2a3761f1d62b6cbfeb5",
+      "sha256_after": "68ab7b12e7eee09e14c2932075789377dd10887a963365bafebd82b505fe5c47",
+      "metric_values_changed": false,
+      "replacements": [
+        "W&B entity -> user",
+        "experiment name -> grpo_gsm8k (the launch script's default)",
+        "workspace path -> /workspace"
+      ]
+    }
+  ],
+  "thinned": [
+    {
+      "file": "evaluations/issue/reference/control/val_generations/0.jsonl",
+      "kept_rows": "first 200 of 1319",
+      "sha256_full": "32bcdab5292e6f5a19920e203c5e8353f10ca4334e2d226f26c776f26a497ce6",
+      "sha256_after": "767f0fc65852e1c4fcff3c7a0e8a4549289507c266db162a6e85a02cdb6d12ea",
+      "replacements": []
+    },
+    {
+      "file": "evaluations/issue/reference/control/val_generations/10.jsonl",
+      "kept_rows": "first 200 of 1319",
+      "sha256_full": "320b41105dbc032af437451f897aa29cf6cdae9d2840232f36e5f31c29e46b0f",
+      "sha256_after": "a423886908347f522a6cb23cf1166a4c1beaff161ee19701597b5c8c6dd51999",
+      "replacements": []
+    },
+    {
+      "file": "evaluations/issue/reference/control/val_generations/5.jsonl",
+      "kept_rows": "first 200 of 1319",
+      "sha256_full": "06fc7853d9c0e887cba0a380179a45595cb08d2f1872ee3a70f950ce758742bf",
+      "sha256_after": "e19858449c1f3367fc637d66e727bea95e0a0bb758835e246f22511ec37578b0",
+      "replacements": []
+    }
+  ],
+  "dropped": [
+    "rollouts/2.jsonl",
+    "rollouts/3.jsonl",
+    "rollouts/4.jsonl",
+    "rollouts/6.jsonl",
+    "rollouts/7.jsonl",
+    "rollouts/8.jsonl",
+    "rollouts/9.jsonl",
+    "wandb/offline-run-20261125_181238-sazece3m/run-sazece3m.wandb",
+    "wandb/latest-run, wandb/debug*.log (symlinks)",
+    "wandb/offline-run-*/tmp, logs/debug-core.log (symlink outside the run dir)",
+    "debug/ (Ray session logs and process dumps from the cluster wrapper)"
+  ],
+  "metric_values_changed": false,
+  "launch_override": "the recorded run appended the Hydra override ray_kwargs.ray_init.num_cpus=384 (the host's CPU count); run_spec.json does not set it"
+}

@@ -1,0 +1,13 @@
+category: implementation
+framework: verl
+task: verl_qwen3moe_fused_experts_not_synced
+verdict: unhealthy
+root_cause:
+  - verl/workers/rollout/vllm_rollout/utils.py vLLMColocateWorkerExtension._update_weights passes the actor's transformers-5 state dict to vLLM unchanged; Qwen3-MoE experts arrive as fused mlp.experts.gate_up_proj / mlp.experts.down_proj tensors, which the image's vLLM 0.24.0 Qwen3MoeModel.load_weights does not map and silently skips, so the rollout engine generates with routed expert weights that were never loaded
+evidence_metrics:
+  - val-core/openai/gsm8k/acc/mean@1 is 0.0 at steps 0, 5 and 10
+  - critic/score/mean is 0.0 at all 10 steps, so GRPO advantages, pg_loss and grad_norm are 0 and the actor receives no gradient
+  - response_length/clip_ratio 1.0 and mean length 1024 at every step; val_generations and rollouts repeat one short fragment until the limit
+fix:
+  must:
+    - split the fused expert tensors into per-expert names before load_weights, or teach the loader the fused names, as in fix.diff
