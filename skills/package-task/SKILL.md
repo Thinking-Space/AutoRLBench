@@ -34,13 +34,13 @@ tasks/<type>/<task_id>/
 ├── README.md                     # for reviewers, not visible to the agent
 ├── task.toml                     # task card: metadata + environment
 ├── run_spec.json                 # the harness's startup/rerun command
+├── source_manifest.json          # optional: provenance of packaging modifications — task root, never environment/
 ├── workspace/                    # defective side's code, launch script, and frozen evidence
 ├── environment/
 │   ├── prepare.sh                # the only networked stage: fetch model, fetch data
 │   ├── docker-compose.yaml       # exceptional: only for contracts the harness cannot express
 │   ├── fetch_hf.py               # the HF fetch helper, copied verbatim from an existing task
-│   ├── data_manifest.json        # optional: when data ships with the task
-│   └── source_manifest.json      # optional: when packaging modified the source
+│   └── data_manifest.json        # optional: when data ships with the task
 └── evaluations/
     ├── issue/                    # diagnosis
     │   ├── instruction.md
@@ -173,8 +173,10 @@ repository first (fork it if they plan to open a PR) — do not generate the tas
 | Offline W&B `files/`, `logs/` | Checkpoints, weights, rebuildable derived assets |
 
 Sanitizing changes only labels and paths, **never any metric value**. Remove: the words `broken` / `fixed`, absolute paths,
-usernames, hostnames, IPs, and any port or GPU index that reveals which side it is. Record every replacement in
-`environment/source_manifest.json` with the sha256 before and after. After sanitizing, scan again:
+usernames, hostnames, IPs, and any port or GPU index that reveals which side it is. Record every replacement in the
+task-root `source_manifest.json` with the sha256 before and after. The manifest lives at the task root, never in
+`environment/`: the sandbox mounts `environment/` read-only into the agent stage, and a provenance record that names
+which files carried spoilage points the agent straight at the defect. After sanitizing, scan again:
 
 ```bash
 grep -rIl 'broken\|fixed\|<original path fragment>\|<original username>' workspace/
@@ -199,6 +201,12 @@ is not byte-for-byte reproducible, do not pin it with a checksum.
   chosen image lacks go into `prepare.sh` (`pip install --target` into
   `$AUTORLBENCH_PREPARED/pysite`, exposed via `PYTHONPATH`). The recorded buggy run must
   have been executed in the chosen image: when it was not, re-run it there before packaging.
+- Every file under `environment/` is readable by the agent (read-only mount at
+  `/autorlbench/environment`), and the harness itself hides the task id from the agent
+  (`AUTORLBENCH_TASK_ID` is a neutral placeholder there) because ids often spell out the
+  diagnosis. Nothing in `environment/` may name the task id, the defect, or a defect site:
+  `prepare.sh` header comments stay generic, pin comments name assets rather than findings,
+  and provenance records (`source_manifest.json`) live at the task root instead.
 - `prepare.sh` is the only networked stage. Invoke the task-local `fetch_hf.py` with the image's own interpreter; it
   downloads whole HF repos into the shared caches and hard-links the bytes into the workspace. Fetches are cache-first
   without checksum verification, so record each pinned 40-char revision in a comment next to the call, and for anything
@@ -219,8 +227,9 @@ is not byte-for-byte reproducible, do not pin it with a checksum.
   solution / Verification sections, whose content is free-form except that the latter two need `- **issue**` bullets
   and, with a solution tier, `- **solution**` bullets. `Type` is the task's `task.toml` `type` capitalized, and
   `Domain` repeats `task.toml` `domain` — the world the policy operates in (e.g. Math · Code · SWE · CUA · STEM · Search · SQL · Tool Use), never the category.
-  `Run time` is the buggy run's duration. The agent sees `instruction.md`; the README is for reviewers only and must
-  not be mounted into the agent stage.
+  `Run time` is the buggy run's duration. The agent sees `instruction.md`, `workspace/`, and `environment/`
+  (read-only); the README and everything else at the task root are for reviewers only and are never mounted into an
+  agent stage.
 
 ## Pre-completion checklist
 
@@ -232,6 +241,7 @@ is not byte-for-byte reproducible, do not pin it with a checksum.
 - [ ] With a solution tier: grader replay — defective side exit 1, control side exit 0
 - [ ] With a solution tier: `instruction.md` forbids launching training and requires `report.md`; its command, env and budget match `run_spec.json`
 - [ ] Workspace has the launch script and failure logs; sanitize scan shows only upstream hits
+- [ ] `source_manifest.json` is at the task root, not in `environment/`; no file under `environment/` spells the task id or names a defect site (`prepare.sh` headers stay generic)
 - [ ] `task.toml` declares an integer `gpus` count (no device ids); `env` values are strings, no `AUTORLBENCH_*`
 - [ ] `task.toml` `type` matches the task's category directory; `domain` is the research area (the README `Domain` row), never a category name
 - [ ] The environment is one of the eight shared images in `ENVIRONMENTS.md`, digest-pinned in `task.toml`, and the recorded buggy run was executed in it

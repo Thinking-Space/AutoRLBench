@@ -182,6 +182,12 @@ review report with a readiness verdict and actionable recommendations.
   instruction, or task metadata. Search the workspace for obvious answer-bearing
   patches, fixed files, and solution documents before allowing only verifier-side
   copies.
+- The agent-visible surface is exactly `workspace/`, `environment/` (read-only
+  mount), and the issue instruction. Nothing on it may point at the defect:
+  `source_manifest.json` and other provenance records sit at the task root, not in
+  `environment/`; no `environment/` file (including `prepare.sh` headers) spells
+  the task id, the diagnosis, or a defect site; and sanitization records never name
+  which files carried spoilage.
 
 ### 6. Verifier and scoring
 
