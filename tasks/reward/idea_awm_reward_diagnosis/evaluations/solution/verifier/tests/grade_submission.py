@@ -198,8 +198,10 @@ def main() -> int:
         for error in metrics["errors"]:
             print(f"  error: {error}")
         return 0 if result["passed"] else 1
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, json.JSONDecodeError, rf.IsolationUnavailable) as exc:
         metrics["errors"].append(f"{type(exc).__name__}: {exc}")
+        if isinstance(exc, rf.IsolationUnavailable):
+            metrics["infrastructure_errors"] = [str(exc)]
         result = {"passed": False, "score": 0.0, "metrics": metrics}
         try:
             write_json(results / "metrics.json", metrics)

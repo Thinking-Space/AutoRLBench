@@ -4,7 +4,7 @@ Reconciled from the task's frozen evidence and the diff between the defective wo
 recorded control (same code, data, seed and budget; only
 `verl/experimental/agent_loop/agent_loop.py` differs). That difference is the task-injected
 defect: upstream verl 0.8.0 numbers the concatenated window once, and the recorded control's
-unchanged file matches upstream (see `environment/source_manifest.json`).
+unchanged file matches upstream (see `evaluations/issue/verifier/provenance/source_manifest.json`).
 
 Expected verdict: **unhealthy**.
 

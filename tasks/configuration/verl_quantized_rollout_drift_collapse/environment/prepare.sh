@@ -36,7 +36,7 @@ python3 "$env_dir/fetch_hf.py" \
 # the SM90-transposed scales of square-scale layers (o_proj) come in
 # mis-oriented. Any run that enables the rollout weight quantization needs this
 # fix to get past the first sync. The patch is applied unconditionally, its two
-# sha256 states are tracked in environment/source_manifest.json, and the
+# sha256 states are tracked in private verifier provenance, and the
 # recorded evidence was produced with this exact file.
 FP8="$W/verl/verl/utils/vllm/vllm_fp8_utils.py"
 FP8_PATCHED_SHA="d86cfd6589992e41c698f15ccf3692f2c0be18f8f7589f74ab7a9c32602494b3"

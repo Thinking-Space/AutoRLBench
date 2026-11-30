@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# qwen3vl_geo3k — prepare stage.
+# Prepare runtime assets.
 #
 # Runs in a separate prepare-stage container: root, the task's declared image,
 # **the only stage with network**. In the agent stage this file is mounted

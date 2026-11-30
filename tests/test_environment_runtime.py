@@ -110,11 +110,11 @@ class MountTableTests(unittest.TestCase):
 
     # --- environment: read-only wherever it is mounted -------------------------
 
-    def test_environment_is_read_only_in_both_stages(self) -> None:
-        for stage in STAGES:
-            mount = self._mounts(make_request(stage))[AUTORLBENCH_ENVIRONMENT_DIR]
-            self.assertEqual(mount.host_path, ROOT / "environment", stage)
-            self.assertTrue(mount.read_only, stage)
+    def test_private_environment_is_prepare_only(self) -> None:
+        mount = self._mounts(make_request("prepare"))[AUTORLBENCH_ENVIRONMENT_DIR]
+        self.assertEqual(mount.host_path, ROOT / "environment")
+        self.assertTrue(mount.read_only)
+        self.assertNotIn(AUTORLBENCH_ENVIRONMENT_DIR, self._mounts(make_request("rerun")))
 
     def test_task_without_environment_dir_mounts_nothing(self) -> None:
         # environment/ is optional; if absent, do not mount it rather than mounting a missing directory.
@@ -235,6 +235,7 @@ class StandardEnvTests(unittest.TestCase):
         self.assertEqual(env["AUTORLBENCH_MODELS"], MODELS_DIR)
         self.assertEqual(env["AUTORLBENCH_DATASETS"], DATASETS_DIR)
         env = self._env("rerun")
+        self.assertEqual(env["AUTORLBENCH_ENVIRONMENT"], "")
         self.assertEqual(env["AUTORLBENCH_MODELS"], "")
         self.assertEqual(env["AUTORLBENCH_DATASETS"], "")
 
@@ -333,6 +334,25 @@ class PrepareScriptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             package = self._package(Path(temp), prepare=None)
             self.assertIsNone(TaskEvaluator("local")._prepare_script(package))
+
+    def test_no_prepare_script_still_sanitizes_runtime_inputs(self) -> None:
+        from types import SimpleNamespace
+        from autorlbench.evaluation.evaluator import TaskEvaluator
+        from autorlbench.tasks.runtime_inputs import RUNTIME_TIMESTAMP_NS
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workspace, prepared = root / "workspace", root / "prepared"
+            workspace.mkdir()
+            prepared.mkdir()
+            (workspace / "old.pyc").write_bytes(b"old code")
+            source = workspace / "train.py"
+            source.write_text("x = 1\n")
+            package = self._package(root, prepare=None)
+            run = SimpleNamespace(workspace=workspace, prepared=prepared)
+            self.assertIsNone(TaskEvaluator("local")._run_prepare(package, None, run, None, None))
+            self.assertFalse((workspace / "old.pyc").exists())
+            self.assertEqual(source.stat().st_mtime_ns, RUNTIME_TIMESTAMP_NS)
 
     def test_script_outside_the_environment_directory_is_rejected(self) -> None:
         # Only environment/ is mounted into the container; a path outside it would become

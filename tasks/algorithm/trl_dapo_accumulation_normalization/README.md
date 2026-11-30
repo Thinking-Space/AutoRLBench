@@ -43,4 +43,4 @@ The bundled issue judge was exercised with Qwen3-4B in bfloat16 on an H100 using
 The recorded control takes about 6.6 minutes for training and held-out evaluation, excluding asset preparation. The verifier allows 30 minutes.
 Preparation downloads approximately 2.6 MB of data and a 1 GB public model separately.
 
-The offline W&B streams for both recorded arms are included beside their text logs. They contain the original metric histories and summaries, with host names standardized; recording-host paths are listed in `environment/source_manifest.json`.
+The offline W&B streams for both recorded arms are included beside their text logs. They contain the original metric histories and summaries, with host names standardized; recording-host paths are listed in `evaluations/issue/verifier/provenance/source_manifest.json`.

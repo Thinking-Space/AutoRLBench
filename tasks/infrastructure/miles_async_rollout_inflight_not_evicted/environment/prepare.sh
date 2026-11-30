@@ -24,8 +24,6 @@
 #     path through it) hard-fails without it. Found during the 2026-11-11
 #     devspace boot verification;
 #   - megatron-energon is deliberately NOT installed (see below).
-# The recorded throughput thresholds (92/148 steps) are cu130-calibration
-# numbers and must be re-recorded on this stack before grading.
 #
 # The DAPO-Math-17k dedup prompt set (data/dapo_math_17k_dedup.jsonl) ships in
 # the workspace, so there is no dataset fetch here. One asset is downloaded (the

@@ -4,10 +4,14 @@ import copy
 import hashlib
 import importlib.util
 import json
+import resource
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 try:
@@ -26,6 +30,77 @@ MODULE_SPEC = importlib.util.spec_from_file_location(
 )
 grader = importlib.util.module_from_spec(MODULE_SPEC)
 MODULE_SPEC.loader.exec_module(grader)
+
+
+class TacoExecutionBoundaryTests(unittest.TestCase):
+    def sandbox(self):
+        calls = []
+
+        def command(argv, **kwargs):
+            calls.append((argv, kwargs))
+            return {"args": ["trusted-sandbox", *argv], "cwd": kwargs["cwd"], "env": {"PATH": "/usr/bin:/bin"}}
+
+        loader = SimpleNamespace(exec_module=lambda module: setattr(module, "sandbox_command", command))
+        return calls, SimpleNamespace(loader=loader), SimpleNamespace()
+
+    def test_response_is_run_only_through_trusted_sandbox(self):
+        calls, spec, module = self.sandbox()
+        def candidate(**kwargs):
+            kwargs["stdout"].write(b"answer\n")
+            return SimpleNamespace(returncode=0)
+        with patch.object(grader.importlib.util, "spec_from_file_location", return_value=spec), \
+             patch.object(grader.importlib.util, "module_from_spec", return_value=module), \
+             patch.object(grader.subprocess, "run", side_effect=candidate) as run:
+            self.assertEqual(grader.run_response("print(input())", "input\n", 5), ["answer"])
+        argv, kwargs = calls[0]
+        self.assertEqual(kwargs["write_paths"], [kwargs["cwd"]])
+        self.assertEqual(Path(argv[-1]).parent, Path(kwargs["cwd"]))
+        self.assertEqual(run.call_args.kwargs["args"][0], "trusted-sandbox")
+        self.assertNotIn("OPENAI_API_KEY", run.call_args.kwargs["env"])
+        self.assertNotIn("capture_output", run.call_args.kwargs)
+        self.assertNotEqual(run.call_args.kwargs["stdout"], subprocess.PIPE)
+
+    def test_missing_sandbox_does_not_execute_response(self):
+        with patch.object(grader.importlib.util, "spec_from_file_location", return_value=None), \
+             patch.object(grader.subprocess, "run") as run:
+            with self.assertRaisesRegex(RuntimeError, "sandbox is unavailable"):
+                grader.run_response("print('answer')", "", 5)
+        run.assert_not_called()
+
+    def test_isolation_failure_is_not_a_wrong_answer(self):
+        calls, spec, module = self.sandbox()
+        with patch.object(grader.importlib.util, "spec_from_file_location", return_value=spec), \
+             patch.object(grader.importlib.util, "module_from_spec", return_value=module), \
+             patch.object(grader.subprocess, "run", return_value=SimpleNamespace(returncode=90, stdout="")):
+            with self.assertRaisesRegex(RuntimeError, "could not be established"):
+                grader.run_response("print('answer')", "", 5)
+
+    def test_oversized_and_nontext_outputs_are_rejected_without_unbounded_read(self):
+        calls, spec, module = self.sandbox()
+        for payload in (b"x" * 65, b"\xff"):
+            def candidate(**kwargs):
+                kwargs["stdout"].write(payload)
+                return SimpleNamespace(returncode=0)
+            with patch.object(grader, "MAX_RESPONSE_OUTPUT_BYTES", 64), \
+                 patch.object(grader.importlib.util, "spec_from_file_location", return_value=spec), \
+                 patch.object(grader.importlib.util, "module_from_spec", return_value=module), \
+                 patch.object(grader.subprocess, "run", side_effect=candidate):
+                self.assertIsNone(grader.run_response("print('answer')", "", 5))
+
+    def test_runaway_fixture_stdout_and_stderr_hit_file_limit(self):
+        # TEST ONLY functional fixture runner. The production sandbox is never
+        # relaxed; this validates the parent transport and OS output budget.
+        def command(argv, **kwargs):
+            return {"args": [sys.executable, "-I", "-S", argv[-1]], "cwd": kwargs["cwd"],
+                    "env": {"PATH": "/usr/bin:/bin"}, "close_fds": True}
+        loader = SimpleNamespace(exec_module=lambda module: setattr(module, "sandbox_command", command))
+        for descriptor in (1, 2):
+            with patch.object(grader, "MAX_RESPONSE_OUTPUT_BYTES", 65536), \
+                 patch.object(grader, "_limits", lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (65536, 65536))), \
+                 patch.object(grader.importlib.util, "spec_from_file_location", return_value=SimpleNamespace(loader=loader)), \
+                 patch.object(grader.importlib.util, "module_from_spec", return_value=SimpleNamespace()):
+                self.assertIsNone(grader.run_response(
+                    f"import os\nwhile True: os.write({descriptor}, b'x' * 65536)\n", "", 5))
 
 
 @unittest.skipIf(pa is None, "pyarrow is required for parquet integrity checks")

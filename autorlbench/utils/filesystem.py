@@ -3,6 +3,8 @@ from __future__ import annotations
 import hashlib
 import os
 import shutil
+import stat
+import uuid
 from pathlib import Path
 from typing import Iterable, Iterator, Optional, Sequence
 
@@ -76,6 +78,167 @@ def tree_digest(root: Path, ignore_dirs: Optional[Iterable[str]] = None) -> str:
                 digest.update(chunk)
         digest.update(b"\0")
     return digest.hexdigest()
+
+
+def untrusted_tree_digest(
+    root: Path, *, trusted_parent: Path, max_bytes: int = 64 << 30, max_entries: int = 1_000_000,
+) -> str:
+    """Hash a collected tree without following links or opening special files.
+
+    ``trusted_parent`` is the host-owned trial directory. Every component below
+    it is opened relative to a pinned directory fd with O_NOFOLLOW. Symlinks are
+    represented by their target text, never dereferenced. Multiply linked files
+    are rejected because their other names may be outside the collected tree.
+    The limits bound deliberately huge/sparse artifacts; callers must fail the
+    result closed if this function raises. Ordinary-file hashes retain the
+    historical ``tree_digest`` encoding.
+    """
+    root, trusted_parent = Path(root).absolute(), Path(trusted_parent).absolute()
+    relative = root.relative_to(trusted_parent)
+    if ".." in relative.parts:
+        raise ValueError("artifact root escapes its trusted parent")
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    fd = os.open(trusted_parent, directory_flags)
+    entries = []
+    total = 0
+    seen = 0
+    digest = hashlib.sha256()
+
+    def inspect(directory, prefix):
+        nonlocal seen
+        if len(prefix.parts) > 128:
+            raise ValueError("artifact exceeds the directory depth limit")
+        before = os.fstat(directory)
+        for name in sorted(os.listdir(directory)):
+            seen += 1
+            if seen > max_entries:
+                raise ValueError("artifact exceeds the entry limit")
+            item = prefix / name
+            metadata = os.stat(name, dir_fd=directory, follow_symlinks=False)
+            if stat.S_ISDIR(metadata.st_mode):
+                child = os.open(name, directory_flags, dir_fd=directory)
+                try:
+                    if os.fstat(child).st_ino != metadata.st_ino:
+                        raise ValueError("artifact directory changed during inspection")
+                    inspect(child, item)
+                finally:
+                    os.close(child)
+            elif stat.S_ISLNK(metadata.st_mode):
+                entries.append((item, metadata, os.readlink(name, dir_fd=directory)))
+            elif stat.S_ISREG(metadata.st_mode):
+                if metadata.st_nlink != 1:
+                    raise ValueError("artifact contains a multiply linked file")
+                entries.append((item, metadata, None))
+            else:
+                raise ValueError("artifact contains a special file")
+        after = os.fstat(directory)
+        if (before.st_mtime_ns, before.st_ctime_ns) != (after.st_mtime_ns, after.st_ctime_ns):
+            raise ValueError("artifact directory changed during inspection")
+
+    try:
+        for part in relative.parts:
+            child = os.open(part, directory_flags, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        inspect(fd, Path())
+        for item, metadata, link_target in sorted(entries, key=lambda row: row[0]):
+            digest.update(os.fsencode(item))
+            digest.update(b"\0")
+            if link_target is not None:
+                digest.update(b"symlink\0" + os.fsencode(link_target) + b"\0")
+                continue
+            total += metadata.st_size
+            if total > max_bytes:
+                raise ValueError("artifact exceeds the byte limit")
+            parent = os.dup(fd)
+            try:
+                for part in item.parts[:-1]:
+                    child = os.open(part, directory_flags, dir_fd=parent)
+                    os.close(parent)
+                    parent = child
+                file_fd = os.open(item.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                                  dir_fd=parent)
+            finally:
+                os.close(parent)
+            with os.fdopen(file_fd, "rb") as handle:
+                opened = os.fstat(handle.fileno())
+                identity = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                                          value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+                if not stat.S_ISREG(opened.st_mode) or opened.st_nlink != 1 or identity(opened) != identity(metadata):
+                    raise ValueError("artifact file changed during inspection")
+                digest.update(str(opened.st_size).encode("ascii") + b"\0")
+                remaining = opened.st_size
+                while remaining:
+                    chunk = handle.read(min(1 << 20, remaining))
+                    if not chunk:
+                        raise ValueError("artifact file shrank during inspection")
+                    digest.update(chunk)
+                    remaining -= len(chunk)
+                if identity(os.fstat(handle.fileno())) != identity(opened):
+                    raise ValueError("artifact file changed while hashing")
+            digest.update(b"\0")
+        return digest.hexdigest()
+    finally:
+        os.close(fd)
+
+
+def read_untrusted_file(path: Path, *, trusted_parent: Path, max_bytes: int = 16 << 20) -> bytes:
+    """Read a bounded regular artifact through pinned, non-symlink parents."""
+    relative = Path(path).absolute().relative_to(Path(trusted_parent).absolute())
+    if not relative.parts or ".." in relative.parts:
+        raise ValueError("invalid artifact path")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    parent = os.open(trusted_parent, flags)
+    try:
+        for part in relative.parts[:-1]:
+            child = os.open(part, flags, dir_fd=parent)
+            os.close(parent)
+            parent = child
+        metadata = os.stat(relative.name, dir_fd=parent, follow_symlinks=False)
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+            raise ValueError("artifact must be a singly linked regular file")
+        if metadata.st_size > max_bytes:
+            raise ValueError("artifact exceeds the byte limit")
+        fd = os.open(relative.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                     dir_fd=parent)
+    finally:
+        os.close(parent)
+    with os.fdopen(fd, "rb") as handle:
+        identity = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                                  value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+        before = os.fstat(handle.fileno())
+        if identity(before) != identity(metadata) or not stat.S_ISREG(before.st_mode):
+            raise ValueError("artifact changed before reading")
+        payload = handle.read(metadata.st_size + 1)
+        if len(payload) != metadata.st_size or identity(before) != identity(os.fstat(handle.fileno())):
+            raise ValueError("artifact changed while reading")
+        return payload
+
+
+def write_artifact_text(path: Path, text: str, *, trusted_parent: Path) -> None:
+    """Replace an artifact atomically without following existing files or parents."""
+    relative = Path(path).absolute().relative_to(Path(trusted_parent).absolute())
+    if not relative.parts or ".." in relative.parts:
+        raise ValueError("invalid artifact path")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    parent = os.open(trusted_parent, flags)
+    temporary = None
+    try:
+        for part in relative.parts[:-1]:
+            child = os.open(part, flags, dir_fd=parent)
+            os.close(parent)
+            parent = child
+        temporary = f".autorlbench-{uuid.uuid4().hex}.tmp"
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                     0o600, dir_fd=parent)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        os.replace(temporary, relative.name, src_dir_fd=parent, dst_dir_fd=parent)
+        temporary = None
+    finally:
+        if temporary is not None:
+            os.unlink(temporary, dir_fd=parent)
+        os.close(parent)
 
 
 def write_text(path: Path, text: str) -> Path:

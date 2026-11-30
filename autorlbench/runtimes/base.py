@@ -72,6 +72,11 @@ AUTORLBENCH_ACTIVATE_BODY = r"""if [ -n "${AUTORLBENCH_STAGE:-}" ]; then
                 ''|*[!A-Za-z0-9_]*)
                     echo "autorlbench: ignoring malformed line in prepared/env: $_autorlbench_line" >&2
                     continue ;;
+                PYTHON*|PIP_*|HF_*|TRANSFORMERS_*|TOKENIZERS_*|WANDB_*|CUDA_*|NCCL_*|TORCH_*|VLLM_*|TRITON_*|FLASH_*|PYTORCH_*|RAY_*|MILES_*|VERL_*|SLIME_*|AREAL_*|TRL_*|OMP_*|MKL_*|LD_LIBRARY_PATH) ;;
+                *) continue ;;
+            esac
+            case "$_autorlbench_line" in
+                */user/*|*/root/*|*/home/*|*..*|*runtime-assets*|*source_manifest*|*dirty_manifest*|*mix_spec*|*oracle*|*verifier*|*solution*|*gold.yaml*|*repair.patch*|*fix.diff*|*staged_defect*|*prepare.sh*) continue ;;
             esac
             export "$_autorlbench_line"
         done < "$AUTORLBENCH_PREPARED/env"
@@ -328,7 +333,7 @@ class SandboxRuntime(ABC):
             "AUTORLBENCH_STAGE": request.stage,
             "AUTORLBENCH_ENVIRONMENT": (
                 self.path(request, "environment")
-                if request.host_environment
+                if request.stage == "prepare" and request.host_environment
                 else ""
             ),
             "AUTORLBENCH_PREPARED": (

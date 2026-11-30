@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# verl_taco_difficulty_mismatch — prepare stage.
+# Prepare runtime assets.
 #
 # Runs in a separate prepare-stage container: root, the `verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12` image, **the only
 # stage with network**, and $AUTORLBENCH_WORKSPACE, $AUTORLBENCH_PREPARED,
 # $AUTORLBENCH_MODELS, $AUTORLBENCH_DATASETS are all writable.
 #
-# In the agent stage this file is mounted read-only at /autorlbench/environment
-# and the agent can read it: maintainer notes (migration background, relation to
-# sibling tasks, grading thresholds) all go in ../README.md, not here.
+# This script is available only in the trusted prepare stage.
 #
 # The task-local fetch_hf.py fetches the whole repos, cache-first, without
 # checksum verification; the pinned revisions, byte sizes, and SHA-256 values
@@ -42,11 +40,7 @@ python3 "$AUTORLBENCH_ENVIRONMENT/fetch_hf.py" \
 # fetch_hf.py does not unpack, so it downloads to a staging directory and is
 # extracted here.
 #
-# The repo name states this task's answer; --cache-as keeps it out of the
-# shared download cache, which is mounted read-only into the agent sandbox on
-# some backends. The name is agent-readable inside this script either way —
-# see the Known leak note in ../README.md; republishing the archive under a
-# neutral repository name is still open.
+# Use a stable local cache key for the pinned archive.
 rm -rf "$AUTORLBENCH_WORKSPACE/.autorlbench-taco-archive"
 
 python3 "$AUTORLBENCH_ENVIRONMENT/fetch_hf.py" \
@@ -59,7 +53,7 @@ python3 "$AUTORLBENCH_ENVIRONMENT/fetch_hf.py" \
 # PTDBench -> AutoRLBench rename of references in this repository never
 # happened on the Hub (the autorlbench-* id 401s for everyone without a warm
 # cache), so fetch the id the pinned revision actually lives at. The repo id
-# still states this task's answer -- see the Known leak note in ../README.md.
+# is private prepare configuration.
 #
 # The archive's immutable bytes, per ../README.md (revision 22a1fee0…,
 # 167,612,568 bytes, SHA-256 eddeece8…). fetch_hf.py verifies nothing and

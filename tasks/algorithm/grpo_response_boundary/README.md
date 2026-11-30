@@ -30,7 +30,7 @@ The text lengths come from re-encoding the exported answers, which omit special 
 
 ## Provenance
 
-The vendored rollout code is the recorded behavior of the pinned OPQAD veRL fork at the commit listed in `environment/source_manifest.json`; the checkpoint-versus-chat-tokenizer EOS mismatch it exhibits is not claimed to be a bug in upstream huggingface/verl. The controlled replay figures below are author-side measurements; only the shipped logs, rollouts, and engine records are agent-verifiable evidence.
+The vendored rollout code is the recorded behavior of the pinned OPQAD veRL fork at the commit listed in `evaluations/issue/verifier/provenance/source_manifest.json`; the checkpoint-versus-chat-tokenizer EOS mismatch it exhibits is not claimed to be a bug in upstream huggingface/verl. The controlled replay figures below are author-side measurements; only the shipped logs, rollouts, and engine records are agent-verifiable evidence.
 
 ## Verification
 

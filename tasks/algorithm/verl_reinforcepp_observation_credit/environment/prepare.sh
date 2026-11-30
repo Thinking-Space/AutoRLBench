@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verl_reinforcepp_observation_credit — prepare stage.
+# Prepare runtime assets.
 #
 # Runs in the prepare-stage container: root, the verl-vllm0.24 image, the
 # only networked stage, and $AUTORLBENCH_WORKSPACE writable. It shadows the

@@ -7,7 +7,7 @@
 # run_dapo_gsm8k.sh reads the policy model from $W/models/Qwen2.5-0.5B-Instruct and rebuilds
 # data/gsm8k/{train,test}.parquet from the raw Hugging Face snapshot under $W/raw/gsm8k on every run
 # (data_prep/gsm8k.py, pandas only), so only these two pinned assets are fetched here.
-# autorlbench_fetch.py is copied verbatim from infrastructure/verl_fsdp_microbatch_grad_reset and checks
+# Prepare runtime assets.
 # revision, byte size and sha256 of every pinned file.
 set -euo pipefail
 : "${AUTORLBENCH_WORKSPACE:?}"

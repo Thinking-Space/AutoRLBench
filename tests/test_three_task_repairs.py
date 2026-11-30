@@ -40,7 +40,7 @@ def search_workspace(tmp_path):
     ('reward_shaping', False, 'eval_reward_is_binary_em'),
     ('equivalent', True, None),
 ])
-def test_search_contract(search_workspace, variant, passed, failed_check):
+def test_search_contract(search_workspace, variant, passed, failed_check, monkeypatch):
     path = search_workspace / 'examples/search-r1/generate_with_search.py'
     text = path.read_text()
     if variant not in ('broken', 'mask_only'):
@@ -54,9 +54,14 @@ def test_search_contract(search_workspace, variant, passed, failed_check):
     if variant == 'equivalent':
         text = text.replace('loss_mask += [0] * len(obs_tokens_ids)', 'loss_mask.extend(0 for token in obs_tokens_ids)')
     path.write_text(text)
-    completed = subprocess.run([sys.executable, '-B', str(SEARCH / 'evaluations/solution/verifier/tests/check_behavior.py'),
-                                str(search_workspace)], capture_output=True, text=True, timeout=45)
-    result = json.loads(completed.stdout)
+    # Functional fixture execution is explicitly mocked on hosts without the
+    # Linux kernel sandbox; production always uses the staged trusted helper.
+    from test_solution_candidate_isolation import fixture_sandbox
+    checker = module(SEARCH / 'evaluations/solution/verifier/tests/check_behavior.py', 'search_contract_checker')
+    monkeypatch.setattr(checker, '_sandbox', fixture_sandbox)
+    if sys.platform != 'linux':
+        monkeypatch.setattr(checker, '_limits', lambda: None)
+    result = checker.probe(search_workspace)
     assert (result['status'] == 'passed') is passed, result
     if failed_check:
         assert result['checks'][failed_check] is False, result

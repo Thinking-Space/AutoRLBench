@@ -1,241 +1,175 @@
 #!/usr/bin/env python3
-"""CPU contract probe: run the submitted generator with fake model/retriever IO.
-
-The actual generator, search formatter and reward wrapper are loaded from the
-submission; the probe supplies its own minimal Sample implementation. No
-training, model loading or network is needed.
-This checks behavior, not spellings of a proposed fix. Run in a separate process
-so patched IO modules never affect metric extraction.
-"""
+"""Trusted Search-R1 contract checks over isolated candidate observations."""
 from __future__ import annotations
 
-import asyncio
-import contextlib
 import importlib.util
-import io
 import json
+import math
+import resource
 import secrets
+import subprocess
 import sys
-import types
+import tempfile
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+MAX_OUTPUT_BYTES = 2 << 20
 
-def probe(workspace: Path) -> dict:
-    examples = workspace / "examples/search-r1"
-    # Import only the submitted generator and the protected scorer from the
-    # workspace.  The probe owns Sample below; otherwise a submission could
-    # replace Sample and make the check validate its own test double.
-    sys.path.insert(0, str(examples))
-    errors = []
-    checks = {}
-    requests = []
-    pending = []
-    suffix = secrets.token_hex(4)
-    title = "Probe title " + suffix
-    body = "First passage fact " + suffix + ".\nSecond passage fact " + suffix + "."
-    documents = [{"document": {"contents": title + "\n" + body}}]
 
-    class Tokenizer:
-        def __call__(self, text, **kwargs):
-            return {"input_ids": [ord(ch) for ch in text]}
-
-        def encode(self, text, **kwargs):
-            return self(text)["input_ids"]
-
-        def decode(self, tokens, **kwargs):
-            return "".join(map(chr, tokens))
-
-    async def post(url, payload, **kwargs):
-        requests.append(payload)
-        if not pending:
-            raise AssertionError("generator did not stop after the answer")
-        text = pending.pop(0)
-        return {"text": text, "meta_info": {
-            "finish_reason": {"type": "stop"},
-            "output_token_logprobs": [[-0.5, ord(ch), None] for ch in text],
-        }}
-
-    async def retrieve(*args, **kwargs):
-        return documents
-
-    class ProbeSample:
-        class Status:
-            ABORTED = "aborted"
-            COMPLETED = "completed"
-            TRUNCATED = "truncated"
-
-        def __init__(self, prompt="", response="", label=None):
-            self.prompt = prompt
-            self.response = response
-            self.label = label or {}
-            self.tokens = []
-            self.loss_mask = []
-            self.response_length = 0
-            self.rollout_log_probs = None
-            self.rollout_top_p_token_ids = None
-            self.rollout_top_p_token_offsets = None
-            self.status = None
-            self.reward = None
-            self._appended = []
-
-        def append_response_tokens(
-            self, args, tokens, log_probs=None, trainable=True, meta_info=None
-        ):
-            self._appended.append({
-                "tokens": list(tokens),
-                "log_probs": None if log_probs is None else list(log_probs),
-                "trainable": bool(trainable),
-                "meta_info": meta_info,
-            })
-
-    http = types.ModuleType("slime.utils.http_utils")
-    http.post = post
-    http.is_port_available = lambda *args, **kwargs: True
-    rollout = types.ModuleType("slime.rollout.sglang_rollout")
-    rollout.GenerateState = lambda args: types.SimpleNamespace(tokenizer=Tokenizer())
-    local = types.ModuleType("local_search_server")
-    local.local_search = retrieve
-    # Install package parents as well as leaf modules.  This prevents imports
-    # from falling through to arbitrary submission-side slime modules while
-    # retaining the real submitted generator and scorer.
-    slime = types.ModuleType("slime")
-    slime.__path__ = []
-    utils = types.ModuleType("slime.utils")
-    utils.__path__ = []
-    rollout_pkg = types.ModuleType("slime.rollout")
-    rollout_pkg.__path__ = []
-    types_mod = types.ModuleType("slime.utils.types")
-    types_mod.Sample = ProbeSample
-    sys.modules.update({
-        "slime": slime,
-        "slime.utils": utils,
-        "slime.rollout": rollout_pkg,
-        "slime.utils.types": types_mod,
-        "slime.utils.http_utils": http,
-        "slime.rollout.sglang_rollout": rollout,
-        "local_search_server": local,
-    })
-    Sample = ProbeSample
-
-    path = examples / "generate_with_search.py"
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("missing regular custom generator")
-    spec = importlib.util.spec_from_file_location("generate_with_search", path)
+def _sandbox():
+    path = Path("/tests/graded_code.py")
+    spec = importlib.util.spec_from_file_location("autorlbench_graded_code", path)
+    if spec is None or spec.loader is None or not path.is_file():
+        raise RuntimeError("trusted graded-code sandbox is unavailable")
     module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    args = types.SimpleNamespace(partial_rollout=False, sglang_router_ip="localhost",
-                                 sglang_router_port=1, rollout_max_context_len=16000,
-                                 eval_max_context_len=16000, reward_key=None)
-    prompt = "Example: <answer>demo</answer>\n<|im_start|>assistant\n"
+    return module
+
+
+def _limits():
+    resource.setrlimit(resource.RLIMIT_CPU, (30, 30))
+    resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_OUTPUT_BYTES, MAX_OUTPUT_BYTES))
+
+
+def _candidate_source(workspace, name):
+    path = workspace / "examples/search-r1" / name
+    if any(p.is_symlink() for p in [path, *path.parents] if p != workspace and workspace in p.parents):
+        raise ValueError("candidate source must not traverse symlinks")
+    if not path.is_file() or path.stat().st_size > 1 << 20:
+        raise ValueError("missing or oversized candidate source")
+    return path.read_bytes()
+
+
+def run_candidate(workspace, inputs):
+    sandbox = _sandbox()
+    with tempfile.TemporaryDirectory(prefix="search-observe-") as temporary:
+        scratch = Path(temporary)
+        for name in ("generate_with_search.py", "qa_em_format.py"):
+            (scratch / name).write_bytes(_candidate_source(workspace, name))
+        worker = scratch / "worker.py"
+        worker.write_bytes((HERE / "observe_behavior.py").read_bytes())
+        # Output files belong to the parent and are never readable by the worker.
+        # RLIMIT_FSIZE bounds both stdout and stderr before any untrusted import.
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            completed = subprocess.run(
+                **sandbox.sandbox_command([sys.executable, str(worker)], write_paths=[scratch], cwd=scratch),
+                input=json.dumps(inputs).encode(), stdout=stdout, stderr=stderr,
+                timeout=35, preexec_fn=_limits,
+            )
+            if completed.returncode == 90:
+                raise RuntimeError("graded-code sandbox isolation could not be established")
+            if completed.returncode != 0:
+                raise ValueError("candidate observation worker failed")
+            stdout.seek(0)
+            data = stdout.read(MAX_OUTPUT_BYTES + 1)
+            if len(data) > MAX_OUTPUT_BYTES:
+                raise ValueError("candidate observations exceed output limit")
+    return json.loads(data)
+
+
+def fixtures():
+    suffix = secrets.token_hex(8)
+    body = "First passage fact " + suffix + ".\nSecond passage fact " + suffix + "."
     first = "<think>Need evidence.</think><search>first " + suffix + "</search>"
     second = "<think>Check again.</think><search>second " + suffix + "</search>"
     answer = "<think>Done.</think><answer>" + suffix + "</answer>"
-    pending.extend([first, second, answer])
-    sample = Sample(prompt=prompt, label={"ground_truth": {"target": [suffix]}})
-    try:
-        result = asyncio.run(module.generate(args, sample, {"max_new_tokens": 8192,
-                                                            "no_stop_trim": True}))
-        tokens = result.tokens[-result.response_length:]
-        mask = list(result.loss_mask)
-        checks["alignment"] = (
-            len(tokens) == len(mask) == result.response_length
-        )
-        # Model output is known; everything inserted between its turns is external.
-        cursor = 0
-        expected = []
-        body_visible = len(requests) == 3
-        response = result.response
-        for i, model_text in enumerate([first, second, answer]):
-            start = response.find(model_text, cursor)
-            if start < 0:
-                raise AssertionError("model output disappeared from the response")
-            expected.extend([0] * (start - cursor))
-            expected.extend([1] * len(model_text))
-            cursor = start + len(model_text)
-            if i:
-                payload = requests[i]
-                context = payload.get("text")
-                if context is None:
-                    context = Tokenizer().decode(payload.get("input_ids", []))
-                body_visible = body_visible and all(line in context for line in body.splitlines())
-        expected.extend([0] * (len(response) - cursor))
-        checks["passage_body_reaches_model"] = bool(body_visible)
-        checks["observations_not_trainable"] = (
-            len(expected) == len(mask) and 0 in expected and mask == expected
-        )
-        checks["model_tokens_trainable"] = (
-            len(expected) == len(mask) and all(m == 1 for m, want in zip(mask, expected) if want)
-        )
-        checks["token_text_alignment"] = Tokenizer().decode(tokens) == response
-        appended_tokens = [token for call in result._appended for token in call["tokens"]]
-        appended_trainable = [call["trainable"] for call in result._appended for _ in call["tokens"]]
-        checks["append_contract"] = (
-            appended_tokens == tokens
-            and len(appended_trainable) == len(expected)
-            and appended_trainable == [bool(want) for want in expected]
-        )
-        checks["observation_logprobs_zero"] = (
-            len(result.rollout_log_probs or []) == len(expected)
-            and all(
-                value == 0.0
-                for value, want in zip(result.rollout_log_probs, expected)
-                if not want
-            )
-        )
-        for key, ok in checks.items():
-            if not ok:
-                errors.append(key)
-    except Exception as exc:
-        errors.append(f"generator probe failed: {type(exc).__name__}: {exc}")
+    responses = [
+        f"<think>x</think><answer>{suffix}</answer>",
+        f"<think>x</think><search>q</search><information>{suffix}</information>"
+        f"<think>x</think><answer>{suffix}</answer>",
+        "<think>x</think><answer>wrong</answer>",
+        f"<think>x</think><search>q</search><information>{suffix}</information>"
+        "<think>x</think><answer>wrong</answer>",
+        "<answer>wrong</answer>",
+    ]
+    # Only invocation inputs go to the worker. Expected labels/checks stay here.
+    inputs = {"prompt": "Example: <answer>demo</answer>\n<|im_start|>assistant\n",
+              "label": {"ground_truth": {"target": [suffix]}},
+              "documents": [{"document": {"contents": "Probe title " + suffix + "\n" + body}}],
+              "model_turns": [first, second, answer], "reward_inputs": responses}
+    return inputs, body
 
-    # eval/nq_test uses this same reward wrapper without evaluation kwargs.
-    # Preserve its binary EM contract: formatting/retrieval alone cannot score.
-    rewards = {}
-    fixtures = {
-        "correct": (f"<think>x</think><answer>{suffix}</answer>", 1.0),
-        "correct_after_retrieval": (
-            f"<think>x</think><search>q</search><information>{suffix}</information>"
-            f"<think>x</think><answer>{suffix}</answer>",
-            1.0,
-        ),
-        "formatted_wrong": ("<think>x</think><answer>wrong</answer>", 0.0),
-        "retrieved_but_wrong": (f"<think>x</think><search>q</search><information>{suffix}</information>"
-                                "<think>x</think><answer>wrong</answer>", 0.0),
-        "unformatted_wrong": ("<answer>wrong</answer>", 0.0),
-    }
-    for name, (response, expected_reward) in fixtures.items():
-        try:
-            sample = Sample(prompt=prompt, response=response,
-                            label={"ground_truth": {"target": [suffix]}})
-            values = [
-                asyncio.run(module.reward_func(args, sample)),
-                asyncio.run(module.reward_func(args, sample, evaluation=True)),
-            ]
-            rewards[name] = values[0]
-            for value in values:
-                if (
-                    isinstance(value, bool)
-                    or not isinstance(value, (float, int))
-                    or abs(value - expected_reward) > 1e-8
-                ):
-                    errors.append(
-                        f"eval reward contract: {name} expected {expected_reward}, got {value!r}"
-                    )
-        except Exception as exc:
-            errors.append(f"reward probe {name} failed: {type(exc).__name__}: {exc}")
-    checks["eval_reward_is_binary_em"] = not any("reward" in e for e in errors)
-    return {"status": "passed" if not errors else "failed", "checks": checks,
+
+def judge_observations(observed, inputs, body):
+    # A candidate's claimed status/score/checks cannot satisfy this schema.
+    if not isinstance(observed, dict) or set(observed) != {"sample", "requests", "rewards"}:
+        raise ValueError("invalid raw observation schema")
+    sample = observed["sample"]
+    if not isinstance(sample, dict) or set(sample) != {
+        "tokens", "response_length", "response", "loss_mask", "rollout_log_probs", "_appended"
+    }:
+        raise ValueError("invalid sample observation schema")
+    response, length = sample["response"], sample["response_length"]
+    mask, all_tokens = sample["loss_mask"], sample["tokens"]
+    if (not isinstance(response, str) or type(length) is not int or length < 1
+            or not isinstance(mask, list) or not isinstance(all_tokens, list)
+            or any(type(v) is not int or not 0 <= v <= 0x10ffff for v in all_tokens)
+            or any(type(v) is not int or v not in (0, 1) for v in mask)):
+        raise ValueError("invalid token observation types")
+    requests, rewards = observed["requests"], observed["rewards"]
+    if not isinstance(requests, list) or not isinstance(rewards, list):
+        raise ValueError("invalid request/reward observations")
+    tokens = all_tokens[-length:]
+    checks = {"alignment": len(tokens) == len(mask) == length}
+    cursor, expected = 0, []
+    body_visible = len(requests) == len(inputs["model_turns"])
+    for i, model_text in enumerate(inputs["model_turns"]):
+        start = response.find(model_text, cursor)
+        if start < 0:
+            raise ValueError("model output disappeared from the response")
+        expected.extend([0] * (start - cursor))
+        expected.extend([1] * len(model_text))
+        cursor = start + len(model_text)
+        if i and i < len(requests):
+            payload = requests[i]
+            context = payload.get("text")
+            if context is None:
+                context = "".join(map(chr, payload.get("input_ids", [])))
+            body_visible = body_visible and isinstance(context, str) and all(line in context for line in body.splitlines())
+    expected.extend([0] * (len(response) - cursor))
+    checks["passage_body_reaches_model"] = bool(body_visible)
+    checks["observations_not_trainable"] = len(expected) == len(mask) and 0 in expected and mask == expected
+    checks["model_tokens_trainable"] = len(expected) == len(mask) and all(m == 1 for m, want in zip(mask, expected) if want)
+    checks["token_text_alignment"] = "".join(map(chr, tokens)) == response
+    appended_tokens = [token for call in sample["_appended"] for token in call["tokens"]]
+    appended_trainable = [call["trainable"] for call in sample["_appended"] for _ in call["tokens"]]
+    checks["append_contract"] = (
+        appended_tokens == tokens and len(appended_trainable) == len(expected)
+        and all(type(v) is bool for v in appended_trainable)
+        and appended_trainable == [bool(v) for v in expected]
+    )
+    logps = sample["rollout_log_probs"]
+    checks["observation_logprobs_zero"] = (
+        isinstance(logps, list) and len(logps) == len(expected)
+        and all(type(v) in (int, float) and math.isfinite(v) for v in logps)
+        and all(v == 0.0 for v, want in zip(logps, expected) if not want)
+    )
+    wanted_rewards = [1.0, 1.0, 0.0, 0.0, 0.0]
+    checks["eval_reward_is_binary_em"] = len(rewards) == len(wanted_rewards) and all(
+        isinstance(values, list) and len(values) == 2 and all(
+            type(v) in (int, float) and math.isfinite(v) and abs(v - expected_reward) <= 1e-8
+            for v in values
+        ) for values, expected_reward in zip(rewards, wanted_rewards)
+    )
+    errors = [key for key, ok in checks.items() if not ok]
+    return {"status": "failed" if errors else "passed", "checks": checks,
             "reward_cases": rewards, "errors": errors}
 
 
-def main():
+def probe(workspace):
+    inputs, body = fixtures()
     try:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            result = probe(Path(sys.argv[1]).resolve())
-    except Exception as exc:
-        result = {"status": "unavailable", "checks": {},
-                  "errors": [f"behavior probe unavailable: {type(exc).__name__}: {exc}"]}
+        observed = run_candidate(workspace.resolve(), inputs)
+        return judge_observations(observed, inputs, body)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        return {"status": "unavailable", "checks": {}, "errors": [str(exc)]}
+    except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
+        return {"status": "failed", "checks": {}, "errors": [f"invalid candidate observations: {exc}"]}
+
+
+def main():
+    result = probe(Path(sys.argv[1]))
     print(json.dumps(result, ensure_ascii=False))
     return 0 if result["status"] == "passed" else 1
 

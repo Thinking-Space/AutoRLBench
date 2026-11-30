@@ -101,8 +101,8 @@ error ≈ 0.019):
 
 ## Packaging notes
 
-These notes belong here rather than in `environment/prepare.sh`, which is
-mounted read-only into the agent stage.
+These are author notes. The preparation directory and shared download caches
+are private; only the staged runtime inputs reach the agent.
 
 **Assets.** Dataset: `LIF1014/ptdbench-data-task-train-too-hard-dataset` @
 `22a1fee0ea2527f514c4115f6c792216a99d7e6f` (Apache-2.0), archive
@@ -125,9 +125,10 @@ download cache.
 `fetch_hf.py` (cache-first, no checksum verification); the pinned revisions,
 sizes, and SHA-256 values above are kept for reference.
 
-**Known leak.** The dataset repository name above contains the answer and
-appears in the agent-visible `environment/prepare.sh`. Republishing the archive
-under a neutral repository name is still open.
+**Isolation.** The descriptive dataset repository name remains in private
+prepare configuration. The downloaded archive is removed after extracting the
+runtime dataset. Raw W&B streams are retained only in verifier provenance;
+the agent receives the text logs and metrics.
 
 **`pyext`.** The recorded run had `pyext==0.7` installed (see the wandb
 requirements). Issue evaluation does not run the scorer, so `prepare.sh` does

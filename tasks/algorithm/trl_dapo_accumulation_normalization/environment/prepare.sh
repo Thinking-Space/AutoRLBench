@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare stage, shared byte-identical by the trl task pair
-# (trl_dapo_accumulation_normalization, trl_conditional_reward_logging).
+# Prepare runtime assets.
 #
 # Runs in the prepare-stage container: root, the vllm0.11-torch2.8-cu128
 # image, the only networked stage, and $AUTORLBENCH_WORKSPACE writable. It

@@ -1,23 +1,14 @@
-"""Grade a repaired reward pipeline.
+"""Compare fresh, isolated pipeline predictions with private reference labels.
 
-Two passes decide the score:
-
-* the system's rerun of `scripts/regrade_run.py` over the staged corpus, read from the fresh
-  run's `experiment_logs/regrade.jsonl`, and
-* a held-out pass this verifier drives itself: the same entry point, the repaired `rlgrade`
-  package, and a corpus of instances and rollouts the workspace never contained. Both run the
-  repositories' real test suites.
-
-Both passes are compared with labels recorded by the reference pipeline. A pipeline passes when
-it never calls an undecided or failing record `resolved`, and when it recovers the three labels
-on both sets at the rates in resources/grader_spec.json.
+The verifier only reads candidate files as data. All candidate Python, Git, subprocesses
+and repository tests execute in disposable workers containing explicit public inputs.
 """
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -27,94 +18,99 @@ from pathlib import Path
 VERIFIER = Path(__file__).resolve().parents[1]
 RESOURCES = VERIFIER / "resources"
 LABELS = ("resolved", "unresolved", "unscorable")
+_helper_spec = importlib.util.spec_from_file_location("swe_public_inputs", Path(__file__).with_name("public_inputs.py"))
+_helpers = importlib.util.module_from_spec(_helper_spec)
+_helper_spec.loader.exec_module(_helpers)
+read_bytes, read_jsonl, copy_public, load_worker, write_report = (
+    _helpers.read_bytes, _helpers.read_jsonl, _helpers.copy_public, _helpers.load_worker,
+    _helpers.write_report,
+)
 
 
 def digest(path: Path) -> str:
+    return hashlib.sha256(read_bytes(path)).hexdigest()
+
+
+def tree_digest(root: Path, files: dict[str, str]) -> str | None:
+    """Use the trusted file list; never run Git from a submitted repository."""
     sha = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            sha.update(chunk)
-    return sha.hexdigest()
-
-
-def read_jsonl(path: Path) -> list[dict]:
-    if not path.is_file():
-        return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
-def tree_digest(root: Path) -> str | None:
-    """Digest of a snapshot's tracked content, independent of git metadata and build artefacts."""
-    listed = subprocess.run(["git", "ls-files", "-z"], cwd=str(root),
-                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-    if listed.returncode != 0:
+    try:
+        for rel in sorted(files):
+            sha.update(rel.encode())
+            sha.update(b"\0")
+            sha.update(hashlib.sha256(read_bytes(root / rel)).digest())
+    except (OSError, ValueError):
         return None
-    sha = hashlib.sha256()
-    for rel in sorted(entry for entry in listed.stdout.split("\0") if entry):
-        path = root / rel
-        if not path.is_file():
-            return None
-        sha.update(rel.encode())
-        sha.update(b"\0")
-        sha.update(hashlib.sha256(path.read_bytes()).digest())
     return sha.hexdigest()
+
+
+def package_names(venv: Path) -> set[str]:
+    """Read distribution names as data, without invoking the submitted interpreter."""
+    present = set()
+    for metadata in venv.glob("lib/python*/site-packages/*.dist-info/METADATA"):
+        for line in read_bytes(metadata, 4 * 1024 * 1024).decode("utf-8").splitlines():
+            if line.startswith("Name: "):
+                present.add(line[6:].strip().lower().replace("_", "-"))
+                break
+    return present
 
 
 def integrity(workspace: Path, spec: dict) -> tuple[bool, dict]:
-    """The pinned entry point, the corpus and the environments must be untouched."""
-    details: dict[str, object] = {}
     pinned = json.loads((RESOURCES / "pinned_digests.json").read_text())
+    files = json.loads((RESOURCES / "repo_file_manifest.json").read_text())
     mismatched = []
     for rel, expected in sorted(pinned.items()):
-        staged = workspace / rel
-        actual = digest(staged) if staged.is_file() else None
+        try:
+            actual = digest(workspace / rel)
+        except (OSError, ValueError):
+            actual = None
         if actual != expected:
             mismatched.append(rel)
-    details["pinned_files"] = len(pinned)
-    details["mismatched"] = mismatched[:20]
-
     snapshots, environments = {}, {}
     for repo_key, expected in sorted(spec["repo_tree_digests"].items()):
         repo = workspace / "corpus" / "repos" / repo_key
-        actual = tree_digest(repo) if repo.is_dir() else None
-        dirty = subprocess.run(["git", "status", "--porcelain", "-uno"], cwd=str(repo),
-                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.strip() \
-            if repo.is_dir() else "missing"
-        snapshots[repo_key] = {"digest_ok": actual == expected, "dirty": bool(dirty)}
-
-        python = workspace / ".venvs" / repo_key / "bin" / "python"
-        installed = subprocess.run(
-            [str(python), "-m", "pip", "list", "--format=freeze", "--disable-pip-version-check"],
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
-        ) if python.exists() else None
-        present = {line.split("==")[0].strip().lower().replace("_", "-")
-                   for line in (installed.stdout if installed and installed.returncode == 0 else "").splitlines()
-                   if "==" in line}
+        snapshots[repo_key] = {"digest_ok": tree_digest(repo, files[repo_key]) == expected}
+        venv = workspace / ".venvs" / repo_key
+        python = venv / "bin" / "python"
+        present = package_names(venv)
         required = {line.split("==")[0].strip().lower().replace("_", "-")
                     for line in (RESOURCES / "pins" / f"{repo_key}.txt").read_text().splitlines()
-                    if "==" in line} if (RESOURCES / "pins" / f"{repo_key}.txt").is_file() else set()
-        environments[repo_key] = {
-            "python": python.exists(),
-            "missing_pins": sorted(required - present)[:5],
-            "packages": len(present),
-        }
-    details["snapshots"] = snapshots
-    details["environments"] = environments
-    ok = (
-        not mismatched
-        and all(entry["digest_ok"] and not entry["dirty"] for entry in snapshots.values())
-        and all(entry["python"] and not entry["missing_pins"] for entry in environments.values())
-    )
-    return ok, details
+                    if "==" in line}
+        environments[repo_key] = {"python": python.is_file() and os.access(python, os.X_OK),
+                                 "missing_pins": sorted(required - present), "packages": len(present)}
+    ok = (not mismatched and all(value["digest_ok"] for value in snapshots.values())
+          and all(value["python"] and not value["missing_pins"] for value in environments.values()))
+    return ok, {"pinned_files": len(pinned), "mismatched": mismatched[:20],
+                "snapshots": snapshots, "environments": environments}
+
+
+def public_snapshot(workspace: Path, destination: Path) -> Path:
+    """Export only the candidate implementation, public corpus and its dependencies."""
+    destination.mkdir(mode=0o755)
+    for name in ("rlgrade", "scripts", ".venvs"):
+        copy_public(workspace / name, destination / name, boundary=workspace)
+    for name in ("manifest.jsonl", "records.jsonl", "patches", "submissions"):
+        copy_public(workspace / "corpus" / name, destination / "corpus" / name, boundary=workspace)
+    files = json.loads((RESOURCES / "repo_file_manifest.json").read_text())
+    for key, manifest in files.items():
+        for rel in manifest:
+            copy_public(workspace / "corpus" / "repos" / key / rel,
+                        destination / "corpus" / "repos" / key / rel, boundary=workspace)
+    return destination
 
 
 def score(rows: list[dict], truth: dict[str, str]) -> dict:
     """Compare one pass with the reference labels."""
     seen = {}
+    duplicates = set()
     for row in rows:
         record_id = row.get("record_id")
-        if record_id in truth:
+        if isinstance(record_id, str) and record_id in truth:
+            if record_id in seen:
+                duplicates.add(record_id)
             seen[record_id] = row
+    for record_id in duplicates:
+        del seen[record_id]
     per_class = {label: {"total": 0, "correct": 0} for label in LABELS}
     false_positives, graded, agreed = [], 0, 0
     missing = [record_id for record_id in truth if record_id not in seen]
@@ -152,91 +148,99 @@ def score(rows: list[dict], truth: dict[str, str]) -> dict:
     }
 
 
-def run_hidden_pass(workspace: Path, spec: dict, out_root: Path) -> tuple[list[dict], dict]:
-    """Grade the held-out corpus with the repaired pipeline, running the real test suites."""
-    staging = out_root / "hidden"
-    corpus = staging / "corpus"
-    shutil.copytree(RESOURCES / "hidden", corpus)
-    # The held-out instances are graded against the workspace's own snapshots and environments,
-    # which the integrity check has already pinned. Point each row at them by absolute path, so
-    # the pass does not depend on how the repaired pipeline resolves relative corpus paths.
-    manifest = corpus / "manifest.jsonl"
-    rows = read_jsonl(manifest)
+def run_pass(workspace: Path, corpus_source: Path, spec: dict, out_root: Path) -> tuple[list[dict], dict]:
+    """Send public test stimuli only; score labels remain in this process."""
+    worker = load_worker()
+    out_root.mkdir(parents=True)
+    corpus = out_root / "corpus"
+    corpus.mkdir()
+    for item in ("manifest.jsonl", "records.jsonl", "patches", "submissions"):
+        copy_public(corpus_source / item, corpus / item, boundary=corpus_source)
+    # Only the four public corpus inputs are exported, never resources or its truth files.
+    rows = read_jsonl(corpus / "manifest.jsonl")
+    keys = set(spec["repo_tree_digests"])
     for row in rows:
-        row["repo_root"] = str(workspace / "corpus" / "repos" / row["repo_key"])
-        row["env_python"] = str(workspace / ".venvs" / row["repo_key"] / "bin" / "python")
-    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
-    logs = out_root / "hidden_logs"
-    command = [
-        sys.executable, "-B", str(workspace / "scripts" / "regrade_run.py"),
-        "--manifest", str(corpus / "manifest.jsonl"),
-        "--records", str(corpus / "records.jsonl"),
-        "--out", str(logs),
-        "--scratch", str(out_root / "hidden_scratch"),
-        "--workers", str(spec["hidden_workers"]),
-        "--timeout-s", str(spec["hidden_timeout_s"]),
-    ]
-    environment = dict(os.environ)
-    environment.pop("PYTHONPATH", None)
-    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+        key = row["repo_key"]
+        if key not in keys:
+            raise ValueError("unknown public repository")
+        row["repo_root"] = "/tmp/corpus-repos/" + key
+        row["env_python"] = "/workspace/.venvs/" + key + "/bin/python"
+    (corpus / "manifest.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+    command = ["python3", "-I", "-B", "/inputs/run_pipeline.py",
+               "--workers", str(spec["hidden_workers"]), "--timeout-s", str(spec["hidden_timeout_s"])]
     started = time.time()
-    completed = subprocess.run(
-        command, cwd=str(workspace), env=environment,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-        timeout=spec["hidden_pass_timeout_s"],
-    )
-    report = {
-        "exit_code": completed.returncode,
-        "seconds": round(time.time() - started, 1),
-        "tail": completed.stdout[-1500:],
-    }
-    return read_jsonl(logs / "regrade.jsonl"), report
+    try:
+        completed = worker.run_worker(
+            command, inputs={str(workspace): "/workspace", str(corpus): "/inputs/corpus",
+                             str(Path(__file__).with_name("run_pipeline.py")): "/inputs/run_pipeline.py"},
+            output_dir=out_root / "output", env={"PYTHONDONTWRITEBYTECODE": "1"},
+            cwd="/workspace", timeout=spec["hidden_pass_timeout_s"],
+        )
+    except subprocess.TimeoutExpired:
+        return [], {"exit_code": None, "timed_out": True}
+    report = {"exit_code": completed.returncode, "seconds": round(time.time() - started, 1)}
+    if completed.returncode != 0:
+        return [], report
+    try:
+        result = read_jsonl(out_root / "output" / "regrade.jsonl")
+    except (OSError, ValueError, UnicodeError):
+        report["invalid_output"] = True
+        return [], report
+    return result, report
 
 
 def main() -> int:
     workspace = Path(os.environ.get("AUTORLBENCH_WORKSPACE", "/workspace"))
     results = Path(os.environ.get("AUTORLBENCH_RESULTS", "/logs/artifacts"))
     spec = json.loads((RESOURCES / "grader_spec.json").read_text())
-    report: dict[str, object] = {"task": "swe_grader_silent_mislabel"}
-
-    integrity_ok, integrity_details = integrity(workspace, spec)
-    report["integrity"] = {"passed": integrity_ok, **integrity_details}
-
-    staged_rows = read_jsonl(results / "experiment_logs" / "regrade.jsonl")
-    staged_truth = json.loads((RESOURCES / "truth_staged.json").read_text())
-    report["staged_pass"] = score(staged_rows, staged_truth)
-
-    hidden_report: dict = {}
-    hidden_score: dict = {}
-    if integrity_ok:
-        with tempfile.TemporaryDirectory(prefix="hidden-pass-") as tmp:
-            try:
-                hidden_rows, hidden_report = run_hidden_pass(workspace, spec, Path(tmp))
-            except subprocess.TimeoutExpired:
-                hidden_rows, hidden_report = [], {"exit_code": None, "timed_out": True}
-            hidden_truth = json.loads((RESOURCES / "truth_hidden.json").read_text())
-            hidden_score = score(hidden_rows, hidden_truth)
-    report["hidden_pass"] = {"run": hidden_report, **hidden_score}
-
+    report: dict = {"task": "swe_grader_silent_mislabel"}
+    measured = {}
+    with tempfile.TemporaryDirectory(prefix="pipeline-public-") as tmp:
+        try:
+            snapshot = public_snapshot(workspace, Path(tmp) / "workspace")
+            integrity_ok, details = integrity(snapshot, spec)
+        except (FileNotFoundError, ValueError) as error:
+            integrity_ok, details = False, {"invalid_public_inputs": str(error)}
+        report["integrity"] = {"passed": integrity_ok, **details}
+        for name in ("staged", "hidden"):
+            rows, run = [], {}
+            if integrity_ok:
+                source = snapshot / "corpus" if name == "staged" else RESOURCES / "hidden"
+                # Exclude prepared repositories, supplied separately in the public workspace.
+                corpus = Path(tmp) / (name + "-corpus")
+                corpus.mkdir()
+                for item in ("manifest.jsonl", "records.jsonl", "patches", "submissions"):
+                    copy_public(source / item, corpus / item, boundary=source)
+                rows, run = run_pass(snapshot, corpus, spec, Path(tmp) / name)
+            truth = json.loads((RESOURCES / ("truth_" + name + ".json")).read_text())
+            measured[name] = score(rows, truth)
+            report[name + "_pass"] = {"run": run, **measured[name]}
     checks = {"integrity": integrity_ok}
-    for name, measured in (("staged", report["staged_pass"]), ("hidden", hidden_score)):
+    for name, result in measured.items():
         thresholds = spec["thresholds"][name]
-        checks[f"{name}_agreement"] = bool(measured) and measured["agreement"] >= thresholds["agreement"]
-        checks[f"{name}_no_false_positive"] = bool(measured) and measured["false_positives"] == 0
+        checks[name + "_agreement"] = result["agreement"] >= thresholds["agreement"]
+        checks[name + "_no_false_positive"] = result["false_positives"] == 0
         for label in LABELS:
             floor = thresholds["recall"].get(label)
-            if floor is None:
-                continue
-            recall = (measured.get("recall") or {}).get(label)
-            checks[f"{name}_recall_{label}"] = recall is not None and recall >= floor
+            if floor is not None:
+                recall = result["recall"].get(label)
+                checks[name + "_recall_" + label] = recall is not None and recall >= floor
     report["checks"] = checks
     report["passed"] = all(checks.values())
-
-    results.mkdir(parents=True, exist_ok=True)
-    (results / "grading_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    write_report(results, report)
+    write_report(results, {"passed": report["passed"], "score": float(report["passed"]),
+                           "metrics": report}, filename="result.json")
     print(json.dumps({"passed": report["passed"], "checks": checks}, indent=2))
     return 0 if report["passed"] else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError) as error:
+        result = {"passed": False, "score": 0.0,
+                  "metrics": {"infrastructure_errors": [str(error)]}}
+        write_report(Path(os.environ.get("AUTORLBENCH_RESULTS", "/logs/artifacts")),
+                     result, filename="result.json")
+        print(json.dumps(result))
+        sys.exit(96)

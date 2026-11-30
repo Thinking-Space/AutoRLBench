@@ -5,7 +5,7 @@ import json
 import shlex
 import shutil
 import tempfile
-from datetime import datetime
+import uuid
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -21,15 +21,31 @@ from ..core.types import (
     EvaluationResult,
 )
 from ..tasks import SchemaError, load_task_package
+from ..tasks.staging import stage_prepare_environment
+from ..tasks import runtime_inputs
 from ..runtimes import (
     CommandSpec,
     EnvironmentArtifact,
     SandboxRequest,
     create_runtime,
 )
-from ..utils.filesystem import copy_tree, ensure_dir, link_tree, tree_digest, write_text
+from ..utils.filesystem import copy_tree, ensure_dir, tree_digest, write_text
 from .run_log import RunLog
 from .run_spec import load_run_spec
+
+
+def validate_staging_parent(parent: Path, task_ids) -> Path:
+    """Reject task identities in ancestors exposed by Linux bind mount metadata."""
+    resolved = parent.expanduser().resolve()
+    normalized = "".join(character.lower() for character in str(resolved) if character.isalnum())
+    catalog = Path(__file__).resolve().parents[2] / "tasks"
+    identities = set(task_ids) | {path.parent.name for path in catalog.glob("*/*/task.toml")}
+    for task_id in identities:
+        identity = "".join(character.lower() for character in task_id if character.isalnum())
+        digest = hashlib.sha256(task_id.encode()).hexdigest()[:8]
+        if (identity and identity in normalized) or digest in normalized:
+            raise ValueError("staging parent contains a task identity; use a neutral storage directory")
+    return resolved
 
 
 @dataclass(frozen=True)
@@ -82,7 +98,11 @@ def required_environment_image(package: TaskPackage) -> EnvironmentImage:
 
 
 class TaskEvaluator:
-    """Orchestrates a task's prepare and rerun stages on its runtime."""
+    """Maintainer environment checks; model evaluation uses HarborEvaluator.
+
+    This class has no agent or grading entrypoint. Its rerun command executes
+    the task author's original experiment and never creates benchmark scores.
+    """
 
     def __init__(self, backend: str = "docker"):
         self.backend = backend
@@ -115,7 +135,7 @@ class TaskEvaluator:
         Logs are laid out like harbor-evaluate's: a persistent run log directory at
         <work_dir>/<task_id>/<timestamp>/ (run.log, prepare.log, rerun.log, command.sh,
         report.json), with the staging (workspace copy, prepared, environment) in a
-        digest-named sibling that is deleted after the run. The experiment's logs
+        randomly named sibling that is deleted after the run. The experiment's logs
         (results/) always move into the run log directory first, and so does the
         workspace when keep_artifacts is set.
         """
@@ -252,10 +272,10 @@ class TaskEvaluator:
         config: EvaluationConfig,
     ) -> PreparedRun:
         """Create the run directory: an instruction copy and a workspace copy for the rerun."""
-        parent = config.work_dir
-        if parent is not None:
-            parent = parent.resolve()
-            parent.mkdir(parents=True, exist_ok=True)
+        parent = validate_staging_parent(
+            config.work_dir or Path(tempfile.gettempdir()), [package.task_id],
+        )
+        parent.mkdir(parents=True, exist_ok=True)
         root = Path(
             tempfile.mkdtemp(
                 prefix=self._run_directory_prefix(package.task_id, evaluation.level),
@@ -271,17 +291,13 @@ class TaskEvaluator:
         # so there is no "no cache this time" branch here.
         models = ensure_dir(config.models_dir)
         datasets = ensure_dir(config.datasets_dir)
-        # The agent modifies this copy, not the task directory in the repo.
+        # The original experiment modifies this copy, preserving the task package.
         copy_tree(package.paths.workspace, workspace)
         # The repo's tasks/<type>/<id>/environment path spells out the task id, and each stage
         # bind-mounts this directory -- /proc/mounts inside the sandbox shows every source. Stage
-        # a hard-linked copy inside the digest-named run directory instead; the mounts are
+        # a hard-linked copy inside the randomly named run directory instead; the mounts are
         # read-only, so the links are never written through.
-        environment = (
-            link_tree(package.paths.environment, root / "environment")
-            if package.paths.environment.is_dir()
-            else None
-        )
+        environment = stage_prepare_environment(package.paths.root, root / "environment")
         write_text(
             visible_task / "instruction.md",
             evaluation.instruction_md.read_text(encoding="utf-8"),
@@ -292,16 +308,8 @@ class TaskEvaluator:
 
     @staticmethod
     def _run_directory_prefix(task_id: str, evaluation_level: str) -> str:
-        """Build a sortable prefix while retaining mkdtemp uniqueness.
-
-        The task id is deliberately absent: the run directory is the bind-mount source for
-        the sandbox, so /proc/mounts inside the container would show it -- and many task ids
-        spell out the diagnosis. An 8-hex digest keeps runs traceable to their task
-        (sha256 of the id) without handing the agent the answer.
-        """
-        digest = hashlib.sha256(task_id.encode("utf-8")).hexdigest()[:8]
-        timestamp = datetime.now().astimezone().strftime("%Y%m%d-%H%M%S-%f")
-        return f"autorlbench-run-{digest}-{evaluation_level}-{timestamp}-"
+        """Use fresh randomness: catalog task hashes are reversible identifiers."""
+        return f"autorlbench-run-{uuid.uuid4().hex}-{evaluation_level}-"
 
     @staticmethod
     def _prepare_script(
@@ -353,6 +361,7 @@ class TaskEvaluator:
         which outlives the deleted staging.
         """
         if package.environment.prepare is None:
+            runtime_inputs.finalize_runtime_inputs(run.workspace, run.prepared)
             return None
         request = SandboxRequest(
             stage="prepare",
@@ -380,6 +389,7 @@ class TaskEvaluator:
             package, environment_root=self.runtime.path(request, "environment")
         )
         if script is None:
+            runtime_inputs.finalize_runtime_inputs(run.workspace, run.prepared)
             return None
         if artifact is None:
             if self.runtime.needs_environment_image:
@@ -390,7 +400,8 @@ class TaskEvaluator:
             # The fetch/dataset tools prepare.sh calls (fetch_hf.py and friends) travel with the
             # task's environment/ directory, which is mounted read-only; the script invokes them
             # with a plain `python3`, so nothing needs installing here anymore.
-            shell = f"bash {shlex.quote(script)}"
+            guard = Path(runtime_inputs.__file__).read_text(encoding="utf-8")
+            shell = f"bash {shlex.quote(script)} && python3 -I -c {shlex.quote(guard)}"
             result = self.runtime.exec(
                 sandbox,
                 CommandSpec(
@@ -454,14 +465,13 @@ class TaskEvaluator:
             host_workspace=run.workspace,
             host_results=run.results,
             evaluation_level=evaluation.level,
-            host_environment=run.environment,
             # The rerun reads what prepare delivered too, mounted read-only: the agent cannot change it,
             # which is the only thing that makes "the experiment ran on prepare's assets" hold.
             host_prepared=run.prepared,
             env={},
-            # Ray clusters and local retrieval servers inside an experiment need loopback; being offline
-            # is enforced by HF_HUB_OFFLINE and friends in _network_policy_env, not by cutting the network.
-            network="bridge",
+            # Docker's none network retains loopback for local Ray/retrieval.
+            # Agent-modified training code must not regain external connectivity.
+            network="none",
             timeout_s=timeout_s,
             workdir="workspace",
             task_env=dict(package.environment.env),

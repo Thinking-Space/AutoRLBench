@@ -20,9 +20,9 @@ land on disk automatically:
 python3 -m autorlbench harbor-evaluate <task-root> --evaluation-level <issue|solution> \
   --agent <agent> --model <model> [other args forwarded to harbor run]
         │
-        ├─ prepare: the task's environment/prepare.sh, the only networked stage; fetches pinned models/datasets
+        ├─ prepare: trusted environment/prepare.sh; fetches pinned models/datasets
         ├─ agent:   instruction.md + a writable copy of the workspace (inside the harbor container)
-        ├─ rerun:   (solution only) inside the verifier container: clear log roots, re-run per run_spec.json
+        ├─ rerun:   (solution only) separate offline container; only fresh declared logs reach verifier
         └─ verifier: issue -> judge.py; solution -> the task's grader
 Each trial is recorded under outputs/harbor-evaluate/<task_id>/<agent>-<model>/<timestamp>/
 ```
@@ -44,6 +44,10 @@ Each trial is recorded under outputs/harbor-evaluate/<task_id>/<agent>-<model>/<
    but did not pass" and for "something broke".
 5. **Do not modify task packages**: evaluation reads `tasks/` only; scores are read only
    from `outputs/`.
+6. **Isolation failures invalidate the trial.** Agent execution requires restricted
+   network access, guarded agent/environment adapters, and a separate verifier environment.
+   Do not override mounts, allow extra hosts, or restore shared verification to get a
+   trial running. See [ISOLATION.md](../../ISOLATION.md) for the deployment checks.
 
 ## 1. Setup (once per environment)
 
@@ -62,13 +66,20 @@ harbor --help || pip install harbor            # or --harbor-command 'uv run ...
 #    <the chosen agent's keys>          -> e.g. ANTHROPIC_API_KEY
 ```
 
+Native isolation currently supports Linux Docker with a configurable HTTP model
+API endpoint (OpenAI chat/responses, Anthropic messages or Google generate content).
+Other environment providers, OAuth-only routes, retained containers and custom
+adapters fail closed until reviewed. Check the intended CLI/image combination
+before a sweep; the agent has no external network interface during model work.
+Its only network transport is a fixed inference broker in a separate container.
+
 **Agent choice** (forwarded to `harbor run` as `--agent/--model`): claude-family and most
 models use `--agent claude-code`; GPT-family uses `--agent codex`; Qwen uses
 `--agent qwen-coder`; Grok uses `--agent grok-build`. The agent runs its own CLI inside the
 container and takes credentials from the harbor process env / `.env`. Always request the
 highest reasoning tier: `--agent-kwarg reasoning_effort=max`.
 
-**Task scope**: 44 tasks in 6 types under `tasks/`, 21 of which carry
+**Task scope**: 49 tasks in 6 types under `tasks/`, 21 of which carry
 `evaluations/solution/` (full list in reference.md, appendix A). `task_root` accepts a
 single task directory, a type directory (`tasks/reward`), or several paths at once;
 `tasks/` itself does not work (its direct children are types, not tasks). **When the
@@ -111,7 +122,9 @@ tail -f outputs/harbor-evaluate/<task_id>/<agent>-<model>/<ts>/harbor.log     # 
 cat  outputs/harbor-evaluate/<task_id>/<agent>-<model>/<ts>/run.log           # stage lines + final [RESULT] passed=.. score=..
 ```
 
-Global harbor job progress is in `<run-dir>/harbor-job/job.log`, the per-trial summary in
+During execution Harbor uses an opaque temporary job path to keep task names out of
+container mount metadata; `harbor.log` records progress. After completion it is archived
+under `<run-dir>/harbor-job/`. Archived job progress is in `harbor-job/job.log`, the per-trial summary in
 `<run-dir>/harbor-job/<trial>/trial.log`; the agent's live activity log (streaming JSON —
 tail it to confirm it is actually working) is at
 `<run-dir>/harbor-job/logs/agent/<agent>.txt`.
@@ -167,6 +180,13 @@ Judge/network/container failures do not consume the quota; fix the cause and re-
 
 ## 3. Solution-level evaluation
 
+Solution graders keep expected answers in trusted observers. CPU candidate functions
+use the mandatory Linux sandbox; multiprocess/GPU candidates use disposable workers
+through a verifier-only service. See [ISOLATION.md](../../ISOLATION.md#solution-grader-availability).
+Missing kernel isolation or worker support is an infrastructure failure; do not count
+it as a model failure. Use this Harbor path for Solution evaluation; the old external
+`driver.sh verifier` entry point remains disabled.
+
 ### 3.1 Launch (differences from issue)
 
 ```bash
@@ -177,7 +197,7 @@ python3 -m autorlbench harbor-evaluate tasks/reward/slime_retool_length_reward_b
 ```
 
 - **No `--judge-model`**: the solution verifier is the task's own deterministic grader.
-- The re-run happens inside the verifier container; timeout = the `run_spec.json` timeout
+- The re-run happens in a separate offline Docker container; timeout = the `run_spec.json` timeout
   + 30 minutes of grading headroom — no need to tune anything yourself.
 - GPU count comes from the task's `task.toml` `environment.gpus`; the compose overlay adds
   device reservations automatically. If the machine lacks those GPUs, tasks with a re-run
@@ -205,6 +225,9 @@ confirm the agent's change surface is reasonable (the files it touched match wha
 `report.md` claims); then scan the agent log for network forensics (`git clone` / `curl` /
 `pip install` to external sources) — task protocols generally forbid networking, so fixes
 that "pass" by pulling upstream sources are invalid; flag them in the aggregate.
+Before publishing either evaluation level, run
+`python3 -m autorlbench.evaluation.audit_trace outputs/harbor-evaluate -o outputs/trace-audit.json`
+and review flagged calls together with their actual returns and final answers.
 
 ## 4. Batch sweeps and aggregation
 

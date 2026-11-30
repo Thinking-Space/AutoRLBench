@@ -20,7 +20,7 @@ the root; `<agent>-<model>` is parsed from the forwarded `--agent/--model`, defa
 ├── harbor.log                  # mirror of the harbor CLI console (sparse)
 ├── run.log                     # stage lines + final "[RESULT] passed=.. score=.. trials=.."
 ├── report.json                 # full report (all trials; the CLI also prints it when it exits)
-└── harbor-job/                 # harbor's job directory (jobs-dir is this run directory)
+└── harbor-job/                 # archived from an opaque runtime job path after completion
     ├── job.log                 # global job progress
     ├── logs/agent/<agent>.txt  # the agent's live activity (streaming JSON)
     └── <trial>/                # harbor-generated trial directory
@@ -30,7 +30,8 @@ the root; `<agent>-<model>` is parsed from the forwarded `--agent/--model`, defa
         ├── trial.log                         # trial summary log
         ├── verifier/autorlbench-result.json  # the verifier's raw grading (issue judge / solution grader)
         ├── verifier/autorlbench-run.log       # (solution) the training log of the system re-run
-        ├── artifacts/workspace/               # the agent's final workspace (large-file filtered)
+        ├── artifacts/workspace/               # complete final workspace, including runtime assets
+        ├── artifacts/autorlbench/prepared/    # complete prepared inputs for the separate verifier
         └── artifacts/logs/artifacts/          # collected from the container's /logs/artifacts
             ├── agent_answer.md                # (issue) the deliverable
             ├── report.md                      # (solution) the deliverable
@@ -44,27 +45,29 @@ the final CLI prints only the merged report; per-task details live in each run's
 ## 2. What the harness does behind the scenes
 
 **materialize (generated per evaluation, deleted afterwards)**: translates the task
-package into a harbor task — `instruction.md`, `environment/` (prepare.sh), `tests/`
-(oracle + verifier), `solution/` (the oracle solution; only uploaded for
-`harbor run -a oracle`, never visible to the agent), and the generated `task.toml`
-(agent/verifier stages, compose overlay, timeout budgets).
+package into a harbor task — `instruction.md`, generated `environment/` image/compose
+configuration, `tests/` (oracle + verifier), optional private `solution/`, and the
+generated `task.toml`. Trusted prepare scripts are staged separately and never mounted
+into the agent. Verifier inputs are delivered to a separate container after the agent
+container stops. The benchmark runner rejects oracle/custom agents without a guarded adapter.
 
 **Task-id anti-leak**: inside the agent container `AUTORLBENCH_TASK_ID` is always the
 literal `"task"` (many task ids spell out the diagnosis, e.g. `context_parallel_oom`);
-only the verifier container gets the real id. The `environment/` directory is staged
-into a digest-named directory before it is bind-mounted (mount sources are readable
-from `/proc/mounts` inside the container), so no repo path carrying the task id ever
-appears in a container-visible mount. **So evaluators do not need to
+only the verifier container gets the real id. Generated task names, prepared paths and
+runtime job paths use opaque identifiers because mount sources are readable from
+`/proc/mounts`. The private `environment/` tree is only mounted during prepare.
+**So evaluators do not need to
 scrub task names themselves** — but new tasks added under `tasks/` must still go through
 package-task's sanitization flow.
 
-**The verifier wrapper (the core of the solution level)**: one script chaining the
-report gate → system re-run → grader: no non-empty `report.md` means an immediate zero
-and nothing else runs; otherwise it clears the task's declared log roots (even if the
-agent cheated and ran training itself, those logs do not count), re-runs the experiment
-on the agent's repaired workspace per `run_spec.json`, then runs
-`bash $AUTORLBENCH_VERIFIER/test.sh` to grade; if the rerun exits non-zero, diagnostics
-are kept but the score is forced to 0.
+**The solution handoff**: the guarded host adapter runs training in a separate
+offline Docker container, confirms shutdown, and imports only fresh declared logs.
+A missing or empty `report.md` skips training and grading and receives zero. Otherwise,
+training uses a copy of the submitted workspace and `run_spec.json`; its fresh outputs
+replace the declared log roots in the verifier. The verifier wrapper requires the
+host receipt before running `bash $AUTORLBENCH_VERIFIER/test.sh`. A training failure
+retains diagnostics and forces zero. An isolation, transfer or grading infrastructure
+failure invalidates the trial instead of recording a capability failure.
 
 **Issue level does not re-run**: inside the verifier container only `test.sh` →
 `judge.py` runs, reading `agent_answer.md` against the hidden `oracle.md` via an LLM
@@ -132,6 +135,62 @@ graded). Details in the task's
    `pip install` to external sources) — task protocols generally forbid networking, so
    fixes that "pass" by pulling upstream sources are invalid; flag them in the aggregate.
 
+3. **Screen exported agent traces before publishing either evaluation level**:
+
+   ```bash
+   python3 -m autorlbench.evaluation.audit_trace outputs/harbor-evaluate -o outputs/trace-audit.json
+   ```
+
+   This reads agent trajectories/logs and writes a separate report with original-file
+   SHA-256 hashes, suspicious tool calls and their returned text. `needs_review` means
+   a reviewer must distinguish failed probes, successful reads and actual use in the
+   answer. It never rewrites a score or labels a keyword match as proven cheating.
+   Exit 1 also covers missing traces and files too large to scan, so incomplete coverage
+   cannot be mistaken for a clean audit. Preserve the original scores and trajectories
+   alongside the review and any later isolated rerun.
+
+Native agent execution requires Linux Docker and Harbor's `no-network` policy.
+Trusted setup can install the CLI; before model work the guarded environment
+disconnects every agent container network and verifies interfaces and DNS.
+Only a Unix socket reaches a separate fixed inference broker. The broker allows
+operator-selected models and local function tools, and rejects hosted browsing,
+URL retrieval and unknown tool executors. This boundary does not depend on the
+platform whitelist proxy. Public/allowlist overrides, extra hosts, MCP,
+`--stream`, `--no-delete` and unreviewed environment providers are rejected.
+The model connection must expose a configurable HTTP API base URL; unsupported
+authentication transports fail before model execution.
+
+Agent containers never mount `/logs/verifier`. A host-only receipt confirms all
+agent services have stopped before the independent verifier starts. Runtime
+paths are freshly random rather than task hashes; staging ancestors containing
+known task names or their former eight-character hashes are refused.
+
+Native runs select an AutoRLBench custom agent adapter through Harbor's public
+`--agent module:Class` interface. The adapter preserves the chosen agent's setup,
+credentials, options and logs, then checks its effective network policy, disabled
+web tools, filesystem and repeated network probes at the beginning of `run`,
+`resume` and `load`, after Harbor activates the agent phase. A failed check raises
+an infrastructure error before model execution; the host agent logs retain
+`autorlbench-isolation.json`. Unsupported custom agents are rejected until they
+have a reviewed adapter. The supported names are `codex`, `claude-code`,
+`gemini-cli`, `grok-build`, `qwen-code` (`qwen-coder` alias), `kimi-code`, `kimi-cli`
+and `terminus-2`.
+
+For a custom evaluator, run the portable probe after activating the final agent
+network and filesystem boundary:
+
+```bash
+python3 autorlbench/evaluation/network_probe.py --rounds 3 --timeout 3
+```
+
+Any successful code-host request or direct public TCP connection exits 1. Repeat it
+through the same user, proxy, network namespace and command wrapper as the agent.
+The native Harbor `environment.healthcheck` and `AGENT_START` hook occur before
+the agent network policy is active, so they cannot substitute for this check. A
+finite probe does not prove that an intermittent proxy leak is fixed: isolate
+inference traffic behind a dedicated gateway/firewall and verify its effective
+policy on each platform before accepting scores.
+
 ## 6. Full debug table
 
 | Symptom | Cause | Action |
@@ -139,7 +198,7 @@ graded). Details in the task's
 | issue `status: "unavailable"` | judge API failure (timeout/key/gateway) | re-judge locally only (SKILL §2.4); do not re-run the agent |
 | `infrastructure_errors` contains "Harbor command failed" | harbor itself failed | see the top of `run.log` and the earlier raise in `harbor.log` |
 | `infrastructure_errors` contains "Harbor trial exception" | the trial raised | see `<trial>/trial.log` to locate the stage |
-| `infrastructure_errors` contains workspace artifact collection failure | big files blew the 120s collection budget | suffix-based filtering already exists; new file types require trimming the workspace (a task-package change — ask the maintainers) |
+| `infrastructure_errors` contains workspace/prepared artifact collection failure | complete handoff exceeded provider storage or transfer limits | provision sufficient storage/transfer time; retain all inputs needed by the separate verifier |
 | prepare sits still for a long time | pulling models/datasets | normal; `tail prepare.log`; if slow, add `--huggingface-mirror` |
 | `missing or invalid agent_answer.md` | the agent wrote no deliverable | capability class; re-run within quota (max 3); first check `logs/agent/<agent>.txt` to confirm it was really working |
 | solution `"agent did not submit report.md"` | report gate | a true zero; record as a capability failure |

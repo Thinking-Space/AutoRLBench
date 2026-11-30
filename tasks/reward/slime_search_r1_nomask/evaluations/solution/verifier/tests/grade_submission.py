@@ -238,7 +238,7 @@ def check_behavior(spec: dict[str, Any], workspace: Path) -> dict[str, Any]:
         ]}
     try:
         completed = subprocess.run(
-            [sys.executable, "-B", str(Path(__file__).with_name("check_behavior.py")), str(workspace.resolve())],
+            [sys.executable, "-I", "-S", "-B", str(Path(__file__).with_name("check_behavior.py")), str(workspace.resolve())],
             capture_output=True, text=True, timeout=45,
         )
         result = json.loads(completed.stdout)
@@ -486,6 +486,8 @@ def grade(
         "deterministic": True,
         "judge_used": False,
     }
+    if behavior.get("status") == "unavailable":
+        metrics["infrastructure_errors"] = behavior.get("errors") or ["candidate isolation unavailable"]
     experiment["metrics"]["best_step"] = judged_step
     experiment["metrics"]["best_score"] = judged_float
     experiment["metrics"]["best_source_log"] = judged_source

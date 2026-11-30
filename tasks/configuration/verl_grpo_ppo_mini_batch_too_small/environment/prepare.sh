@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verl_grpo_ppo_mini_batch_too_small: prepare stage.
+# Prepare runtime assets.
 #
 # Runs in a separate prepare-stage container: root, the verl-vllm0.24.0
 # image, **the only networked stage**, and $AUTORLBENCH_WORKSPACE,

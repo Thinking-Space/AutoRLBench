@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import dataclasses
-import hashlib
 import json
+import math
 import os
 import re
 import shlex
@@ -24,13 +24,11 @@ from ..core.harbor_types import (
     HarborTaskUnit,
     PreparedHarborTask,
     harbor_run_label,
-    harbor_task_name,
 )
 from ..core.types import (
     DATASETS_DIR,
     MODELS_DIR,
     PREPARED_DIR,
-    AUTORLBENCH_ENVIRONMENT_DIR,
     CommandResult,
     EvaluationConfig,
     EvaluationPaths,
@@ -38,22 +36,28 @@ from ..core.types import (
     TaskPackage,
 )
 from ..tasks import SchemaError
+from ..tasks import runtime_inputs
 from ..runtimes.base import AUTORLBENCH_ACTIVATE_BODY, OFFLINE_ENV
+from ..runtimes import agent_isolation
 from ..runtimes.providers.docker import DEFAULT_SHM_SIZE
 from .evaluator import (
     TaskEvaluator,
     load_valid_package,
     required_environment_image,
     select_evaluation,
+    validate_staging_parent,
 )
 from .run_log import HarborRunLog
+from .network_policy import validate_agent_network_args
+from .harbor_agent import guarded_agent_args
+from .harbor_environment import guarded_environment_args
 from .run_spec import (
     REPORT_FILENAME,
     RunSpec,
     RunSpecError,
     load_run_spec,
 )
-from ..utils.filesystem import copy_tree, ensure_dir, link_tree, tree_digest, write_text
+from ..utils.filesystem import copy_tree, ensure_dir, link_tree, tree_digest, untrusted_tree_digest, read_untrusted_file, write_artifact_text, write_text
 
 
 # Location of the activate hook. It used to be baked into the image's /etc/profile.d; nothing is
@@ -62,6 +66,13 @@ from ..utils.filesystem import copy_tree, ensure_dir, link_tree, tree_digest, wr
 # HarborPreparer.prepare), where the container picks it up via the PREPARED_DIR mount. Harbor runs
 # commands with a non-login `bash -c`, so BASH_ENV pointing here is what makes it load.
 ACTIVATE_HOOK = f"{PREPARED_DIR}/autorlbench-activate.sh"
+
+
+def _agent_isolation_command() -> str:
+    # Inline the trusted host copy: the workspace is agent-writable and may not
+    # supply the code that determines whether its own sandbox is safe to start.
+    source = Path(agent_isolation.__file__).read_text(encoding="utf-8")
+    return "python3 -I -c " + shlex.quote(source)
 
 
 def _render_compose_overlay(gpus: int) -> str:
@@ -95,25 +106,27 @@ def _render_compose_overlay(gpus: int) -> str:
             f"              count: {gpus}\n"
             "              capabilities: [gpu]\n"
         )
-    return "services:\n  main:\n    working_dir: /workspace\n" + gpu_section
+    return (
+        "services:\n  main:\n    working_dir: /workspace\n"
+        "    cap_drop: [NET_ADMIN, NET_RAW]\n"
+        "    security_opt: [no-new-privileges:true]\n"
+        + gpu_section
+    )
 
 
 class HarborAdapterError(RuntimeError):
     """Configuration or result error at the boundary between AutoRLBench and Harbor."""
 
 
-def _environment_mount(unit: HarborTaskUnit) -> Optional[Path]:
-    """Host directory to mount at /autorlbench/environment: the staged copy when there is one.
-
-    The repo path spells out the task id, and bind-mount sources are readable from /proc/mounts
-    inside the container -- so every agent-facing flow stages the directory inside the digest-named
-    run directory first (HarborPreparer does it as part of _prepare_run). The repo fallback only
-    covers units that were never staged.
-    """
-    if unit.environment is not None:
-        return unit.environment
-    repo = unit.package.paths.environment
-    return repo if repo.is_dir() else None
+# The task's environment/ tree (prepare.sh, source_manifest.json, selection manifests)
+# describes the staged defect -- reading it in the sandbox is answer leakage, so no
+# agent-facing flow may mount it or point a variable at it. Prepare is the only stage
+# that legitimately sees the tree: it runs before `harbor run` (HarborPreparer), where
+# TaskEvaluator._run_prepare mounts its own staged, randomly named copy. `unit.environment`
+# stays on HarborTaskUnit for that staging and for archiving; nothing here consumes it.
+# The 30 Nov 2026 full-site audit found agent trajectories reading /autorlbench/environment
+# (source_manifest.json "staged_defect" prose, prepare.sh task-name headers, taco's
+# selection/ truth lists), which is what this contract closes.
 
 
 class HarborTaskMaterializer:
@@ -141,7 +154,7 @@ class HarborTaskMaterializer:
         """Tasks with the same name would overwrite each other's output and could not be traced back from trials."""
         seen: Dict[str, Path] = {}
         for unit in units:
-            name = unit.harbor_task_name
+            name = f"{unit.package.task_id}-{unit.evaluation.level}"
             previous = seen.get(name)
             if previous is not None:
                 raise HarborAdapterError(
@@ -158,10 +171,6 @@ class HarborTaskMaterializer:
     ) -> None:
         package = unit.package
         evaluation = unit.evaluation
-        if package.metadata.get("security", {}).get("requires_isolated_stages"):
-            raise HarborAdapterError(
-                "This task requires separate Docker stages; shared Harbor execution is unsupported"
-            )
         ensure_dir(task_dir)
 
         self._write_instruction(evaluation, task_dir)
@@ -203,6 +212,21 @@ class HarborTaskMaterializer:
     def _write_tests(self, unit: HarborTaskUnit, task_dir: Path) -> None:
         evaluation = unit.evaluation
         tests_dir = ensure_dir(task_dir / "tests")
+        # Trusted helpers/control stay outside all agent and rerun mounts.
+        from ..runtimes import graded_code, isolated_worker
+        shutil.copy2(Path(graded_code.__file__), tests_dir / "graded_code.py")
+        shutil.copy2(Path(isolated_worker.__file__), tests_dir / "isolated_worker.py")
+        spec = self._load_run_spec(unit) if evaluation.level == "solution" else None
+        control = {
+            "level": evaluation.level, "image": self._docker_image(unit.package),
+            "gpus": unit.package.environment.gpus or 0,
+            "env": dict(unit.package.environment.env),
+            "spec": None if spec is None else {
+                "command": spec.command, "env": spec.expand_env(self._HARBOR_SPEC_PATHS),
+                "timeout_s": spec.timeout_s, "log_roots": spec.log_roots,
+            },
+        }
+        write_text(tests_dir / "autorlbench-rerun.json", json.dumps(control))
         copy_tree(evaluation.verifier, tests_dir / "verifier")
         if evaluation.oracle.is_dir():
             copy_tree(evaluation.oracle, tests_dir / "oracle")
@@ -212,6 +236,12 @@ class HarborTaskMaterializer:
         test_script = tests_dir / "test.sh"
         write_text(test_script, self._verifier_wrapper(self._load_run_spec(unit)))
         test_script.chmod(0o755)
+        # Separate verification uses tests/ as its build context and deliberately
+        # does not inherit agent mounts or extra compose overlays. Give it its own
+        # GPU reservation; Harbor uploads tests only into that container. Unsupported providers must
+        # reject Docker Compose instead of sharing the agent container.
+        compose = _render_compose_overlay(unit.package.environment.gpus or 0)
+        write_text(tests_dir / "docker-compose.yaml", compose)
 
     @staticmethod
     def _load_run_spec(unit: HarborTaskUnit) -> Optional[RunSpec]:
@@ -248,89 +278,35 @@ class HarborTaskMaterializer:
 
     @classmethod
     def _verifier_wrapper(cls, spec: Optional[RunSpec]) -> str:
-        """The solution level's wrapper: report gate -> system rerun -> test.sh.
+        """Grade fresh artifacts only after the host confirms isolated rerun shutdown.
 
-        Harbor only has agent and verifier stages, so the rerun folds into the verifier container:
-        same machine, same workspace (environment_mode = "shared", writable), with the report.md the
-        agent submitted and whatever it installed into PYTHONUSERBASE both still there. The only
-        difference from `_run_rerun` on the docker backend is that there the rerun is its own
-        sandbox; here the script pushes AUTORLBENCH_STAGE to rerun itself, runs the experiment, and
-        restores it to verifier afterwards.
-
-        The report gate applies to **every** solution task, including those with no run_spec: no
-        report, no rerun and no grading, score 0. The issue level never reaches it (the level is read
-        from AUTORLBENCH_EVALUATION_LEVEL at run time; the wrapper is one script for both).
+        Submitted training code runs in a separate offline container with no
+        grading files or credentials. The host replaces collected experiment
+        logs and provides a shutdown receipt before invoking this trusted
+        wrapper. The grader never sources the submitted Python environment.
+        Every solution task requires a nonempty report, including tasks without
+        a run spec. Missing or inconsistent grader results are infrastructure
+        failures and cannot authorize a positive reward.
         """
-        rerun_section = ""
-        if spec is not None:
-            log_roots = " ".join(shlex.quote(root) for root in spec.log_roots)
-            expanded_env = spec.expand_env(cls._HARBOR_SPEC_PATHS)
-            env_exports = "\n".join(
-                f"export {key}={shlex.quote(value)}"
-                for key, value in expanded_env.items()
-            )
-            command_line = f"bash -c {shlex.quote(spec.command)}"
-            # Enforce the timeout where it can be enforced: on the odd slimmed-down image without
-            # `timeout`, run bare and let Harbor's own verifier timeout be the backstop.
-            if spec.timeout_s is not None:
-                command_line = (
-                    f"command -v timeout >/dev/null 2>&1 "
-                    f"&& exec timeout {spec.timeout_s}s {command_line}; "
-                    f"exec {command_line}"
-                )
-            env_note = (
-                "# run_spec's env ($AUTORLBENCH_* already expanded at materialize time). It goes on "
-                "top of\n# the task's metadata env: run_spec is the value the protocol requires."
-                if env_exports
-                else ""
-            )
-            rerun_section = f'''# --- AutoRLBench rerun: re-run the experiment on the agent's workspace ----
-# command / env come from the task's run_spec.json, expanded and inlined at materialize time.
-# Clear the logs first: even if an agent broke protocol and trained, those logs do not count --
-# grading only ever sees this pass.
-for _root in {log_roots}; do
-  rm -rf "$AUTORLBENCH_RESULTS/$_root"
-done
-unset _root
-{env_note}
-{env_exports}
-
-# The activate hook unsets BASH_ENV at its end, so a nested bash does not replay it; the rerun
-# variables the hook's rerun branch would have set are set here explicitly and cleared afterwards
-# -- grading must not depend on what the agent installed into the workspace user base.
-AUTORLBENCH_STAGE=rerun
-PYTHONUSERBASE=/workspace/.autorlbench-user
-PIP_USER=1
-PIP_BREAK_SYSTEM_PACKAGES=1
-# PYTHONUNBUFFERED: the experiment's stdout now goes through a tee pipe (not a tty), and Python
-# block-buffers in that case -- a remote tail would wait for the buffer to fill before showing
-# anything. Unbuffered makes the training log land line by line.
-PYTHONUNBUFFERED=1
-export AUTORLBENCH_STAGE PYTHONUSERBASE PIP_USER PIP_BREAK_SYSTEM_PACKAGES PYTHONUNBUFFERED
-# The rerun's stdout+stderr goes both to Harbor (via this wrapper's stdout) and, live, into a log
-# file that a remote environment can tail for progress. A plain foreground pipe, not
-# `exec > >(tee ...)` process substitution -- the latter leaves a background tee holding the SSH
-# channel's stdout, and the ssh session then never sees EOF: the whole command looks hung.
-mkdir -p /logs/verifier 2>/dev/null || true
-( cd /workspace && {command_line} ) 2>&1 | tee /logs/verifier/autorlbench-run.log
-_rerun_status=${{PIPESTATUS[0]}}
-unset AUTORLBENCH_STAGE PYTHONUSERBASE PIP_USER PIP_BREAK_SYSTEM_PACKAGES PYTHONUNBUFFERED
-export AUTORLBENCH_STAGE=verifier
-echo "autorlbench: rerun exit=$_rerun_status" >&2
-# Still run the verifier for diagnostics. A failed rerun overrides its score below,
-# matching the native evaluator even if partial logs happen to clear a metric gate.
-
-'''
+        rerun_section = """
+# Submitted code has already run in a separate, offline container. A host-only
+# adapter supplies the exit code after Docker proves every worker has stopped.
+if [ -z "${AUTORLBENCH_RERUN_EXIT_CODE+x}" ]; then
+  echo "autorlbench: isolated rerun receipt missing" >&2
+  exit 96
+fi
+_rerun_status=$AUTORLBENCH_RERUN_EXIT_CODE
+"""
         return f'''#!/usr/bin/env bash
 set +e
 
-# Harbor runs commands with `bash -c`, not a login shell, so nothing sources the activate hook on
-# its own; source it explicitly so this wrapper (rerun / verifier) also gets the variables
-# prepare.sh wrote to $AUTORLBENCH_PREPARED/env. The hook's content lives in one place,
-# runtimes.base.AUTORLBENCH_ACTIVATE_BODY, materialized into the prepared directory by prepare.
-if [ -f {ACTIVATE_HOOK} ]; then
-  . {ACTIVATE_HOOK}
-fi
+# Never load workspace Python modules or prepare's training PYTHONPATH in the
+# trusted grader. All startup paths are supplied by the host adapter.
+unset BASH_ENV ENV PYTHONPATH PYTHONHOME PYTHONUSERBASE
+export PYTHONNOUSERSITE=1
+cd /tests || exit 96
+rm -f -- "$AUTORLBENCH_RESULTS/result.json" "$AUTORLBENCH_RESULTS/metrics.json" \
+  /logs/verifier/autorlbench-result.json /logs/verifier/reward.txt /logs/verifier/reward.json
 
 # --- AutoRLBench report gate: no report.md, no rerun, no grading ----------
 if [ "$AUTORLBENCH_EVALUATION_LEVEL" = "solution" ] && [ ! -s "$AUTORLBENCH_WORKSPACE/{REPORT_FILENAME}" ]; then
@@ -347,6 +323,35 @@ if [ "$AUTORLBENCH_EVALUATION_LEVEL" = "solution" ]; then
 fi
 {rerun_section}bash "$AUTORLBENCH_VERIFIER/test.sh"
 verifier_status=$?
+if [ "$verifier_status" -ne 0 ]; then
+  # A failed verifier cannot authorize credit, including a partially written
+  # success result left immediately before an exception or failed sandbox.
+  python3 -I - "$AUTORLBENCH_RESULTS/result.json" "$verifier_status" <<'PY'
+import json
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+try:
+    result = json.loads(path.read_text())
+    if not isinstance(result, dict):
+        raise ValueError("result must be an object")
+except (OSError, ValueError):
+    result = {{"metrics": {{"infrastructure_errors": ["verifier failed without a fresh result"]}}}}
+metrics = result.get("metrics")
+if not isinstance(metrics, dict):
+    metrics = {{}}
+if result.get("passed") is True or result.get("pass") is True or result.get("score", 0) != 0:
+    metrics["infrastructure_errors"] = ["verifier reported credit despite an unsuccessful exit"]
+metrics["verifier_exit_code"] = int(sys.argv[2])
+result.update(passed=False, score=0.0, metrics=metrics)
+if "pass" in result:
+    result["pass"] = False
+path.write_text(json.dumps(result) + "\\n")
+PY
+  cp "$AUTORLBENCH_RESULTS/result.json" /logs/verifier/autorlbench-result.json
+  printf '0\\n' > /logs/verifier/reward.txt
+  exit "$verifier_status"
+fi
 
 # Partial logs can contain passing metrics even though training crashed or timed out.
 # Keep the diagnostic result, but the completed experiment is a prerequisite for credit.
@@ -377,17 +382,27 @@ if [ -f "$result_file" ]; then
   cp "$result_file" /logs/verifier/autorlbench-result.json
 fi
 
-# Harbor only consumes the reward file; AutoRLBench's full metrics still live in result.json.
+# Harbor consumes only the top-level score, never nested diagnostic scores.
 score=""
 if [ -f "$result_file" ]; then
-  score="$(tr '\\n' ' ' < "$result_file" | sed -nE 's/.*"score"[[:space:]]*:[[:space:]]*(-?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?).*/\\1/p')"
+  score="$(python3 -I - "$result_file" <<'PY'
+import json
+import math
+import sys
+with open(sys.argv[1]) as stream:
+    result = json.load(stream)
+score = result.get("score")
+if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 1:
+    raise ValueError("fresh verifier result must have a finite score between zero and one")
+print(0 if result.get("passed") is False or result.get("pass") is False else score)
+PY
+)"
 fi
-if ! printf '%s' "$score" | grep -Eq '^-?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$'; then
-  if [ "$verifier_status" -eq 0 ]; then
-    score="1"
-  else
-    score="0"
-  fi
+if [ -z "$score" ]; then
+  echo '{{"passed": false, "score": 0.0, "metrics": {{"infrastructure_errors": ["verifier did not produce a fresh result with a valid top-level score"]}}}}' > "$result_file"
+  cp "$result_file" /logs/verifier/autorlbench-result.json
+  printf '0\\n' > /logs/verifier/reward.txt
+  exit 96
 fi
 
 printf '%s\\n' "$score" > /logs/verifier/reward.txt
@@ -401,34 +416,6 @@ exit "$verifier_status"
         except SchemaError as exc:
             raise HarborAdapterError(str(exc)) from exc
 
-    # /workspace is collected only for archiving and workspace_after_hash; grading in the shared container reads
-    # the real /workspace. Weights and training checkpoints are often tens to hundreds of GB, and a download with
-    # excludes is a single `tar czf` in the container (Harbor allows 120s), so filter by suffix.
-    _WORKSPACE_ARTIFACT_EXCLUDE = (
-        "*.safetensors",
-        "*.bin",
-        "*.pt",
-        "*.pth",
-        "*.ckpt",
-        "*.distcp",
-        "*.gguf",
-        "__pycache__",
-        # Retrieval corpora that prepare.sh stages into /workspace (e.g. search_r1
-        # lands ~74GB of wiki-18 plus a large arrow cache). Collecting these as
-        # artifacts pushes the 120s tar budget past its limit and discards the
-        # trial's score, so exclude them by suffix / directory name.
-        "*.arrow",
-        ".hf_datasets_cache",
-        "wiki-18",
-        "*.index",
-        "*.faiss",
-        # Tabular RL datasets prepare.sh stages into /workspace (e.g. taco_verl's
-        # train/test.parquet, ~478MB total). Pure input data, not evidence about the
-        # run; re-gzipping and pulling it back every run is what makes the artifact
-        # collection step look hung.
-        "*.parquet",
-    )
-
     def _write_task_config(
         self,
         unit: HarborTaskUnit,
@@ -437,8 +424,8 @@ exit "$verifier_status"
     ) -> None:
         package, evaluation = unit.package, unit.evaluation
         oracle_path = "/tests/oracle.md" if evaluation.oracle.is_file() else "/tests/oracle"
-        task_name = harbor_task_name(package.task_id, evaluation.level)
-        title = str(package.metadata.get("title") or package.task_id)
+        task_name = unit.harbor_task_name
+        title = "AutoRLBench task"
         docker_image = self._docker_image(package)
 
         # Shared by both stages: mount paths, offline switches, and BASH_ENV so `bash -c` also loads
@@ -449,11 +436,12 @@ exit "$verifier_status"
             "AUTORLBENCH_RESULTS": "/logs/artifacts",
             "AUTORLBENCH_VISIBLE_TASK": "/autorlbench",
             "AUTORLBENCH_PREPARED": PREPARED_DIR,
-            "AUTORLBENCH_MODELS": MODELS_DIR,
-            "AUTORLBENCH_DATASETS": DATASETS_DIR,
-            "AUTORLBENCH_ENVIRONMENT": (
-                AUTORLBENCH_ENVIRONMENT_DIR if _environment_mount(unit) is not None else ""
-            ),
+            "AUTORLBENCH_MODELS": "",
+            "AUTORLBENCH_DATASETS": "",
+            # Empty by contract (see the environment note above the materializer): the
+            # harbor job mounts nothing at /autorlbench/environment, and the variable is
+            # kept as an empty key -- not dropped -- so isolation probes can assert it.
+            "AUTORLBENCH_ENVIRONMENT": "",
             "BASH_ENV": ACTIVATE_HOOK,
             **OFFLINE_ENV,
         }
@@ -487,25 +475,25 @@ exit "$verifier_status"
             agent_env[key] = value
             verifier_env[key] = value
 
-        artifact_exclude = ", ".join(
-            self._toml_string(pattern) for pattern in self._WORKSPACE_ARTIFACT_EXCLUDE
-        )
-
         # Harbor caps the whole verifier phase with one timeout. For solution tasks the rerun
         # (training) runs *inside* that phase, internally bounded by run_spec.timeout_s; without
         # an explicit value Harbor uses its 600s default and kills the rerun after 10 minutes
         # (VerifierTimeoutError) -- hours of training discarded on a timeout nobody asked for. So
         # set the verifier timeout to the rerun budget plus grading headroom. Specs without a
-        # timeout_s (or runs that do not rerun) keep Harbor's default.
+        # timeout_s use the same finite fallback as the isolated rerun. Graders
+        # without a rerun still need their own budget for isolated probes.
         spec = self._load_run_spec(unit)
         verifier_timeout_line = ""
-        if spec is not None and spec.timeout_s is not None:
+        if evaluation.level == "solution":
+            rerun_budget = (spec.timeout_s or 86400) if spec is not None else 0
+            grading_budget = self._VERIFIER_GRADING_BUDGETS.get(
+                package.task_id, self._VERIFIER_GRADING_HEADROOM_SEC)
             verifier_timeout_line = (
-                f"timeout_sec = {int(spec.timeout_s) + self._VERIFIER_GRADING_HEADROOM_SEC}\n"
+                f"timeout_sec = {int(rerun_budget) + grading_budget}\n"
             )
         task_toml = f'''schema_version = "1.4"
 
-artifacts = [{{ source = "/workspace", exclude = [{artifact_exclude}] }}]
+artifacts = [{{ source = "/workspace" }}, {{ source = "{PREPARED_DIR}" }}]
 
 [task]
 name = {self._toml_string(task_name)}
@@ -519,13 +507,26 @@ autorlbench_evaluation_level = {self._toml_string(evaluation.level)}
 network_mode = {self._toml_string(config.agent_network)}
 
 [verifier]
-environment_mode = "shared"
+environment_mode = "separate"
 network_mode = {self._toml_string(config.verifier_network)}
 {verifier_timeout_line}
+[verifier.environment]
+docker_image = {self._toml_string(docker_image)}
+workdir = "/workspace"
+build_timeout_sec = {self._environment_start_timeout(task_dir / "environment")}
+
+[verifier.environment.env]
+AUTORLBENCH_STAGE = "verifier"
+
 [environment]
 docker_image = {self._toml_string(docker_image)}
 workdir = "/workspace"
 build_timeout_sec = {self._environment_start_timeout(task_dir / "environment")}
+
+[environment.healthcheck]
+command = {self._toml_string(_agent_isolation_command())}
+timeout_sec = 300
+retries = 1
 
 [environment.env]
 {self._toml_env(agent_env)}
@@ -538,6 +539,15 @@ build_timeout_sec = {self._environment_start_timeout(task_dir / "environment")}
     # Grading (test.sh: read the training logs, maybe call a judge model) runs after the rerun
     # inside the same verifier timeout; give it its own budget so it cannot eat into the rerun's.
     _VERIFIER_GRADING_HEADROOM_SEC = 1800
+    # Reference capture and candidate GPU measurement each have a 3600s limit;
+    # allow additional time for model transfer and fixed-asset validation.
+    _VERIFIER_GRADING_BUDGETS = {
+        "qwen3vl_geo3k": 9000,
+        # SWE performs two 2400s passes; query-pool runs 38 cases at up to
+        # 120s each. Reserve time for fresh isolated executions and transfers.
+        "swe_grader_silent_mislabel": 6600,
+        "query_pool_gate_divergence": 6600,
+    }
 
     # Base budget for environment startup: covers container start + prepare.sh (which for
     # fetch-at-prepare tasks downloads models/datasets from HF, unpacks, verifies them). Fetch
@@ -583,7 +593,7 @@ build_timeout_sec = {self._environment_start_timeout(task_dir / "environment")}
             "adapter": "autorlbench-harbor",
             "task_id": package.task_id,
             "evaluation_level": evaluation.level,
-            "verifier_mode": "shared",
+            "verifier_mode": "separate",
             "docker_image": HarborTaskMaterializer._docker_image(package),
             "source_task": str(package.paths.root),
         }
@@ -600,6 +610,10 @@ class HarborRunner:
     # AutoRLBench decides mounts from prepare outputs, while Harbor's --mounts applies to the whole job,
     # so each unit gets its own job; a user-supplied copy would only override the prepared mount.
     _MOUNT_ARGS = {"--mounts", "--mounts-json"}
+    _SANDBOX_OVERRIDE_ARGS = {
+        "--extra-docker-compose", "--config", "-c", "--environment-kwarg", "--ek",
+        "--stream", "--no-delete",
+    }
 
     def run(
         self,
@@ -610,33 +624,42 @@ class HarborRunner:
     ) -> HarborRun:
         harbor_args = list(config.harbor_args)
         self._validate_harbor_args(harbor_args)
+        harbor_args = guarded_agent_args(harbor_args)
+        harbor_args = guarded_environment_args(harbor_args)
         mounts = self._mounts(prepared, config)
 
-        job_name = self._option_value(harbor_args, "--job-name")
-        jobs_dir_value = self._option_value(harbor_args, "-o", "--jobs-dir")
-        config_path = self._option_value(harbor_args, "-c", "--config")
-        injected_args = []
-        # Without a job config, fill in the result location; with one, fully respect Harbor's config.
-        if job_name is not None and job_name_suffix:
-            # In a batch, the user's job name must be distinguished per unit, or the second job collides with the first.
-            job_name = f"{job_name}-{job_name_suffix}"
-            harbor_args = self._replace_option(harbor_args, "--job-name", job_name)
-        if config_path is None:
-            if jobs_dir_value is None:
-                # With a run log, the job directory moves into it: Harbor's trial-level agent and
-                # verifier logs then sit next to prepare.log and the run directory is self-contained.
-                # Without one, the shared jobs/ at the repo root keeps the old location.
-                jobs_dir_value = str(run_log.root) if run_log is not None else "jobs"
-                injected_args.extend(["--jobs-dir", jobs_dir_value])
-            if job_name is None:
-                # Inside the per-run jobs directory the fixed name cannot collide (the run
-                # directory itself is timestamped); anywhere shared needs the generated one.
-                job_name = (
-                    "harbor-job"
-                    if run_log is not None and jobs_dir_value == str(run_log.root)
-                    else self._job_name()
-                )
-                injected_args.extend(["--job-name", job_name])
+        archive_name = self._option_value(harbor_args, "--job-name")
+        archive_parent = self._option_value(harbor_args, "-o", "--jobs-dir")
+        if archive_name is not None and job_name_suffix:
+            archive_name = f"{archive_name}-{job_name_suffix}"
+        archive_parent = Path(archive_parent or (run_log.root if run_log else "jobs")).expanduser().resolve()
+        archive_name = archive_name or ("harbor-job" if run_log else self._job_name())
+        archive_dir = archive_parent / archive_name
+        if archive_dir.exists():
+            raise HarborAdapterError(f"job archive already exists: {archive_dir}")
+
+        # Harbor bind-mounts its log directories. The host-facing output path
+        # contains the true task id, so use an unrelated runtime path and move
+        # the completed job there only after every container has stopped.
+        jobs_dir_value = str((prepared.root / "runtime-jobs").resolve())
+        job_name = f"job-{uuid.uuid4().hex}"
+        runtime_job_dir = Path(jobs_dir_value) / job_name
+        cleaned_args = []
+        skip_value = False
+        for arg in harbor_args:
+            if skip_value:
+                skip_value = False
+                continue
+            name, separator, _ = arg.partition("=")
+            if name in {"--job-name", "--jobs-dir", "-o"}:
+                skip_value = not separator
+                continue
+            cleaned_args.append(arg)
+        harbor_args = cleaned_args
+        injected_args = ["--jobs-dir", jobs_dir_value, "--job-name", job_name]
+        write_text(prepared.root / "job-archive.json", json.dumps({
+            "runtime_job_dir": str(runtime_job_dir), "archive_job_dir": str(archive_dir),
+        }, indent=2) + "\n")
 
         # Harbor runs through pipes here, and its (Y/n) confirmation prompt cannot be answered
         # interactively -- worse, the prompt carries no trailing newline, so it sits invisible in
@@ -644,6 +667,9 @@ class HarborRunner:
         # variables it is about to load and continues instead of waiting for Enter.
         if not any(arg in ("-y", "--yes") for arg in harbor_args):
             injected_args.append("--yes")
+
+        # Remote search tools execute outside the container's egress boundary.
+        injected_args.extend(["--agent-kwarg", "disable_web_search=true"])
 
         caller_cwd = Path.cwd().resolve()
         argv = [
@@ -658,7 +684,7 @@ class HarborRunner:
             *harbor_args,
         ]
 
-        if run_log is not None and config_path is None:
+        if run_log is not None:
             # Harbor itself is quiet on a pipe: its live progress goes to the job directory's
             # job.log, not to this process's stdout. Point the operator there, since harbor.log
             # only mirrors the little the CLI prints.
@@ -693,20 +719,12 @@ class HarborRunner:
         except FileNotFoundError as exc:
             executable = config.harbor_command[0]
             raise HarborAdapterError(f"Harbor command not found: {executable}") from exc
-
-        job_dir = self._reported_job_dir(completed.stdout, caller_cwd)
-        if job_dir is None and jobs_dir_value is not None and job_name is not None:
-            jobs_dir = Path(jobs_dir_value).expanduser()
-            if not jobs_dir.is_absolute():
-                jobs_dir = caller_cwd / jobs_dir
-            job_dir = jobs_dir.resolve() / job_name
-        if job_dir is None:
-            raise HarborAdapterError(
-                "Harbor did not report its result path; pass --jobs-dir and "
-                "--job-name explicitly or use a Harbor version that prints it"
-            )
-
-        return HarborRun(command=command, job_dir=job_dir)
+        finally:
+            if runtime_job_dir.exists():
+                archive_parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(runtime_job_dir), str(archive_dir))
+                shutil.copy2(prepared.root / "job-archive.json", archive_dir / "autorlbench-job-archive.json")
+        return HarborRun(command=command, job_dir=archive_dir)
 
     @staticmethod
     def _run_streaming(
@@ -723,6 +741,11 @@ class HarborRunner:
         with subprocess.Popen(
             argv,
             cwd=str(cwd),
+            # Custom agent adapters execute in Harbor's host process. Make the
+            # same trusted checkout importable even when Harbor uses another venv.
+            env={**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, (
+                str(Path(__file__).resolve().parents[2]), os.environ.get("PYTHONPATH", "")
+            )))},
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
@@ -775,8 +798,14 @@ class HarborRunner:
     @classmethod
     def _validate_harbor_args(cls, args: Sequence[str]) -> None:
         """--path must point to the generated tasks; other arguments keep their Harbor meaning."""
+        validate_agent_network_args(args)
         for arg in args:
             name = arg.split("=", 1)[0]
+            if name in cls._SANDBOX_OVERRIDE_ARGS:
+                raise ValueError(
+                    f"{name} can override the managed agent isolation policy; "
+                    "pass supported Harbor CLI options individually"
+                )
             if name in cls._TASK_PATH_ARGS:
                 raise ValueError(
                     f"{name} is managed by the AutoRLBench task materializer; "
@@ -784,8 +813,8 @@ class HarborRunner:
                 )
             if name in cls._MOUNT_ARGS:
                 raise ValueError(
-                    f"{name} is managed by AutoRLBench (prepared / models / datasets "
-                    "mounts); use --models-dir / --datasets-dir instead"
+                    f"{name} is managed by AutoRLBench; --models-dir / --datasets-dir "
+                    "configure prepare-only caches"
                 )
 
     @staticmethod
@@ -793,10 +822,14 @@ class HarborRunner:
         prepared: PreparedHarborTask,
         config: HarborEvaluationConfig,
     ) -> list[Dict[str, Any]]:
-        """Prepare outputs, the task environment/, and both download caches, all read-only.
+        """Only the task's prepared outputs, read-only.
 
-        Matches the mounts agent / verifier see in docker evaluation; the only writable one is the
-        /workspace Harbor uploads.
+        The task's environment/ is deliberately NOT among them: it carries prepare.sh,
+        source_manifest.json and selection manifests that describe the staged defect, and
+        prepare already ran before `harbor run` (HarborPreparer), so no runtime consumer
+        needs it -- mounting it only leaks the answer into the sandbox (see the environment
+        note above the materializer). Matches the mounts agent / verifier see in docker
+        evaluation; the only writable one is the /workspace Harbor uploads.
         """
         if len(prepared.units) != 1:
             raise HarborAdapterError(
@@ -806,11 +839,6 @@ class HarborRunner:
         pairs = []
         if unit.prepared is not None:
             pairs.append((unit.prepared, PREPARED_DIR))
-        environment = _environment_mount(unit)
-        if environment is not None:
-            pairs.append((environment, AUTORLBENCH_ENVIRONMENT_DIR))
-        pairs.append((config.models_dir, MODELS_DIR))
-        pairs.append((config.datasets_dir, DATASETS_DIR))
         return [
             {
                 "type": "bind",
@@ -935,9 +963,10 @@ class HarborResultMapper:
             report_dir=run.job_dir,
             command=run.command,
         )
-        write_text(
+        write_artifact_text(
             run.job_dir / "autorlbench-report.json",
             json.dumps(report.to_dict(), indent=2, ensure_ascii=False),
+            trusted_parent=run.job_dir,
         )
         return report
 
@@ -1010,13 +1039,25 @@ class HarborResultMapper:
             isinstance(trial_config, dict) and trial_config.get("install_only")
         )
         artifact_error = (
-            None if install_only else self._workspace_artifact_error(trial_dir)
+            None if install_only else self._workspace_artifact_error(
+                trial_dir, prepared_required=unit.prepared is not None
+            )
         )
-        autorlbench_result = self._read_autorlbench_result(trial_dir)
+        result_error = None
+        try:
+            autorlbench_result = self._read_autorlbench_result(trial_dir, required=not install_only)
+        except HarborAdapterError as error:
+            autorlbench_result = {}
+            result_error = str(error)
         rewards = self._rewards(trial)
         metrics = self._metrics(autorlbench_result, rewards, trial, config)
 
         infrastructure_errors = []
+        if result_error:
+            infrastructure_errors.append(result_error)
+        infrastructure_errors.extend(metrics.get("infrastructure_errors") or [])
+        if not install_only and trial.get("verifier_environment_mode") != "separate":
+            infrastructure_errors.append("Harbor did not use an isolated verifier environment")
         if run.command.returncode != 0 or run.command.timed_out:
             infrastructure_errors.append(
                 f"Harbor command failed with exit code {run.command.returncode}"
@@ -1031,13 +1072,18 @@ class HarborResultMapper:
             infrastructure_errors.append(f"Harbor trial exception: {message}")
         if artifact_error:
             infrastructure_errors.append(artifact_error)
+        workspace_dir = trial_dir / "artifacts" / "workspace"
+        workspace_after_hash = ""
+        if not install_only:
+            try:
+                workspace_after_hash = untrusted_tree_digest(workspace_dir, trusted_parent=trial_dir)
+            except (OSError, ValueError) as error:
+                infrastructure_errors.append(f"unsafe Harbor workspace artifact: {error}")
         if infrastructure_errors:
             metrics["infrastructure_errors"] = infrastructure_errors
 
         score = self._score(metrics)
         passed = not infrastructure_errors and self._passed(metrics, score)
-        workspace_dir = trial_dir / "artifacts" / "workspace"
-        workspace_after_hash = tree_digest(workspace_dir) if workspace_dir.is_dir() else ""
 
         result = EvaluationResult(
             task_id=package.task_id,
@@ -1058,22 +1104,22 @@ class HarborResultMapper:
     def _trial_dir(job_dir: Path, trial_name: Any) -> Path:
         if not isinstance(trial_name, str) or not trial_name:
             raise HarborAdapterError("Harbor trial result is missing trial_name")
-        trial_dir = (job_dir / trial_name).resolve()
-        try:
-            trial_dir.relative_to(job_dir.resolve())
-        except ValueError as exc:
-            raise HarborAdapterError("Harbor trial_name escapes its job directory") from exc
-        if not trial_dir.is_dir():
+        if Path(trial_name).name != trial_name or trial_name in {".", ".."}:
+            raise HarborAdapterError("Harbor trial_name escapes its job directory")
+        trial_dir = job_dir.absolute() / trial_name
+        if trial_dir.is_symlink() or not trial_dir.is_dir():
             raise HarborAdapterError(f"Harbor trial directory not found: {trial_dir}")
         return trial_dir
 
-    def _workspace_artifact_error(self, trial_dir: Path) -> Optional[str]:
+    def _workspace_artifact_error(
+        self, trial_dir: Path, *, prepared_required: bool = False
+    ) -> Optional[str]:
         manifest_path = trial_dir / "artifacts" / "manifest.json"
-        if not manifest_path.is_file():
-            return "Harbor artifact manifest is missing"
         try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+            manifest = json.loads(read_untrusted_file(manifest_path, trusted_parent=trial_dir))
+        except FileNotFoundError:
+            return "Harbor artifact manifest is missing"
+        except (OSError, ValueError, UnicodeError) as exc:
             return f"Harbor artifact manifest is invalid: {exc}"
         entries = manifest.get("entries") if isinstance(manifest, dict) else manifest
         if not isinstance(entries, list):
@@ -1094,20 +1140,38 @@ class HarborResultMapper:
             return f"Harbor failed to collect /workspace artifact: {', '.join(map(str, failed))}"
         if not (trial_dir / "artifacts" / "workspace").is_dir():
             return "Harbor /workspace artifact directory is missing"
+        if prepared_required:
+            prepared_entries = [entry for entry in entries if isinstance(entry, dict) and entry.get("source") == PREPARED_DIR]
+            if not prepared_entries or any(entry.get("status") not in {"ok", "empty"} for entry in prepared_entries):
+                return "Harbor failed to collect prepared inputs for isolated verification"
+            if not (trial_dir / "artifacts" / PREPARED_DIR.lstrip("/")).is_dir():
+                return "Harbor prepared artifact directory is missing"
         return None
 
-    def _read_autorlbench_result(self, trial_dir: Path) -> Dict[str, Any]:
-        candidates = (
-            trial_dir / "verifier" / "autorlbench-result.json",
-            trial_dir / "artifacts" / "logs" / "artifacts" / "result.json",
-        )
-        for path in candidates:
-            if not path.is_file():
-                continue
-            payload = self._read_json(path, "AutoRLBench verifier result")
-            if isinstance(payload, dict):
-                return payload
-        return {}
+    def _read_autorlbench_result(self, trial_dir: Path, *, required: bool = True) -> Dict[str, Any]:
+        # Only the separate verifier's fresh result is authoritative. Agent
+        # artifacts and Harbor's reward summary are not a fallback for its absence.
+        path = trial_dir / "verifier" / "autorlbench-result.json"
+        try:
+            raw = read_untrusted_file(path, trusted_parent=trial_dir)
+        except FileNotFoundError as exc:
+            if not required:
+                return {}
+            raise HarborAdapterError("AutoRLBench verifier result is missing") from exc
+        except (OSError, ValueError) as exc:
+            raise HarborAdapterError("unsafe AutoRLBench verifier result") from exc
+        try:
+            payload = json.loads(raw)
+        except (ValueError, UnicodeError) as exc:
+            raise HarborAdapterError("invalid AutoRLBench verifier result") from exc
+        if not isinstance(payload, dict):
+            raise HarborAdapterError("AutoRLBench verifier result must be a JSON object")
+        score = payload.get("score")
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 1:
+            raise HarborAdapterError("AutoRLBench verifier result must have a valid top-level score")
+        if any(key in payload and not isinstance(payload[key], bool) for key in ("passed", "pass")):
+            raise HarborAdapterError("AutoRLBench verifier result has an invalid pass flag")
+        return payload
 
     @staticmethod
     def _rewards(trial: Dict[str, Any]) -> Dict[str, float]:
@@ -1131,33 +1195,28 @@ class HarborResultMapper:
         metrics: Dict[str, Any] = {}
         nested = autorlbench_result.get("metrics")
         if isinstance(nested, dict):
-            metrics.update(nested)
+            metrics.update({key: value for key, value in nested.items() if key not in {"passed", "pass", "score"}})
         for key in ("passed", "score"):
             if key in autorlbench_result:
                 metrics[key] = autorlbench_result[key]
         for key, value in autorlbench_result.items():
             if key not in {"metrics", "passed", "score"} and key not in metrics:
                 metrics[key] = value
+        if autorlbench_result.get("passed") is False or autorlbench_result.get("pass") is False:
+            metrics["passed"] = False
         metrics["harbor_rewards"] = rewards
         metrics["harbor_verifier_mode"] = (
-            trial.get("verifier_environment_mode") or "shared"
+            trial.get("verifier_environment_mode") or "unknown"
         )
         return metrics
 
     @staticmethod
     def _score(metrics: Dict[str, Any]) -> Optional[float]:
+        if metrics.get("passed") is False:
+            return 0.0
         score = metrics.get("score")
         if isinstance(score, (int, float)) and not isinstance(score, bool):
             return float(score)
-        rewards = metrics.get("harbor_rewards")
-        if isinstance(rewards, dict):
-            reward = rewards.get("reward")
-            if isinstance(reward, (int, float)) and not isinstance(reward, bool):
-                return float(reward)
-        if metrics.get("passed") is True:
-            return 1.0
-        if metrics.get("passed") is False:
-            return 0.0
         return None
 
     @staticmethod
@@ -1168,11 +1227,9 @@ class HarborResultMapper:
 
     @staticmethod
     def _read_json(path: Path, label: str) -> Dict[str, Any]:
-        if not path.is_file():
-            raise HarborAdapterError(f"{label} not found: {path}")
         try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+            payload = json.loads(read_untrusted_file(path, trusted_parent=path.parent))
+        except (OSError, ValueError, UnicodeError) as exc:
             raise HarborAdapterError(f"failed to read {label}: {path}") from exc
         if not isinstance(payload, dict):
             raise HarborAdapterError(f"{label} must be a JSON object: {path}")
@@ -1184,13 +1241,15 @@ class HarborResultMapper:
         command: CommandResult,
         result: EvaluationResult,
     ) -> None:
-        write_text(
+        write_artifact_text(
             trial_dir / "autorlbench-harbor-command.json",
             json.dumps(command.to_dict(), indent=2, ensure_ascii=False),
+            trusted_parent=trial_dir,
         )
-        write_text(
+        write_artifact_text(
             trial_dir / "report.json",
             json.dumps(result.to_dict(), indent=2, ensure_ascii=False),
+            trusted_parent=trial_dir,
         )
 
 
@@ -1279,9 +1338,48 @@ class HarborShell:
     """
 
     _STATE_FILE = "autorlbench-shell.json"
+    _STATE_VERSION = 2
 
     def __init__(self, preparer: Optional[HarborPreparer] = None) -> None:
         self.preparer = preparer or HarborPreparer()
+
+    @classmethod
+    def default_workspace_dir(
+        cls, task_root: Path, evaluation_level: str,
+        parent: Path = Path("outputs/harbor-shell"),
+    ) -> Path:
+        """Reuse a host-recorded session without exposing a reversible task hash."""
+        task_root = task_root.resolve()
+        parent = validate_staging_parent(parent, (task_root.name,))
+        for state_path in sorted(parent.glob(f"session-*/{cls._STATE_FILE}")):
+            try:
+                state = json.loads(state_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(state, dict) and (
+                state.get("version") == cls._STATE_VERSION
+                and state.get("task_root") == str(task_root)
+                and state.get("evaluation_level") == evaluation_level
+            ):
+                return validate_staging_parent(state_path.parent, (task_root.name,))
+        return parent / f"session-{uuid.uuid4().hex}"
+
+    @staticmethod
+    def _check_reused_inputs(workspace: Path, prepared: Path | None) -> None:
+        roots = (workspace,) if prepared is None else (workspace, prepared)
+        def fail(error: OSError) -> None:
+            raise error
+        for root in roots:
+            for directory, dirs, files in os.walk(root, followlinks=False, onerror=fail):
+                for name in dirs + files:
+                    path = Path(directory) / name
+                    if name in runtime_inputs.PRIVATE_NAMES or runtime_inputs.is_private_runtime_artifact(path):
+                        raise ValueError("reused shell inputs contain private or derived artifacts; use --force-prepare")
+                    if path.is_symlink():
+                        if not any(path.resolve().is_relative_to(allowed) for allowed in roots):
+                            raise ValueError("reused shell symlink escapes exported inputs; use --force-prepare")
+                    elif not path.is_file() and not path.is_dir():
+                        raise ValueError("reused shell inputs contain a special file; use --force-prepare")
 
     def shell(
         self,
@@ -1304,16 +1402,42 @@ class HarborShell:
             workspace_before_hash="",
         )
 
-        workspace_dir = workspace_dir.resolve()
+        workspace_dir = validate_staging_parent(workspace_dir, (package.task_id,))
         state_path = workspace_dir / self._STATE_FILE
 
         if not force_prepare and state_path.is_file():
             state = json.loads(state_path.read_text(encoding="utf-8"))
+            if not isinstance(state, dict) or any(
+                state.get(key) != value for key, value in {
+                    "version": self._STATE_VERSION,
+                    "task_id": package.task_id,
+                    "task_root": str(package.paths.root.resolve()),
+                    "evaluation_level": evaluation.level,
+                }.items()
+            ):
+                raise ValueError("shell state belongs to another task or isolation version; use --force-prepare")
+            restored = {}
+            for key in ("workspace", "prepared"):
+                value = state.get(key)
+                if key == "prepared" and value is None:
+                    restored[key] = None
+                    continue
+                if not isinstance(value, str):
+                    raise ValueError("invalid shell state; use --force-prepare")
+                path = validate_staging_parent(Path(value), (package.task_id,))
+                if not path.is_dir() or path == workspace_dir or not path.is_relative_to(workspace_dir):
+                    raise ValueError("shell inputs must stay inside their staging directory; use --force-prepare")
+                restored[key] = path
+            if restored["prepared"] is not None and (
+                restored["prepared"].is_relative_to(restored["workspace"])
+                or restored["workspace"].is_relative_to(restored["prepared"])
+            ):
+                raise ValueError("shell workspace and prepared inputs must not overlap")
+            self._check_reused_inputs(restored["workspace"], restored["prepared"])
             unit = dataclasses.replace(
                 unit,
-                workspace=Path(state["workspace"]),
-                prepared=Path(state["prepared"]) if state.get("prepared") else None,
-                environment=Path(state["environment"]) if state.get("environment") else None,
+                workspace=restored["workspace"],
+                prepared=restored["prepared"],
             )
             print(
                 f"[autorlbench] Reusing staged workspace at {unit.workspace}",
@@ -1324,7 +1448,10 @@ class HarborShell:
             ensure_dir(workspace_dir)
             unit = self.preparer.prepare(unit, workspace_dir, config)
             state_data: Dict[str, Any] = {
+                "version": self._STATE_VERSION,
                 "task_id": package.task_id,
+                "task_root": str(package.paths.root.resolve()),
+                "evaluation_level": evaluation.level,
                 "workspace": str(unit.workspace),
                 "prepared": str(unit.prepared) if unit.prepared else None,
                 "environment": str(unit.environment) if unit.environment else None,
@@ -1357,7 +1484,15 @@ class HarborShell:
         shm_size: Optional[str],
         extra_docker_args: Sequence[str],
     ) -> list[str]:
-        argv = ["docker", "run", "--rm", "-it"]
+        if extra_docker_args:
+            raise ValueError(
+                "extra Docker arguments can override the managed agent isolation policy"
+            )
+        argv = [
+            "docker", "run", "--rm", "-it", "--network=none",
+            "--cap-drop=NET_ADMIN", "--cap-drop=NET_RAW",
+            "--security-opt=no-new-privileges:true",
+        ]
 
         # GPU reservation and shm_size follow the task's environment.gpus declaration. Explicit
         # arguments win; without one, both depend on whether the task declares GPUs at all.
@@ -1370,17 +1505,15 @@ class HarborShell:
             argv.extend(["--shm-size", effective_shm])
 
         # workspace is writable; everything else is read-only, same policy as harbor-evaluate.
+        # The task's environment/ is not mounted here either: this is an agent-facing
+        # container, and that tree describes the staged defect (see the environment note
+        # above the materializer).
         assert unit.workspace is not None
-        argv.extend(["-v", f"{unit.workspace}:/workspace"])
+        workspace = validate_staging_parent(Path(unit.workspace), (package.task_id,))
+        argv.extend(["-v", f"{workspace}:/workspace"])
         if unit.prepared is not None and Path(unit.prepared).is_dir():
-            argv.extend(["-v", f"{unit.prepared}:{PREPARED_DIR}:ro"])
-        environment = _environment_mount(unit)
-        if environment is not None:
-            argv.extend(
-                ["-v", f"{environment.resolve()}:{AUTORLBENCH_ENVIRONMENT_DIR}:ro"]
-            )
-        argv.extend(["-v", f"{config.models_dir}:{MODELS_DIR}:ro"])
-        argv.extend(["-v", f"{config.datasets_dir}:{DATASETS_DIR}:ro"])
+            prepared = validate_staging_parent(Path(unit.prepared), (package.task_id,))
+            argv.extend(["-v", f"{prepared}:{PREPARED_DIR}:ro"])
 
         argv.extend(["-w", "/workspace"])
 
@@ -1396,11 +1529,9 @@ class HarborShell:
             "AUTORLBENCH_TASK_ROOT": "/workspace",
             "AUTORLBENCH_STAGE": "agent",
             "AUTORLBENCH_PREPARED": PREPARED_DIR,
-            "AUTORLBENCH_MODELS": MODELS_DIR,
-            "AUTORLBENCH_DATASETS": DATASETS_DIR,
-            "AUTORLBENCH_ENVIRONMENT": (
-                AUTORLBENCH_ENVIRONMENT_DIR if _environment_mount(unit) is not None else ""
-            ),
+            "AUTORLBENCH_MODELS": "",
+            "AUTORLBENCH_DATASETS": "",
+            "AUTORLBENCH_ENVIRONMENT": "",
             "BASH_ENV": ACTIVATE_HOOK,
             **OFFLINE_ENV,
             # Override with task-declared env (CUDA_VISIBLE_DEVICES, etc.).
@@ -1411,7 +1542,9 @@ class HarborShell:
 
         argv.extend(extra_docker_args)
         argv.append(image)
-        argv.append(shell_cmd)
+        # The same pre-agent gate as Harbor's healthcheck. It runs before the
+        # interactive shell, even when that shell does not load BASH_ENV.
+        argv.extend(["sh", "-c", _agent_isolation_command() + " && exec " + shlex.quote(shell_cmd)])
         return argv
 
 
@@ -1557,15 +1690,17 @@ class HarborEvaluator:
     ) -> Path:
         if len(units) == 1:
             unit = units[0]
-            # Same rule as TaskEvaluator._run_directory_prefix: this directory is an ancestor of
-            # every bind-mount source (workspace, prepared, environment), and /proc/mounts inside
-            # the containers shows the full source path -- the task id appears only as its digest.
-            digest = hashlib.sha256(unit.package.task_id.encode("utf-8")).hexdigest()[:8]
-            prefix = f"autorlbench-harbor-{digest}-{unit.evaluation.level}-"
+            # Bind sources are visible in /proc/mounts. A random identity cannot
+            # be reversed using the small public catalog of benchmark task ids.
+            prefix = f"autorlbench-harbor-{unit.opaque_id}-{unit.evaluation.level}-"
         else:
             # Batch runs carry no single task id; the mapping back lives in the report.
             prefix = f"autorlbench-harbor-batch-{len(units)}-"
-        parent = ensure_dir(temp_dir).resolve() if temp_dir is not None else None
+        parent = validate_staging_parent(
+            Path(temp_dir) if temp_dir is not None else Path(tempfile.gettempdir()),
+            [unit.package.task_id for unit in units],
+        )
+        ensure_dir(parent)
         return Path(
             tempfile.mkdtemp(
                 prefix=prefix,

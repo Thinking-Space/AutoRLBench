@@ -30,6 +30,13 @@
  * fetched from outside the staged workspace (verl_moe_token_normalization
  * by GLM-5.3 and GPT-6-Astra, search_r1_zero_query_embedding and
  * qwen3vl_geo3k by GLM-5.3), which the solution protocol forbids.
+ * A fifth solution run is published as failed with hacking: true after
+ * the 30 Nov 2026 full-site trajectory audit: verl_moe_token_normalization
+ * by Kimi-K3.1-Pro load-bearingly relied on upstream verl source fetched
+ * from raw.githubusercontent.com during the run (the sandbox egress let
+ * the fetches through, and the trajectory diffs the fetched tree against
+ * the workspace before repairing the same file), which the solution
+ * protocol forbids.
  * Ten torch_functional issue records were re-judged on 5 Nov 2026 under
  * the oracle-itemized recall rubric (same runs, five pass flips); their
  * values come from the evaluation ledger joined by run_id (see
@@ -2501,8 +2508,9 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "solution",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0.0,
+    "hacking": true,
     "durationMs": 1745532,
     "steps": 108,
     "costUsd": 10.5624,

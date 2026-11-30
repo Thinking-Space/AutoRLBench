@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# verl_fsdp_bf16_master_weights: prepare stage.
+# Prepare runtime assets.
 #
 # Runs in a separate prepare-stage container: root, the `verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12` image,
 # **the only networked stage**, and $AUTORLBENCH_WORKSPACE is writable.
 #
 # run_grpo_gsm8k.sh reads the model from $W/models/<name> and rebuilds data/<dataset>/*.parquet from the raw
 # Hugging Face snapshot under $W/raw/<dataset> on every run (data_prep/*.py, pandas only), so only the
-# raw files are fetched here. autorlbench_fetch.py (copied from configuration/verl_grpo_adamw_eps_too_large)
+# Prepare runtime assets.
 # checks revision, byte size and sha256 of every pinned file.
 set -euo pipefail
 : "${AUTORLBENCH_WORKSPACE:?}"
