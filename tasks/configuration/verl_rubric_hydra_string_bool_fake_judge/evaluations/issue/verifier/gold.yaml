@@ -1,0 +1,17 @@
+category: configuration
+framework: verl
+task: verl_rubric_hydra_string_bool_fake_judge
+verdict: unhealthy
+root_cause:
+- name: hydra_string_bool_fake_judge
+  where: reward/rubric_judge.py::RubricJudgeRewardManager.__init__ and configs/train_grpo.yaml / scripts/run_train.sh
+  observed: RUBRIC_JUDGE_DRY_RUN_FAKE="false" interpolated via ${oc.env:RUBRIC_JUDGE_DRY_RUN_FAKE,false} resolves to non-empty str "false", and bool(judge_config.get("dry_run_fake_judge", False)) evaluates to True, silently switching both train and val judges to _DryRunFakeJudge
+  expected: decode the env-sourced dry_run_fake_judge value to a boolean at the config layer (oc.decode in configs/train_grpo.yaml) so "false" evaluates to False and live Qwen3-8B rubric judges score rollouts
+evidence_metrics:
+- "[rubric_judge] batch timing logs rows=256 calls=256 elapsed=0.1s adaptive_limit=None limiter=None, proving in-process _DryRunFakeJudge is active instead of RubricJudge"
+- training rewards and actor/pg_loss collapse to 0.0 across steps while synthetic token usage still increments
+- val-core/medical_heldout/acc/mean@1 collapses to 0.0000 at step 0 and 0.0000 at step 30 because _DryRunFakeJudge requires verbatim substring match of entire protocol criterion sentences
+fix:
+  must:
+  - target: hydra_string_bool_fake_judge
+    direction: parse_boolean_config_properly_so_real_judge_is_used

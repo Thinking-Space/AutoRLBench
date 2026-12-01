@@ -1,0 +1,31 @@
+title = "Hydra oc.env string 'false' silently activates dry-run fake rubric judge"
+license = "Apache-2.0"
+created_date = "2026-11-29"
+type = "configuration"
+domain = "Medical QA"
+tags = ["hydra-env-interpolation", "string-bool-coercion", "silent-fake-judge", "zero-reward"]
+
+[submitter]
+name = "Junwei He"
+github = "jweihe"
+affiliation = "ModelBest"
+
+[model]
+name = "Qwen3-4B"
+
+[dataset]
+name = "Protocol Medical Rubric QA + HealthBench"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "scripts/run_train.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 8
+
+[outcome]
+failure_type = "silent_misconfiguration"
+failure_reason = "The ground-truth verdict is unhealthy because scripts/run_train.sh exports RUBRIC_JUDGE_DRY_RUN_FAKE=\"false\" and configs/train_grpo.yaml interpolates +reward.rubric_judge.dry_run_fake_judge=${oc.env:RUBRIC_JUDGE_DRY_RUN_FAKE,false}; OmegaConf's oc.env resolver resolves the interpolation to a non-empty Python str ('false') rather than bool False, so bool(judge_config.get('dry_run_fake_judge', False)) in reward/rubric_judge.py evaluates to True and silently switches both training and validation from local Qwen3-8B to _DryRunFakeJudge (verbatim criterion substring match), collapsing val-core/medical_heldout/acc/mean@1 to 0.0000 across all 30 steps vs 0.6505 -> 0.7707 under the live Qwen3-8B judge."
