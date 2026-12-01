@@ -1,0 +1,18 @@
+category: algorithm
+framework: verl
+task: verl_ruscarl_scaffold_uid_overwrite
+verdict: unhealthy
+root_cause:
+- name: group_uid_overwrite
+  where: verl/verl/trainer/ppo/ray_trainer.py::RayPPOTrainer.fit
+  observed: fit() unconditionally overwrites batch.non_tensor_batch["uid"] with fresh uuid.uuid4() strings per row, destroying the shared group uids in pre-expanded train_scaffold.parquet (G=8, rollout.n=1) so every GRPO group has size 1 and hits core_algos.py's un-centered singleton fallback (mean=0, std=1)
+  expected: guard uid generation with `if "uid" not in batch.non_tensor_batch:` (matching _validate) so pre-expanded scaffolded rollout groups share centered advantages across G=8 rows
+evidence_metrics:
+- "[rubric_judge] batch timing logs rows=128 groups=128 instead of groups=16 on training batches"
+- singleton groups hit compute_grpo_outcome_advantage's len==1 branch (mean=0, std=1), producing large un-centered negative actor/pg_loss (-0.7552) without within-group contrast
+- held-out val-core/medical_heldout/acc/mean@1 improves only modestly from 0.6486 at step 0 to 0.6992 at step 40, well below 0.7693 when group uids are preserved
+- critic/score/mean drops from 0.8375 to 0.6185 around step 10 in the packaged logs as prompt scaffolding decays
+fix:
+  must:
+  - target: group_uid_overwrite
+    direction: preserve_existing_batch_uid_in_ray_trainer

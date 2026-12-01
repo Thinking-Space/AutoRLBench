@@ -1,0 +1,31 @@
+title = "Pre-expanded scaffold group UID overwrite breaks GRPO group centering"
+license = "Apache-2.0"
+created_date = "2026-11-29"
+type = "algorithm"
+domain = "Medical QA"
+tags = ["grpo", "singleton-group-collapse", "group-uid-overwrite", "scaffolded-rollout"]
+
+[submitter]
+name = "Junwei He"
+github = "jweihe"
+affiliation = "ModelBest"
+
+[model]
+name = "Qwen3-4B"
+
+[dataset]
+name = "RuscaRL Pre-Expanded Medical Rubric QA + HealthBench"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "scripts/run_train.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 8
+
+[outcome]
+failure_type = "training_collapse"
+failure_reason = "The ground-truth verdict is unhealthy because verl/verl/trainer/ppo/ray_trainer.py unconditionally overwrites batch.non_tensor_batch['uid'] with fresh per-row uuid.uuid4() strings even when data/train_scaffold.parquet supplies shared group uids across G=8 pre-expanded scaffolded prompts with actor_rollout_ref.rollout.n=1 and data.shuffle=False; every group collapses to size 1 (rows=128 groups=128), hitting compute_grpo_outcome_advantage's singleton fallback (id2mean=0.0, id2std=1.0) so advantages become un-centered raw rewards (actor/pg_loss mean -0.7552 vs -0.0598 when grouped), training reward drops from 0.8375 to 0.6185 around step 10 as prompt scaffolding decays, and held-out val-core/medical_heldout/acc/mean@1 finishes at 0.6992 vs 0.7693 when group UIDs are preserved."

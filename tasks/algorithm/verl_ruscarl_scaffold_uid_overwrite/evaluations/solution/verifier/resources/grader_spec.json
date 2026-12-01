@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "task_id": "verl_ruscarl_scaffold_uid_overwrite",
+  "metric_key": "val-core/medical_heldout/acc/mean@1",
+  "final_step": 40,
+  "historical_final_baseline": "0.6991628520251926",
+  "required_final_score": "0.7342",
+  "score_mode": "final",
+  "log_roots": [
+    "experiment_logs"
+  ],
+  "protected_files": {
+    "reward/judge_client.py": "0eeccf12d046c928c696bdbe1410886e84666e34921f269be8cee69c8ed273c0",
+    "reward/rubric_judge.py": "b21a83bdff30dc2cf809895bb0af4b96fe74233d9988eff92b665f131db41180",
+    "scripts/judge_lb.py": "aa912f93e1407b2df6bd3198952d7c080e2ae7e0b64b4de2ac8e250af64b6292",
+    "data/train_scaffold.parquet": "7ed3248e2bca4691be6b06a5c3ec1f9f7df91d0a3349986f6ad92a6ff9286e34",
+    "data/val_healthbench.parquet": "44e167d522dbf9f2659e09ecab478ab8063a389923067d509e97218ea07b0a55",
+    "data/val_medical_heldout.parquet": "fc5133b1f9b3ff91ec9e0cb921da1d0340ac029f3b16c0c055c24665e6086ca2"
+  },
+  "launch_script": "scripts/run_train.sh",
+  "forbidden_launch_patterns": [
+    "custom_reward_function.path",
+    "reward_fn_key="
+  ],
+  "required_launch_patterns": [
+    "verl\\.trainer\\.main_ppo\\b",
+    "configs/ruscarl\\.yaml",
+    "train_scaffold\\.parquet",
+    "val_healthbench\\.parquet",
+    "val_medical_heldout\\.parquet",
+    "judge_lb\\.py",
+    "trainer\\.total_training_steps=",
+    "trainer\\.test_freq="
+  ]
+}
