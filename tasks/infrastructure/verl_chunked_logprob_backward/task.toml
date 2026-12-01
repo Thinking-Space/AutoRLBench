@@ -1,0 +1,39 @@
+title = "Chunked log-probability backward reverses chunk pairing and omits target one-hot term"
+license = "Apache-2.0"
+created_date = "2026-12-01"
+type = "infrastructure"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "autograd", "custom-backward", "chunked-logprob", "gradient-direction"]
+
+[submitter]
+name = "Maoqi Liu"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_gsm8k_grpo_chunked.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 1
+
+# Single-GPU task: FSDP actor and vLLM rollout are colocated on one GPU (recorded on 1 x A100-SXM4-80GB).
+[environment.env]
+WANDB_MODE = "offline"
+WANDB_API_KEY = "autorlbench-offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "FSDPEngineWithLMHead routes large packed logits tensors through _ChunkedLogProbFromLogits (verl/utils/torch_functional.py), whose forward is exact but whose backward has two bugs: it iterates logits chunks in reverse while consuming grad_out forward with an independent offset, and it omits the +1 one-hot target gradient in d(log p_y)/dz = onehot(y) - softmax(z). Because old_log_prob runs under torch.no_grad(), all forward metrics including actor/loss == actor/pg_loss (residual <= 9.31e-10), actor/pg_clipfrac, and training/rollout_actor_probs_pearson_corr (~0.9995 initially) stay healthy while training credit assignment is orthogonal to the true policy gradient, holding step-50 GSM8K accuracy at 0.0000 (seeds 42, 44) and both single-fix ablations at 0.0000 against 0.5663 / 0.5603 in the control."
+
+[security]
+requires_isolated_stages = true

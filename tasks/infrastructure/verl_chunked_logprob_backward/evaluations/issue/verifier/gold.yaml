@@ -1,0 +1,14 @@
+category: infrastructure
+framework: verl
+task: verl_chunked_logprob_backward
+verdict: unhealthy
+root_cause:
+  - verl/utils/torch_functional.py _ChunkedLogProbFromLogits.backward walks logits chunks in reverse while slicing grad_out forward with an independent offset, misattributing upstream advantages across chunks while returning the expected tensor shape and dtype
+  - verl/utils/torch_functional.py _ChunkedLogProbFromLogits.backward computes (-grad_out * softmax(logits)) and omits the -onehot(labels) subtraction in d(log p_y)/dz = onehot(y) - softmax(z)
+evidence_metrics:
+  - held-out accuracy (strict re-score) stays at 0.0000 at step 50 across seeds 42 and 44 (from 0.0015 at step 0), against 0.5663 (seed 42) and 0.5603 (seed 44) in the control
+  - forward metrics appear consistent because old_log_prob runs under torch.no_grad(): actor/loss equals actor/pg_loss (max residual 9.31e-10), training/rollout_actor_probs_pearson_corr starts at 0.99952, and actor/pg_clipfrac stays <= 0.00386
+  - single-fix ablations both fail to reach the 0.51 threshold: fixing chunk pairing alone stays at 0.0000 at step 50, and restoring the one-hot term alone stays at 0.0000 at step 50
+fix:
+  must:
+    - iterate chunks forward with aligned grad_out[s:e] and restore p - onehot(labels) via scatter_add_ in _ChunkedLogProbFromLogits.backward, as in fix.diff
