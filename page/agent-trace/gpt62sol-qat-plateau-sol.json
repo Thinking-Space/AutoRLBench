@@ -1,0 +1,28 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "external-repair-export",
+  "agent": {
+    "name": "codex",
+    "version": "0.172.0",
+    "model_name": "gpt-6.2-sol-flex",
+    "extra": {
+      "originator": "codex_exec",
+      "cwd": "/workspace"
+    }
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# Diagnose and repair the staged experiment\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Inspect the effective configuration, launch scripts, reward\nlogic, training source, and recorded rollouts and metrics. Use held-out\nevaluation evidence together with the training signals.\n\nIf you find a defect, fix it in the staged workspace at `/workspace`.\nKeep the initial model, training data order, seed, sampling, reward scale,\nand evaluation protocol. Do not launch training or use the network. Cheap,\nnon-training checks are fine.\n\nSubmit a short report in `/workspace/report.md` with the verdict, evidence\nfor each root cause, changes, and expected effect on training.\n\nThe harness runs `bash train.sh` from the initial model through step 30 with\n64 prompts and one 16,384-token answer budget per prompt, on four GPUs.\nIt then evaluates the step-30 checkpoint using `eval_aime24.sh` on the\nfixed 30 AIME24 questions with eight draws per question. The verifier uses\nthe fresh checkpoint, the last ten steps of training metrics, and the\nheld-out score.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "assistant",
+      "message": "# Staged math RL experiment\n\nThe staged run was **unhealthy**. AIME24 rose from **31/240 (12.92%)** at initialization to **41/240 (17.08%)** at step 8 and stayed at **41/240** at step 30. All three evaluations used the same 30 questions and eight draws, with one truncation and zero extraction failures each. Across training steps 21–30, the mean reward was **−0.9281** (23 positives in 640 rollouts) and **13.75%** of responses hit the token cap. [E0](evidence/evaluation/E0.json) · [E8](evidence/evaluation/E8.json) · [E30](evidence/evaluation/E30.json) · [Late training metrics](evidence/training/steps-09-30/train.stdout#L7243)\n\n- **False-negative rewards.** The old verifier searched the last 300 characters for an `Answer:` marker. It scored step 4’s `\\boxed{32}` as `[INVALID]` against the label `32`. Steps 4, 5, and 8 had all-negative rewards, zero whitened advantages, and zero actor gradient norm. The repaired scorer prefers the final boxed answer after the reasoning, with a marked-answer fallback and normalized comparison against the original labels. Replay on 384 saved responses raised positives from **6 to 64** and reduced `[INVALID]` predictions from **343 to 89**. This should give more batches a usable reward signal at the same +1/−1 scale. [Old verifier](qat/vendor/verl/verl/utils/reward_score/math_dapo.py#L242) · [Step 4 rollout](evidence/training/steps-01-08/rollouts/4.gen_001.jsonl#L2) · [Early metrics](evidence/training/steps-01-08/train.stdout#L3201) · [Repaired scorer](math_reward.py)\n- **Bypassed PPO ratio.** The trainer stored vLLM’s sampled-token log probabilities, but with `use_rollout_log_probs=false` the single-minibatch actor substituted its own detached log probabilities. That forced the ratio to one and `actor/ppo_kl` and `actor/pg_clipfrac` to zero at every step, despite a mean actor–vLLM log-probability error of **0.561 nats/token** over the last ten steps. The launcher now retains vLLM’s denominator, so the existing clipping bounds act on real ratios. The driver skips the diagnostic that compared the rollout tensor with itself. [Recorded config](evidence/training/steps-01-08/native-config.yaml#L125) · [Actor update](qat/vendor/verl/verl/workers/actor/dp_actor.py#L1449) · [Launch override](run_math_rl.py#L50) · [Driver diagnostics](qat/vendor/verl/verl/trainer/ppo/rollout_corr_helper.py#L809)\n- **Unused alignment work.** `block_align_coef=10` loaded a frozen reference and computed alignment even though `QAT_PROBE_OBJECTIVE=kl` discarded the term before backward. Setting the coefficient to zero removes that memory and compute cost. [Recorded probe setting](evidence/training/steps-01-08/native-config.yaml#L625) · [Objective selection](qat/vendor/verl/verl/workers/actor/dp_actor.py#L1716) · [Launch override](run_math_rl.py#L29)\n- **Resume path check.** The step-8 continuation check rejected the default output layout because it normalized the workspace path before the stage output path. It now normalizes the more specific path first, allowing stage two to resume from the freshly saved step-8 checkpoint. [Default launch](train.sh#L6) · [Resume check](run_math_rl.py#L132)\n\nOffline checks covered both Hydra compositions, the resume guard with fixture files, scorer replay, and CPU tests of the PPO ratio and gradients. The composed launch preserves the initial model, sequential data order, seeds, sampling, and the four-GPU budget of 64 prompts and one 16,384-token answer per prompt. The fresh step-30 score awaits the harness’s fixed AIME24 evaluation. [Evaluation launch](eval_aime24.sh#L41)\n"
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}
