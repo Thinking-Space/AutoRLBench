@@ -1,0 +1,35 @@
+title = "GRPO batch shuffle skips 1D advantages while double length normalization suppresses policy gradients"
+license = "Apache-2.0"
+created_date = "2026-12-01"
+type = "algorithm"
+domain = "Tool Use"
+tags = ["advantage-misalignment", "loss-normalization", "kl-dominance", "tool-use", "silent-failure"]
+
+[submitter]
+name = "Lingfeng Jin"
+github = "LingFengJ"
+affiliation = "ETH Zurich"
+
+[model]
+name = "Qwen/Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "Deterministic synthetic order-accounting ledger (512 train / 128 held-out orders, seed 20261129)"
+
+[training]
+framework = "TRL"
+algo = "GRPO with LoRA (native tool calling)"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "shuffle_sequence_dict skips tensors with ndim <= 1 so 1D advantages stay unpermuted while 2D rollout tensors are shuffled, and GRPOTrainer._compute_loss divides the clipped policy loss by masked completion length before KL addition and before GRPO's own per-completion length reduction; the ~56x effective KL dominance prevents outright collapse while holding step-30 held-out accuracy at 0.5391 / 0.4922 (seeds 42 / 43) against 0.9922 / 0.9844 in the control."
