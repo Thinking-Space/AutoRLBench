@@ -29,9 +29,9 @@ AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评�
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Sol-6.2 | Codex | 35.2 % | 47.6 % | **38.7 %** |
+| 1 | GPT-6.2-Sol | Codex | 35.2 % | 47.6 % | **38.7 %** |
 | 2 | GPT-6.1-Sol | Codex | 38.8 % | 19.0 % | **32.9 %** |
-| 3 | Astra-6.2 | Codex | 27.5 % | 42.9 % | **31.9 %** |
+| 3 | GPT-6.2-Astra | Codex | 27.5 % | 42.9 % | **31.9 %** |
 | 4 | Qwen4-Max | Qwen Code | 32.7 % | 28.6 % | **31.4 %** |
 | 5 | GLM-5.3 | Claude Code | 32.7 % | 19.0 % | **28.6 %** |
 | 6 | Gemini-4-Argon | Claude Code | 20.4 % | 43.5 % | **27.8 %** |

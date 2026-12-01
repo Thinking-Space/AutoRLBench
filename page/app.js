@@ -35,8 +35,8 @@ const LEADERBOARD_MODELS = [
     { model: 'Qwen3.8-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'Grok-4.7', agent: 'Grok Build', logo: 'xai' },
     { model: 'Qwen4-Max', agent: 'Qwen Code', logo: 'qwen' },
-    { model: 'Astra-6.2', agent: 'Codex', logo: 'openai' },
-    { model: 'Sol-6.2', agent: 'Codex', logo: 'openai' }
+    { model: 'GPT-6.2-Astra', agent: 'Codex', logo: 'openai' },
+    { model: 'GPT-6.2-Sol', agent: 'Codex', logo: 'openai' }
 ];
 
 // The leaderboard and trace pages share the same pass/fail records. The
