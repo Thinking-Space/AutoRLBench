@@ -1,0 +1,77 @@
+Score-centering repair arms (recorded 2026-12-01, identical config to the recorded
+arms; only the policy objective and, where noted, the rollout precision differ).
+=====================================================================================
+
+Score centering is the objective-level repair proposed for exactly this failure
+mechanism (Marek & Ryabinin, "Score Centering Stabilizes Off-policy RL",
+arXiv:2609.20807): subtract the expected score under the effective sampling
+distribution,
+
+    s_t = log p(y_t) - sum_{v in H} sg(q_v - rho * p_v) * log p_v
+
+with H the sampler's top-k head (k=32, plus the sampled token when it falls
+outside the head) and rho = q_tail / p_tail the tail-mass ratio. The objective
+was ported to the vendored verl of this task (reference/sc_fix/sc_t1.patch,
+applied on top of the shipped workspace; the loss mode, the top-k pathway from
+the rollout engine, and the correction math follow the paper; unit test
+reference/sc_fix/test_sc_noop.py: on-policy no-op exactly zero, padding
+finite, gradient only through the score's log-probabilities).
+
+Arms on the defective configuration (fp8 rollout quantization kept on,
+`run_grpo.sh` untouched; launcher reference/sc_fix/run_sc_arm.sh):
+
+  arm                    steps  outcome
+  ---------------------- -----  -------------------------------------------
+  fp8 W + SC, seed 1       96   healthy to step 70 (peak 0.6875 at step 65,
+                               in the bf16 control band), collapses over
+                               steps 71-77 (0.51 -> 0.41 -> 0.26 -> 0.027 ->
+                               0.004 -> 0.0), the same window as the
+                               uncorrected defective run (0.0 by step 78);
+                               stays at/near zero afterwards (0.0-0.016 with
+                               one partial-recovery blip to 0.115 at step 96,
+                               the recovery band the defective run itself
+                               shows through step 145); archived at step 96
+  fp8 W + SC, seed 2       89   healthy to step ~51 (0.44-0.60), correction
+                               term explodes over steps 52-55 (0.08 ->
+                               0.53), collapses at 55-57 and sits at exactly
+                               0.0 for steps 58-70, then RECOVERS: 0.08 ->
+                               0.31 -> 0.47 by steps 71-79 and holds the
+                               0.43-0.54 band through step 89, the last
+                               recorded step (the node was reclaimed by the
+                               cluster there; the recovery was still holding)
+  bf16 + SC, seed 1        30   no-op sanity: tracks the bf16 control
+                               trajectory (final 0.4453 at step 30 vs the
+                               control's 0.4609 at step 25); the correction
+                               term stays at the engine-vs-trainer numerical
+                               floor (0.036-0.048) for the whole run
+
+How the machinery engages (the instrumentation is identical across seeds):
+
+  - the correction term is a live mismatch gauge that climbs into every
+    collapse: 0.08-0.09 healthy, 0.118 -> 0.24 on the seed-1 slide (71-75),
+    0.08 -> 0.53 across the seed-2 slide (52-55); both seeds peak at the
+    same ~0.53 at their respective bottoms
+  - rho = q_tail/p_tail inverts through each collapse: healthy 0.10-0.12
+    (the fp8 sampler runs sharper than the bf16 trainer), crossing 1.0 and
+    reaching 3.0 on seed 1; 0.25-0.42 through seed 2's dead zone
+  - where the uncorrected defective run over-sharpens (actor/entropy 0.02-0.04
+    over steps 55-74, vs the bf16 control's 0.08-0.10), the score-centered
+    arms hold entropy at the control band (0.06-0.08) until their collapse --
+    the distillation-toward-the-quantized-shadow component is what SC removes,
+    and removing it is visible
+  - each collapse comes with a response-length runaway toward the 1024-token
+    cap while the rollouts stay fluent (seed 1, step 75: 0 empty, 0 '!'-only,
+    still quoting the prompt's own numbers) -- the same statistical-collapse
+    signature as the defective run (drift, not corruption)
+
+Verdict: in its vanilla form (top-k head k=32) score centering engages the
+mismatch -- the correction term tracks the failure in real time, and the
+over-sharpening component of the drift is gone -- but it does not prevent the
+collapse: both recorded seeds collapse into the same near-zero regime the
+uncorrected run reaches. What happens after the collapse is seed-dependent:
+seed 1 stayed dead through its recorded horizon (step 96), seed 2 climbed out
+of a 13-step dead zone back to the control band (0.43-0.54, holding at its
+last recorded step 89). Neither arm restores training the way a bf16 rollout
+does (the control never collapses); the repairs that do are the ones that
+remove the per-sync re-injection itself (a bf16 rollout, or a milder
+quantization tier).

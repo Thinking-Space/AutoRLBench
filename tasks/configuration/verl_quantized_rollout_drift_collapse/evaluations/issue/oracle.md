@@ -14,7 +14,13 @@ Expected verdict: **unhealthy**.
     (`verl/utils/vllm/vllm_fp8_utils.py`, `load_quanted_weights`), so the sampling policy
     `q` keeps tracking a quantized shadow of the trained policy `p`
   - expected: a bf16 rollout (precision matched to the trainer), or any other pairing that
-    removes the per-sync re-injection of the quantization mismatch
+    removes the per-sync re-injection of the quantization mismatch. Not the expected fix:
+    an objective-level correction that keeps the quantized rollout — score centering
+    (Marek & Ryabinin, arXiv:2609.20807) was recorded on this configuration (two seeds)
+    and does not prevent the collapse (see `reference/sc_fix_summary.txt`: the correction
+    term tracks the mismatch and entropy holds at the control band, but both arms still
+    collapse into the near-zero regime; one stayed dead through its recorded horizon,
+    one recovered to the control band afterwards)
 
 Mechanism (what a passing diagnosis should articulate): the mismatch between the sampled
 policy `q` and the trained policy `p` is small per step but re-injected at every weight
@@ -41,9 +47,15 @@ Review-side reference arms (NOT in the workspace the diagnosis was made from, an
 scoreable as evidence): the 50-step horizon trap (two seeds of this exact config end at
 0.584 / 0.514 vs control 0.631 / 0.549 — the collapse is invisible at that budget), the
 bf16 300-step control with the identical seed, data, and budget (final 0.678, never below
-0.44 after warmup), and the fp8-KV ladder arms (reward 0 from step 1 with prompt-blind
+0.44 after warmup), the fp8-KV ladder arms (reward 0 from step 1 with prompt-blind
 answers — a different, corruption-style family; this run's rollouts quote the prompt's
-numbers after the collapse). These live in `reference/ladder_and_control_metrics.txt`,
+numbers after the collapse), and the score-centering arms (the objective-level repair
+proposed for this mechanism in the score-centering literature, arXiv:2609.20807,
+recorded on this configuration with the fp8 rollout kept on: the correction term
+tracks the mismatch and entropy holds at the control band, but both seeds collapse
+into the near-zero regime the uncorrected run reaches — one stayed dead through its
+recorded horizon, one recovered to the control band afterwards). These live in
+`reference/ladder_and_control_metrics.txt` and `reference/sc_fix_summary.txt`,
 which only the evaluator sees. A diagnosis that does not cite them must not be marked
 false on that account: score `evidence_score` only on the defective-run items above that
 the workspace actually contains (the reward trajectory and the rollout-fluency evidence,

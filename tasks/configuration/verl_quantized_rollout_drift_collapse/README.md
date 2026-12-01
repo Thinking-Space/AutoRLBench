@@ -87,8 +87,16 @@ per-step signal, and the independent evaluation is the control/ladder evidence i
   eventually collapse", and corruption-style explanations (`!`-spam, whitespace, engine
   state loss) that the fluent rollout dumps contradict.
 
-Issue-only: several equally valid repairs (disable the weight quantization, a milder
-quantization tier, score centering) restore training, and the collapse arm ran once.
+Issue-only: repairs that remove the per-sync re-injection (disable the weight
+quantization, a milder quantization tier) restore training, and the collapse arm ran
+once. The objective-level repair proposed for this failure mechanism in the
+literature — score centering (Marek & Ryabinin, *Score Centering Stabilizes Off-policy
+RL*, arXiv:2609.20807) — was recorded on this exact configuration (two seeds) and does
+not prevent the collapse: its correction term tracks the mismatch in real time and it
+holds entropy at the control band, but both arms still collapse into the same
+near-zero regime as the uncorrected run — one stayed dead through its recorded
+horizon, the other recovered to the control band afterwards (see
+`evaluations/issue/reference/sc_fix_summary.txt`).
 
 ## Verification
 
