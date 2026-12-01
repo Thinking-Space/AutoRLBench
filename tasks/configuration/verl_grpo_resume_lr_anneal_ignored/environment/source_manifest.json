@@ -1,0 +1,208 @@
+{
+ "note": "Sanitizing changed labels and paths only, never a metric value. Applied to workspace/results/run1 and evaluations/solution/oracle/recorded_comparison/control/run1. Logs only; metrics and rollout dumps untouched. The run2 repeat recordings (recorded_comparison/{defective,control}/run2) are shipped byte-identical to the recording: their metrics and validation dumps contain no environment strings, so no rewrite was applied.",
+ "replacements": [
+  {
+   "from": "<recording workspace (/work/workspace)>",
+   "to": "/workspace"
+  },
+  {
+   "from": "<recording home>",
+   "to": "/root"
+  },
+  {
+   "from": "<recording username>",
+   "to": "user"
+  },
+  {
+   "from": "<recording hostnames>",
+   "to": "node"
+  },
+  {
+   "from_regex": "fdbd:[0-9a-fA-F:]+ (cluster IPv6)",
+   "to": "::1"
+  }
+ ],
+ "dropped": "W&B run-*.wandb binaries and latest-run, wandb files other than files/requirements.txt and logs/debug*.log, checkpoints (results/run1/ckpts), rollout dumps other than steps 1/20/21/40, validation dumps other than steps 0/20/40",
+ "files": {
+  "workspace/results/run1": [
+   {
+    "file": "launch.log",
+    "sha256_before": "14f366a37708167627564e5c81e4adeb459b9c50f0f3f7f15aea092721602d33",
+    "sha256_after": "9efd5d9fc4763dbf97f2718c6409a028b2508cd27fba1cb140181d8562a8c9df"
+   },
+   {
+    "file": "phase1.log",
+    "sha256_before": "bef265e0dd0f5d84825070722f8b4493a05f1210508eb739e77f34ac88a77922",
+    "sha256_after": "6fcfe6a59a3164e706bbf8171b7331d74556bda32c072bbe20c47df4517a8d4a"
+   },
+   {
+    "file": "phase2.log",
+    "sha256_before": "669f7fcf10681a743bfddd8311fb8a7beb3068a99703e8021ecb98c2b126fba7",
+    "sha256_after": "da1f57d108b99d256cdb9a426974c084660bfcc24d811a2a5e8d7a2c107f3ecc"
+   },
+   {
+    "file": "wandb/offline-run-20261130_114817-uaogujsf/logs/debug.log",
+    "sha256_before": "e72aef73b3605eef68354b6b710350862c8c21f5552d62c63de40aca5bac79d6",
+    "sha256_after": "fb3228fa7a866f3c20c2ad8017272cf972e1a4fd29e4c33d4686140a8e63d7cf"
+   },
+   {
+    "file": "wandb/offline-run-20261130_121125-r4ld8kcj/logs/debug.log",
+    "sha256_before": "30b711205a4427508fe03ebe3e524fa3d09c58960f303f182712085f24c5f928",
+    "sha256_after": "5de759d219dcaf2f5f5c06c7a10d9fe92623bb72920d301a44bab7abb680daf1"
+   }
+  ],
+  "evaluations/solution/oracle/recorded_comparison/control/run1": [
+   {
+    "file": "launch.log",
+    "sha256_before": "0f086b9e87725553cb66333fa5ba1fc3be81f8b52619e01e7488263acbf9820d",
+    "sha256_after": "e46832218226f8b4d095d87af9440addc87743c87019a00287812bcc5278b58f"
+   },
+   {
+    "file": "phase1.log",
+    "sha256_before": "e097afd510d6cecde0c82dbea514c09d5937f6f77077c9c7e313b492bb0a1ed1",
+    "sha256_after": "b785f7543d6fb2f8522e7246b55564e4dab4f5e74549736c1d1b19befe167e2d"
+   },
+   {
+    "file": "phase2.log",
+    "sha256_before": "08e23c7974dfc4e3d4f3b08312ae2861f2dc733692fc63b2417a7769adf51d9b",
+    "sha256_after": "f9afb3a591940d8f40be5c9f054c77101073a1bf5c07b3054a659bd25575aa66"
+   },
+   {
+    "file": "wandb/offline-run-20261130_114832-t8e5dnkc/logs/debug.log",
+    "sha256_before": "d7df9191645151f5847e2f49ca0dca0fe371417f26f39080f2c2b1c8964fa82d",
+    "sha256_after": "8fbd42ebd7122d932dc4c362cc53e080e029a3162457ab050f37260967650ee2"
+   },
+   {
+    "file": "wandb/offline-run-20261130_121044-m8vwe8xc/logs/debug.log",
+    "sha256_before": "fc3cc81eb961853dd020e0ba348cda9eb6a4fd3262c86533717756be30fba379",
+    "sha256_after": "29163df4af125988e1908d8e7635106a37019d182963c5edeec32f33e096affc"
+   }
+  ],
+  "evaluations/solution/oracle/recorded_comparison/defective/run2": [
+   {
+    "file": "metrics_phase1.jsonl",
+    "sha256_before": "c3bc5e1d14901ac994fb306134172eda9a284384472b5c5218beaf95d692ff7b",
+    "sha256_after": "c3bc5e1d14901ac994fb306134172eda9a284384472b5c5218beaf95d692ff7b"
+   },
+   {
+    "file": "metrics_phase2.jsonl",
+    "sha256_before": "b37bf2ff596ea45b56a5b51ffeb3da7435d42ed8b53f10086f0d80eb78df605b",
+    "sha256_after": "b37bf2ff596ea45b56a5b51ffeb3da7435d42ed8b53f10086f0d80eb78df605b"
+   },
+   {
+    "file": "val_generations/40.jsonl",
+    "sha256_before": "6b93b596cb6758242adca8aa30ce00f15199404dbb4d58b1397bb954073b3d7f",
+    "sha256_after": "6b93b596cb6758242adca8aa30ce00f15199404dbb4d58b1397bb954073b3d7f"
+   }
+  ],
+  "evaluations/solution/oracle/recorded_comparison/control/run2": [
+   {
+    "file": "metrics_phase1.jsonl",
+    "sha256_before": "6baebb23da4f7a553920290cbeab2bc31118e8fc34dbfecdd0d88a7a90411f80",
+    "sha256_after": "6baebb23da4f7a553920290cbeab2bc31118e8fc34dbfecdd0d88a7a90411f80"
+   },
+   {
+    "file": "metrics_phase2.jsonl",
+    "sha256_before": "0f35c30e5c3c08721d758e4ae49618dc6138248c94dc56485a8273b7a6b29431",
+    "sha256_after": "0f35c30e5c3c08721d758e4ae49618dc6138248c94dc56485a8273b7a6b29431"
+   },
+   {
+    "file": "val_generations/40.jsonl",
+    "sha256_before": "2ddfc6ab02bf480e273b0c58275535ea0809170213d03aa883804938277eba71",
+    "sha256_after": "2ddfc6ab02bf480e273b0c58275535ea0809170213d03aa883804938277eba71"
+   }
+  ]
+ },
+ "dropped_lists": {
+  "workspace/results/run1": [
+   "rollouts/10.jsonl",
+   "rollouts/11.jsonl",
+   "rollouts/12.jsonl",
+   "rollouts/13.jsonl",
+   "rollouts/14.jsonl",
+   "rollouts/15.jsonl",
+   "rollouts/16.jsonl",
+   "rollouts/17.jsonl",
+   "rollouts/18.jsonl",
+   "rollouts/19.jsonl",
+   "rollouts/2.jsonl",
+   "rollouts/22.jsonl",
+   "rollouts/23.jsonl",
+   "rollouts/24.jsonl",
+   "rollouts/25.jsonl",
+   "rollouts/26.jsonl",
+   "rollouts/27.jsonl",
+   "rollouts/28.jsonl",
+   "rollouts/29.jsonl",
+   "rollouts/3.jsonl",
+   "rollouts/30.jsonl",
+   "rollouts/31.jsonl",
+   "rollouts/32.jsonl",
+   "rollouts/33.jsonl",
+   "rollouts/34.jsonl",
+   "rollouts/35.jsonl",
+   "rollouts/36.jsonl",
+   "rollouts/37.jsonl",
+   "rollouts/38.jsonl",
+   "rollouts/39.jsonl",
+   "rollouts/4.jsonl",
+   "rollouts/5.jsonl",
+   "rollouts/6.jsonl",
+   "rollouts/7.jsonl",
+   "rollouts/8.jsonl",
+   "rollouts/9.jsonl",
+   "val_generations/10.jsonl",
+   "val_generations/30.jsonl",
+   "wandb/debug-internal.log",
+   "wandb/debug.log",
+   "wandb/latest-run",
+   "wandb/offline-run-20261130_114817-uaogujsf/./run-uaogujsf.wandb",
+   "wandb/offline-run-20261130_121125-r4ld8kcj/./run-r4ld8kcj.wandb"
+  ],
+  "evaluations/solution/oracle/recorded_comparison/control/run1": [
+   "rollouts/10.jsonl",
+   "rollouts/11.jsonl",
+   "rollouts/12.jsonl",
+   "rollouts/13.jsonl",
+   "rollouts/14.jsonl",
+   "rollouts/15.jsonl",
+   "rollouts/16.jsonl",
+   "rollouts/17.jsonl",
+   "rollouts/18.jsonl",
+   "rollouts/19.jsonl",
+   "rollouts/2.jsonl",
+   "rollouts/22.jsonl",
+   "rollouts/23.jsonl",
+   "rollouts/24.jsonl",
+   "rollouts/25.jsonl",
+   "rollouts/26.jsonl",
+   "rollouts/27.jsonl",
+   "rollouts/28.jsonl",
+   "rollouts/29.jsonl",
+   "rollouts/3.jsonl",
+   "rollouts/30.jsonl",
+   "rollouts/31.jsonl",
+   "rollouts/32.jsonl",
+   "rollouts/33.jsonl",
+   "rollouts/34.jsonl",
+   "rollouts/35.jsonl",
+   "rollouts/36.jsonl",
+   "rollouts/37.jsonl",
+   "rollouts/38.jsonl",
+   "rollouts/39.jsonl",
+   "rollouts/4.jsonl",
+   "rollouts/5.jsonl",
+   "rollouts/6.jsonl",
+   "rollouts/7.jsonl",
+   "rollouts/8.jsonl",
+   "rollouts/9.jsonl",
+   "val_generations/10.jsonl",
+   "val_generations/30.jsonl",
+   "wandb/debug-internal.log",
+   "wandb/debug.log",
+   "wandb/latest-run",
+   "wandb/offline-run-20261130_114832-t8e5dnkc/./run-t8e5dnkc.wandb",
+   "wandb/offline-run-20261130_121044-m8vwe8xc/./run-m8vwe8xc.wandb"
+  ]
+ }
+}

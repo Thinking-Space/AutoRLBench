@@ -1,0 +1,39 @@
+title = "Resume silently restores the pre-anneal learning rate"
+license = "Apache-2.0"
+created_date = "2026-11-30"
+type = "configuration"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "checkpoint", "resume", "learning-rate", "silent-override"]
+
+[submitter]
+name = "Maoqi Liu"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_gsm8k_grpo_anneal.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 1
+
+# Single-GPU task: FSDP actor and vLLM rollout are colocated on one GPU (recorded on 1 x A800-SXM4-80GB).
+[environment.env]
+WANDB_MODE = "offline"
+WANDB_API_KEY = "autorlbench-offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "silent_config_override"
+failure_reason = "run_gsm8k_grpo_anneal.sh trains 20 steps at lr 2e-6, saves a checkpoint, then resumes with actor_rollout_ref.actor.optim.lr=2e-7 to anneal; verl's resume (default actor.checkpoint.load_contents=[model,optimizer,extra]) restores the optimizer param_groups and the scheduler base_lrs from the checkpoint, so every phase-2 step trains and logs actor/lr 2e-06 while the launch config and the phase-2 log's config dump say 2e-07: the 10x anneal never happens, no warning is raised, and every curve looks healthy (held-out val-core acc 0.5201 -> 0.5421 over phase 2, against 0.5208 -> 0.5337 for the one-line fix, so the only trace of the defect is the logged lr)."
+
+[security]
+requires_isolated_stages = true

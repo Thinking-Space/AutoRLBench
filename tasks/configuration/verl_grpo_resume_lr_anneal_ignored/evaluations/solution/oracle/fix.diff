@@ -1,0 +1,8 @@
+--- a/run_gsm8k_grpo_anneal.sh
++++ b/run_gsm8k_grpo_anneal.sh
+@@ -149,4 +149,5 @@
+     trainer.save_freq=-1 \
+     trainer.resume_mode=resume_path \
+     trainer.resume_from_path="$CKPT" \
++    actor_rollout_ref.actor.checkpoint.load_contents=[model] \
+     2>&1 | tee "$LOG_DIR/phase2.log"

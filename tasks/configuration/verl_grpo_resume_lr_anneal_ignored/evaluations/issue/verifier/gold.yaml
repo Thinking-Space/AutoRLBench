@@ -1,0 +1,19 @@
+category: configuration
+framework: verl
+task: verl_grpo_resume_lr_anneal_ignored
+verdict: unhealthy
+root_cause:
+- name: resume_restores_pre_anneal_lr
+  where: run_gsm8k_grpo_anneal.sh phase-2 invocation (actor_rollout_ref.actor.optim.lr=2e-7 with trainer.resume_mode=resume_path and the default actor.checkpoint.load_contents=[model,optimizer,extra])
+  observed: fsdp_checkpoint_manager.load_checkpoint restores the phase-1 optimizer param_groups (lr 2e-6) via optimizer.load_state_dict and the scheduler base_lrs from the extra state, so every phase-2 step trains and logs actor/lr 2e-06 while the config and the phase-2 config dump say 2e-07; the 10x anneal never happens and nothing warns
+  expected: a resume that applies the configured phase-2 lr, e.g. actor_rollout_ref.actor.checkpoint.load_contents=[model] on the phase-2 command, or re-applying the configured lr after loading
+  required: the resume's optimizer/scheduler-state restore must be named as the reason the configured 2e-7 never takes effect. "Phase 2 uses the wrong lr" alone is partial. Healthy, corrupt-checkpoint, failed-weight-load, dataloader, KL, reward, data and sampler explanations are wrong
+evidence_metrics:
+- run_gsm8k_grpo_anneal.sh sets ACTOR_LR_P2=2e-7 and the phase-2 config dump in phase2.log prints 'lr': 2e-07, while every training row of metrics_phase2.jsonl (steps 21-40) logs actor/lr 2e-06
+- metrics_phase1.jsonl logs actor/lr 2e-06 for steps 1-20 as configured, so the phase-2 value is the restored phase-1 lr, not a typo
+- phase2.log shows the load from ckpts/global_step_20 and the step-20 validation at the start of phase 2 matches the end of phase 1, so the weights loaded correctly and training continues at step 21
+- phase-2 optimization pace stays at phase-1 scale (training score, kl_loss, entropy trajectories) instead of the annealed pace
+fix:
+  must:
+  - target: resume_restores_pre_anneal_lr
+    direction: resume the weights without the optimizer/scheduler lr state (load_contents=[model]) or re-apply the configured lr after loading
