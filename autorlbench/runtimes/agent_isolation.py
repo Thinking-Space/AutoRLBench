@@ -59,7 +59,16 @@ def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded
     signatures = {}
     sizes = set()
     frameworks = set(force_frameworks)
-    for path, _, files in _walk(workspace, set()):
+    for path, dirs, files in _walk(workspace, set()):
+        if "pyvenv.cfg" in files:
+            # A virtual environment staged inside the workspace (prepare
+            # installs its toolchain there). pip-installed third-party trees
+            # are dependencies, not task sources, and their byte-identity with
+            # the image's site-packages is expected -- collecting them as
+            # signatures would flag the interpreter's own packages as
+            # comparison sources.
+            dirs[:] = []
+            continue
         if path.name.lower() in FRAMEWORKS and "__init__.py" in files:
             frameworks.add(path.name.lower())
         for name in files:
@@ -73,6 +82,7 @@ def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded
                 sizes.add(size)
     private = set()
     roots = {}
+    matched_files = {}
     for path, dirs, files in _walk(root, excluded | {workspace, prepared}):
         for name in list(dirs) + files:
             candidate = path / name
@@ -112,12 +122,24 @@ def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded
                     # or the unrelated dependencies in the same installation.
                     checkout = candidate.parents[max(0, matching - 2)]
                 roots.setdefault(checkout, set()).add(key[1])
+                matched_files.setdefault(checkout, set()).add(candidate)
     broad = {root, *(root / name for name in ("usr", "usr/local", "opt", "root", "home", "etc", "var"))}
     for checkout, matches in roots.items():
         if len(matches) < 2:
             continue
         if checkout in broad or checkout.name in {"site-packages", "dist-packages", "bin", "lib", "lib64"}:
             raise RuntimeError(f"comparison sources cannot be safely isolated at {checkout}")
+        # A checkout whose every regular source file is byte-identical to
+        # workspace content is a pure re-deployment of that content (a
+        # PYTHONPATH overlay staged from workspace sources, for example): it
+        # carries no comparison information. A pre-defect copy always holds
+        # at least one differing file, and that shape still flags.
+        if matched_files.get(checkout):
+            total = sum(1 for f in checkout.rglob("*")
+                        if f.is_file() and not f.is_symlink()
+                        and f.suffix in SOURCE_SUFFIXES)
+            if total == len(matched_files[checkout]):
+                continue
         private.add(checkout)
     return sorted(private, key=lambda path: (len(path.parts), str(path)))
 
