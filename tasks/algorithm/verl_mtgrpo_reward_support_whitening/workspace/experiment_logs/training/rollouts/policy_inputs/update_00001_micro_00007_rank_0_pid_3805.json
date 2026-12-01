@@ -1,0 +1,211 @@
+{
+  "arm": "recorded",
+  "rank": 0,
+  "pid": 3805,
+  "trainer_global_step": 1,
+  "advantage_call": 1,
+  "actor_update_call": 1,
+  "upcoming_optimizer_ordinal_in_update": 1,
+  "micro_index": 7,
+  "uid": [
+    "dd0060f4-84e3-4f85-a1e0-2084765f9e09"
+  ],
+  "neutral_credit": [
+    {
+      "schema_version": 1,
+      "sample_id": "numeric-00001",
+      "case_kind": "turn2_zero_weight",
+      "channels": [
+        {
+          "name": "turn_1",
+          "value": 0.958,
+          "valid": true,
+          "weight": 1.0,
+          "spans": [
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        {
+          "name": "turn_2",
+          "value": 0.0,
+          "valid": true,
+          "weight": 0.0,
+          "spans": [
+            [
+              49,
+              82
+            ]
+          ]
+        },
+        {
+          "name": "report",
+          "value": 0.0,
+          "valid": false,
+          "weight": 1.0,
+          "spans": []
+        },
+        {
+          "name": "session",
+          "value": 0.0,
+          "valid": false,
+          "weight": 1.0,
+          "spans": [
+            [
+              0,
+              21
+            ],
+            [
+              49,
+              82
+            ]
+          ]
+        },
+        {
+          "name": "zero_weight",
+          "value": 0.0,
+          "valid": false,
+          "weight": 0.0,
+          "spans": []
+        }
+      ],
+      "turn_spans": [
+        [
+          0,
+          21
+        ],
+        [
+          49,
+          82
+        ]
+      ],
+      "tool_records": [
+        [
+          {
+            "name": "lookup",
+            "arguments": {
+              "item": "record_maple"
+            },
+            "result": {
+              "item": "record_maple",
+              "value": 286
+            },
+            "before": {
+              "record_cedar": 169,
+              "record_maple": 286,
+              "record_birch": 205,
+              "record_oak": 166
+            },
+            "after": {
+              "record_cedar": 169,
+              "record_maple": 286,
+              "record_birch": 205,
+              "record_oak": 166
+            },
+            "correct": true,
+            "executed": true
+          }
+        ],
+        []
+      ],
+      "final_state": {
+        "record_cedar": 169,
+        "record_maple": 286,
+        "record_birch": 205,
+        "record_oak": 166
+      },
+      "final_text": "<tool_call>\n{\"name\": \"update\", \"arguments\": {\"item\": \"record_maple\", \"value\": 286 - 12}}\n</tool_call><|im_end|>",
+      "evaluation": {
+        "queried_target": true,
+        "updated_target": false,
+        "state_correct": false,
+        "report_correct": false,
+        "success": false
+      },
+      "heldout_success": false,
+      "truncated": false,
+      "efficiency_token_cost": 0.002
+    }
+  ],
+  "loss_agg_mode": "token-mean",
+  "loss_scale_factor": 0.0625,
+  "configured_forward_param_dtype": "torch.bfloat16",
+  "forward_autocast_context": {
+    "device_type": "cuda",
+    "enabled": true,
+    "dtype": "torch.bfloat16",
+    "cache_enabled": true
+  },
+  "loss_autocast_context": {
+    "device_type": "cuda",
+    "enabled": false,
+    "dtype": "torch.float16",
+    "cache_enabled": true
+  },
+  "grad_scaler_before_backward": {
+    "present": false,
+    "enabled": false,
+    "scale": null
+  },
+  "effective_actor_config": {
+    "ppo_mini_batch_size": 16,
+    "ppo_micro_batch_size_per_gpu": 1,
+    "ppo_epochs": 1,
+    "use_dynamic_bsz": false
+  },
+  "on_policy_minibatch_rule": true,
+  "actual_old_equals_current_detached": true,
+  "pg_loss": -0.025671979412436485,
+  "surrogate_masked_sum": -1.3862868547439575,
+  "scalar_reducer_denominator": 54.0,
+  "per_row_policy_tokens": [
+    54
+  ],
+  "per_row_surrogate_masked_sums": [
+    -1.3862868547439575
+  ],
+  "clip_low": 0.2,
+  "clip_high": 0.2,
+  "dual_clip_c": 3.0,
+  "log_ratio_clamp": [
+    -20.0,
+    20.0
+  ],
+  "unsupported_tokens": 33,
+  "unsupported_advantage_abs_sum": 0.8471753597259521,
+  "unsupported_actual_policy_gradient_abs_sum": 0.0009805269892240176,
+  "unsupported_scaled_gradient_estimate_all_finite": true,
+  "unsupported_actor_loss_gradient_abs_sum_before_grad_scaler": 0.0009805269892240176,
+  "unsupported_actor_loss_gradient_all_finite_before_grad_scaler": true,
+  "policy_support_mask_mismatch_tokens": 33,
+  "eligible_zero_advantage_tokens": 0,
+  "tensor_file": "update_00001_micro_00007_rank_0_pid_3805.npz",
+  "actual_backward_tensor_file": "update_00001_micro_00007_rank_0_pid_3805.backward.npz",
+  "actual_backward_record_file": "update_00001_micro_00007_rank_0_pid_3805.backward.json",
+  "tensor_dtypes": {
+    "actual_old_log_prob": "torch.float32",
+    "actual_log_prob": "torch.float32",
+    "stored_rollout_old_log_probs": "torch.float32",
+    "advantages": "torch.float32",
+    "original_response_mask": "torch.bool",
+    "reward_support_mask": "torch.bool",
+    "actual_policy_loss_mask": "torch.bool",
+    "ratio": "torch.float32",
+    "recorded_surrogate": "torch.float32",
+    "pg_loss": "torch.float32",
+    "actor_loss_before_grad_scaler": "torch.float32",
+    "actual_d_pg_loss_d_log_prob": "torch.float32",
+    "scaled_d_pg_loss_d_log_prob": "torch.float32",
+    "actual_d_actor_loss_d_log_prob_before_grad_scaler": "torch.float32",
+    "responses": "torch.int64",
+    "input_ids": "torch.int64",
+    "attention_mask": "torch.int64"
+  },
+  "tensor_storage": "original tensor dtypes recorded; floating tensor storage cast to float32",
+  "stored_rollout_old_log_probs_semantics": "legacy name; exact model_inputs['old_log_probs'], not guaranteed to be vLLM rollout log probabilities",
+  "scaled_d_pg_loss_d_log_prob_semantics": "legacy field: d(pg_loss)/d(log_prob) multiplied afterwards by loss_scale_factor; rounding estimate, not actual backward",
+  "unsupported_actual_policy_gradient_abs_sum_semantics": "legacy summary of scaled_d_pg_loss_d_log_prob estimate",
+  "actual_d_actor_loss_d_log_prob_before_grad_scaler_semantics": "autograd gradient of the exact public actor loss after loss_scale_factor multiplication, before GradScaler.scale"
+}

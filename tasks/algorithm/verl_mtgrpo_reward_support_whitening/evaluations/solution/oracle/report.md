@@ -1,0 +1,1 @@
+Use explicit eligible reward support for final whitening and policy-loss selection. Valid numeric-zero credit remains eligible; tokens outside support receive zero final advantage and do not enter the policy objective. The reward recipe, tools, model, dataset, and training budget are unchanged.

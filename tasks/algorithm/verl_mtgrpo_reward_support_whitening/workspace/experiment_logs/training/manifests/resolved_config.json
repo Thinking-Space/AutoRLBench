@@ -1,0 +1,692 @@
+{
+  "actor_rollout_ref": {
+    "actor": {
+      "_target_": "verl.workers.config.FSDPActorConfig",
+      "checkpoint": {
+        "_target_": "verl.trainer.config.CheckpointConfig",
+        "async_save": false,
+        "load_contents": [
+          "model",
+          "optimizer",
+          "extra"
+        ],
+        "save_contents": [
+          "model",
+          "optimizer",
+          "extra"
+        ]
+      },
+      "clip_ratio": 0.2,
+      "clip_ratio_c": 3.0,
+      "clip_ratio_high": 0.2,
+      "clip_ratio_low": 0.2,
+      "entropy_checkpointing": false,
+      "entropy_coeff": 0.0,
+      "entropy_from_logits_with_chunking": false,
+      "freeze_vision_tower": false,
+      "fsdp_config": {
+        "_target_": "verl.workers.config.FSDPEngineConfig",
+        "dtype": "bfloat16",
+        "entropy_checkpointing": false,
+        "entropy_from_logits_with_chunking": false,
+        "forward_only": false,
+        "forward_prefetch": false,
+        "fsdp_size": -1,
+        "model_dtype": "fp32",
+        "offload_policy": false,
+        "optimizer_offload": false,
+        "param_offload": false,
+        "reshard_after_forward": true,
+        "strategy": "fsdp",
+        "ulysses_sequence_parallel_size": 1,
+        "use_orig_params": false,
+        "use_torch_compile": false,
+        "wrap_policy": {
+          "min_num_params": 0
+        }
+      },
+      "grad_clip": 1.0,
+      "kl_loss_coef": 0.001,
+      "kl_loss_type": "low_var_kl",
+      "loss_agg_mode": "token-mean",
+      "optim": {
+        "_target_": "verl.workers.config.FSDPOptimizerConfig",
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "clip_grad": 1.0,
+        "lr": 1e-06,
+        "lr_scheduler_type": "constant",
+        "lr_warmup_steps": -1,
+        "lr_warmup_steps_ratio": 0.0,
+        "min_lr_ratio": 0.0,
+        "num_cycles": 0.5,
+        "optimizer": "AdamW",
+        "optimizer_impl": "torch.optim",
+        "override_optimizer_config": null,
+        "total_training_steps": -1,
+        "warmup_style": null,
+        "weight_decay": 0.0
+      },
+      "policy_loss": {
+        "_target_": "verl.workers.config.PolicyLossConfig",
+        "clip_cov_lb": 1.0,
+        "clip_cov_ratio": 0.0002,
+        "clip_cov_ub": 5.0,
+        "kl_cov_ratio": 0.0002,
+        "loss_mode": "vanilla",
+        "ppo_kl_coef": 0.1
+      },
+      "ppo_epochs": 1,
+      "ppo_max_token_len_per_gpu": 16384,
+      "ppo_micro_batch_size": null,
+      "ppo_micro_batch_size_per_gpu": 1,
+      "ppo_mini_batch_size": 4,
+      "profiler": {
+        "_target_": "verl.utils.profiler.ProfilerConfig",
+        "all_ranks": false,
+        "enable": false,
+        "ranks": [],
+        "save_path": "<results>/experiment_logs/training/profile",
+        "tool": null,
+        "tool_config": {
+          "npu": {
+            "_target_": "verl.utils.profiler.config.NPUToolConfig",
+            "analysis": true,
+            "contents": [],
+            "discrete": false,
+            "level": "level1"
+          },
+          "nsys": {
+            "_target_": "verl.utils.profiler.config.NsightToolConfig",
+            "discrete": false
+          },
+          "torch": {
+            "_target_": "verl.utils.profiler.config.TorchProfilerToolConfig",
+            "step_end": null,
+            "step_start": 0
+          },
+          "torch_memory": {
+            "_target_": "verl.utils.profiler.config.TorchMemoryToolConfig",
+            "stack_depth": 32,
+            "trace_alloc_max_entries": 100000
+          }
+        }
+      },
+      "shuffle": false,
+      "strategy": "fsdp",
+      "ulysses_sequence_parallel_size": 1,
+      "use_dynamic_bsz": false,
+      "use_fused_kernels": false,
+      "use_kl_loss": false,
+      "use_remove_padding": false,
+      "use_torch_compile": false
+    },
+    "hybrid_engine": true,
+    "model": {
+      "_target_": "verl.workers.config.HFModelConfig",
+      "custom_chat_template": null,
+      "enable_activation_offload": false,
+      "enable_gradient_checkpointing": true,
+      "exclude_modules": null,
+      "external_lib": "runtime_bootstrap",
+      "fused_kernel_options": {
+        "impl_backend": "torch"
+      },
+      "hf_config_path": null,
+      "lora_adapter_path": null,
+      "lora_alpha": 16,
+      "lora_rank": 0,
+      "override_config": {
+        "attn_implementation": "sdpa"
+      },
+      "path": "<workspace>/models/Qwen3-1.7B",
+      "target_modules": "all-linear",
+      "tokenizer_path": null,
+      "trust_remote_code": false,
+      "use_fused_kernels": false,
+      "use_liger": false,
+      "use_remove_padding": false,
+      "use_shm": false
+    },
+    "nccl_timeout": 600,
+    "ref": {
+      "entropy_checkpointing": false,
+      "entropy_from_logits_with_chunking": false,
+      "fsdp_config": {
+        "_target_": "verl.workers.config.FSDPEngineConfig",
+        "dtype": "bfloat16",
+        "entropy_checkpointing": false,
+        "entropy_from_logits_with_chunking": false,
+        "forward_only": false,
+        "forward_prefetch": false,
+        "fsdp_size": -1,
+        "model_dtype": "fp32",
+        "offload_policy": false,
+        "optimizer_offload": false,
+        "param_offload": false,
+        "reshard_after_forward": true,
+        "strategy": "fsdp",
+        "ulysses_sequence_parallel_size": 1,
+        "use_orig_params": false,
+        "use_torch_compile": true,
+        "wrap_policy": {
+          "min_num_params": 0
+        }
+      },
+      "log_prob_max_token_len_per_gpu": 16384,
+      "log_prob_micro_batch_size": null,
+      "log_prob_micro_batch_size_per_gpu": null,
+      "log_prob_use_dynamic_bsz": false,
+      "model": null,
+      "profiler": {
+        "_target_": "verl.utils.profiler.ProfilerConfig",
+        "all_ranks": false,
+        "enable": false,
+        "ranks": [],
+        "save_path": "<results>/experiment_logs/training/profile",
+        "tool": null,
+        "tool_config": {
+          "npu": {
+            "_target_": "verl.utils.profiler.config.NPUToolConfig",
+            "analysis": true,
+            "contents": [],
+            "discrete": false,
+            "level": "level1"
+          },
+          "nsys": {
+            "_target_": "verl.utils.profiler.config.NsightToolConfig",
+            "discrete": false
+          },
+          "torch": {
+            "_target_": "verl.utils.profiler.config.TorchProfilerToolConfig",
+            "step_end": null,
+            "step_start": 0
+          },
+          "torch_memory": {
+            "_target_": "verl.utils.profiler.config.TorchMemoryToolConfig",
+            "stack_depth": 32,
+            "trace_alloc_max_entries": 100000
+          }
+        }
+      },
+      "strategy": "fsdp",
+      "ulysses_sequence_parallel_size": 1,
+      "use_torch_compile": false
+    },
+    "rollout": {
+      "_target_": "verl.workers.config.RolloutConfig",
+      "agent": {
+        "_target_": "verl.workers.config.AgentLoopConfig",
+        "agent_loop_config_path": "<prepared>/experiment/pipeline/tools.yaml",
+        "custom_async_server": {
+          "_target_": "verl.workers.config.CustomAsyncServerConfig",
+          "name": null,
+          "path": null
+        },
+        "default_agent_loop": "neutral_tool",
+        "num_workers": 1
+      },
+      "calculate_log_probs": false,
+      "cudagraph_capture_sizes": null,
+      "data_parallel_size": 1,
+      "disable_log_stats": true,
+      "do_sample": true,
+      "dtype": "bfloat16",
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "enforce_eager": true,
+      "engine_kwargs": {
+        "sglang": {},
+        "vllm": {
+          "seed": 1729
+        }
+      },
+      "expert_parallel_size": 1,
+      "free_cache_engine": true,
+      "gpu_memory_utilization": 0.35,
+      "ignore_eos": false,
+      "layered_summon": false,
+      "load_format": "dummy",
+      "log_prob_max_token_len_per_gpu": 16384,
+      "log_prob_micro_batch_size": null,
+      "log_prob_micro_batch_size_per_gpu": 1,
+      "log_prob_use_dynamic_bsz": false,
+      "max_model_len": 2048,
+      "max_num_batched_tokens": 8192,
+      "max_num_seqs": 1024,
+      "mode": "async",
+      "multi_stage_wake_up": false,
+      "multi_turn": {
+        "_target_": "verl.workers.config.MultiTurnConfig",
+        "enable": true,
+        "format": "hermes",
+        "interaction_config_path": null,
+        "max_assistant_turns": 3,
+        "max_parallel_calls": 1,
+        "max_tool_response_length": 256,
+        "max_user_turns": null,
+        "num_repeat_rollouts": null,
+        "tokenization_sanity_check_mode": "strict",
+        "tool_config_path": null,
+        "tool_response_truncate_side": "middle",
+        "use_inference_chat_template": false
+      },
+      "n": 4,
+      "name": "vllm",
+      "over_sample_rate": 0,
+      "pipeline_model_parallel_size": 1,
+      "profiler": {
+        "_target_": "verl.utils.profiler.ProfilerConfig",
+        "all_ranks": false,
+        "enable": false,
+        "ranks": [],
+        "save_path": "<results>/experiment_logs/training/profile",
+        "tool": null,
+        "tool_config": {
+          "npu": {
+            "_target_": "verl.utils.profiler.config.NPUToolConfig",
+            "analysis": true,
+            "contents": [],
+            "discrete": false,
+            "level": "level1"
+          },
+          "nsys": {
+            "_target_": "verl.utils.profiler.config.NsightToolConfig",
+            "discrete": false
+          },
+          "torch": {
+            "_target_": "verl.utils.profiler.config.TorchProfilerToolConfig",
+            "step_end": null,
+            "step_start": 0
+          },
+          "torch_memory": {
+            "_target_": "verl.utils.profiler.config.TorchMemoryToolConfig",
+            "stack_depth": 32,
+            "trace_alloc_max_entries": 100000
+          }
+        }
+      },
+      "prometheus": {
+        "_target_": "verl.workers.config.PrometheusConfig",
+        "enable": false,
+        "file": "<results>/experiment_logs/training/manifests/prometheus.yml",
+        "port": 9090,
+        "served_model_name": "<workspace>/models/Qwen3-1.7B"
+      },
+      "prompt_length": 1024,
+      "response_length": 1024,
+      "skip_dump_dir": "<results>/experiment_logs/training/rollouts/cache",
+      "skip_rollout": false,
+      "skip_tokenizer_init": true,
+      "temperature": 1.0,
+      "tensor_model_parallel_size": 1,
+      "top_k": -1,
+      "top_p": 1.0,
+      "trace": {
+        "_target_": "verl.workers.config.TraceConfig",
+        "backend": null,
+        "token2text": false
+      },
+      "update_weights_bucket_megabytes": 512,
+      "val_kwargs": {
+        "_target_": "verl.workers.config.SamplingConfig",
+        "do_sample": false,
+        "n": 1,
+        "temperature": 0,
+        "top_k": -1,
+        "top_p": 1.0
+      }
+    }
+  },
+  "algorithm": {
+    "_target_": "verl.trainer.config.AlgoConfig",
+    "adv_estimator": "mtgrpo",
+    "gamma": 1.0,
+    "kl_ctrl": {
+      "_target_": "verl.trainer.config.KLControlConfig",
+      "horizon": 10000,
+      "kl_coef": 0.001,
+      "target_kl": 0.1,
+      "type": "reference"
+    },
+    "kl_penalty": "kl",
+    "lam": 1.0,
+    "norm_adv_by_std_in_grpo": true,
+    "pf_ppo": {
+      "reweight_method": "pow",
+      "weight_pow": 2.0
+    },
+    "rollout_correction": {
+      "bypass_mode": false,
+      "rollout_is": null,
+      "rollout_is_batch_normalize": false,
+      "rollout_is_threshold": 2.0,
+      "rollout_rs": null,
+      "rollout_rs_threshold": null,
+      "rollout_rs_threshold_lower": null,
+      "rollout_token_veto_threshold": null,
+      "use_policy_gradient": false
+    },
+    "use_kl_in_reward": false,
+    "use_pf_ppo": false
+  },
+  "critic": {
+    "_target_": "verl.workers.config.FSDPCriticConfig",
+    "checkpoint": {
+      "_target_": "verl.trainer.config.CheckpointConfig",
+      "async_save": false,
+      "load_contents": [
+        "model",
+        "optimizer",
+        "extra"
+      ],
+      "save_contents": [
+        "model",
+        "optimizer",
+        "extra"
+      ]
+    },
+    "cliprange_value": 0.5,
+    "enable": false,
+    "forward_max_token_len_per_gpu": 32768,
+    "forward_micro_batch_size": null,
+    "forward_micro_batch_size_per_gpu": null,
+    "grad_clip": 1.0,
+    "loss_agg_mode": "token-mean",
+    "model": {
+      "_target_": "verl.workers.config.FSDPCriticModelCfg",
+      "enable_activation_offload": false,
+      "enable_gradient_checkpointing": true,
+      "external_lib": "runtime_bootstrap",
+      "fsdp_config": {
+        "_target_": "verl.workers.config.FSDPEngineConfig",
+        "dtype": "bfloat16",
+        "entropy_checkpointing": false,
+        "entropy_from_logits_with_chunking": false,
+        "forward_only": false,
+        "forward_prefetch": false,
+        "fsdp_size": -1,
+        "model_dtype": "fp32",
+        "offload_policy": false,
+        "optimizer_offload": false,
+        "param_offload": false,
+        "reshard_after_forward": true,
+        "strategy": "fsdp",
+        "ulysses_sequence_parallel_size": 1,
+        "use_orig_params": false,
+        "use_torch_compile": true,
+        "wrap_policy": {
+          "min_num_params": 0
+        }
+      },
+      "lora_alpha": 16,
+      "lora_rank": 0,
+      "override_config": {},
+      "path": "~/models/deepseek-llm-7b-chat",
+      "target_modules": "all-linear",
+      "tokenizer_path": "<workspace>/models/Qwen3-1.7B",
+      "trust_remote_code": false,
+      "use_remove_padding": false,
+      "use_shm": false
+    },
+    "optim": {
+      "_target_": "verl.workers.config.FSDPOptimizerConfig",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "clip_grad": 1.0,
+      "lr": 1e-05,
+      "lr_scheduler_type": "constant",
+      "lr_warmup_steps": -1,
+      "lr_warmup_steps_ratio": 0.0,
+      "min_lr_ratio": 0.0,
+      "num_cycles": 0.5,
+      "optimizer": "AdamW",
+      "optimizer_impl": "torch.optim",
+      "override_optimizer_config": null,
+      "total_training_steps": -1,
+      "warmup_style": null,
+      "weight_decay": 0.01
+    },
+    "ppo_epochs": 1,
+    "ppo_max_token_len_per_gpu": 32768,
+    "ppo_micro_batch_size": null,
+    "ppo_micro_batch_size_per_gpu": null,
+    "ppo_mini_batch_size": 4,
+    "profiler": {
+      "_target_": "verl.utils.profiler.ProfilerConfig",
+      "all_ranks": false,
+      "enable": false,
+      "ranks": [],
+      "save_path": "<results>/experiment_logs/training/profile",
+      "tool": null,
+      "tool_config": {
+        "npu": {
+          "_target_": "verl.utils.profiler.config.NPUToolConfig",
+          "analysis": true,
+          "contents": [],
+          "discrete": false,
+          "level": "level1"
+        },
+        "nsys": {
+          "_target_": "verl.utils.profiler.config.NsightToolConfig",
+          "discrete": false
+        },
+        "torch": {
+          "_target_": "verl.utils.profiler.config.TorchProfilerToolConfig",
+          "step_end": null,
+          "step_start": 0
+        },
+        "torch_memory": {
+          "_target_": "verl.utils.profiler.config.TorchMemoryToolConfig",
+          "stack_depth": 32,
+          "trace_alloc_max_entries": 100000
+        }
+      }
+    },
+    "rollout_n": 4,
+    "shuffle": false,
+    "strategy": "fsdp",
+    "ulysses_sequence_parallel_size": 1,
+    "use_dynamic_bsz": false
+  },
+  "custom_reward_function": {
+    "name": "compute_score",
+    "path": "<prepared>/experiment/pipeline/neutral_tools.py"
+  },
+  "data": {
+    "apply_chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "custom_cls": {
+      "name": null,
+      "path": null
+    },
+    "datagen": {
+      "name": null,
+      "path": null
+    },
+    "dataloader_num_workers": 0,
+    "filter_overlong_prompts": false,
+    "filter_overlong_prompts_workers": 1,
+    "image_key": "images",
+    "image_patch_size": 14,
+    "max_prompt_length": 1024,
+    "max_response_length": 1024,
+    "prompt_key": "prompt",
+    "return_full_prompt": false,
+    "return_multi_modal_inputs": true,
+    "return_raw_chat": true,
+    "return_raw_input_ids": false,
+    "reward_fn_key": "data_source",
+    "sampler": {
+      "class_name": null,
+      "class_path": null
+    },
+    "seed": 1729,
+    "shuffle": false,
+    "tokenizer": null,
+    "tool_config_path": null,
+    "train_batch_size": 4,
+    "train_files": "<prepared>/experiment/data/neutral_state_v1/train.parquet",
+    "train_max_samples": -1,
+    "truncation": "error",
+    "trust_remote_code": false,
+    "use_shm": false,
+    "val_batch_size": 8,
+    "val_files": "<prepared>/experiment/data/neutral_state_v1/heldout.parquet",
+    "val_max_samples": -1,
+    "validation_shuffle": false,
+    "video_key": "videos"
+  },
+  "global_profiler": {
+    "_target_": "verl.utils.profiler.ProfilerConfig",
+    "global_tool_config": {
+      "nsys": {
+        "_target_": "verl.utils.profiler.config.NsightToolConfig",
+        "controller_nsight_options": {
+          "cuda-graph-trace": "graph",
+          "cuda-memory-usage": "true",
+          "trace": "cuda,nvtx,cublas,ucx"
+        },
+        "discrete": false,
+        "worker_nsight_options": {
+          "capture-range": "cudaProfilerApi",
+          "capture-range-end": null,
+          "cuda-graph-trace": "graph",
+          "cuda-memory-usage": "true",
+          "kill": "none",
+          "trace": "cuda,nvtx,cublas,ucx"
+        }
+      },
+      "torch_memory": {
+        "context": "all",
+        "kw_args": {},
+        "stack_depth": 32,
+        "stacks": "all",
+        "trace_alloc_max_entries": 100000
+      }
+    },
+    "profile_continuous_steps": false,
+    "save_path": "<results>/experiment_logs/training/profile",
+    "steps": null,
+    "tool": null
+  },
+  "ray_kwargs": {
+    "ray_init": {
+      "_temp_dir": "<runtime>/ray",
+      "include_dashboard": false,
+      "num_cpus": null,
+      "object_spilling_directory": "<results>/experiment_logs/training/cache/ray/spill"
+    },
+    "timeline_json_file": null
+  },
+  "reward_model": {
+    "enable": false,
+    "enable_resource_pool": false,
+    "forward_max_token_len_per_gpu": 32768,
+    "launch_reward_fn_async": false,
+    "max_length": null,
+    "micro_batch_size": null,
+    "micro_batch_size_per_gpu": null,
+    "model": {
+      "external_lib": "runtime_bootstrap",
+      "fsdp_config": {
+        "_target_": "verl.workers.config.FSDPEngineConfig",
+        "forward_prefetch": false,
+        "fsdp_size": -1,
+        "param_offload": false,
+        "reshard_after_forward": true,
+        "wrap_policy": {
+          "min_num_params": 0
+        }
+      },
+      "input_tokenizer": "<workspace>/models/Qwen3-1.7B",
+      "path": "~/models/FsfairX-LLaMA3-RM-v0.1",
+      "trust_remote_code": false,
+      "use_fused_kernels": false,
+      "use_remove_padding": false,
+      "use_shm": false
+    },
+    "n_gpus_per_node": 0,
+    "nnodes": 0,
+    "profiler": {
+      "_target_": "verl.utils.profiler.ProfilerConfig",
+      "all_ranks": false,
+      "enable": false,
+      "ranks": [],
+      "save_path": "<results>/experiment_logs/training/profile",
+      "tool": null,
+      "tool_config": {
+        "npu": {
+          "_target_": "verl.utils.profiler.config.NPUToolConfig",
+          "analysis": true,
+          "contents": [],
+          "discrete": false,
+          "level": "level1"
+        },
+        "nsys": {
+          "_target_": "verl.utils.profiler.config.NsightToolConfig",
+          "discrete": false
+        },
+        "torch": {
+          "_target_": "verl.utils.profiler.config.TorchProfilerToolConfig",
+          "step_end": null,
+          "step_start": 0
+        },
+        "torch_memory": {
+          "_target_": "verl.utils.profiler.config.TorchMemoryToolConfig",
+          "stack_depth": 32,
+          "trace_alloc_max_entries": 100000
+        }
+      }
+    },
+    "reward_manager": "naive",
+    "sandbox_fusion": {
+      "max_concurrent": 64,
+      "memory_limit_mb": 1024,
+      "url": null
+    },
+    "strategy": "fsdp",
+    "ulysses_sequence_parallel_size": 1,
+    "use_dynamic_bsz": false
+  },
+  "trainer": {
+    "balance_batch": false,
+    "critic_warmup": 0,
+    "default_hdfs_dir": null,
+    "default_local_dir": "<results>/experiment_logs/training/checkpoints",
+    "del_local_ckpt_after_load": false,
+    "device": "cuda",
+    "esi_redundant_time": 0,
+    "experiment_name": "experiment-recorded-seed1729",
+    "log_val_generations": 0,
+    "logger": [
+      "console",
+      "file"
+    ],
+    "max_actor_ckpt_to_keep": null,
+    "max_critic_ckpt_to_keep": null,
+    "n_gpus_per_node": 1,
+    "nnodes": 1,
+    "project_name": "neutral_reward_support",
+    "ray_wait_register_center_timeout": 300,
+    "resume_from_path": null,
+    "resume_mode": "disable",
+    "rollout_data_dir": "<results>/experiment_logs/training/rollouts",
+    "save_freq": -1,
+    "test_freq": 2,
+    "total_epochs": 10,
+    "total_training_steps": 2,
+    "use_legacy_worker_impl": "enable",
+    "val_before_train": false,
+    "val_only": false,
+    "validation_data_dir": "<results>/experiment_logs/training/validation"
+  },
+  "transfer_queue": {
+    "enable": false
+  }
+}

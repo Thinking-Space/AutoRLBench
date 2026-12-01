@@ -1,0 +1,101 @@
+{
+  "budget": {
+    "actor_microbatch": 1,
+    "gpus": 1,
+    "rollouts_per_prompt": 4,
+    "seed": 1729,
+    "steps": 2,
+    "timeout_seconds": 1800,
+    "train_batch": 4
+  },
+  "calibration": {
+    "buggy_score": 0.0,
+    "control_score": 1.0,
+    "metric_key": "correct_completed_objective_updates_fraction",
+    "optimizer_updates_per_arm": 2,
+    "required_final_score": 0.75,
+    "runs_per_arm": 1,
+    "summary": "evaluations/issue/verifier/provenance/calibration/solution-20261130-06/summary.json"
+  },
+  "dataset": {
+    "counts": {
+      "debug": 16,
+      "heldout": 32,
+      "train": 128
+    },
+    "id": "neutral_state_v1",
+    "license": "Apache-2.0",
+    "manifest": "evaluations/issue/verifier/prepare/source_snapshot/experiment/data/neutral_state_v1/manifest.json",
+    "source": "original deterministic neutral numeric generator"
+  },
+  "framework": {
+    "content_manifest": "evaluations/issue/verifier/prepare/source_snapshot/experiment/pipeline/official_source_manifest.json",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/verl-project/verl.git",
+    "revision": "d62da4950573d7a4b7ef2362337952e7ab59e78d"
+  },
+  "frozen_evidence": {
+    "content_and_transformations_recorded": true,
+    "manifest": "evaluations/issue/verifier/provenance/frozen_evidence_archive_manifest.json",
+    "notes": "evaluations/issue/verifier/provenance/frozen_evidence_README.md",
+    "remote_identity_review": "not established by original archive manifest alone",
+    "root": "workspace/experiment_logs/training"
+  },
+  "image": {
+    "reference": "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+  },
+  "model": {
+    "allowlist": [
+      "LICENSE",
+      "README.md",
+      "config.json",
+      "generation_config.json",
+      "merges.txt",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ],
+    "license": "Apache-2.0",
+    "repository": "Qwen/Qwen3-1.7B",
+    "required_file_manifest": "evaluations/issue/verifier/prepare/source_snapshot/experiment/pipeline/model_manifest.json",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "runtime_read_only_hash_review": "verified from actual before/after/warm and terminal records"
+  },
+  "schema_version": 1,
+  "verification": {
+    "final_agent_boundary": {
+      "platform": "Linux CPU",
+      "private_files_peer_environment_and_external_network_access_denied": true,
+      "standard_cli_assets_verified": true
+    },
+    "final_verifier_replay": {
+      "buggy_score": 0.0,
+      "control_adapter_cases_passed": 25,
+      "control_score": 1.0,
+      "kernel_checks_passed": 4,
+      "landlock_abi": 4,
+      "scope": "Independent replay on Linux CPU using the recorded observations of both GPU runs."
+    },
+    "limits": [
+      "The GPU startup and Linux verifier and agent-boundary checks were run separately.",
+      "Docker provider, end-to-end Harbor, GPU agent isolation and online model API evaluation were outside the verification scope.",
+      "One run per arm supports the mechanism comparison. Cross-seed variance and heldout improvement were not measured."
+    ],
+    "training_rerun": {
+      "backend": "local",
+      "harness_revision": "fef6b81bb4d95315d469ec4cdbf982c181d1271b",
+      "observed_training_steps": [
+        1,
+        2
+      ],
+      "optimizer_updates": 2,
+      "prepare_completed": true,
+      "return_code": 0,
+      "scope": "Official rerun of the frozen training sources and prepared assets on one GPU in the shared image.",
+      "timed_out": false
+    }
+  }
+}

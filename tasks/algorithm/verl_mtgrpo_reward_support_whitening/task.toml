@@ -1,0 +1,32 @@
+title = "Multi-channel reward masking and final whitening disagree"
+license = "Apache-2.0"
+created_date = "2026-11-30"
+type = "algorithm"
+domain = "Tool Use"
+tags = ["reward-support", "advantage-whitening", "policy-mask", "multi-turn"]
+
+[submitter]
+name = "ljy2222"
+github = "ljy2222"
+affiliation = "Tsinghua University"
+
+[model]
+name = "Qwen/Qwen3-1.7B"
+
+[dataset]
+name = "Neutral State v1 (synthetic; 128 train, 32 heldout, 16 debug; seed 1729)"
+
+[training]
+framework = "veRL v0.6.1 (d62da4950573d7a4b7ef2362337952e7ab59e78d)"
+algo = "MT-GRPO"
+script = "train.sh"
+
+[environment]
+prepare = "environment/prepare.sh"
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "reward_support_reintroduced_after_whitening"
+failure_reason = "The multi-channel reward recipe discards unavailable credit, but the final token-advantage estimator and actor policy-loss selection admit generated tokens outside that reward support."
