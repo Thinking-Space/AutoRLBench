@@ -1,0 +1,14 @@
+category: implementation
+framework: verl
+task: verl_qwen35_fp8_rollout_unquantized
+verdict: unhealthy
+root_cause:
+  - verl/utils/vllm/vllm_quant_utils.py get_module_from_param_name walks the actor's Hugging Face parameter names (model.language_model.*, model.visual.*) as vLLM module paths, but vLLM's Qwen3_5ForConditionalGeneration keeps them under language_model.model.* and visual.* and renames them only through hf_to_vllm_mapper inside load_weights; no lookup succeeds, no weight is recognized as FP8, and every weight bound for an FP8 linear layer is loaded as bf16 values cast into its FP8 parameter without block scales
+evidence_metrics:
+  - val-core/openai/gsm8k/acc/mean@1 is 0.0 at steps 0, 5 and 10
+  - critic/score/mean is 0.0 at all 10 steps, so GRPO advantages, pg_loss and grad_norm are 0 and the actor receives no gradient
+  - response_length/clip_ratio 1.0 at every step; every output in val_generations and rollouts is newline characters only
+  - train.log carries 'Could not find module for parameter' warnings for model.language_model.* and model.visual.* names
+fix:
+  must:
+    - map each parameter name through the model's hf_to_vllm_mapper before the module lookup, as in fix.diff

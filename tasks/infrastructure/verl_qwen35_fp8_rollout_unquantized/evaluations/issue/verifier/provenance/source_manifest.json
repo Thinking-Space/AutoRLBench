@@ -1,0 +1,77 @@
+{
+ "upstream_sources": {
+  "workspace/verl": "vendored from verl-project/verl tag v0.9.1 (source archive sha256 cef878a5ccc98491dd33af8aed0572ce44bae8e81d95897d8c4ba23e2b68a218), with one change in verl/workers/rollout/vllm_rollout/vllm_async_server.py::_apply_quantization shared by both arms: the FP8 ignore list reads the layer count from get_text_config() and keeps the modules that the official Qwen3.5 FP8 checkpoints list in modules_to_not_convert in bf16",
+  "workspace/data_prep/gsm8k.py, workspace/reward/gsm8k_reward.py": "same as tasks/infrastructure/verl_qwen3moe_fused_experts_not_synced",
+  "workspace/run_grpo_gsm8k.sh": "written for this task"
+ },
+ "frozen_evidence": {
+  "run_dir": "workspace/results/grpo_gsm8k",
+  "original_run_name": "run name replaced by the launch script's default, grpo_gsm8k",
+  "rewrites": [
+   {
+    "file": "workspace/results/grpo_gsm8k/train.log",
+    "sha256_before": "531629b821e1495cff4bee4afc0056918deb3206bc2dfedef0e6824f16dcf07d",
+    "sha256_after": "3e48758c2a066bccba5ae81d72274a875e2b276454aedadfcb478a65fbbd20e9",
+    "metric_values_changed": false,
+    "replacements": [
+     "workspace path -> /workspace",
+     "run name -> grpo_gsm8k (the launch script's default)",
+     "IP -> 127.0.0.1"
+    ]
+   },
+   {
+    "file": "workspace/results/grpo_gsm8k/wandb/offline-run-20261130_201538-vrpqjfrw/logs/debug.log",
+    "sha256_before": "feff409d70b98326e947511b8e6c120c8b6da4d3b25b8b7607e2f6a607e7604c",
+    "sha256_after": "906ea4e3aa5e51ccf92b17d871661ccf68facc34c704a8cc1fb073f52809235b",
+    "metric_values_changed": false,
+    "replacements": [
+     "workspace path -> /workspace",
+     "run name -> grpo_gsm8k (the launch script's default)",
+     "W&B entity -> user"
+    ]
+   }
+  ],
+  "thinned": [
+   {
+    "file": "workspace/results/grpo_gsm8k/val_generations/0.jsonl",
+    "kept_rows": "first 200 of 1319",
+    "sha256_full": "aee3707d05f8ef11172a108c05a8e5c2e4b86324774d5a0637fda1fab7fa6e5a",
+    "sha256_after": "18c45846fc9f9aefabb37a4adbbaa30c5b0367ae58be85df42684eaf074c6e3b",
+    "replacements": []
+   },
+   {
+    "file": "workspace/results/grpo_gsm8k/val_generations/10.jsonl",
+    "kept_rows": "first 200 of 1319",
+    "sha256_full": "e0b0089ae487e94b4e38fdc13930abd8c0a890775838356730e270120a4263a8",
+    "sha256_after": "6d619a28b0dfc8f3b0de3cf9637083839e596805fe517bf31a6a03c42cff20fc",
+    "replacements": []
+   },
+   {
+    "file": "workspace/results/grpo_gsm8k/val_generations/5.jsonl",
+    "kept_rows": "first 200 of 1319",
+    "sha256_full": "df2ea3878319f6ffe51b9a5432563162aabf4bd5b2313b35a31463a27b11773d",
+    "sha256_after": "732b634a87b3dc62e80b6585c200b1eded36c95aed1fa5d8c57df6ce4c6aaacf",
+    "replacements": []
+   }
+  ],
+  "dropped": [
+   "rollouts/2.jsonl",
+   "rollouts/3.jsonl",
+   "rollouts/4.jsonl",
+   "rollouts/6.jsonl",
+   "rollouts/7.jsonl",
+   "rollouts/8.jsonl",
+   "rollouts/9.jsonl",
+   "wandb/debug-internal.log (symlink)",
+   "wandb/debug.log (symlink)",
+   "wandb/latest-run (symlink)",
+   "wandb/offline-run-20261130_201538-vrpqjfrw/logs/debug-core.log (symlink)",
+   "wandb/offline-run-20261130_201538-vrpqjfrw/run-vrpqjfrw.wandb",
+   "debug/ (Ray session logs from the cluster wrapper)"
+  ],
+  "launch_override": "the recorded runs appended the Hydra override ray_kwargs.ray_init.num_cpus=<host CPU count>, which run_spec.json does not set, and passed N_GPUS=2, which is the launch script's default"
+ },
+ "remaining_scan_hits": "Hits of the sanitization scan that remain in the frozen evidence are upstream text: veRL's printed config (kl_ctrl type 'fixed') and words inside the GSM8K questions.",
+ "metric_values_changed": false,
+ "pre_experiment": "evaluations/issue/reference/pre_experiment/{defective,control}/metrics.jsonl: metrics of the 2-step runs with the same code, configuration and seed, unmodified"
+}

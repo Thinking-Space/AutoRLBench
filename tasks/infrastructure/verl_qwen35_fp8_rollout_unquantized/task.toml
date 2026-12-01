@@ -1,0 +1,38 @@
+title = "Qwen3.5 weights reach the FP8 rollout unquantized"
+license = "Apache-2.0"
+created_date = "2026-11-30"
+type = "infrastructure"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "fp8", "quantization", "weight-sync", "name-mapping", "silent-skip", "issue-only"]
+
+[submitter]
+name = "Chuyan Zhou"
+github = "itsuitsuki"
+affiliation = "Institute of Science Tokyo"
+
+[model]
+name = "Qwen3.5-4B"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train (7,360 after a 500-character question filter) / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_grpo_gsm8k.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 2
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "veRL's FP8 rollout weight sync resolves the actor's Hugging Face parameter names (model.language_model.*, model.visual.*) as vLLM module paths in vllm_quant_utils.get_module_from_param_name, but vLLM's Qwen3_5ForConditionalGeneration renames them only through hf_to_vllm_mapper; no lookup succeeds, no weight is quantized, and every weight of the FP8 linear layers is loaded as bf16 values cast into FP8 parameters without block scales, so every rollout and validation output is 1,024 newline tokens: held-out GSM8K accuracy is 0.0 at steps 0, 5 and 10 and the training reward is 0.0 at every step, against 0.864 / 0.877 / 0.897 held-out accuracy for the control with the reference fix."
+
+[security]
+requires_isolated_stages = true

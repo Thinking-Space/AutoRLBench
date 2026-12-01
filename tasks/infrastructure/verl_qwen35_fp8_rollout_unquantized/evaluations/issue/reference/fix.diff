@@ -1,0 +1,15 @@
+--- a/verl/utils/vllm/vllm_quant_utils.py
++++ b/verl/utils/vllm/vllm_quant_utils.py
+@@ -162,6 +162,12 @@
+ 
+ 
+ def get_module_from_param_name(model, name: str):
++    # Incoming names follow the Hugging Face checkpoint layout; map them to vLLM module paths first.
++    mapper = getattr(model, "hf_to_vllm_mapper", None)
++    if mapper is not None:
++        mapped = mapper.apply_list([name])
++        if mapped:
++            name = mapped[0]
+     # Split the name into parts (e.g., 'layers', '0', 'self_attn', 'q_proj', 'weight')
+     # The module path is all but the last part (the parameter's own name)
+     path_parts = name.split(".")
