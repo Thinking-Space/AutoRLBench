@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/radixark/miles",
+    "snapshot": "v0.1.1 as supplied by source handoff",
+    "license": "Apache-2.0",
+    "production_source_changes": [],
+    "file_manifest": "miles_source_manifest.json",
+    "matches_recorded_run_source": true,
+    "compared_scope": "All Python files in miles, miles_plugins, examples, scripts, tools; train.py, train_async.py and release-lock.json"
+  },
+  "packaging": {
+    "launcher": "run_ppo.py wraps the unmodified upstream examples/ppo/run_qwen3_4b_ppo.py execute() function. Paths and run labels are portable replacements for the recorded adapter. Recipe values and compatibility flags are preserved.",
+    "compatibility": [
+      "Matched Megatron Python source from revision f148a32b4385b758b66a77c9c3ad1641f1295d4b is copied to prepared/pysite during prepare; no compiled package is replaced.",
+      "Inherited NVTE attention toggles are cleared before importing Megatron. Training explicitly selects fused attention.",
+      "Gradient-accumulation fusion disabled; Ray uses a short temporary root, 32 CPU slots, and a 4 GiB object store.",
+      "Upstream downloads are separated into prepare; runtime accesses only staged pinned assets."
+    ],
+    "runtime_handoff_compatibility": {
+      "upstream_harness": "d98af090a3b4dadf96761e96eeb8f499261a86d9",
+      "change": "run_ppo.setup_environment resolves prepared/pysite through AUTORLBENCH_PREPARED because the harness now removes MEGATRON_PATH from prepared/env. prepare/env exports only PYTHONPATH.",
+      "scope": "Path handoff only; training recipe and framework source unchanged. Prior GPU execution predates this adapter change; current local checks do not replace GPU startup."
+    },
+    "provenance_path_semantics": {
+      "workspace_evidence_and_destinations": "Existing workspace/... paths are relative to the task root.",
+      "upstream.file_manifest": "Relative to this provenance directory.",
+      "assets.manifest": "Relative to this provenance directory.",
+      "miles_source_manifest.files": "Paths remain relative to workspace as in the original inventory."
+    }
+  },
+  "evidence": [
+    {
+      "path": "workspace/outputs/recorded-run/train.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "1ab802a5fba3d45009ebad05cffbaddf0bd549bfe1298e3c1b29c29588a441a0",
+      "packaged_sha256": "ce2d4a66042c2d87d1a459b7164b4d934f0e6629bdb0c315e96b34656a95c20a",
+      "sanitization_counts": {
+        "literal_0": 23,
+        "literal_1": 9,
+        "literal_2": 23,
+        "literal_4": 7,
+        "literal_5": 2,
+        "literal_12": 2,
+        "literal_13": 2,
+        "literal_18": 9,
+        "ipv4": 270,
+        "ray_job_id": 1,
+        "private_home": 6,
+        "temporary_path": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/runtime_started.json",
+      "origin": "recorded official-image run",
+      "source_sha256": "05e19cd44b062ddd9fa6594cee3e2f3dce875466538965065e01f297e698f16e",
+      "packaged_sha256": "c1285f2772bfcdf05d9a231cd9ebf3386c9a18c0c4f7f2cf88647648d24558a8",
+      "sanitization_counts": {
+        "literal_0": 1,
+        "literal_1": 2,
+        "literal_4": 1,
+        "literal_6": 2,
+        "literal_12": 2,
+        "literal_15": 1,
+        "literal_16": 1,
+        "literal_17": 1,
+        "gpu_uuid": 4,
+        "arm_label": 1,
+        "relocated_evidence_paths": true
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/runtime_finished.json",
+      "origin": "recorded official-image run",
+      "source_sha256": "f7eecfcc31cab28b249420b95a1547553250e8446492e4321a815aaed4d4ccd5",
+      "packaged_sha256": "ac7e3d57d1120bb2088c46613c66fa3a57da0395d726182778275f8590cb3535",
+      "sanitization_counts": {
+        "literal_0": 2,
+        "literal_1": 2,
+        "literal_2": 1,
+        "literal_4": 1,
+        "literal_6": 2,
+        "literal_12": 2,
+        "literal_15": 1,
+        "literal_16": 1,
+        "literal_17": 1,
+        "gpu_uuid": 4,
+        "arm_label": 1,
+        "relocated_evidence_paths": true
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/execute_train_call.json",
+      "origin": "recorded official-image run",
+      "source_sha256": "409a867c67a6d6f78b5a05d449fee86a41da327e03bdfbd7ae74bf6eff2ee6bb",
+      "packaged_sha256": "7d4e7a50c00798a70bd0770c59aa0e19490cc27e5539d78cd5ecb7f2d7f1e098",
+      "sanitization_counts": {
+        "literal_0": 3,
+        "literal_2": 2,
+        "literal_4": 2,
+        "literal_5": 1,
+        "literal_12": 1,
+        "literal_13": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/ray_start_command.json",
+      "origin": "recorded official-image run",
+      "source_sha256": "fad3743e9ead859e5a93cbd8301aea9fbaf1bc7c346e68cda5da0e6b5b4dde34",
+      "packaged_sha256": "d0acfc5b8f6937dba740b3cd5451d046d5020530928bd9ce7062538532f421d6",
+      "sanitization_counts": {
+        "ipv4": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/training_metrics.json",
+      "origin": "post-run CPU extraction from recorded official-image run",
+      "source_sha256": "9a7c8fc6cceeca3c08f869d11a42f91a1bf4f3ff9c40f45c0ec09e17a5529afd",
+      "packaged_sha256": "64a5bc7b47a29a4a302e69f729ec080d30bb19eccc5c9d4998449e234741f06f",
+      "sanitization_counts": {
+        "literal_0": 1,
+        "ray_job_id": 1,
+        "relocated_evidence_paths": true
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/checkpoint_observations.json",
+      "origin": "post-run CPU extraction from recorded official-image run",
+      "source_sha256": "de6f0d73afb321ea827e8e1f63f7be7b8f51ff9f8a68afdeb65e94398f56ed01",
+      "packaged_sha256": "8c28390af7da78af1419c093f7869f0e8f9ed22a375328005e5bc861f45ff2f3",
+      "sanitization_counts": {
+        "literal_0": 10,
+        "literal_1": 2,
+        "literal_2": 1,
+        "literal_4": 1,
+        "literal_6": 2,
+        "literal_7": 1,
+        "literal_10": 2,
+        "literal_12": 2,
+        "literal_15": 1,
+        "literal_16": 1,
+        "literal_17": 1,
+        "gpu_uuid": 4,
+        "host_name": 1,
+        "arm_label": 2,
+        "relocated_evidence_paths": true
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011452-recorded-wandb/files/requirements.txt",
+      "origin": "recorded official-image run",
+      "source_sha256": "b6bc5c02cb9aa98225cd6ca74f77474aad4a42bd7ebcefb3ded15995fb7165d1",
+      "packaged_sha256": "e8df228b44de0f4e18d9cf3172283228e825ad2c0cf3954d45ca3a074e648967",
+      "sanitization_counts": {
+        "ipv4": 9
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011452-recorded-wandb/logs/debug-internal.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "9b683a9545a6a97b2fbaee764f7da780268b66c338a8c85bf88dd8e65378d3f5",
+      "packaged_sha256": "4be6f5df4f0115be0b69f0516ad976af399768381cfbb2e54a054f9690e7fdfc",
+      "sanitization_counts": {
+        "literal_18": 2
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011452-recorded-wandb/logs/debug.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "6f07b0fb64a9e1b2671b6cd5fc9503177456430de9d338838b37817437fc10e7",
+      "packaged_sha256": "c8ef9e9bc9cabbc0cc9db0029a54597813db6fe06be2d7d6ebde9b78b9b13714",
+      "sanitization_counts": {
+        "literal_0": 5,
+        "literal_2": 5,
+        "literal_5": 1,
+        "literal_12": 1,
+        "literal_13": 2,
+        "literal_18": 3,
+        "ipv4": 3,
+        "temporary_path": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011512-recorded-wandb/files/requirements.txt",
+      "origin": "recorded official-image run",
+      "source_sha256": "b6bc5c02cb9aa98225cd6ca74f77474aad4a42bd7ebcefb3ded15995fb7165d1",
+      "packaged_sha256": "e8df228b44de0f4e18d9cf3172283228e825ad2c0cf3954d45ca3a074e648967",
+      "sanitization_counts": {
+        "ipv4": 9
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011512-recorded-wandb/logs/debug-internal.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "91acc70cddab47c3205fdd334beee19357b8981b8ed920c862c087456213395c",
+      "packaged_sha256": "0e5825f58c73001a9ae10a0819fa4341bd2daa80f3c54895ad834ca3305cc217",
+      "sanitization_counts": {
+        "literal_18": 2
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011512-recorded-wandb/logs/debug.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "a6dd4e70001caa0e3c2528e2d5fb790ada89a8c59523b6f9e875aaf5651789e4",
+      "packaged_sha256": "c2eef79ff1f281cd5c65a7cd9471f9e8e5467332b6b76ea5648c88012f8956ee",
+      "sanitization_counts": {
+        "literal_0": 5,
+        "literal_2": 5,
+        "literal_5": 1,
+        "literal_12": 1,
+        "literal_13": 1,
+        "literal_18": 3,
+        "ipv4": 5,
+        "temporary_path": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011518-recorded-wandb/files/requirements.txt",
+      "origin": "recorded official-image run",
+      "source_sha256": "b6bc5c02cb9aa98225cd6ca74f77474aad4a42bd7ebcefb3ded15995fb7165d1",
+      "packaged_sha256": "e8df228b44de0f4e18d9cf3172283228e825ad2c0cf3954d45ca3a074e648967",
+      "sanitization_counts": {
+        "ipv4": 9
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011518-recorded-wandb/logs/debug-internal.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "c70c71ad095795258c3c46f6c2edb446d32162760da8ce20d9092033765bcbfb",
+      "packaged_sha256": "5231b7340ad1edfa5bd538dee4af47be92ddd6af67186f5879a59a4658acc58c",
+      "sanitization_counts": {
+        "literal_18": 2
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011518-recorded-wandb/logs/debug.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "dc4087539f2098a9166730f78354b75d96f9d3e795b20caad48ec26fe80928eb",
+      "packaged_sha256": "045e8b0caf187843e304613b62b3c2839f84157c5b43e5df914b20b7ec86dd9a",
+      "sanitization_counts": {
+        "literal_0": 5,
+        "literal_2": 5,
+        "literal_5": 1,
+        "literal_12": 1,
+        "literal_13": 1,
+        "literal_18": 3,
+        "ipv4": 5,
+        "temporary_path": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011542-recorded-wandb/files/requirements.txt",
+      "origin": "recorded official-image run",
+      "source_sha256": "b6bc5c02cb9aa98225cd6ca74f77474aad4a42bd7ebcefb3ded15995fb7165d1",
+      "packaged_sha256": "e8df228b44de0f4e18d9cf3172283228e825ad2c0cf3954d45ca3a074e648967",
+      "sanitization_counts": {
+        "ipv4": 9
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011542-recorded-wandb/logs/debug-internal.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "6b30cf6c7691ca9ad2d5e9c6c9fe2553ef5a9a280817a966e8e94d8098bf9432",
+      "packaged_sha256": "fd7ef5909aa99f057bbfd5cfc38a208982cb36d6daca89b523c380632a0038f1",
+      "sanitization_counts": {
+        "literal_18": 2
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/wandb/wandb/offline-run-20261130_011542-recorded-wandb/logs/debug.log",
+      "origin": "recorded official-image run",
+      "source_sha256": "0c510775852896852e20098f5ddf4ad7511bcdc684a2bb15c6a63e2389e09b39",
+      "packaged_sha256": "b1e167346e457bb043945bb21ff2eb2446e30fdd9994e866bc274b9ae131b3db",
+      "sanitization_counts": {
+        "literal_0": 5,
+        "literal_2": 5,
+        "literal_5": 1,
+        "literal_12": 1,
+        "literal_13": 1,
+        "literal_18": 3,
+        "ipv4": 5,
+        "temporary_path": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/reader_started.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "acdb4ae42abd941eec9bfd2c75d1e18db04092e793f1a65aff4427ff9d107b5e",
+      "packaged_sha256": "1070e2cdd7652656111bd6958451ac008e2961869d5185f29965714e1b9ff288",
+      "sanitization_counts": {
+        "literal_3": 1,
+        "literal_1": 5
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/basic.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "56b36b53ed8de369a70bc44a17877168c4103275668a412ea2a53234e8b9ff73",
+      "packaged_sha256": "fdbcb122671b72682b40ec100a90dd41d393e1445d7c9473f81d6aaec6db1bd1",
+      "sanitization_counts": {
+        "literal_7": 11,
+        "literal_1": 2,
+        "literal_0": 1,
+        "literal_3": 1,
+        "literal_5": 1,
+        "literal_13": 2,
+        "literal_19": 2,
+        "literal_22": 1,
+        "literal_23": 1,
+        "literal_8": 2,
+        "literal_11": 1,
+        "gpu_uuid": 4,
+        "literal_9": 1,
+        "shipped_ray_log_path": 1,
+        "standalone_arm_label": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/actor_content.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "5261139eaff4b80b6692ac71f387b74cd3802adfc49ada7d1e4fea25fffeb8af",
+      "packaged_sha256": "1b9503ed7cdc31b0da3f489d237d8670cd55843efde2a67b26cc5672da6505b0",
+      "sanitization_counts": {
+        "literal_7": 5,
+        "literal_0": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/critic_content.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "51f8ac8342f34d761dadbaa1ce9adefc7f7b2707d307d2d5ee2dad28e7f74e0b",
+      "packaged_sha256": "26a93634b7deeb60af9ac3accb00fabdba2b9be0a7eeceee4a1d507539f831c1",
+      "sanitization_counts": {
+        "literal_7": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/initial_comparison.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "ad1d5bfcfcb4178ee7a5b3b196ba9f683da4c12083ff4b12803b52a261dc6a27",
+      "packaged_sha256": "7d909250d81071a5c7352796102012409d7f45837c19500cdd90246426144721",
+      "sanitization_counts": {
+        "literal_12": 1,
+        "literal_0": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/functional.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "c4cc1ebca195fe35193f1e11068a5afe316f527fcd1f3d2955c2f3f0259dc67b",
+      "packaged_sha256": "560c2392ab7fa43a99d522ac2946358ffddfb8e07aceabf40e8cf1d550c437eb",
+      "sanitization_counts": {
+        "literal_0": 1,
+        "literal_12": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/source_identity.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "222694808e60cd904da3d8b5fccb2e2c68b166b4f0ce8f156ba17ef3453e48b8",
+      "packaged_sha256": "222694808e60cd904da3d8b5fccb2e2c68b166b4f0ce8f156ba17ef3453e48b8",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/source_runtime_finished.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "f7eecfcc31cab28b249420b95a1547553250e8446492e4321a815aaed4d4ccd5",
+      "packaged_sha256": "8d7138363545142393dfd19664e950445cd9fc1271cba166f4434204483d741b",
+      "sanitization_counts": {
+        "literal_13": 2,
+        "literal_19": 2,
+        "literal_22": 1,
+        "literal_23": 1,
+        "literal_8": 2,
+        "literal_11": 1,
+        "gpu_uuid": 4,
+        "literal_7": 2,
+        "literal_9": 1,
+        "shipped_ray_log_path": 1,
+        "standalone_arm_label": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/basic/command.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "87edcf1279d94b19235905be62cfcbacadd9d462e3c896c75597428ca2bb8ac3",
+      "packaged_sha256": "c97817eb7de39c98d6d75a1ddc2cee35df17339f0f4b4ed8cfefb02265656d5f",
+      "sanitization_counts": {
+        "literal_4": 1,
+        "literal_1": 1,
+        "literal_7": 1,
+        "literal_0": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/basic/stdout.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "e023da5c1b7b7339587d8d816b39ee7ebc7e1a87c897f3a968c988a6b1c6bb4e",
+      "packaged_sha256": "3ef832de3d7de01d3c53e86f5d6d2bad49d7c981eac5c5923329f8d77f627670",
+      "sanitization_counts": {
+        "literal_0": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/basic/stderr.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "cce200ca365dfd60a36c0beb9f74b8ddd54d27fee6f17cec1eb33caee7439112",
+      "packaged_sha256": "cce200ca365dfd60a36c0beb9f74b8ddd54d27fee6f17cec1eb33caee7439112",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/actor_export/command.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "dc0dd6286ac55eebb4b51c3d439d461cf2a534a7fa797d4c29f1028aec1e5884",
+      "packaged_sha256": "1b9357bd7d3a4b95176bab4d6f5f6433f3639e7923c605990d4b11fb2f42513f",
+      "sanitization_counts": {
+        "literal_4": 1,
+        "literal_1": 1,
+        "literal_7": 1,
+        "literal_8": 1,
+        "literal_12": 1,
+        "literal_0": 2
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/actor_export/stdout.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "a60edb9fcfe859a711a203a870b48b5dd72caf152d3a999d0e3a25e2d6b8e339",
+      "packaged_sha256": "a60edb9fcfe859a711a203a870b48b5dd72caf152d3a999d0e3a25e2d6b8e339",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/actor_export/stderr.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "cce200ca365dfd60a36c0beb9f74b8ddd54d27fee6f17cec1eb33caee7439112",
+      "packaged_sha256": "cce200ca365dfd60a36c0beb9f74b8ddd54d27fee6f17cec1eb33caee7439112",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/critic_content/command.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "1c9a79f326a57d5a7aecb6e06f150b3353606e0d1480c090add4e43e2aaef6c6",
+      "packaged_sha256": "a3090469b375f4676c49e888aeb2e604376dee4130293cd424133fb7f4f5baa9",
+      "sanitization_counts": {
+        "literal_4": 1,
+        "literal_1": 1,
+        "literal_7": 1,
+        "literal_0": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/critic_content/stdout.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "49dd6a709e5908603a1f8eca87b562ea3a05ec562c285384967a809e10e5f92e",
+      "packaged_sha256": "554efd1882fd83d1771083f068cbb29daadfa6a6e27051e2a3ec624435f1829f",
+      "sanitization_counts": {
+        "literal_7": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/critic_content/stderr.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "cce200ca365dfd60a36c0beb9f74b8ddd54d27fee6f17cec1eb33caee7439112",
+      "packaged_sha256": "cce200ca365dfd60a36c0beb9f74b8ddd54d27fee6f17cec1eb33caee7439112",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/initial_comparison/command.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "21bde30df5f2446753a1c29d4f8324ec4f039378b536a23cc435a3f9af04c3fb",
+      "packaged_sha256": "6a79242229e4429c2a494f7bd9d2e2f0a9be9e39a7d58f43d73730fe8fb10909",
+      "sanitization_counts": {
+        "literal_4": 1,
+        "literal_1": 1,
+        "literal_12": 1,
+        "literal_0": 2
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/initial_comparison/stdout.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "94ea589cf290d8584ee1b479733218ce8b8c7e5a30ea5b947600e4a9329d850e",
+      "packaged_sha256": "6bc72ac4c7fc62158f19ed1066f215909dd2e7d9a6e598b9e62ebeb61e290f98",
+      "sanitization_counts": {
+        "literal_0": 1,
+        "literal_12": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/initial_comparison/stderr.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/functional/command.json",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "277177ea291b0eaaf0ef094642618836898bf08593d95e3fc8e91c8ea362bd58",
+      "packaged_sha256": "c7ad4a45fb1475c3a5fe8c89a1a1bfe80265a59022cd91a91b1cadf7b5fe800b",
+      "sanitization_counts": {
+        "literal_4": 1,
+        "literal_1": 1,
+        "literal_0": 2,
+        "literal_12": 1
+      }
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/functional/stdout.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "349df8d2bd6f3313eee99cf3b227eef837ef9750d980d920e39792383f5b26df",
+      "packaged_sha256": "349df8d2bd6f3313eee99cf3b227eef837ef9750d980d920e39792383f5b26df",
+      "sanitization_counts": {}
+    },
+    {
+      "path": "workspace/outputs/recorded-run/artifact-checks/functional/stderr.log",
+      "origin": "Independent official-image artifact check of the recorded run's final checkpoint",
+      "source_sha256": "031d52949b653a2444a3c600b1897476d08cbae0fe327236330113038abca6a4",
+      "packaged_sha256": "15ed57822c3f717424de28db1079ed46318adf2f3e37a590315306dd56c2727f",
+      "sanitization_counts": {}
+    }
+  ],
+  "sanitization": {
+    "policy": "Only labels and paths are replaced; numeric metric values are preserved. Hostnames, node addresses, GPU UUIDs, private paths, run labels, W&B run ID, and issue-specific project names are neutralized. Each file records original and packaged SHA256. Exact private replacement map is retained outside the agent-visible task. Historical run labels are replaced with neutral recorded labels.",
+    "removed": [
+      "No checkpoints or model weights are shipped.",
+      "Raw W&B binary files and latest-run symlinks are omitted from the slim task; full originals remain in author evidence. All offline W&B text files/logs are retained.",
+      "Temporary Python caches and .git directories are omitted."
+    ],
+    "upstream_words": "Occurrences of fixed/broken in upstream source describe general functionality and are not labels of the experimental arms; they are not rewritten."
+  },
+  "assets": {
+    "manifest": "../../../../environment/asset_manifest.json",
+    "dataset_license": "Prepared zhuzilin snapshot has no separate license declaration. All 17,398 retained question/answer pairs match BytedTsinghua-SIA/DAPO-Math-17k at 65877096c24ffa7abc4e4fa5edb95cf3413a5674 after the documented instruction-prefix change; that fixed-revision dataset card declares Apache-2.0. See THIRD_PARTY_NOTICES.md and LICENSES/DAPO-PROVENANCE.json for source attribution and scope. Dataset bytes are fetched unchanged during prepare and are not shipped."
+  },
+  "artifact_check_scope": {
+    "runtime": "Official image Torch 2.13.0+cu129; independent GPU load and generation",
+    "recorded_run_checkpoint": "Actor/critic final iteration 2 with exact source metadata hashes",
+    "actor_tensors": "All converted model tensors, including duplicated tied output embedding; initial model key set verified",
+    "critic_tensors": "All native model tensor contents; optimizer and non-tensor extra state excluded",
+    "heldout": "First four natural GSM8K test rows; greedy generation of at most 512 new tokens",
+    "unmeasured": [
+      "saved/live equality in the original run",
+      "full optimizer/trainer resume",
+      "benchmark accuracy or learning gain"
+    ],
+    "replay_tools": "artifact_checks plus replay_artifact_checks.py"
+  },
+  "artifact_replay_scripts": [
+    {
+      "source": "Independent official-image artifact job frozen script",
+      "destination": "workspace/artifact_checks/audit_qwen3_dcp_hf.py",
+      "source_sha256": "6992d4065a59a1b69df39d83c421100d1ec9b4aefeff4cbeb3e1ed9a53d3a9eb",
+      "packaged_sha256": "6992d4065a59a1b69df39d83c421100d1ec9b4aefeff4cbeb3e1ed9a53d3a9eb",
+      "adaptations": []
+    },
+    {
+      "source": "Independent official-image artifact job frozen script",
+      "destination": "workspace/artifact_checks/audit_dcp_model_content.py",
+      "source_sha256": "a758516233cf7e8afe366bec16013969736115e352e847f8b2de2a0029b4080d",
+      "packaged_sha256": "a758516233cf7e8afe366bec16013969736115e352e847f8b2de2a0029b4080d",
+      "adaptations": []
+    },
+    {
+      "source": "Independent official-image artifact job frozen script",
+      "destination": "workspace/artifact_checks/compare_hf_to_initial.py",
+      "source_sha256": "2d7d4864e561d10d3d599ee5481dd0f01f791eef4ac0e836056455bb428cefb9",
+      "packaged_sha256": "2d7d4864e561d10d3d599ee5481dd0f01f791eef4ac0e836056455bb428cefb9",
+      "adaptations": []
+    },
+    {
+      "source": "Independent official-image artifact job frozen script",
+      "destination": "workspace/artifact_checks/check_hf_export_fresh_load.py",
+      "source_sha256": "72c2d8a8d62f9d523a873fe41969ef7aac2a1aedf09e4b4b1f8b73b1a09af425",
+      "packaged_sha256": "72c2d8a8d62f9d523a873fe41969ef7aac2a1aedf09e4b4b1f8b73b1a09af425",
+      "adaptations": []
+    },
+    {
+      "source": "Independent official-image artifact job frozen script",
+      "destination": "workspace/artifact_checks/audit_basic_completion.py",
+      "source_sha256": "a60982e4666a616f8804f133240c52843404fa5371e5ac3210373a048a2943b9",
+      "packaged_sha256": "364491e401631fd5f278b8e7e0dbdfff5c2ccce4cf5f532bc1d047ea257f5759",
+      "adaptations": [
+        "Remove private source/default output paths; require explicit input/output",
+        "Neutralize historical run label and outcome-specific scope wording; numerical checks unchanged"
+      ]
+    }
+  ],
+  "artifact_replay_entry": {
+    "path": "workspace/replay_artifact_checks.py",
+    "sha256": "41d509be8fc2e40578bcabdd16569622c559d49d398645a16e2825a8fca0beef"
+  }
+}

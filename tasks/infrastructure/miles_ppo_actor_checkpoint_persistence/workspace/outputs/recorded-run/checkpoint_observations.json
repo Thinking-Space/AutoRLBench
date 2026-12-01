@@ -1,0 +1,601 @@
+{
+  "schema": "miles-platform-basic-completion-audit-v1",
+  "run": "outputs/recorded-run",
+  "started_at_utc": "2026-11-30T01:27:46.732381+00:00",
+  "script": "outputs/recorded-run/audit_completed_run.py",
+  "script_sha256": "f0bfd1bb6af18838dfda9c22e136f6f191a550d2ccd318adee7e7504185fc4bf",
+  "argv": [
+    "outputs/recorded-run/audit_completed_run.py"
+  ],
+  "checks": [
+    {
+      "name": "training wrapper completed successfully",
+      "passed": true,
+      "exit_status": 0,
+      "status": "recipe_returned"
+    },
+    {
+      "name": "actor: final tracker",
+      "passed": true,
+      "expected": "2",
+      "observed": "2"
+    },
+    {
+      "name": "actor: checkpoint inventory",
+      "passed": true,
+      "expected": [
+        "iter_0000001",
+        "iter_0000002"
+      ],
+      "observed": [
+        "iter_0000001",
+        "iter_0000002"
+      ]
+    },
+    {
+      "name": "checkpoints/iter_0000001: metadata readable",
+      "passed": true
+    },
+    {
+      "name": "checkpoints/iter_0000001: storage references in file bounds",
+      "passed": true,
+      "invalid_references": []
+    },
+    {
+      "name": "checkpoints/iter_0000001: torch_dist format",
+      "passed": true,
+      "metadata": {
+        "sharded_backend": "torch_dist",
+        "sharded_backend_version": 1
+      }
+    },
+    {
+      "name": "checkpoints/iter_0000002: metadata readable",
+      "passed": true
+    },
+    {
+      "name": "checkpoints/iter_0000002: storage references in file bounds",
+      "passed": true,
+      "invalid_references": []
+    },
+    {
+      "name": "checkpoints/iter_0000002: torch_dist format",
+      "passed": true,
+      "metadata": {
+        "sharded_backend": "torch_dist",
+        "sharded_backend_version": 1
+      }
+    },
+    {
+      "name": "actor: optimizer state objects present",
+      "passed": true,
+      "keys": [
+        "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+        "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1"
+      ]
+    },
+    {
+      "name": "actor: small model tensors available",
+      "passed": true,
+      "keys": [
+        "decoder.final_layernorm.weight",
+        "decoder.layers.self_attention.q_layernorm.weight",
+        "decoder.layers.self_attention.k_layernorm.weight"
+      ]
+    },
+    {
+      "name": "actor: optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1 optimizer steps",
+      "passed": true,
+      "expected": 4,
+      "observed": [
+        {
+          "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 0,
+          "step": 4,
+          "lr": 1e-06
+        },
+        {
+          "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 1,
+          "step": 4,
+          "lr": 1e-06
+        }
+      ]
+    },
+    {
+      "name": "actor: optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1 optimizer steps",
+      "passed": true,
+      "expected": 4,
+      "observed": [
+        {
+          "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 0,
+          "step": 4,
+          "lr": 1e-06
+        },
+        {
+          "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 1,
+          "step": 4,
+          "lr": 1e-06
+        }
+      ]
+    },
+    {
+      "name": "critic: final tracker",
+      "passed": true,
+      "expected": "2",
+      "observed": "2"
+    },
+    {
+      "name": "critic: checkpoint inventory",
+      "passed": true,
+      "expected": [
+        "iter_0000000",
+        "iter_0000001",
+        "iter_0000002"
+      ],
+      "observed": [
+        "iter_0000000",
+        "iter_0000001",
+        "iter_0000002"
+      ]
+    },
+    {
+      "name": "checkpoints_critic/iter_0000000: metadata readable",
+      "passed": true
+    },
+    {
+      "name": "checkpoints_critic/iter_0000000: storage references in file bounds",
+      "passed": true,
+      "invalid_references": []
+    },
+    {
+      "name": "checkpoints_critic/iter_0000000: torch_dist format",
+      "passed": true,
+      "metadata": {
+        "sharded_backend": "torch_dist",
+        "sharded_backend_version": 1
+      }
+    },
+    {
+      "name": "checkpoints_critic/iter_0000001: metadata readable",
+      "passed": true
+    },
+    {
+      "name": "checkpoints_critic/iter_0000001: storage references in file bounds",
+      "passed": true,
+      "invalid_references": []
+    },
+    {
+      "name": "checkpoints_critic/iter_0000001: torch_dist format",
+      "passed": true,
+      "metadata": {
+        "sharded_backend": "torch_dist",
+        "sharded_backend_version": 1
+      }
+    },
+    {
+      "name": "checkpoints_critic/iter_0000002: metadata readable",
+      "passed": true
+    },
+    {
+      "name": "checkpoints_critic/iter_0000002: storage references in file bounds",
+      "passed": true,
+      "invalid_references": []
+    },
+    {
+      "name": "checkpoints_critic/iter_0000002: torch_dist format",
+      "passed": true,
+      "metadata": {
+        "sharded_backend": "torch_dist",
+        "sharded_backend_version": 1
+      }
+    },
+    {
+      "name": "critic: optimizer state objects present",
+      "passed": true,
+      "keys": [
+        "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+        "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1"
+      ]
+    },
+    {
+      "name": "critic: small model tensors available",
+      "passed": true,
+      "keys": [
+        "decoder.final_layernorm.weight",
+        "decoder.layers.self_attention.q_layernorm.weight",
+        "decoder.layers.self_attention.k_layernorm.weight",
+        "output_layer.weight",
+        "output_layer.bias"
+      ]
+    },
+    {
+      "name": "critic: optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1 optimizer steps",
+      "passed": true,
+      "expected": 6,
+      "observed": [
+        {
+          "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 0,
+          "step": 6,
+          "lr": 1e-05
+        },
+        {
+          "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 1,
+          "step": 6,
+          "lr": 1e-05
+        }
+      ]
+    },
+    {
+      "name": "critic: optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1 optimizer steps",
+      "passed": true,
+      "expected": 6,
+      "observed": [
+        {
+          "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 0,
+          "step": 6,
+          "lr": 1e-05
+        },
+        {
+          "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+          "object_index": 0,
+          "group_index": 1,
+          "step": 6,
+          "lr": 1e-05
+        }
+      ]
+    },
+    {
+      "name": "reader never initialized CUDA",
+      "passed": true
+    }
+  ],
+  "checkpoint_roles": {
+    "actor": {
+      "root": "outputs/recorded-run/checkpoints",
+      "checkpoints": [
+        {
+          "path": "outputs/recorded-run/checkpoints/iter_0000001",
+          "metadata_sha256": "f575d636f6ce7a3f24cd25406b7a3fcaaa5832d5c3f8423dd33b467891c699d5",
+          "metadata_entries": 248,
+          "storage_references": 1434,
+          "referenced_file_sizes": {
+            "__0_0.distcp": 15431341578,
+            "__1_0.distcp": 15449810832,
+            "__2_0.distcp": 15051685931,
+            "__3_0.distcp": 15051531297
+          }
+        },
+        {
+          "path": "outputs/recorded-run/checkpoints/iter_0000002",
+          "metadata_sha256": "1bf85b40228d63fa3e91e79d2db675cceebc1a5b3146e40009efbd6cf581100b",
+          "metadata_entries": 248,
+          "storage_references": 1434,
+          "referenced_file_sizes": {
+            "__0_0.distcp": 15431341578,
+            "__1_0.distcp": 15449810832,
+            "__2_0.distcp": 15051685931,
+            "__3_0.distcp": 15051531297
+          }
+        }
+      ],
+      "final": {
+        "optimizer_param_groups": [
+          {
+            "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 0,
+            "step": 4,
+            "lr": 1e-06
+          },
+          {
+            "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 1,
+            "step": 4,
+            "lr": 1e-06
+          },
+          {
+            "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 0,
+            "step": 4,
+            "lr": 1e-06
+          },
+          {
+            "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 1,
+            "step": 4,
+            "lr": 1e-06
+          }
+        ],
+        "tensor_observations": [
+          {
+            "key": "decoder.final_layernorm.weight",
+            "shape": [
+              2560
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 2560,
+            "nonzero": 0,
+            "all_zero": true,
+            "all_finite": true,
+            "l2_norm": 0.0,
+            "abs_max": 0.0
+          },
+          {
+            "key": "decoder.layers.self_attention.q_layernorm.weight",
+            "shape": [
+              36,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 4608,
+            "nonzero": 0,
+            "all_zero": true,
+            "all_finite": true,
+            "l2_norm": 0.0,
+            "abs_max": 0.0
+          },
+          {
+            "key": "decoder.layers.self_attention.k_layernorm.weight",
+            "shape": [
+              36,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 4608,
+            "nonzero": 0,
+            "all_zero": true,
+            "all_finite": true,
+            "l2_norm": 0.0,
+            "abs_max": 0.0
+          }
+        ],
+        "skipped_sample_tensors": [],
+        "tensor_observation_affects_basic_completion_status": false
+      }
+    },
+    "critic": {
+      "root": "outputs/recorded-run/checkpoints_critic",
+      "checkpoints": [
+        {
+          "path": "outputs/recorded-run/checkpoints_critic/iter_0000000",
+          "metadata_sha256": "bf82f83b5a523331de23ff454a81bcc03f0818b1652601dea9b3fcbbcaf3007e",
+          "metadata_entries": 244,
+          "storage_references": 1439,
+          "referenced_file_sizes": {
+            "__0_0.distcp": 15431412351,
+            "__1_0.distcp": 15449739867,
+            "__2_0.distcp": 12717990866,
+            "__3_0.distcp": 12717796743
+          }
+        },
+        {
+          "path": "outputs/recorded-run/checkpoints_critic/iter_0000001",
+          "metadata_sha256": "df5e2ca5d8e6784d035e62de44aa5d5adfcc0d6003c858dca7ee91258f6c1a80",
+          "metadata_entries": 244,
+          "storage_references": 1439,
+          "referenced_file_sizes": {
+            "__0_0.distcp": 15431412351,
+            "__1_0.distcp": 15449739867,
+            "__2_0.distcp": 12717990866,
+            "__3_0.distcp": 12717796743
+          }
+        },
+        {
+          "path": "outputs/recorded-run/checkpoints_critic/iter_0000002",
+          "metadata_sha256": "b22f62e4f5dff7648fd50db6979e5087b5ec80901b16103fdac864154c79cb89",
+          "metadata_entries": 244,
+          "storage_references": 1439,
+          "referenced_file_sizes": {
+            "__0_0.distcp": 15431412351,
+            "__1_0.distcp": 15449739867,
+            "__2_0.distcp": 12717990866,
+            "__3_0.distcp": 12717796743
+          }
+        }
+      ],
+      "final": {
+        "optimizer_param_groups": [
+          {
+            "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 0,
+            "step": 6,
+            "lr": 1e-05
+          },
+          {
+            "key": "optimizer.distributed.dp_group_idx_0.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 1,
+            "step": 6,
+            "lr": 1e-05
+          },
+          {
+            "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 0,
+            "step": 6,
+            "lr": 1e-05
+          },
+          {
+            "key": "optimizer.distributed.dp_group_idx_1.optimizer/shard_0_1",
+            "object_index": 0,
+            "group_index": 1,
+            "step": 6,
+            "lr": 1e-05
+          }
+        ],
+        "tensor_observations": [
+          {
+            "key": "decoder.final_layernorm.weight",
+            "shape": [
+              2560
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 2560,
+            "nonzero": 2560,
+            "all_zero": false,
+            "all_finite": true,
+            "l2_norm": 141.5267134744279,
+            "abs_max": 9.75
+          },
+          {
+            "key": "decoder.layers.self_attention.q_layernorm.weight",
+            "shape": [
+              36,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 4608,
+            "nonzero": 4608,
+            "all_zero": false,
+            "all_finite": true,
+            "l2_norm": 116.87798395488959,
+            "abs_max": 5.5625
+          },
+          {
+            "key": "decoder.layers.self_attention.k_layernorm.weight",
+            "shape": [
+              36,
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 4608,
+            "nonzero": 4608,
+            "all_zero": false,
+            "all_finite": true,
+            "l2_norm": 142.1936227741854,
+            "abs_max": 44.0
+          },
+          {
+            "key": "output_layer.weight",
+            "shape": [
+              1,
+              2560
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 2560,
+            "nonzero": 2560,
+            "all_zero": false,
+            "all_finite": true,
+            "l2_norm": 0.0023579876765490873,
+            "abs_max": 6.008148193359375e-05
+          },
+          {
+            "key": "output_layer.bias",
+            "shape": [
+              1
+            ],
+            "dtype": "torch.bfloat16",
+            "numel": 1,
+            "nonzero": 1,
+            "all_zero": false,
+            "all_finite": true,
+            "l2_norm": 5.984306335449219e-05,
+            "abs_max": 5.984306335449219e-05
+          }
+        ],
+        "skipped_sample_tensors": [],
+        "tensor_observation_affects_basic_completion_status": false
+      }
+    }
+  },
+  "reader": {
+    "python_executable": "artifact-reader-env/bin/python",
+    "python_version": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "hostname": "devspace-training-container",
+    "cuda_visible_devices": "",
+    "inherited_cuda_visible_devices": "",
+    "kind": "local CPU artifact reader; not the official training image",
+    "torch_version": "2.13.0+cu130",
+    "torch_path": "artifact-reader-env/lib/python3.12/site-packages/torch/__init__.py",
+    "torch_build_cuda": "13.0",
+    "cuda_initialized_before": false,
+    "cuda_initialized_after": false
+  },
+  "scope": {
+    "official_image_loader_acceptance": "not performed",
+    "resume_or_fresh_load_inference": "not performed",
+    "saved_versus_live_parameter_comparison": "not performed",
+    "whole_checkpoint_tensor_read_or_content_hash": "not performed",
+    "basic_completion": "wrapper exit status, checkpoint inventory, storage bounds, saved optimizer counters",
+    "tensor_samples": "observations only; recorded actor zeros do not fail basic completion"
+  },
+  "runtime_finished": {
+    "started_at_utc": "2026-11-30T01:12:46.435027+00:00",
+    "argv": [
+      "run_ppo.py",
+      "--arm",
+      "recorded",
+      "--run-id",
+      "recorded-run",
+      "--seed",
+      "1234",
+      "--rollout-seed",
+      "42"
+    ],
+    "arm": "recorded",
+    "run_id": "recorded-run",
+    "seed": 1234,
+    "rollout_seed": 42,
+    "requested_image_digest": "sha256:8d2eb1fe292a4e381915734b7854213002ca9bae6b50efab1bd8cc75cad14a8b",
+    "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+    "python_executable": "/opt/sglang/bin/python3",
+    "hostname": "training-container",
+    "package_versions": {
+      "torch": "2.13.0+cu129",
+      "sglang": "0.5.20.dev59+gc9660a7",
+      "megatron-core": "0.19.0+fd15ee20a",
+      "ray": "2.59.0",
+      "transformers": "5.12.1",
+      "mbridge": "0.15.1",
+      "transformer-engine": "2.17.0",
+      "flash-attn": null,
+      "flash-attn-3": null
+    },
+    "adapter_path": "run_ppo.py",
+    "adapter_sha256": "066448c7988785266164cf3d5a1fc4532dc8feb49538f9532ee23fb789fd3d32",
+    "ray_tmpdir": "runtime-tmp",
+    "workspace": ".",
+    "workspace_revision": null,
+    "megatron_path": "prepared/pysite",
+    "megatron_revision": "f148a32b4385b758b66a77c9c3ad1641f1295d4b",
+    "megatron_expected_modules": [
+      "megatron.core.tokenizers.utils.build_tokenizer",
+      "megatron.training.models"
+    ],
+    "launcher_path": "./examples/ppo/run_qwen3_4b_ppo.py",
+    "torch_version": "2.13.0+cu129",
+    "cuda_version": "12.9",
+    "gpu_inventory": "GPU 0: NVIDIA H800 (UUID: <gpu-uuid>)\nGPU 1: NVIDIA H800 (UUID: <gpu-uuid>)\nGPU 2: NVIDIA H800 (UUID: <gpu-uuid>)\nGPU 3: NVIDIA H800 (UUID: <gpu-uuid>)\n",
+    "run_dir": "outputs/recorded-run",
+    "unset_nvte_attention_env": true,
+    "training_attention_backend": "fused",
+    "attention_backend_reason": "official image rebuild_te.sh removes FA2/FA3 and selects cuDNN fused attention",
+    "conversion_manifest": "assets/official_conversion_manifest.json",
+    "status": "recipe_returned",
+    "exit_status": 0,
+    "ray_logs_archived": [
+      "outputs/recorded-run/train.log"
+    ],
+    "ended_at_utc": "2026-11-30T01:27:00.216662+00:00"
+  },
+  "runtime_finished_sha256": "f7eecfcc31cab28b249420b95a1547553250e8446492e4321a815aaed4d4ccd5",
+  "status": "PASS_BASIC_COMPLETION",
+  "ended_at_utc": "2026-11-30T01:27:50.445440+00:00"
+}
