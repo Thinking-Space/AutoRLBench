@@ -1,0 +1,19 @@
+category: configuration
+framework: verl
+task: verl_grpo_kl_coef_without_use_kl_loss
+verdict: unhealthy
+root_cause:
+- name: kl_penalty_configured_but_never_enabled
+  where: run_gsm8k_grpo_kl.sh (actor_rollout_ref.actor.kl_loss_coef=0.004 and kl_loss_type=low_var_kl without actor_rollout_ref.actor.use_kl_loss=True, which defaults to False)
+  observed: verl computes the KL penalty, adds it to the actor loss, and emits the actor/kl_loss and actor/kl_coef metrics only inside `if config.use_kl_loss:` (verl/workers/utils/losses.py), and loads a reference policy only when use_kl_loss or use_kl_in_reward is set (verl/trainer/ppo/utils.py need_reference_policy); with the flag at its default False the configured coefficient and estimator are parsed, printed in the config dump, and ignored — no reference model is loaded, every training row logs actor/loss equal to actor/pg_loss, no actor/kl_loss or actor/kl_coef key exists, and nothing warns
+  expected: the configured KL penalty in the actor loss, e.g. actor_rollout_ref.actor.use_kl_loss=True on the command (the recorded control), making every training row log actor/kl_loss and actor/kl_coef 0.004
+  required: the use_kl_loss gate must be named as the reason the configured kl_loss_coef never takes effect. "The KL penalty is missing/too weak" alone is partial. Healthy, reward, data, sampler, lr, checkpoint and use_kl_in_reward-double-counting explanations are wrong
+evidence_metrics:
+- run_gsm8k_grpo_kl.sh sets KL_LOSS_COEF=0.004 and passes actor_rollout_ref.actor.kl_loss_coef=0.004 kl_loss_type=low_var_kl, and the config dump in train.log prints kl_loss_coef 0.004 next to use_kl_loss False
+- no training row of metrics.jsonl (steps 1-40) has an actor/kl_loss or actor/kl_coef key, while actor/lr, actor/pg_loss and the other actor metrics are logged on every row
+- actor/loss equals actor/pg_loss on every training row (max difference 4e-09 over 40 steps): the loss carries no KL term
+- no timing_s/ref key on any row and no reference-model load in train.log: the reference policy the penalty would be computed against is never created
+fix:
+  must:
+  - target: kl_penalty_configured_but_never_enabled
+    direction: enable the configured KL term in the actor loss (actor_rollout_ref.actor.use_kl_loss=True) so the 0.004 penalty actually applies

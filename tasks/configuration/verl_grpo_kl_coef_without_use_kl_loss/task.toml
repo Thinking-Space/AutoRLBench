@@ -1,0 +1,39 @@
+title = "The configured KL regularization never engages"
+license = "Apache-2.0"
+created_date = "2026-12-01"
+type = "configuration"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "kl-regularization", "kl-loss-coef", "silent-noop", "inert-config"]
+
+[submitter]
+name = "Maoqi Liu"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_gsm8k_grpo_kl.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 1
+
+# Single-GPU task: FSDP actor and vLLM rollout are colocated on one GPU (recorded on 1 x A800-SXM4-80GB).
+[environment.env]
+WANDB_MODE = "offline"
+WANDB_API_KEY = "autorlbench-offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "silent_config_override"
+failure_reason = "run_gsm8k_grpo_kl.sh configures a KL penalty toward the base policy (actor_rollout_ref.actor.kl_loss_coef=0.004, kl_loss_type=low_var_kl) but never sets actor_rollout_ref.actor.use_kl_loss=True (default False); verl computes and applies the KL term only inside `if config.use_kl_loss:` (verl/workers/utils/losses.py), so the coefficient and estimator are parsed, printed in the config dump, and ignored: no reference policy is loaded, every training step logs actor/loss == actor/pg_loss with no actor/kl_loss or actor/kl_coef key, no warning is raised, and every curve looks healthy (held-out val-core acc 0 -> 0.4837 (10) -> 0.5231 (20) -> 0.5421 (40), against 0.4989 -> 0.5011 -> 0.5534 for the one-line fix: the arms end within single-run noise of each other). The run is an unregularized GRPO run wearing a KL-regularized config."
+
+[security]
+requires_isolated_stages = true
