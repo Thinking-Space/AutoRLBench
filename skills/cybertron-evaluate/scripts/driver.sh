@@ -419,7 +419,7 @@ image_description = "${GROK_MODEL}"
 web_search = "${GROK_MODEL}"
 [model."${GROK_MODEL}"]
 name = "${GROK_MODEL}"
-model = "${GROK_MODEL}"
+model = "${GROK_API_MODEL:-${GROK_MODEL}}"
 base_url = "${OPENAI_BASE_URL}"
 env_key = "OPENROUTER_API_KEY"
 api_backend = "chat_completions"

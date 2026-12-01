@@ -22,6 +22,12 @@ PREPARED_PRIVATE_NAMES = frozenset({"prepare.sh", "prepare.log", "task.toml", "i
 # One public epoch for all tasks. Source edits and archive timestamps must not
 # identify the author-modified file. This applies only to staged runtime inputs.
 RUNTIME_TIMESTAMP_NS = 946684800_000000000
+# Trees the agent namespace binds read-only from the image (same set as
+# agent_namespace.SYSTEM_TREES). A symlink whose target resolves inside one
+# of them points at the image's own runtime -- already visible to the agent
+# through the bind, so the target adds no new exposure and the link stands.
+BOUND_SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/nvidia",
+                      "/opt/cuda", "/lib", "/lib64", "/bin", "/sbin")
 DERIVED_DIRECTORIES = frozenset({".git", "__pycache__"})
 PRIVATE_BINARY_SUFFIXES = frozenset({".wandb", ".pyc", ".pyo"})
 _ENV_ALLOWED_PREFIXES = (
@@ -140,6 +146,12 @@ def finalize_runtime_inputs(workspace: Path, prepared: Path) -> None:
                     owner = next((index for index, allowed in enumerate(roots)
                                   if target.is_relative_to(allowed)), None)
                     if owner is None:
+                        if any(target.is_relative_to(tree)
+                               for tree in BOUND_SYSTEM_TREES):
+                            # Image-runtime link (see BOUND_SYSTEM_TREES): the
+                            # namespace binds these trees read-only at their
+                            # real paths, so the link stays as it was written.
+                            continue
                         raise RuntimeError(f"runtime symlink escapes exported inputs: {path}")
                     if target.is_relative_to(root):
                         destination = os.path.relpath(target, path.parent)
