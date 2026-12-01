@@ -11,7 +11,7 @@ Training reward (`critic/score/mean`) is 0.000 at every step of the defective ru
 
 ## Shipped subset
 
-Both run directories keep `train.log`, `metrics.jsonl`, `data_prep.log`, the offline W&B `files/` and `logs/`, rollouts 1, 5 and 10, and the first 200 of the 1,319 rows of each validation dump (steps 0, 5 and 10). the task-root `source_manifest.json` (defective run) and `control/source_manifest.json` (control run) list the dropped files, the thinned files with the sha256 of the full originals, and every label and path rewrite.
+Both run directories keep `train.log`, `metrics.jsonl`, `data_prep.log`, the offline W&B `files/` and `logs/`, rollouts 1, 5 and 10, and the first 200 of the 1,319 rows of each validation dump (steps 0, 5 and 10). `evaluations/issue/verifier/provenance/source_manifest.json` (defective run) and `control/source_manifest.json` (control run) list the dropped files, the thinned files with the sha256 of the full originals, and every label and path rewrite.
 
 ## Observation, not verified
 
