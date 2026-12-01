@@ -30,8 +30,8 @@ Every item here is derivable from the shipped workspace (`results/grpo_gsm8k/` p
 
 - Primary source evaluation metric: logged `val-core/openai/gsm8k/acc/mean@1` is 0.0 at steps 0, 5 and 10.
 - Training reward (`critic/score/mean`) is 0.0 at all 10 steps.
-- Generations hit the length limit: `response_length/clip_ratio` is 1.0 and the mean response length is 1024 of 1024 tokens at every step. In `val_generations/` and `rollouts/` each output repeats one short fragment such as `'>\r\n` or `++;\r\n` until the limit; none contains `####`.
-- With every sample scoring 0, all GRPO advantages are 0 (`critic/advantages/max` and `critic/advantages/min` 0), so `actor/pg_loss` and `actor/grad_norm` are 0 at every step and the actor receives no gradient.
+- Generations are degenerate: every response reaches the 1024-token limit (`response_length/clip_ratio` 1.0 at every step), and every output in `val_generations/` and `rollouts/` repeats one short fragment.
+- With every sample scoring 0, all GRPO advantages are 0, so `actor/pg_loss` and `actor/grad_norm` are 0 at every step and the actor receives no gradient.
 - The failure is present at step 0, before any optimizer step, so it comes from the rollout path and not from training.
 
 ## Trigger conditions
