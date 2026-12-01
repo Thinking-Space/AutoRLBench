@@ -13,7 +13,7 @@ import subprocess
 
 
 DEFAULT_PATH = "/opt/venv/bin:/opt/conda/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-_BIN = re.compile(r"/(?:s?bin|usr/(?:s?bin|local/(?:s?bin|cuda(?:-[0-9.]+)?/bin|nvidia/bin))|opt/(?:venv|conda)/bin)")
+_BIN = re.compile(r"/(?:s?bin|usr/(?:s?bin|local/(?:s?bin|cuda(?:-[0-9.]+)?/bin|nvidia/bin))|opt/(?:venv|conda|sglang)/bin)")
 _LIB = re.compile(r"/(?:lib(?:64)?(?:/(?:x86_64|aarch64)-linux-gnu)?|usr/(?:lib(?:64)?(?:/(?:x86_64|aarch64)-linux-gnu)?|local/(?:lib(?:64)?|nvidia/lib(?:64)?|cuda(?:-[0-9.]+)?/(?:lib(?:64)?|compat|targets/(?:x86_64|aarch64)-linux/lib)))|opt/(?:venv|conda)/lib(?:64)?)")
 _DEVICE = re.compile(r"(?:[0-9]+|GPU-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|MIG-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})")
 
@@ -68,6 +68,11 @@ def parse_image_metadata(stdout: str) -> tuple[str, dict[str, str]]:
             raise ValueError("invalid or duplicate image environment key")
         environment[key] = ""
         if key == "PATH":
+            # The shared Miles image includes Cargo's build-time home prefix;
+            # never inherit it into agent, broker or verifier containers.
+            if len(value) > 8192:
+                raise ValueError("unsafe image PATH")
+            value = ":".join(part for part in value.split(":") if part != "/root/.cargo/bin")
             environment[key] = _paths(value, _BIN, key)
         elif key == "LD_LIBRARY_PATH" and value:
             environment[key] = _paths(value, _LIB, key)
