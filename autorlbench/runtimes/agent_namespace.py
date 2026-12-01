@@ -7,6 +7,7 @@ Landlock remains the file allowlist inside this boundary.
 from __future__ import annotations
 
 import argparse
+import array
 import ctypes
 import errno
 import importlib.util
@@ -84,40 +85,97 @@ def network_namespace_identity() -> str:
     return os.readlink("/proc/self/ns/net")
 
 
-def enter_network_namespace(parent_namespace: str) -> None:
-    """Create the network namespace after the mount/chroot phase.
+def precreate_network_namespace(parent_namespace: str) -> int:
+    """Create the user/net namespace pair through a forked helper.
 
     The devspace grants CAP_SYS_ADMIN but not CAP_NET_ADMIN in its initial
-    namespace. Creating a netns there leaves loopback down. A nested user
-    namespace supplies CAP_NET_ADMIN for the new netns without putting the
-    mount API in an unprivileged user namespace (where proc mounts fail on the
-    platform kernel).
+    namespace, so loopback can only be raised inside a nested user namespace.
+    Neither in-process ordering around the chroot works: create_user_ns()
+    rejects chrooted callers, and chroot(2) performed after entering the
+    nested user namespace fails its initial-namespace capability check. The
+    helper therefore runs before the chroot, maps uid/gid 0, brings loopback
+    up under the nested CAP_NET_ADMIN, and passes the network namespace fd
+    back through SCM_RIGHTS; the namespace survives for as long as the
+    returned fd is held. The caller joins it after the chroot via
+    join_network_namespace().
     """
     if sys.platform != "linux" or network_namespace_identity() != parent_namespace:
         raise RuntimeError("unexpected parent network namespace")
+    ours, theirs = socket.socketpair()
+    pid = os.fork()
+    if pid == 0:
+        status = 1
+        try:
+            ours.close()
+            libc = ctypes.CDLL(None, use_errno=True)
+            libc.unshare.argtypes = [ctypes.c_int]
+            libc.unshare.restype = ctypes.c_int
+            if libc.unshare(0x10000000 | 0x40000000):  # CLONE_NEWUSER | CLONE_NEWNET
+                raise OSError(ctypes.get_errno(), "cannot create user/network namespace")
+            # Map exactly the outer uid/gid to root in the new user namespace.
+            # The kernel requires setgroups to be disabled before accepting
+            # gid_map on runtimes that expose the control file.
+            try:
+                Path("/proc/self/setgroups").write_text("deny\n")
+            except OSError as error:
+                if error.errno not in (errno.ENOENT, errno.EPERM):
+                    raise
+            Path("/proc/self/uid_map").write_text("0 0 1\n")
+            try:
+                Path("/proc/self/gid_map").write_text("0 0 1\n")
+            except OSError as error:
+                if error.errno not in (errno.EPERM, errno.EINVAL):
+                    raise
+            if os.geteuid() != 0:
+                raise RuntimeError("nested user namespace did not map root")
+            if network_namespace_identity() == parent_namespace:
+                raise RuntimeError("network namespace creation was ineffective")
+            enable_loopback()
+            held = os.open("/proc/self/ns/net", os.O_RDONLY)
+            theirs.sendmsg([b"N"], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", [held]))])
+            os.close(held)
+            status = 0
+        except BaseException:
+            pass
+        finally:
+            try:
+                theirs.close()
+            except OSError:
+                pass
+            os._exit(status)
+    theirs.close()
+    try:
+        data, ancdata, _, _ = ours.recvmsg(1, socket.CMSG_SPACE(4))
+    finally:
+        ours.close()
+    netfd = None
+    for level, kind, control in ancdata:
+        if level == socket.SOL_SOCKET and kind == socket.SCM_RIGHTS:
+            fds = array.array("i")
+            fds.frombytes(control[:4 * (len(control) // 4)])
+            netfd = fds[0]
+    _, status = os.waitpid(pid, 0)
+    if netfd is None or data != b"N" or not os.WIFEXITED(status) or os.WEXITSTATUS(status):
+        if netfd is not None:
+            os.close(netfd)
+        raise RuntimeError("network namespace helper failed")
+    return netfd
+
+
+def join_network_namespace(netfd: int) -> None:
+    """Attach the pre-created network namespace after the chroot.
+
+    setns(2) has no chroot restriction, and this process's initial-namespace
+    capabilities are an ancestor of the helper's user namespace, which owns
+    the network namespace -- the join is permitted exactly there, after the
+    mount phase had to run with initial-namespace capabilities. Loopback is
+    already up inside the namespace.
+    """
     libc = ctypes.CDLL(None, use_errno=True)
-    libc.unshare.argtypes = [ctypes.c_int]
-    libc.unshare.restype = ctypes.c_int
-    if libc.unshare(0x10000000 | 0x40000000):  # CLONE_NEWUSER | CLONE_NEWNET
-        raise OSError(ctypes.get_errno(), "cannot create user/network namespace")
-    # Map exactly the outer uid/gid to root in the new user namespace. The
-    # kernel requires setgroups to be disabled before accepting gid_map on
-    # runtimes that expose the control file.
-    try:
-        Path("/proc/self/setgroups").write_text("deny\n")
-    except OSError as error:
-        if error.errno not in (errno.ENOENT, errno.EPERM):
-            raise
-    Path("/proc/self/uid_map").write_text("0 0 1\n")
-    try:
-        Path("/proc/self/gid_map").write_text("0 0 1\n")
-    except OSError as error:
-        if error.errno not in (errno.EPERM, errno.EINVAL):
-            raise
-    if os.geteuid() != 0:
-        raise RuntimeError("nested user namespace did not map root")
-    if network_namespace_identity() == parent_namespace:
-        raise RuntimeError("network namespace creation was ineffective")
+    libc.setns.argtypes = [ctypes.c_int, ctypes.c_int]
+    libc.setns.restype = ctypes.c_int
+    if libc.setns(netfd, 0):
+        raise OSError(ctypes.get_errno(), "cannot join network namespace")
 
 
 def make_mounts_private(parent_namespace: str) -> None:
@@ -640,14 +698,21 @@ def main(argv: list[str] | None = None) -> int:
     libc = ctypes.CDLL(None, use_errno=True)
     if libc.sethostname(b"agent", 5):
         raise OSError(ctypes.get_errno(), "cannot isolate hostname")
+    # The user/net namespace pair must be created while this process is still
+    # un-chrooted: create_user_ns() rejects chrooted callers, and chroot(2)
+    # after entering the nested user namespace would fail its initial-
+    # namespace capability check. A forked helper pre-creates the netns with
+    # loopback up; this process joins it right after the chroot.
+    netfd = precreate_network_namespace(args.parent_net_ns)
     enter_mounts(args.workspace.resolve(), args.prepared.resolve(), args.scratch.resolve(),
                  root=args.probe_dir.resolve() / ".namespace-root", logs=args.logs.resolve(),
                  launcher=args.launcher.resolve(), cli_roots=cli_roots, private_host_paths=private_host_paths)
     # Mounts and fresh proc were created while retaining the container's
-    # initial user namespace. Only now create the user/net pair, then bring up
-    # loopback while the nested namespace has CAP_NET_ADMIN.
-    enter_network_namespace(args.parent_net_ns)
-    enable_loopback()
+    # initial user namespace; the chroot above kept this process's initial-
+    # namespace capabilities, which setns(2) accepts for a network namespace
+    # owned by the helper's descendant user namespace.
+    join_network_namespace(netfd)
+    os.close(netfd)
     drop_capabilities()
     relay_server = relay_module.start_relay(args.relay_fd, port=18080)
     try:
