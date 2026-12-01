@@ -30,9 +30,14 @@ The k=64 SC arms also demonstrate the correction's live no-op property at
 the sync boundary: actor/sc/correction_abs_mean sits at 6.5-8.1 through the
 stale phase and collapses to 0.03-0.07 on the first steps after the step-64
 sync (fresh weights => q ~= p => the correction vanishes); under per-step
-sync (k=1, 33-step partial before an unrelated infra stop) it stays flat at
-~0.054 for its whole run while the reward tracks the control's pace
-(0.031 -> 0.416 by step 32, control 0.229@30).
+sync (k=1) it stays flat at 0.03-0.07 for the whole 70-step run while the
+reward runs past the control (val@70 0.4902 vs the control's 0.2705 -- the
+clip-free score takes strictly larger objective-side steps at this lr).
+Reproducing the k=1 arm needs the knobs in
+evaluations/solution/oracle/recorded_comparison/sc_fix/provenance.md (the
+head-gather backward carries a full-vocab scatter buffer that only fits
+next to the per-step-sync colocated memory with packs of 2048 and the
+engine pool at 0.20).
 
 The uncorrected-trap contrast is unchanged: the defective runs keep
 actor/pg_clipfrac at/below the control's, and their within-step ratios stay

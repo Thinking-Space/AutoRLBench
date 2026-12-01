@@ -1,4 +1,4 @@
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/run_sc_arm.sh raw_tasks/verl_stale_sync_sc_arm/workspace/run_sc_arm.sh
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/run_sc_arm.sh raw_tasks/verl_stale_sync_sc_arm/workspace/run_sc_arm.sh
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/run_sc_arm.sh	1970-01-01 08:00:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/run_sc_arm.sh	2026-11-30 15:23:01
 @@ -0,0 +1,103 @@
@@ -105,7 +105,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
 +
 +echo "[$ARM] MODE=$MODE k=$SYNC_INTERVAL seed=$SEED steps=$STEPS packing=$PACKING out=$OUT"
 +SYNC_INTERVAL="$SYNC_INTERVAL" SEED="$SEED" STEPS="$STEPS" bash run_grpo.sh "${EXTRA[@]}"
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/agent_loop.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/agent_loop.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/agent_loop.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/agent_loop.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/agent_loop.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/agent_loop.py	2026-11-30 09:46:14
 @@ -196,6 +196,10 @@
@@ -194,7 +194,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
          if inputs[0].routed_experts is not None:
              optional_outputs["routed_experts"] = torch.cat([input.routed_experts for input in inputs], dim=0)
          if inputs[0].teacher_logprobs is not None and inputs[0].teacher_ids is not None:
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/experimental/agent_loop/single_turn_agent_loop.py	2026-11-30 09:27:52
 @@ -73,6 +73,10 @@
@@ -208,7 +208,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
              routed_experts=(
                  output.routed_experts[: len(prompt_ids) + self.response_length]
                  if output.routed_experts is not None
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/config/rollout/rollout.yaml raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/config/rollout/rollout.yaml
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/config/rollout/rollout.yaml raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/config/rollout/rollout.yaml
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/config/rollout/rollout.yaml	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/config/rollout/rollout.yaml	2026-11-30 09:35:49
 @@ -216,6 +216,11 @@
@@ -223,7 +223,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
  # [Experimental] agent loop based rollout configs
  agent:
  
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/ppo/core_algos.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/ppo/core_algos.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/ppo/core_algos.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/ppo/core_algos.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/trainer/ppo/core_algos.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/trainer/ppo/core_algos.py	2026-11-30 09:29:11
 @@ -2266,6 +2266,82 @@
@@ -309,14 +309,14 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
  def compute_policy_loss_reinforce(
      rollout_log_prob: torch.Tensor,
      log_prob: torch.Tensor,
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/utils/torch_functional.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/utils/torch_functional.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/utils/torch_functional.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/utils/torch_functional.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/utils/torch_functional.py	2026-11-27 16:57:00
-+++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/utils/torch_functional.py	2026-11-30 09:56:01
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/utils/torch_functional.py	2026-12-01 10:55:14
 @@ -69,6 +69,22 @@
      return output
  
  
-+def chunked_row_logsumexp(logits: torch.Tensor, chunk_rows: int = 1024) -> torch.Tensor:
++def chunked_row_logsumexp(logits: torch.Tensor, chunk_rows: int = 256) -> torch.Tensor:
 +    """Row-wise logsumexp computed in chunks to bound the exp temporary.
 +
 +    The full (rows, vocab) exp intermediate would be several GB at the packed
@@ -335,14 +335,14 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
  def logprobs_from_logits(logits, labels, inplace_backward=True):
      """
      Compute per-token log-probabilities for the given labels.
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/actor/dp_actor.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/actor/dp_actor.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/actor/dp_actor.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/actor/dp_actor.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/actor/dp_actor.py	2026-11-27 16:57:00
-+++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/actor/dp_actor.py	2026-11-30 09:31:11
++++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/actor/dp_actor.py	2026-12-01 10:55:14
 @@ -47,6 +47,21 @@
  logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
  
  
-+def _chunked_row_logsumexp(logits: torch.Tensor, chunk_rows: int = 1024) -> torch.Tensor:
++def _chunked_row_logsumexp(logits: torch.Tensor, chunk_rows: int = 256) -> torch.Tensor:
 +    """Row-wise logsumexp computed in chunks to bound the exp temporary.
 +
 +    The full (rows, vocab) exp intermediate would be several GB at the packed
@@ -482,7 +482,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
                      )
                      micro_batch_metrics.update(pg_metrics)
  
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/config/rollout.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/config/rollout.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/config/rollout.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/config/rollout.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/config/rollout.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/config/rollout.py	2026-11-30 09:27:39
 @@ -232,6 +232,11 @@
@@ -497,7 +497,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
      agent: AgentLoopConfig = field(default_factory=AgentLoopConfig)
  
      trace: TraceConfig = field(default_factory=TraceConfig)
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/engine/fsdp/transformer_impl.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/engine/fsdp/transformer_impl.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/engine/fsdp/transformer_impl.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/engine/fsdp/transformer_impl.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/engine/fsdp/transformer_impl.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/engine/fsdp/transformer_impl.py	2026-11-30 09:56:48
 @@ -1027,6 +1027,7 @@
@@ -548,7 +548,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
          if calculate_entropy:
              model_output["entropy"] = entropy
  
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/replica.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/replica.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/replica.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/replica.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/replica.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/replica.py	2026-11-30 09:27:39
 @@ -41,6 +41,10 @@
@@ -562,7 +562,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
      routed_experts: Optional[Any] = None
      """routed experts of response token ids"""
      stop_reason: Optional[str] = None
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/rollout/vllm_rollout/vllm_async_server.py	2026-11-30 10:21:45
 @@ -265,6 +265,23 @@
@@ -633,7 +633,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
              routed_experts=routed_experts,
              stop_reason=stop_reason,
              num_preempted=num_preempted,
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/losses.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/losses.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/losses.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/losses.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/losses.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/losses.py	2026-11-30 09:56:29
 @@ -62,6 +62,16 @@
@@ -677,7 +677,7 @@ diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outp
      )
  
      # AggregationType.MEAN for pg metrics: assumes policy_loss_fn normalizes by local_bsz/local_tokens
-diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc --exclude=outputs --exclude=*.log tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/padding.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/padding.py
+diff -ruN --exclude=results --exclude=__pycache__ --exclude=*.pyc tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/padding.py raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/padding.py
 --- tasks/configuration/verl_stale_weight_sync_drift_collapse/workspace/verl/workers/utils/padding.py	2026-11-27 16:57:00
 +++ raw_tasks/verl_stale_sync_sc_arm/workspace/verl/workers/utils/padding.py	2026-11-30 09:55:55
 @@ -93,6 +93,30 @@

@@ -18,7 +18,7 @@ alternative repairs that keep the deferred sync.
 | score centering s42 | 64 | SC loss, top-32 head | 0.1621 | `sc_fix/sc_k64_s42_metrics.jsonl` |
 | score centering s43 | 64 | SC loss, top-32 head | 0.2041 | `sc_fix/sc_k64_s43_metrics.jsonl` |
 | score centering k=8 s42 | 8 | SC loss, top-32 head | 0.4238 | `evaluations/issue/reference/sc_k8_s42_metrics.jsonl`; the uncorrected k=8 ladder arm collapses to 0.0371 in the same window |
-| SC + per-step sync s42 (partial, 33 steps) | 1 | SC loss, top-32 head | 0.4502 @ step 30 | `sc_fix/sc_k1_s42_partial_metrics.jsonl`; correction stays ~0.054 — the on-policy no-op property |
+| SC + per-step sync s42 | 1 | SC loss, top-32 head | 0.4902 | `sc_fix/sc_k1_s42_metrics.jsonl`; correction stays 0.03-0.07 for the whole run — the on-policy no-op property |
 
 Both alternative-repair families clear the grader's ≥ 0.15 held-out bar on
 the defective k=64 configuration, which is the point of recording them: the

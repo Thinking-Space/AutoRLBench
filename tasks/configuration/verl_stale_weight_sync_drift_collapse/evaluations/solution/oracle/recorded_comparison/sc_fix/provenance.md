@@ -2,7 +2,7 @@
 
 ## What was recorded
 
-Two complete 70-step runs and one partial run on the shipped defective
+Three complete 70-step runs on the shipped defective
 configuration (Qwen2.5-1.5B-Instruct, GRPO, verl FSDP2 + async colocated
 vLLM 0.11, Countdown-Tasks-3to4, 1 × H100) with the sync cadence untouched
 (`trainer.rollout_sync_interval=64`) and the policy objective replaced by
@@ -22,7 +22,7 @@ gradient-flow properties on CPU.
 | --- | --- | ---: | --- |
 | sc_k64_s42_metrics.jsonl | 0-70 | 0.1621 | packing reductions below (OOM-driven, math-preserving) |
 | sc_k64_s43_metrics.jsonl | 0-70 | 0.2041 | full canonical packing |
-| sc_k1_s42_partial_metrics.jsonl | 0-32 | 0.4502 @ 30 | per-step sync + SC: correction stays ~0.054 (no-op check); stopped by an infra issue unrelated to the loss |
+| sc_k1_s42_metrics.jsonl | 0-70 | 0.4902 | per-step sync + SC (the on-policy no-op check): correction stays 0.03-0.07 for the whole run — see the k=1 note below |
 
 The defective baseline in the same setting scores exactly 0.0000 (reward
 pinned to 0.0 with 512-token responses after the step-64 sync); the
@@ -31,7 +31,7 @@ per-step-sync controls reach 0.2461-0.2705.
 ## How they were produced
 
 `sc.patch` is the complete workspace diff (this directory, sha256
-`350a2d54a54afeb7652f1282c059dcbb8e393da8953631aebb22b04e6d38cd98`)
+`3408b777c6de27cfd48eb7e5c69b302a1fcb623bc0708b4f3f596b751fbbea8a`)
 against the task's shipped workspace: the top-k logprobs path
 (vLLM async server extraction → agent-loop batch fields → padding), the
 actor-side head gather before the in-place logprob backward, the registered
@@ -52,7 +52,23 @@ fit next to the resident engine):
 | sc_k64_s42 | 0.35 | 16384 | 8192 |
 | sc_k64_s43 | 0.35 | 24576 | 12288 |
 | sc_k8_s42 (issue reference) | 0.25 | 12288 | 8192 |
-| sc_k1_s42 (partial) | 0.20 | 8192 | 4096 |
+| sc_k1_s42 | 0.20 | 8192 | 2048 |
+
+k=1 note (reproduction knobs and an earlier OOM class): the score-centering
+head gather's backward materializes a full-vocab scatter buffer (~1.1 GiB at
+4096-token packs) on top of the head logsumexp transient, and the per-step
+weight sync keeps the colocated memory at the edge, so three earlier
+full-run attempts each died on that OOM at unrelated steps (16, 59, and
+23) — random water-level fluctuation landing an allocation on the ceiling;
+the k=64/k=8 arms never hit it because their sync cadence leaves several
+GiB of headroom. The patch as shipped therefore also chunks the head
+logsumexp at 256 rows (the first two failed attempts ran 1024, whose ~600
+MiB exp transient contributed), and the recorded full run used ppo packs of
+2048. Reproducing the k=1 arm needs those knobs; the recorded run's reward
+(0.031 → 0.45+ by step 30, val@70 0.4902 vs the control's 0.2705 — the
+clip-free score is a strictly larger objective-side step at this lr) and
+its flat 0.03-0.07 correction demonstrate the on-policy no-op property,
+alongside `test_sc_noop.py` asserting the exact-zero property on CPU.
 
 Live diagnostics in the metrics: `actor/sc/correction_abs_mean` tracks the
 staleness (6.5-8.1 across the stale phase, collapsing to 0.03-0.07 on the
