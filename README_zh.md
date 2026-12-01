@@ -29,17 +29,19 @@ AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评�
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.1-Sol | Codex | 38.8 % | 19.0 % | **32.9 %** |
-| 2 | Qwen4-Max | Qwen Code | 32.7 % | 28.6 % | **31.4 %** |
-| 3 | GLM-5.3 | Claude Code | 32.7 % | 19.0 % | **28.6 %** |
-| 4 | Gemini-4-Argon | Claude Code | 20.4 % | 43.5 % | **27.8 %** |
-| 5 | GPT-6-Astra | Codex | 30.6 % | 19.0 % | **27.1 %** |
-| 6 | Grok-4.7 | Grok Build | 26.5 % | 23.8 % | **25.7 %** |
-| 7 | Qwen3.8-Max | Qwen Code | 18.4 % | 28.6 % | **21.4 %** |
-| 8 | Claude-Fable-5.1 | Claude Code | 16.7 % | 23.8 % | **18.8 %** |
-| 9 | Kimi-K3.1-Pro | Claude Code | 18.4 % | 14.3 % | **17.1 %** |
-| 10 | Kimi-K3 | Claude Code | 4.1 % | 14.3 % | **7.1 %** |
-| 11 | DeepSeek-V4-Pro | Claude Code | 4.2 % | 4.8 % | **4.3 %** |
+| 1 | Sol-6.2 | Codex | 35.2 % | 47.6 % | **38.7 %** |
+| 2 | GPT-6.1-Sol | Codex | 38.8 % | 19.0 % | **32.9 %** |
+| 3 | Astra-6.2 | Codex | 27.5 % | 42.9 % | **31.9 %** |
+| 4 | Qwen4-Max | Qwen Code | 32.7 % | 28.6 % | **31.4 %** |
+| 5 | GLM-5.3 | Claude Code | 32.7 % | 19.0 % | **28.6 %** |
+| 6 | Gemini-4-Argon | Claude Code | 20.4 % | 43.5 % | **27.8 %** |
+| 7 | GPT-6-Astra | Codex | 30.6 % | 19.0 % | **27.1 %** |
+| 8 | Grok-4.7 | Grok Build | 26.5 % | 23.8 % | **25.7 %** |
+| 9 | Qwen3.8-Max | Qwen Code | 18.4 % | 28.6 % | **21.4 %** |
+| 10 | Claude-Fable-5.1 | Claude Code | 16.7 % | 23.8 % | **18.8 %** |
+| 11 | Kimi-K3.1-Pro | Claude Code | 18.4 % | 14.3 % | **17.1 %** |
+| 12 | Kimi-K3 | Claude Code | 4.1 % | 14.3 % | **7.1 %** |
+| 13 | DeepSeek-V4-Pro | Claude Code | 4.2 % | 4.8 % | **4.3 %** |
 
 
 ## 任务
