@@ -11,7 +11,8 @@
  * Usage: llrun [--ro PATH]... [--rw PATH]... -- cmd [args...]
  * Hard-coded: RO /usr /lib /lib64 /bin /sbin /etc /opt /sys /run;
  * RW common terminal/random/GPU devices, temporary dirs and /proc/driver/nvidia.
- * PID metadata, including /proc/self/mountinfo, is never readable.
+ * PID metadata, including /proc/self/mountinfo, is never readable; /proc/self/maps
+ * is the one exception (Bun-based CLIs abort without it, 2026-12-01).
  * Missing paths in --ro/--rw are skipped silently.
  */
 #define _GNU_SOURCE
@@ -308,7 +309,10 @@ int main(int argc, char** argv){
     const char* ro[] = {"/usr","/lib","/lib64","/bin","/sbin","/etc","/opt",
                         "/sys","/run", "/proc/cpuinfo", "/proc/meminfo", "/proc/stat",
                         "/proc/uptime", "/proc/loadavg", "/proc/version", "/proc/driver/nvidia/version",
-                        "/proc/sys/kernel/random", "/proc/sys/vm", NULL};
+                        "/proc/sys/kernel/random", "/proc/sys/vm", "/proc/self/maps", NULL};
+    /* /proc/self/maps: Bun-based CLIs (claude-code 2.1.312+, grok) abort without
+       reading their own memory map. The rule binds to this launcher's pid inode;
+       mountinfo, cmdline and environ stay denied. */
     for (int i=0; ro[i]; i++) if (allow(rs, ro[i], RO)) return 97;
     /* CUDA writes only its driver subtree. Never grant the whole proc tree:
        mountinfo, cmdline and environ disclose host task and operator paths. */

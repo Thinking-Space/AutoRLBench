@@ -435,7 +435,12 @@ EOF
     # is tee's, and a crashed agent would look like a clean finish.
     case "${AGENT_KIND:-}" in
       claude-code)
-        INNER='set -o pipefail; claude --verbose --output-format=stream-json --print --effort "${EFFORT:-max}" --permission-mode bypassPermissions 2>&1 | tee /logs/agent/claude-code.txt' ;;
+        # Bun-based CLIs abort when /proc/self/maps is unreadable, and a
+        # pipeline puts them at a child pid the Landlock maps rule does not
+        # cover (the rule binds this launcher's own pid inode). exec keeps
+        # the CLI at the launcher pid; the process-substitution tee preserves
+        # the file+stdout duplication of the old pipeline.
+        INNER='set -o pipefail; exec claude --verbose --output-format=stream-json --print --effort "${EFFORT:-max}" --permission-mode bypassPermissions > >(tee /logs/agent/claude-code.txt) 2>&1' ;;
       codex)
         INNER='set -o pipefail; codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --model "${MODEL}" --json --enable unified_exec -- "${INSTR}" 2>&1 | tee /logs/agent/codex.txt' ;;
       qwen-coder)
@@ -443,7 +448,7 @@ EOF
       dsh)
         INNER='set -o pipefail; dsh --profile headless --json "${INSTR}" 2>&1 | stdbuf -oL tee /logs/agent/dsh.txt' ;;
       grok-build)
-        INNER='set -o pipefail; grok --no-auto-update --single "${INSTR}" --always-approve --output-format streaming-json --session-id "${GROK_SESSION_ID}" --model "${GROK_MODEL}" 2>&1 | tee /logs/agent/grok-build.txt' ;;
+        INNER='set -o pipefail; exec grok --no-auto-update --single "${INSTR}" --always-approve --output-format streaming-json --session-id "${GROK_SESSION_ID}" --model "${GROK_MODEL}" > >(tee /logs/agent/grok-build.txt) 2>&1' ;;
       *)
         echo "driver: unknown AGENT_KIND '${AGENT_KIND:-}'" >&2; finish 2 ;;
     esac

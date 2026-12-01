@@ -134,7 +134,11 @@ class BrokerHandler(BaseHTTPRequestHandler):
     def _request(self) -> None:
         target = urlsplit(self.path)
         google_stream = target.path.startswith("/google/") and target.query == "alt=sse"
-        if target.scheme or target.netloc or (target.query and not google_stream) or target.fragment or "%" in target.path or "\\" in target.path:
+        # claude-code 2.1.312+ appends ?beta=true to /v1/messages; the query is
+        # client-side feature negotiation, never forwarded upstream (the suffix
+        # below carries only the path), so it is permitted on fixed routes.
+        benign_query = target.query == "beta=true"
+        if target.scheme or target.netloc or (target.query and not google_stream and not benign_query) or target.fragment or "%" in target.path or "\\" in target.path:
             self._reject(403, "only fixed inference API paths are permitted")
             return
         parts = target.path.split("/", 2)

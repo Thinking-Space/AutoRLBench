@@ -18,6 +18,12 @@ from pathlib import Path
 FRAMEWORKS = frozenset({"verl", "slime", "miles", "areal", "trl"})
 SOURCE_SUFFIXES = frozenset({".py", ".sh", ".cc", ".cpp", ".h", ".hpp", ".rs", ".go", ".js", ".ts"})
 ARCHIVE_SUFFIXES = (".zip", ".whl", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tar.xz", ".txz")
+# Python's own test suite ships deliberately corrupt archive fixtures (e.g.
+# /usr/lib/python3.12/test/recursion.tar, exercising tarfile error handling).
+# They are public stdlib self-test data, not private source, so the inventory
+# skips archive inspection under stdlib test directories instead of failing
+# closed on the unparseable fixture.
+STDLIB_TEST_DIR = re.compile(r"python3(?:\.\d+)*/test(?:/|$)")
 PRIVATE_IMAGE_NAMES = frozenset({
     "source_manifest.json", "as_used_source_manifest.json", "source-receipts.json", "dirty_manifest.jsonl",
     "mix_spec.json", "verification.json", "privacy_exclusions.json", "qualification.json",
@@ -84,6 +90,8 @@ def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded
             if candidate.is_symlink() or name in dirs:
                 continue
             if name.endswith(ARCHIVE_SUFFIXES):
+                if STDLIB_TEST_DIR.search(str(candidate)):
+                    continue
                 if _archive_matches(candidate, signatures, sizes, frameworks):
                     private.add(candidate)
                 continue
@@ -136,6 +144,12 @@ def _archive_matches(path, signatures, sizes, frameworks):
                 for member in archive:
                     if member.isfile() and check(member.name, member.size, lambda: archive.extractfile(member).read()):
                         return True
+    except tarfile.ReadError:
+        # Not an archive at all, just a file with an archive-like suffix
+        # (e.g. CPython's deliberately-invalid /usr/lib/python3.x/test
+        # fixtures): nothing inside to match. Real I/O problems still fail
+        # closed below.
+        return False
     except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile) as error:
         raise RuntimeError(f"cannot inspect image source archive {path}") from error
     return False
