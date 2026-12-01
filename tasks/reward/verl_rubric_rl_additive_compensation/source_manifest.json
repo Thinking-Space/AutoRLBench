@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "task_id": "verl_rubric_rl_additive_compensation",
+  "shared_image": "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543",
+  "image_stack": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
+  "pinned_assets": {
+    "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "EstarHash/ProRubric-Datasets": "d8731cc1c9ea23646fc25c4f7981ee9198957260",
+    "verl": "cf1649b2244a96c0ec7abea50cda9df291ee411b"
+  },
+  "sanitization": [
+    {
+      "action": "replace",
+      "description": "Absolute filesystem paths of the submitter's run, data and model directories on the shared storage mount were replaced with neutral container-style roots in the logs.",
+      "replacement": "/workspace (model, data and workspace roots) or /results/experiment_logs (run output directories)",
+      "files": [
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": "56448cdf88069d36819ee796d257d7fb718d6d2db13f433b46555c820044442e"
+        },
+        {
+          "path": "workspace/experiment_logs/vllm_judge_0.log",
+          "sha256": "cf6ce6448113c9a6295fc172463b584c606defe7daee00759cc4d7ee7f669ed8"
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": null
+        },
+        {
+          "path": "workspace/experiment_logs/vllm_judge_0.log",
+          "sha256": null
+        }
+      ],
+      "note": "Done in an earlier pass; no pre-sanitization copy was retained, so no before-hash is available. The W&B debug log that was also covered by this step has since been removed (see the W&B removal entry)."
+    },
+    {
+      "action": "replace",
+      "description": "The scheduler-assigned worker hostname in the training log was replaced with a neutral worker name.",
+      "replacement": "gpu-worker-0",
+      "files": [
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": "56448cdf88069d36819ee796d257d7fb718d6d2db13f433b46555c820044442e"
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": null
+        }
+      ],
+      "note": "Done in an earlier pass; no pre-sanitization copy was retained, so no before-hash is available."
+    },
+    {
+      "action": "replace",
+      "description": "Internal node IPv4 addresses in the training log and the judge-server log were replaced with a placeholder address; port numbers are kept.",
+      "replacement": "10.0.0.1",
+      "files": [
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": "56448cdf88069d36819ee796d257d7fb718d6d2db13f433b46555c820044442e"
+        },
+        {
+          "path": "workspace/experiment_logs/vllm_judge_0.log",
+          "sha256": "cf6ce6448113c9a6295fc172463b584c606defe7daee00759cc4d7ee7f669ed8"
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": "48a6e8d257f0d5736bf71144197d3a00ddad24aa1dd03e79fe913d7360bfe193"
+        },
+        {
+          "path": "workspace/experiment_logs/vllm_judge_0.log",
+          "sha256": "fd23c6e050015b056730185330d3c36256c85645e90ddb7cd403b7f1c8a73c2d"
+        }
+      ],
+      "note": "Before-hashes are of the pre-redaction copies in the backup taken before this pass (those copies already carried the earlier path and hostname substitutions)."
+    },
+    {
+      "action": "replace",
+      "description": "Upstream benchmark/repository names in cache-alias and project/run labels were replaced with neutral rubric_rl / rubric_bench tokens. The upstream dataset owner/repository name in environment/prepare.sh was NOT neutralised (see notes).",
+      "replacement": "rubric_rl / rubric_bench",
+      "files": [
+        {
+          "path": "environment/prepare.sh",
+          "sha256": "582378cb42e736b6270f535697cb4a89d3400d72e408255d268105b1442ec218"
+        },
+        {
+          "path": "workspace/configs/train_grpo.yaml",
+          "sha256": "2c1f636ed6b8058145f4f26ca63eb71d97657c90224a32e5e37726c037144bb1"
+        },
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": "56448cdf88069d36819ee796d257d7fb718d6d2db13f433b46555c820044442e"
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "environment/prepare.sh",
+          "sha256": null
+        },
+        {
+          "path": "workspace/configs/train_grpo.yaml",
+          "sha256": null
+        },
+        {
+          "path": "workspace/experiment_logs/train.log",
+          "sha256": null
+        }
+      ],
+      "note": "Done in an earlier pass; no pre-sanitization copy was retained, so no before-hash is available. Files listed are those in which a neutral token is present now; evaluations/issue/verifier/gold.yaml and evaluations/issue/verifier/README.md were listed by the earlier pass but only contain the task id, so they are not claimed here."
+    },
+    {
+      "action": "remove",
+      "description": "The entire W&B offline run directory was removed: a binary run file embedding the resolved config, absolute paths, worker hostname and node IP, plus its sanitized text logs and pip requirements list. The plain-text evidence (events.jsonl, train.log, val_generations/, rollouts/) is unchanged and carries the same metrics; nothing in the README, oracle, instruction or scripts reads this directory (only the WANDB_MODE/WANDB_DIR environment settings and the logger name remain, which recreate it at run time).",
+      "replacement": null,
+      "files": [
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/files/requirements.txt",
+          "sha256": null
+        },
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/logs/debug-internal.log",
+          "sha256": null
+        },
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/logs/debug.log",
+          "sha256": null
+        },
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/run-jmjtstf3.wandb",
+          "sha256": null
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/files/requirements.txt",
+          "sha256": "048c686b20c511de297043171b2f9dfa25cdf681cf6df162f6ff853a73fbcfd6"
+        },
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/logs/debug-internal.log",
+          "sha256": "4ac4bd0591e87c55e6a645f5ba3eaa8786ce51bbff0740b92137a7fcb8a4311e"
+        },
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/logs/debug.log",
+          "sha256": "1de0c95b39f9eff9f165d024982a33cffe1df514ce74b15b4315879aa30ba15e"
+        },
+        {
+          "path": "workspace/experiment_logs/wandb/offline-run-20261128_194911-jmjtstf3/run-jmjtstf3.wandb",
+          "sha256": "06cb11df219f7510201e3437b36e2791da795d5263f34d2248cad1e991639018"
+        }
+      ],
+      "note": "Before-hashes are of the copies in the backup taken before this pass; the binary run file had already been deleted in an earlier pass and its hash is taken from the same backup."
+    },
+    {
+      "action": "replace",
+      "description": "A code comment (docstring) naming the internal cluster platform in the fetch helper was reworded neutrally; no executable line was changed.",
+      "replacement": "cluster",
+      "files": [
+        {
+          "path": "environment/fetch_hf.py",
+          "sha256": "0d6518470241d0f91b551a99e25afbad1bb332d953c260c946bc03297bb1bda1"
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "environment/fetch_hf.py",
+          "sha256": "817a71bcbdb2f00b38fdb7e5cef2a1fec4a6840f2ca3c4d1a54fa676afd389b2"
+        }
+      ],
+      "note": "Before-hash is of the copy in the backup taken before this pass."
+    },
+    {
+      "action": "rewrite",
+      "description": "The data-preparation script was reduced to the single data-construction path used by the shipped run (--task task1): the other --task variants, the scaffold-building helper and an unused import were removed, and the task1 branch was un-nested. The dataset, subsample seed, rubric fields and output files of task1 are unchanged.",
+      "replacement": null,
+      "files": [
+        {
+          "path": "environment/prepare_data.py",
+          "sha256": "a455250bd9ea94c44ab55928750b68c06588aa39ed70bb19fe4cb5731bf28cd2"
+        }
+      ],
+      "before_sha256": [
+        {
+          "path": "environment/prepare_data.py",
+          "sha256": "653992fe5a21463452c334f3aff94fb466c413dd5eb1120bb948d9a24ebf40e2"
+        }
+      ],
+      "note": "Before-hash is of the copy in the backup taken before this pass."
+    }
+  ],
+  "notes": [
+    "The upstream dataset owner/repository identifier in environment/prepare.sh (the --repo argument and the pinned-revision comment) and in pinned_assets was deliberately NOT neutralised: prepare.sh downloads the dataset from that exact repository, so it must stay for the task to be reproducible.",
+    "workspace/models is not part of this package: environment/prepare.sh creates it at prepare time (downloaded Qwen model weights); /workspace/models/... strings in the logs are the runtime placeholder paths only.",
+    "Metadata and documentation files (task.toml, README.md, oracle, and verifier specs) describe the frozen workspace and reference control runs without modifying workspace execution artifacts."
+  ]
+}
