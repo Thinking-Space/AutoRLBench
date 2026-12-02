@@ -1,0 +1,14 @@
+category: environment
+framework: slime
+task: slime_review_turn_drops_think
+verdict: unhealthy
+root_cause:
+  - scripts/feedback_rollout.py keeps an OpenAI-style messages list and re-renders it with tokenizer.apply_chat_template both to build each turn's generation prompt and to build the training sample (sample.tokens = the rendered conversation, loss_mask 1 on every assistant span, rollout_log_probs = None); the Qwen3 chat template keeps an assistant turn's think block only after the last user query, so the review turn is generated without the first answer's reasoning and turn 1 is trained, with loss mask 1, as the bare final summary on tokens the policy never sampled
+evidence_metrics:
+  - joining turn 1 with turn 2 per sample in outputs/grpo/rollouts/*.jsonl metadata.turns, the review changes right to wrong in 3.2% / 3.9% / 5.9% of cases (steps 0-9 / 10-19 / 20-29) and fixes wrong to right in 38.5% / 32.4% / 20.1%, while turn-1 accuracy stays 0.67-0.70 and final reward drifts 0.789 / 0.748 / 0.720
+  - each sample's num_tokens is far below the sum of its turns' gen_tokens (61% / 57% / 52% of generated tokens are trained); 390 of 480 shipped trained turn-1 spans start with the final answer instead of the think block (the other 90 are turns cut off before the closing tag, kept verbatim by the template), while the review turn keeps it (rollouts/0.jsonl first record: 4,610 generated vs the 840-token trained summary)
+  - train/grad_norm is 0.12-0.49 (mean ~0.26) for a 1.7B model at lr 1e-6, rollout/log_probs falls from -0.296 to -0.331, train/entropy_loss rises from 0.232 to 0.272, and trained rollout/response_lengths falls from 6,390 to 4,745
+fix:
+  must:
+    - state that the first answer's think reasoning is dropped when the conversation is re-rendered with the Qwen3 chat template, connect it to the training sample (turn 1 trained as an answer without reasoning, on tokens the policy did not generate), and connect it to the degradation of the review turn
+    - token-in, token-out bookkeeping (append the generated tokens with their log-probs as trainable, append the user message as non-trainable observation tokens, as in slime's examples/retool/generate_with_retool.py), or render history with a template that keeps every assistant turn's reasoning

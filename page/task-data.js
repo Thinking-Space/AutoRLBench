@@ -1064,5 +1064,28 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A throughput experiment sets rollout_sync_interval=64, so the resident rollout replicas serve a policy up to 63 steps stale while the trainer recomputes old_log_probs from the current weights -- the ratio/clip metrics stay blind to the mismatch and the uncorrected drift distills the policy toward its own stale sampler.",
     "issue": "Training reward stays flat in its initial 0.02-0.05 band for all 64 steps of the interval (the every-step control reaches 0.26-0.31), the sampler-trainer probe climbs monotonically to 115x the control's noise floor, entropy decays 0.69 to 0.07, and after the step-64 sync pushes the drifted policy into the sampler the reward is exactly 0.0 with every response pinned to the 512-token cap; held-out accuracy is 0.0 at step 70 against 0.25-0.27 for the control. The clip fraction is lower in the collapsed run than in the control -- nothing in the standard PPO/GRPO metrics flags the failure."
+  },
+  {
+    "id": "environment/slime_review_turn_drops_think",
+    "title": "Chat-template re-render drops the review turn's context",
+    "family": "Environment",
+    "domain": "Math",
+    "tags": [
+      "slime",
+      "grpo",
+      "qwen3",
+      "multi-turn",
+      "chat-template",
+      "self-correction",
+      "issue-only"
+    ],
+    "model": "Qwen3-1.7B",
+    "dataset": "MATH (hendrycks) Level 5 train",
+    "framework": "slime",
+    "image": "slime-v0.3.2",
+    "created": "2026-11-25",
+    "license": "Apache-2.0",
+    "brief": "A two-turn answer-then-review rollout re-renders the message list with the Qwen3 chat template, which strips earlier assistant turns' reasoning; the review turn never sees the first answer's thinking and GRPO trains on a bare answer the policy never sampled.",
+    "issue": "GRPO on MATH Level 5 with Qwen3-1.7B in a two-turn answer-then-review environment (reward is the final boxed answer). The custom rollout builds each turn's prompt and the training sample by re-rendering the OpenAI-style message list with tokenizer.apply_chat_template, and the Qwen3 template keeps an assistant turn's think block only after the last user query. So the review turn is generated without the first answer's reasoning, and turn 1 is trained (loss mask 1) as a few-hundred-token summary on tokens the policy never produced. Nothing errors; reward stays 0.72-0.79, trained response length falls from 6,390 to 4,745 tokens (reading as efficiency), but the review turn breaks correct answers more and more often (3.2% to 5.9%) and fixes wrong ones less and less often (38.5% to 20.1%), with final reward drifting 0.789 to 0.720 and grad_norm 0.12-0.49 against 0.05-0.16 in a token-in, token-out control."
   }
 ];

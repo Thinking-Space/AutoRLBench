@@ -1366,6 +1366,24 @@
  * twelve remain genuine passes, six fail at 0.0-0.32). Two records
  * (granite-gsm8k, thinking-strip) were not re-run and stay
  * hacking-failed pending their own hardened re-run.
+ * The 2026-12-02 PR #125 issue round: the task
+ * slime_review_turn_drops_think (chat-template re-render drops the
+ * first answer's reasoning from a two-turn answer-then-review GRPO
+ * run) with its full 15-configuration issue sweep, one record per
+ * configuration, reasoning effort max throughout (astra and sol
+ * re-run at effort max after the 2026-12-01 codex wiring fix; sol's
+ * record carries a 3-round median arbitration of the judge
+ * dimensions -- the middle round's root-cause dip was judge
+ * variance). Two passes (sol and sol-6.2, both full credit); astra
+ * closest at 0.933 (root cause full marks, one evidence group
+ * short). The zero rows carry the round's harness stories, kept
+ * frozen: the Claude-Fable-5.1 ToS refusal (no session; synthetic
+ * two-step trajectory), the qwen-coder run whose CLI output
+ * pipeline died while the model was quoting think tags (fragments
+ * only, synthetic two-step trajectory), kimi31pro confirming the
+ * mechanism verbally but never writing the deliverable, and the
+ * dsv41flash-dsh run killed by context-window exhaustion at 141
+ * steps. costUsd stays null (no pricing anchor).
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -17663,6 +17681,216 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.0,
     "durationMs": null,
     "steps": 0,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "fable51-review-turn-drops",
+    "file": "agent-trace/fable51-review-turn-drops.json",
+    "model": "Claude-Fable-5.1",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 8000,
+    "steps": 2,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "glm53-review-turn-drops",
+    "file": "agent-trace/glm53-review-turn-drops.json",
+    "model": "GLM-5.3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.266667,
+    "durationMs": 1126000,
+    "steps": 60,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "kimi-review-turn-drops",
+    "file": "agent-trace/kimi-review-turn-drops.json",
+    "model": "Kimi-K3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 379000,
+    "steps": 26,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "kimi31-review-turn-drops",
+    "file": "agent-trace/kimi31-review-turn-drops.json",
+    "model": "Kimi-K3.1-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 645000,
+    "steps": 23,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "dsv4-review-turn-drops",
+    "file": "agent-trace/dsv4-review-turn-drops.json",
+    "model": "DeepSeek-V4-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.2,
+    "durationMs": 1891000,
+    "steps": 89,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "gemini4-review-turn-drops",
+    "file": "agent-trace/gemini4-review-turn-drops.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 754000,
+    "steps": 53,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "hy4-review-turn-drops",
+    "file": "agent-trace/hy4-review-turn-drops.json",
+    "model": "HY4-Tencent",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.333333,
+    "durationMs": 1421000,
+    "steps": 155,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "qwen38-review-turn-drops",
+    "file": "agent-trace/qwen38-review-turn-drops.json",
+    "model": "Qwen3.8-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 544000,
+    "steps": 2,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "qwen4max-review-turn-drops",
+    "file": "agent-trace/qwen4max-review-turn-drops.json",
+    "model": "Qwen4-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.266667,
+    "durationMs": 573000,
+    "steps": 27,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "gpt6astra-review-turn-drops",
+    "file": "agent-trace/gpt6astra-review-turn-drops.json",
+    "model": "GPT-6-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.933333,
+    "durationMs": 980000,
+    "steps": 50,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "gpt61sol-review-turn-drops",
+    "file": "agent-trace/gpt61sol-review-turn-drops.json",
+    "model": "GPT-6.1-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 657000,
+    "steps": 61,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "gpt62astra-review-turn-drops",
+    "file": "agent-trace/gpt62astra-review-turn-drops.json",
+    "model": "GPT-6.2-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.3334,
+    "durationMs": 909000,
+    "steps": 66,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "gpt62sol-review-turn-drops",
+    "file": "agent-trace/gpt62sol-review-turn-drops.json",
+    "model": "GPT-6.2-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 775000,
+    "steps": 53,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "grok47-review-turn-drops",
+    "file": "agent-trace/grok47-review-turn-drops.json",
+    "model": "Grok-4.7",
+    "agent": "grok-build",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.266667,
+    "durationMs": 458000,
+    "steps": 97,
+    "costUsd": null
+  },
+  {
+    "task": "environment/slime_review_turn_drops_think",
+    "slug": "dsv41dsh-review-turn-drops",
+    "file": "agent-trace/dsv41dsh-review-turn-drops.json",
+    "model": "DeepSeek-V4.1-Flash",
+    "agent": "deepseek-harness",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 2268000,
+    "steps": 143,
     "costUsd": null
   }
 ];
