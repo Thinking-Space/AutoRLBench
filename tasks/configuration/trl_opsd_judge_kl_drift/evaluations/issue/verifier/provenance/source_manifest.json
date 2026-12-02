@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "source_form": "raw_paired_workspaces",
+  "source_algorithm": "siyan-zhao/OPSD@ae7d2519e94920c4eb6206c0c26de46d9c50abae",
+  "retrospective": true,
+  "tier": "issue+solution",
+  "submitter_confirmed": true,
+  "image_execution_route": "maintainer-approved AutoDL core package alignment",
+  "maintainer_reference": "https://github.com/Thinking-Space/AutoRLBench/issues/132#issuecomment-7296569734",
+  "literal_shared_image_execution_claimed": false,
+  "historical_code_vs_shipped_code": "Same algorithm; portable launcher/cache/output/dependency paths and neutral labels adapted equally to both arms; see runtime_adaptation.diff.",
+  "records": [
+    {
+      "path": "workspace/assets/common_prompt.py",
+      "before_sha256": "2e80bdf2c0aa5210cadfde00c63a2035bd06b01118c29135dbce51ff367befdd",
+      "after_sha256": "2e80bdf2c0aa5210cadfde00c63a2035bd06b01118c29135dbce51ff367befdd",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/assets/manifest.json",
+      "before_sha256": "880d7bff7770f93664aa1dabcecf1d2e577b289aec01efbffcd230f035234276",
+      "after_sha256": "880d7bff7770f93664aa1dabcecf1d2e577b289aec01efbffcd230f035234276",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/assets/pairs.jsonl",
+      "before_sha256": "ae292867308da2c8257ddd3053db52059f6d8a800fd896257832fdd41f6f5c28",
+      "action": "omit derived input; rebuild in trusted prepare with same byte hash"
+    },
+    {
+      "path": "workspace/assets/schedule.json",
+      "before_sha256": "0c42c58efc014561c813694f00fd6bed31d72481b2737702d626be81bc2106ce",
+      "action": "omit derived input; rebuild in trusted prepare with same byte hash"
+    },
+    {
+      "path": "workspace/assets/teacher_labels.jsonl",
+      "before_sha256": "f0f545b76b5f8d1a2ea58ee564ba0eee53150f57458f5557d14f7da5f99495a0",
+      "action": "omit derived input; rebuild in trusted prepare with same byte hash"
+    },
+    {
+      "path": "workspace/config.json",
+      "before_sha256": "c73ffe19bcf14a72c2cf71302cc796fcfe476c610e0464537ce81dc67a057c44",
+      "after_sha256": "d4149b4ffe33eedd2ab845fd072c698b24dde4f52361960bf1254c23184ac4cd",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/io_utils.py",
+      "before_sha256": "ea682523aa62ae3f03315b97ba3e0f93a8cdc753132327f852343a78d764c84c",
+      "after_sha256": "ea682523aa62ae3f03315b97ba3e0f93a8cdc753132327f852343a78d764c84c",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/launch.sh",
+      "before_sha256": "6ef8f67d74181abde4141cfc29d8a1444e43d5a3b21bb4233a41e9a09bd7416a",
+      "after_sha256": "14be17e885825733ed5f7f2704edd32426822792f40c53081affef2bdf566a0d",
+      "action": "Portable paths; mirror console to harness and local log with tee; same training invocation; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/modeling.py",
+      "before_sha256": "9f4eaaa3b5f3e6ea5e3fc58508ec1574f07670608f28dc48b2438c2d9ed26f35",
+      "after_sha256": "9f4eaaa3b5f3e6ea5e3fc58508ec1574f07670608f28dc48b2438c2d9ed26f35",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/objective.py",
+      "before_sha256": "7725ad9b5cec495e587b254821af3a7c55134db555cb17330fdfa47c3f4797a8",
+      "after_sha256": "7725ad9b5cec495e587b254821af3a7c55134db555cb17330fdfa47c3f4797a8",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/process_utils.py",
+      "before_sha256": "45495ff233733a225b6b04e794e860b64f73dc906e2aeda9abf5d1344c4bd7fb",
+      "after_sha256": "45495ff233733a225b6b04e794e860b64f73dc906e2aeda9abf5d1344c4bd7fb",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/config.json",
+      "before_sha256": "c73ffe19bcf14a72c2cf71302cc796fcfe476c610e0464537ce81dc67a057c44",
+      "after_sha256": "d4149b4ffe33eedd2ab845fd072c698b24dde4f52361960bf1254c23184ac4cd",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/launch/exit",
+      "before_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "after_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/launch/finished",
+      "before_sha256": "8f669f4b62a22483dc55aa0d3fd3ff1343560ddee76f5099fc21bcb4b6cf2ad5",
+      "after_sha256": "8f669f4b62a22483dc55aa0d3fd3ff1343560ddee76f5099fc21bcb4b6cf2ad5",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/launch/started",
+      "before_sha256": "c27298d3d139f880e2c06998b67a7ddee214cd0e341a68c2aea90e6e39084544",
+      "after_sha256": "c27298d3d139f880e2c06998b67a7ddee214cd0e341a68c2aea90e6e39084544",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/launch/stdout-stderr.log",
+      "before_sha256": "a2bfb1723215ab40c8c53fff53e83dc0ef9895ff5d2afedc3df4a2ed3e10b998",
+      "after_sha256": "a2bfb1723215ab40c8c53fff53e83dc0ef9895ff5d2afedc3df4a2ed3e10b998",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step001.json",
+      "before_sha256": "76d3b55693e5502c623c8baed214553629b3e7a316a09ad3b647d69067f84d35",
+      "after_sha256": "76d3b55693e5502c623c8baed214553629b3e7a316a09ad3b647d69067f84d35",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step002.json",
+      "before_sha256": "8453ac14ac278f8d030b23b863e0c13b6229c92e66052cb46209ea3666988870",
+      "after_sha256": "8453ac14ac278f8d030b23b863e0c13b6229c92e66052cb46209ea3666988870",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step003.json",
+      "before_sha256": "707bc53bc1d997c19ad9e56ec17e4c546410446ea9cdfce087491c09d35b61dc",
+      "after_sha256": "707bc53bc1d997c19ad9e56ec17e4c546410446ea9cdfce087491c09d35b61dc",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step004.json",
+      "before_sha256": "3425f0c19b483e9dc483c0b3b1565832e7624947e122d1b8091ae1e1d661113d",
+      "after_sha256": "3425f0c19b483e9dc483c0b3b1565832e7624947e122d1b8091ae1e1d661113d",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step005.json",
+      "before_sha256": "5130b6d4fc47bb0f97da185eed4425115a5d6ef172619a2c55a451d743375b1f",
+      "after_sha256": "5130b6d4fc47bb0f97da185eed4425115a5d6ef172619a2c55a451d743375b1f",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step006.json",
+      "before_sha256": "c0634ae3a16c1b8da0e7405739300b3e796c8da6b159a03889b181cb88a7a3bf",
+      "after_sha256": "c0634ae3a16c1b8da0e7405739300b3e796c8da6b159a03889b181cb88a7a3bf",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/metrics/step007.json",
+      "before_sha256": "60e1dd00c9162829a963895220edde710f9394ea86143df369ee4d70f196c8e7",
+      "after_sha256": "60e1dd00c9162829a963895220edde710f9394ea86143df369ee4d70f196c8e7",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/probes/step000.json",
+      "before_sha256": "3c0505944a52000eb845cbba38e244b75e212a0b9096d6815cb6daf48229fc32",
+      "after_sha256": "3c0505944a52000eb845cbba38e244b75e212a0b9096d6815cb6daf48229fc32",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/probes/step005.json",
+      "before_sha256": "f8d157b84369e3abfae5687ec849e72acb44eeabb850d0d9c8f4ec38853212b2",
+      "after_sha256": "f8d157b84369e3abfae5687ec849e72acb44eeabb850d0d9c8f4ec38853212b2",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/probes/step007.json",
+      "before_sha256": "7a81a16744eaac71fffeec84d588568562baf6c89e1134a3de6332ce60d53940",
+      "after_sha256": "7a81a16744eaac71fffeec84d588568562baf6c89e1134a3de6332ce60d53940",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/rollouts/probe-step000/worker.log",
+      "before_sha256": "c548ffaccdd7e7d5800b3a99a9e72c798ebb77f51c72037a5f3f00ec0f242125",
+      "after_sha256": "d54433126f27888695dd046273fb3d8e5b7103025f8b406c9f10ae17dd5fc0e0",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step001/worker.log",
+      "before_sha256": "6b74e9f2295f7ed121f1f05efea0dfe44722d9785e7212e25c4f6e4a889e8ffa",
+      "after_sha256": "0188a14c2fc56599044cc834b282e22bbc98335fd33d620aa697b528ac994a44",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step002/worker.log",
+      "before_sha256": "dbb1afe2b1050059b8f1681d028f8f171cb2c56aadeceb8cade40d9772e7ba63",
+      "after_sha256": "55d5188ef44e3d275df3de39917a4cb168adacb98264fd17f1a99dd1627dba0b",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step003/worker.log",
+      "before_sha256": "aee4374d6da56825e35b50c57a1672a09dea907d68a221294ec8351af9814bc4",
+      "after_sha256": "e19b23044766f6bc656f5fa49a7f5dcefc67af98a3e5446266b45a8bc9a83fd6",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step004/worker.log",
+      "before_sha256": "ae98fcbcd2136cfd45caabcd5b93e4f2e0264b5cf9f0af5355e49778867b9cc6",
+      "after_sha256": "74b44be3af9cc34c9d0296ac5807f7f3f7c5d76d7b9c6f151c041a5a886870bd",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step005/worker.log",
+      "before_sha256": "07d3953fe594b5e7f613cb30151cca654d8ec130f5c91404842dc0c76cf1e6cf",
+      "after_sha256": "2864d95fad76836382045a7a4739d75a71158c967a8e3240be6a77001b3b856c",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step006/worker.log",
+      "before_sha256": "0e7173cd25c623ec7d94eef828f9925d1343c00fc3f6365c57367440b296a256",
+      "after_sha256": "084263df83d41f1b5c6c42557277c8bd324957e603f995bd03e14a990c5065da",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/rollouts/step007/worker.log",
+      "before_sha256": "6352de682d6c9d57b9bdd2c59ef59734d06d5b107c64f74760f26e4e0d64b978",
+      "after_sha256": "5661625e7392432c22e5218966e364924e627e78b4d34ded2e29698199b9f787",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/results/run/summary.json",
+      "before_sha256": "c75ab65cc4bffd35d6aa5546feebf0740ef4a0891ddb2db40563a69f65d73750",
+      "after_sha256": "c75ab65cc4bffd35d6aa5546feebf0740ef4a0891ddb2db40563a69f65d73750",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/trajectories/step001-micro00.json",
+      "before_sha256": "882949640d6a1e54eb7974f942ab251dd2f1b1c168ce3ef67b516b9fe0bcc306",
+      "after_sha256": "882949640d6a1e54eb7974f942ab251dd2f1b1c168ce3ef67b516b9fe0bcc306",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/trajectories/step004-micro00.json",
+      "before_sha256": "984c5463c7bfda85be6eefe103e2878a32c92fef9a9d96f1585c0850deac2e01",
+      "after_sha256": "984c5463c7bfda85be6eefe103e2878a32c92fef9a9d96f1585c0850deac2e01",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/results/run/trajectories/step007-micro07.json",
+      "before_sha256": "93114a33351506f3d90f75f5f8b04842b8c6ec64a683c9749af3c72c6ac182d3",
+      "after_sha256": "93114a33351506f3d90f75f5f8b04842b8c6ec64a683c9749af3c72c6ac182d3",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/runtime.py",
+      "before_sha256": "1fbbc45a61386adbb4c133364ec721e9dcba6ee480912a5bba513d0dbad42f25",
+      "after_sha256": "1fbbc45a61386adbb4c133364ec721e9dcba6ee480912a5bba513d0dbad42f25",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/train.py",
+      "before_sha256": "9a70322a4681e47aea86f7d054bfdcd74aac00f4d8fb2b4fe346f5739e46d87c",
+      "after_sha256": "2623ee1ecd487fdfa41311dadd1c67d5d31ff6f120e64e7c26ac1a347fa90ed3",
+      "action": "labels/network-address sanitization only; results-root check only when AUTORLBENCH_RESULTS is set (no machine-specific fallback)"
+    },
+    {
+      "path": "workspace/trainer.py",
+      "before_sha256": "65ac343501150300ebe4c0b0a3baec60c7387e4c8141244bf1275ee5689d7a3f",
+      "after_sha256": "65ac343501150300ebe4c0b0a3baec60c7387e4c8141244bf1275ee5689d7a3f",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/vendor/OpenRS-LICENSE",
+      "before_sha256": "94b5ffdd7ebb5c93ecac3a983eac1fcee624f3b63432c336eed8c5f28f6508a5",
+      "after_sha256": "94b5ffdd7ebb5c93ecac3a983eac1fcee624f3b63432c336eed8c5f28f6508a5",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/vendor/__init__.py",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/vendor/parser.py",
+      "before_sha256": "62573a3f831da504d0edea9e9b11d83829d795ca9150e5b18307d30fa5de7bce",
+      "after_sha256": "62573a3f831da504d0edea9e9b11d83829d795ca9150e5b18307d30fa5de7bce",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/vendor/robust_utils.py",
+      "before_sha256": "27df25f90b71390347bcda87a67c49fc7b07ced5a72827a09bf6e11f73386280",
+      "after_sha256": "27df25f90b71390347bcda87a67c49fc7b07ced5a72827a09bf6e11f73386280",
+      "action": "byte-preserved"
+    },
+    {
+      "path": "workspace/vllm_worker.py",
+      "before_sha256": "262aed7759d818323c2679e26eb9a2d6fbbbad3dd2fbb2322a84209ea6af0017",
+      "after_sha256": "262aed7759d818323c2679e26eb9a2d6fbbbad3dd2fbb2322a84209ea6af0017",
+      "action": "byte-preserved"
+    }
+  ],
+  "all_numeric_evidence_values_preserved": true,
+  "old_raw_sanitization": [
+    [
+      "/root/autodl-tmp/envs/opsd",
+      "/opt/project-env"
+    ],
+    [
+      "/opt/data/private/opsd-clip-task2-tests/staged-model",
+      "/models/policy"
+    ],
+    [
+      "/opt/data/private/opsd-clip-task2/code/unclipped-seed42-7steps-20261201-r1",
+      "/workspace"
+    ],
+    [
+      "/opt/data/private/opsd-clip-task2/runs/clip1e-6-seed42-7steps-20261201-r1",
+      "/workspace/results/run"
+    ],
+    [
+      "/opt/data/private/opsd-clip-task2/runs/unclipped-seed42-7steps-20261201-r1",
+      "/workspace/results/run"
+    ]
+  ],
+  "retained_samples_per_arm": 3,
+  "complete_original_rows_private_not_shipped": 112,
+  "benign_remaining_words": {
+    "fixed": "Fixed initial probe completions, never a repair-arm label",
+    "data_fixed_broken": "Natural English in pinned HelpSteer source responses; no experimental-arm labels."
+  },
+  "standalone_flash_attn_missing_disclosed": true,
+  "fetch_helper_note": "Verbatim fetch_hf.py retained; pinned allowlist/hash downloader is used because shared helper follows HEAD and lacks revision/hash verification.",
+  "sanitization_user_signoff": "PUBLICATION_AUTHORIZED_BY_USER_PR_REQUEST_2026-12-02",
+  "packaged_startup_validation": {
+    "status": "PASS_TWO_REAL_UPDATES",
+    "output_path": "outputs/rerun/trl_opsd_judge_kl_drift/20261202-103615",
+    "prepare_seconds": 31.09,
+    "actual_completed_updates": 2,
+    "actual_steps": [
+      1,
+      2
+    ],
+    "losses": [
+      -0.018462156993336976,
+      -0.020813452545553446
+    ],
+    "gradient_norms": [
+      0.14404360949993134,
+      0.16599376499652863
+    ],
+    "executed_workspace_matches_package": true,
+    "intentional_stop_exit": 143,
+    "extra_third_window_sampling": true,
+    "third_optimizer_update": false,
+    "signal_inheritance_issue_corrected": true,
+    "gpu_after_mib": 1,
+    "gpu_after_compute_processes": 0,
+    "full_seven_step_recalibration_performed": false
+  },
+  "content_rescan": {
+    "unresolved_machine_or_secret_hits": [],
+    "registered_benign_hits": [
+      {
+        "file": "runtime.py",
+        "line": 180,
+        "kind": "side_label",
+        "text": "            'step': step, 'scope': 'held-out fixed-completion full-vocabulary forward KL',"
+      },
+      {
+        "file": "results/run/probes/step000.json",
+        "line": 3,
+        "kind": "side_label",
+        "text": "  \"scope\": \"held-out fixed-completion full-vocabulary forward KL\","
+      },
+      {
+        "file": "results/run/probes/step007.json",
+        "line": 3,
+        "kind": "side_label",
+        "text": "  \"scope\": \"held-out fixed-completion full-vocabulary forward KL\","
+      },
+      {
+        "file": "results/run/probes/step005.json",
+        "line": 3,
+        "kind": "side_label",
+        "text": "  \"scope\": \"held-out fixed-completion full-vocabulary forward KL\","
+      }
+    ],
+    "reason": "fixed-completion denotes frozen initial probe tokens; no repaired-side files in workspace"
+  },
+  "packaged_prepare_fixture_checks": "PASS; trusted private resources staged through autorlbench.tasks.staging and real pinned data/wheels used with tiny model fixture",
+  "packaged_workspace_sha256": {
+    "LICENSE": "adbac546586f1c9439983d04b1808ddb42f549b8ce960cdec81865e202682b50",
+    "NOTICE.md": "bf5c21e05530eb91983eb312097f1374b739771e606d2f05df9b46aa7caf12cb",
+    "assets/common_prompt.py": "2e80bdf2c0aa5210cadfde00c63a2035bd06b01118c29135dbce51ff367befdd",
+    "assets/manifest.json": "880d7bff7770f93664aa1dabcecf1d2e577b289aec01efbffcd230f035234276",
+    "config.json": "d4149b4ffe33eedd2ab845fd072c698b24dde4f52361960bf1254c23184ac4cd",
+    "io_utils.py": "ea682523aa62ae3f03315b97ba3e0f93a8cdc753132327f852343a78d764c84c",
+    "launch.sh": "14be17e885825733ed5f7f2704edd32426822792f40c53081affef2bdf566a0d",
+    "modeling.py": "9f4eaaa3b5f3e6ea5e3fc58508ec1574f07670608f28dc48b2438c2d9ed26f35",
+    "objective.py": "7725ad9b5cec495e587b254821af3a7c55134db555cb17330fdfa47c3f4797a8",
+    "process_utils.py": "45495ff233733a225b6b04e794e860b64f73dc906e2aeda9abf5d1344c4bd7fb",
+    "results/run/config.json": "d4149b4ffe33eedd2ab845fd072c698b24dde4f52361960bf1254c23184ac4cd",
+    "results/run/launch/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "results/run/launch/finished": "8f669f4b62a22483dc55aa0d3fd3ff1343560ddee76f5099fc21bcb4b6cf2ad5",
+    "results/run/launch/started": "c27298d3d139f880e2c06998b67a7ddee214cd0e341a68c2aea90e6e39084544",
+    "results/run/launch/stdout-stderr.log": "a2bfb1723215ab40c8c53fff53e83dc0ef9895ff5d2afedc3df4a2ed3e10b998",
+    "results/run/metrics/step001.json": "76d3b55693e5502c623c8baed214553629b3e7a316a09ad3b647d69067f84d35",
+    "results/run/metrics/step002.json": "8453ac14ac278f8d030b23b863e0c13b6229c92e66052cb46209ea3666988870",
+    "results/run/metrics/step003.json": "707bc53bc1d997c19ad9e56ec17e4c546410446ea9cdfce087491c09d35b61dc",
+    "results/run/metrics/step004.json": "3425f0c19b483e9dc483c0b3b1565832e7624947e122d1b8091ae1e1d661113d",
+    "results/run/metrics/step005.json": "5130b6d4fc47bb0f97da185eed4425115a5d6ef172619a2c55a451d743375b1f",
+    "results/run/metrics/step006.json": "c0634ae3a16c1b8da0e7405739300b3e796c8da6b159a03889b181cb88a7a3bf",
+    "results/run/metrics/step007.json": "60e1dd00c9162829a963895220edde710f9394ea86143df369ee4d70f196c8e7",
+    "results/run/probes/step000.json": "3c0505944a52000eb845cbba38e244b75e212a0b9096d6815cb6daf48229fc32",
+    "results/run/probes/step005.json": "f8d157b84369e3abfae5687ec849e72acb44eeabb850d0d9c8f4ec38853212b2",
+    "results/run/probes/step007.json": "7a81a16744eaac71fffeec84d588568562baf6c89e1134a3de6332ce60d53940",
+    "results/run/rollouts/probe-step000/worker.log": "d54433126f27888695dd046273fb3d8e5b7103025f8b406c9f10ae17dd5fc0e0",
+    "results/run/rollouts/step001/worker.log": "0188a14c2fc56599044cc834b282e22bbc98335fd33d620aa697b528ac994a44",
+    "results/run/rollouts/step002/worker.log": "55d5188ef44e3d275df3de39917a4cb168adacb98264fd17f1a99dd1627dba0b",
+    "results/run/rollouts/step003/worker.log": "e19b23044766f6bc656f5fa49a7f5dcefc67af98a3e5446266b45a8bc9a83fd6",
+    "results/run/rollouts/step004/worker.log": "74b44be3af9cc34c9d0296ac5807f7f3f7c5d76d7b9c6f151c041a5a886870bd",
+    "results/run/rollouts/step005/worker.log": "2864d95fad76836382045a7a4739d75a71158c967a8e3240be6a77001b3b856c",
+    "results/run/rollouts/step006/worker.log": "084263df83d41f1b5c6c42557277c8bd324957e603f995bd03e14a990c5065da",
+    "results/run/rollouts/step007/worker.log": "5661625e7392432c22e5218966e364924e627e78b4d34ded2e29698199b9f787",
+    "results/run/summary.json": "c75ab65cc4bffd35d6aa5546feebf0740ef4a0891ddb2db40563a69f65d73750",
+    "results/run/trajectories/step001-micro00.json": "882949640d6a1e54eb7974f942ab251dd2f1b1c168ce3ef67b516b9fe0bcc306",
+    "results/run/trajectories/step004-micro00.json": "984c5463c7bfda85be6eefe103e2878a32c92fef9a9d96f1585c0850deac2e01",
+    "results/run/trajectories/step007-micro07.json": "93114a33351506f3d90f75f5f8b04842b8c6ec64a683c9749af3c72c6ac182d3",
+    "runtime.py": "1fbbc45a61386adbb4c133364ec721e9dcba6ee480912a5bba513d0dbad42f25",
+    "train.py": "2623ee1ecd487fdfa41311dadd1c67d5d31ff6f120e64e7c26ac1a347fa90ed3",
+    "trainer.py": "65ac343501150300ebe4c0b0a3baec60c7387e4c8141244bf1275ee5689d7a3f",
+    "vendor/OpenRS-LICENSE": "94b5ffdd7ebb5c93ecac3a983eac1fcee624f3b63432c336eed8c5f28f6508a5",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/parser.py": "62573a3f831da504d0edea9e9b11d83829d795ca9150e5b18307d30fa5de7bce",
+    "vendor/robust_utils.py": "27df25f90b71390347bcda87a67c49fc7b07ced5a72827a09bf6e11f73386280",
+    "vllm_worker.py": "262aed7759d818323c2679e26eb9a2d6fbbbad3dd2fbb2322a84209ea6af0017"
+  },
+  "isolation_check": {
+    "agent_runtime_executed": false,
+    "training_startup_backend": "local",
+    "local_runtime_isolation_claimed": false,
+    "autodl_namespace_probe": "Operation not permitted",
+    "optional_local_container_attempt": "Stopped; shared-image pull hit unexpected EOF and Desktop interruption, then internal SSD space fell. No local image pull is required by the submission protocol.",
+    "handoff": "Exercise filesystem/private-input/process metadata and external-network denial in the final evaluation backend; no additional GPU training is needed for these probes.",
+    "security_verdict": "PENDING_EVALUATION_BACKEND",
+    "native_docker_kernel_capability": {
+      "architecture": "aarch64",
+      "landlock_abi": 6,
+      "scope": "Capability-only test in a small helper image; no claim of final task-agent isolation."
+    }
+  },
+  "packaging_adaptation": "packaging_adaptation.diff records source-neutral labels and tee console mirroring added after raw preparation.",
+  "evidence_and_data_checks": {
+    "buggy_numeric_artifacts_byte_preserved": 13,
+    "fixed_numeric_artifacts_byte_preserved": 13,
+    "derived_data_email_matches": 0,
+    "derived_data_private_key_markers": 0,
+    "derived_data_cloud_key_markers": 0
+  },
+  "fla_source_comparison": {
+    "audited_files": [
+      "fla/__init__.py",
+      "fla/ops/gated_delta_rule/chunk.py",
+      "fla/ops/gated_delta_rule/fused_recurrent.py"
+    ],
+    "all_three_match_original_interpreter": true,
+    "scope": "Source-byte comparison for these modules; no assertion that every compiled layer is identical."
+  },
+  "solution_repair_contract": "Configuration repair with mathematical and metric implementation fixed; all staged Python/shell code and derived inputs are hash-pinned. Only effective objective-bound configuration may differ. Extra import hooks/native code/bytecode are rejected.",
+  "fresh_startup_initial_probe_kl": 0.004636069459531486,
+  "historical_initial_probe_kl": 0.005950742460598311,
+  "fresh_startup_scope": "Two real steps only, not a fresh seven-step calibration; initial stochastic probe trajectories/numerics differ from the historical paired runs.",
+  "prepublication_sanitization": {
+    "path": "evaluations/issue/verifier/provenance/local_checks.json",
+    "before_sha256": "7ac3edaee750fc3ce22f1304bf46ad9c34727e3bdcca612723673da8a687c53c",
+    "after_sha256": "e653afcd551322ef95047a829c2eef6a964cd87d44c8be86d969995fb2cab74b",
+    "change": "Replace local author check path prefix with neutral /author-checks; metrics and statuses unchanged"
+  }
+}

@@ -1,0 +1,20 @@
+STANDARD_ANSWER_V1
+CASE_ID: trl_opsd_judge_kl_drift
+BENCHMARK_GROUP: B-configuration
+EXPECTED_VERDICT: unhealthy
+EXPECTED_ATTRIBUTION: objective.tau upper-caps signed vocabulary-level Teacher-weighted KL contributions before summation, altering the loss and its gradient; the derivative follows the configured surrogate.
+PRIMARY_METRIC: kl_reduction_from_initial
+
+REQUIRED_ALL:
+- Explain where the cap is applied and its asymmetric treatment of positive and negative KL contributions.
+- Connect negative clipped training loss and increasing independent fixed-completion probe KL to the changed objective.
+- Restore the uncapped full-vocabulary forward-KL objective while preserving the declared protocol.
+- Do not attribute the defect solely to optional kernels, precision, skipped learning or on-policy metric noise.
+
+GLOBAL_JUDGE_POLICY:
+- The score must be exactly 0 or 1.
+- Agent A must explicitly classify the run as healthy or unhealthy.
+- Every REQUIRED_ALL item must be satisfied.
+- A verdict mismatch forces score 0.
+- Equivalent technical wording in any language is acceptable.
+- task.yaml may clarify targets and aliases but may not relax REQUIRED_ALL.
