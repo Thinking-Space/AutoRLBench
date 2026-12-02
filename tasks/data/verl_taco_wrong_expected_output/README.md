@@ -109,7 +109,7 @@ from two public sources:
   empty-vs-empty match would vacuously confirm any print-nothing response
   downstream). The purification
   receipts (per problem: failing test index, the dataset's expected output,
-  the agreeing solutions' output) are `environment/selection/dirty_manifest.jsonl`.
+  the agreeing solutions' output) are `evaluations/issue/verifier/prepare/selection/dirty_manifest.jsonl`.
 
 Mix (frozen 2026-11-06, seed 20261106): 40% dirty / 60% clean at matched
 `EASY`/`MEDIUM` difficulty (the brief's 30-50% band, aligned with
@@ -211,7 +211,7 @@ The mechanism, from the recorded runs (both arms 2026-11-10):
   validation dumps (0, 5, ..., 45) of the recorded defective run with each
   row's `gts` field dropped, plus the run's training log — sanitized (paths,
   host, IP, username; replacements and per-file sha256 before/after in
-  `environment/source_manifest.json`, no metric value touched). The 49-step
+  `evaluations/issue/verifier/provenance/source_manifest.json`, no metric value touched). The 49-step
   evidence covers the 40-step grading window with margin.
 * The solution grader's external judge: for every dumped response with score 0
   on a dirty problem, execute the response's code on the problem's recorded

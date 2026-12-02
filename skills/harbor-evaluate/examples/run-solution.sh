@@ -9,8 +9,8 @@
 #               evaluations/solution/ exists
 #
 # Differences from the issue sweep: no --judge-model (the solution verifier is
-# the task's own deterministic grader), and the verifier stage re-runs training
-# inside the container, so tasks whose task.toml declares environment.gpus > 0
+# the task's own deterministic grader), and training runs in a separate offline
+# container before grading, so tasks whose task.toml declares environment.gpus > 0
 # need this machine to actually have those GPUs -- check `docker run --rm --gpus
 # all nvidia-smi` first if unsure.
 #

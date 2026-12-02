@@ -127,10 +127,8 @@ PREPARED_DIR = "/autorlbench/prepared"
 # Writable in prepare, read-only for agent / verifier.
 MODELS_DIR = "/autorlbench/models"
 DATASETS_DIR = "/autorlbench/datasets"
-# Where the task's environment/ directory is mounted. Read-only: prepare.sh describes the environment,
-# not the answer, but no stage has a reason to modify the task definition in the repo. The prepare-stage
-# fetch/dataset tools (fetch_hf.py and friends) also travel with the task in this directory, and prepare.sh
-# calls them with a plain `python3`.
+# Private prepare inputs, mounted read-only in prepare only. This tree can include
+# truth-bearing construction resources and must never reach an agent or rerun.
 AUTORLBENCH_ENVIRONMENT_DIR = "/autorlbench/environment"
 
 # Conventional file names in a task package. They are constants because both loader and evaluator use them,

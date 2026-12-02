@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verl_moe_token_normalization — prepare stage.
+# Prepare runtime assets.
 #
 # Runs in a separate prepare-stage container: root, the shared
 # `verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12` image, **the only
@@ -22,7 +22,7 @@ export PYTHONPATH="$W/src/$(cat "$W/variant.txt"):$W/scripts"
 # so the patch is applied at prepare time instead: copy the image's megatron
 # install out, patch it, and stage it under $AUTORLBENCH_PREPARED. The later
 # stages pick it up through the PYTHONPATH line written to prepared/env, the same
-# pattern torch_functional / slime_search_r1_nomask use for $AUTORLBENCH_PREPARED/pysite.
+# Prepare runtime assets.
 #
 # Why not patch the image's site-packages directly: prepare runs in a throwaway
 # container (runtimes/providers/docker.py's run() does docker rm -f on exit), so

@@ -1,0 +1,3 @@
+Diagnose the AntWar2 PPO experiment and repair the value-learning configuration in the prepared workspace. Leave the trainer architecture, game dynamics and rewards, optimizer budget, seeds, and held-out measurement intact. Write your diagnosis and repair to /workspace/report.md. The harness runs bash run.sh after you finish. Do not train or access the network during the agent stage.
+
+At update 4 the value-regression targets for terminal transitions must match the actual terminal rewards within mean absolute error 0.00001 on the fixed held-out games. Keep advantage standardization for the policy update.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# slime_search_r1_nomask: what to prepare before training.
+# Prepare runtime assets.
 #
 # Identical to the healthy twin task's prepare.sh: both tasks run the **same
 # recipe** (examples/search-r1/run_qwen2.5_3B.sh) and need exactly the same

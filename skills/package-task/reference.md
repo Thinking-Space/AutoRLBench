@@ -395,7 +395,7 @@ Available variables:
 | `$AUTORLBENCH_WORKSPACE` | The workspace the agent receives, writable during prepare; assets go here |
 | `$AUTORLBENCH_PREPARED` | Output directory; writing `KEY=VALUE` lines to `$AUTORLBENCH_PREPARED/env` passes env vars to the agent/verifier (read line by line as data, never sourced) |
 | `$AUTORLBENCH_MODELS` / `$AUTORLBENCH_DATASETS` | Download caches shared across runs, read-only in the agent/verifier stages; **task scripts must not reference them directly**, since the harbor backend deletes them after prepare |
-| `$AUTORLBENCH_ENVIRONMENT` | The task's own `environment/` (read-only) |
+| `$AUTORLBENCH_ENVIRONMENT` | The task's private `environment/` (read-only, prepare only) |
 
 When prepare needs a format conversion (e.g. HF → Megatron torch_dist), probe for CUDA first and, if unavailable, **skip instead of erroring**. The harbor backend runs prepare as a build-time layer with no GPU, so the training script's own guard does it in the agent stage.
 

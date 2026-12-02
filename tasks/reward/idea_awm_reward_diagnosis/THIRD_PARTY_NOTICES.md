@@ -31,7 +31,7 @@ dataset files are not included in the submission tree. Unused synthesis
 inputs and SQL/LLM-mode verifier data are omitted. Packaging relocates paths,
 redacts credentials/host identifiers, and retains 20 complete historical episodes,
 including 8 audited reward counterexamples. Source changes and evidence are
-indexed by `environment/source_manifest.json` and the hidden
+indexed by `evaluations/issue/verifier/provenance/source_manifest.json` and the hidden
 `evaluations/issue/verifier/resources/curated_trajectory_manifest.json`.
 This does not imply endorsement by
 upstream authors, a training rerun, or permission to redistribute an otherwise

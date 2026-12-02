@@ -87,7 +87,7 @@ SWE-smith dataset, from which prepare rebuilds all 24 pools (`workspace/THIRD_PA
 
 - **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root
   cause / evidence, weighted 0.2 / 0.6 / 0.2, pass at ≥ 0.8. The oracle carries six essential
-  root causes. `environment/check_evidence.py` re-derives every number quoted here from the
+  root causes. `evaluations/issue/verifier/provenance/check_evidence.py` re-derives every number quoted here from the
   shipped artefacts, checks that the two case lists share no case, and scans the task for private
   markers.
 - **solution**: the harness reruns `scripts/run_cases.py` per `run_spec.json` and grades that

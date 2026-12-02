@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepare stage for the PiSSA GRPO task verl_pissa_vllm_adapter_request.
+# Prepare runtime assets.
 #
 # Runs in the prepare-stage container: root, the vllm0.11-torch2.8-cu128
 # image, the only networked stage, and $AUTORLBENCH_WORKSPACE writable. It
@@ -116,9 +116,9 @@ printf '%s  %s\n' \
 # only on the recorded build (the vllm0.11-torch2.8 image on a Xeon Platinum
 # 8468) and failed on a third-party platform's prepare stage on 2026-11-28
 # while its parquet pins passed. The recorded hashes stay in
-# environment/source_manifest.json as reference values; prepare instead
+# private provenance as reference values; prepare instead
 # proves the bundle mathematically: verify_bundle.py byte-pins the source
-# model against source_manifest.json, requires every untouched parameter to
+# model against source_model_pin.json, requires every untouched parameter to
 # be bitwise identical, and requires all 48 target modules to satisfy
 # W_residual + B@A == W_pretrained within bf16 rounding tolerance (recorded
 # max relative error 2.1e-3, threshold 5e-3) and rejects degenerate no-op

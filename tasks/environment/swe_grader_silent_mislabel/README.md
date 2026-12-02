@@ -106,7 +106,7 @@ records were of that kind). Both are visible in the workspace; neither is labell
   carries four essential root causes; concrete support for each is required,
   but exact counts of patches or undecidable records are not. Naming only the
   missing summary section cannot pass.
-  `environment/check_evidence.py` re-derives every number quoted here from the shipped
+  `evaluations/issue/verifier/provenance/check_evidence.py` re-derives every number quoted here from the shipped
   artefacts, checks that the staged and held-out corpora share no instance, and scans the
   task for private markers.
 - **solution**: the agent repairs the workspace and submits `report.md`; the harness reruns

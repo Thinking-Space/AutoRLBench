@@ -426,8 +426,8 @@ class DockerRuntime(SandboxRuntime):
                 DockerMount(request.host_visible_task, "/task", read_only=True),
                 DockerMount(request.host_results, "/results"),
             ]
-        if request.host_environment is not None:
-            # Read-only: no stage has a reason to modify the task definition in the repo.
+        if request.stage == "prepare" and request.host_environment is not None:
+            # Prepare inputs may contain truth-bearing private construction recipes.
             mounts.append(
                 DockerMount(request.host_environment, AUTORLBENCH_ENVIRONMENT_DIR, read_only=True)
             )

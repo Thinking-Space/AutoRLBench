@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Dict, Optional
+
+from .runtime_inputs import PRIVATE_NAMES, is_private_runtime_artifact
 
 from ..core.types import (
     EvaluationPaths,
@@ -44,7 +47,46 @@ def validate_task_paths(paths: TaskPaths, strict: bool = True) -> ValidationRepo
             strict=strict,
             legacy=evaluation.root == paths.root,
         )
+    _validate_isolation_inputs(report, paths)
     return report
+
+
+def _validate_isolation_inputs(report: ValidationReport, paths: TaskPaths) -> None:
+    """Reject known answer-bearing artifacts before any backend stages a task.
+
+    This is a regression guard, not a substitute for reviewing task content or
+    enforcing container isolation. Filenames alone cannot recognize every oracle.
+    """
+    for root in (paths.workspace, paths.environment):
+        if root.is_symlink():
+            report.add("error", str(root.relative_to(paths.root)), "stage input roots must be real directories")
+            continue
+        if not root.is_dir():
+            continue
+        for directory, dirs, files in os.walk(root):
+            for name in dirs + files:
+                path = Path(directory) / name
+                relative = str(path.relative_to(paths.root))
+                if path.is_symlink():
+                    try:
+                        path.resolve().relative_to(root.resolve())
+                    except (ValueError, RuntimeError):
+                        report.add("error", relative, "symlink escapes its stage input tree")
+                if name == ".git":
+                    report.add("error", relative, "Git history must not be shipped as a runtime input")
+                elif root == paths.workspace and is_private_runtime_artifact(path):
+                    report.add("error", relative, "move raw W&B evidence into verifier provenance; remove cached bytecode")
+                if name in PRIVATE_NAMES:
+                    report.add("error", relative, "move author metadata into evaluations/issue/verifier/provenance/ or private prepare resources")
+            dirs[:] = [name for name in dirs if name != ".git"]
+    if (paths.environment / "private").exists():
+        report.add("error", "environment/private", "reserved for staged verifier/prepare resources; do not ship here")
+    prepare = paths.environment / "prepare.sh"
+    if prepare.is_file():
+        for line in prepare.read_text(encoding="utf-8").splitlines():
+            if line.lstrip().startswith("#") and paths.root.name in line:
+                report.add("error", "environment/prepare.sh", "prepare comments must not reveal the task id")
+                break
 
 
 def _validate_evaluation_paths(

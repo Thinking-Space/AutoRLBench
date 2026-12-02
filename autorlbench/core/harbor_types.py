@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Optional, Sequence
@@ -66,14 +67,14 @@ def harbor_run_label(harbor_args: Sequence[str]) -> tuple:
 class HarborEvaluationConfig:
     """AutoRLBench conversion options; Harbor's own options go in harbor_args.
 
-    Harbor uses the prebuilt image (`docker_image` in task.toml) instead of building per task,
-    so the verifier always shares the agent's container (shared mode). AutoRLBench runs prepare.sh
-    in the same image before `harbor run` and hands the outputs to Harbor as a read-only mount.
+    Harbor uses the prebuilt image for separate agent and verifier containers.
+    AutoRLBench runs prepare.sh first, mounts prepared outputs read-only in the
+    agent, and transfers the complete workspace and prepared artifacts for grading.
     """
 
     evaluation_level: str = "solution"
     judge_model: Optional[str] = None
-    agent_network: str = "public"
+    agent_network: str = "no-network"
     verifier_network: str = "public"
     temp_dir: Optional[Path] = None
     # HF mirror for the prepare stage only; the agent and verifier are offline.
@@ -93,8 +94,8 @@ class HarborEvaluationConfig:
         if self.evaluation_level not in {"issue", "solution"}:
             raise ValueError("evaluation_level must be 'issue' or 'solution'")
         network_modes = {"no-network", "public", "allowlist"}
-        if self.agent_network not in network_modes:
-            raise ValueError(f"unsupported agent_network: {self.agent_network}")
+        if self.agent_network != "no-network":
+            raise ValueError("agent_network must be 'no-network' for benchmark evaluation")
         if self.verifier_network not in network_modes:
             raise ValueError(f"unsupported verifier_network: {self.verifier_network}")
         if isinstance(self.harbor_command, str) or not self.harbor_command:
@@ -145,14 +146,16 @@ class HarborTaskUnit:
     workspace: Optional[Path] = None
     prepared: Optional[Path] = None
     # Hard-linked copy of the task's environment/ staged by HarborPreparer next to workspace, in
-    # the digest-named run directory. Mounted in place of the repo path, which spells out the task
+    # the randomly named run directory. Mounted in place of the repo path, which spells out the task
     # id into /proc/mounts of every container it reaches. None means not staged yet.
     environment: Optional[Path] = None
+    # Task/trial names appear in container hostnames and mount sources.
+    opaque_id: str = field(default_factory=lambda: uuid.uuid4().hex)
 
     @property
     def harbor_task_name(self) -> str:
         """Harbor task name written into task.toml; also the key for tracing trials back."""
-        return harbor_task_name(self.package.task_id, self.evaluation.level)
+        return f"autorlbench/{self.opaque_id}-{self.evaluation.level}"
 
     @property
     def dir_name(self) -> str:

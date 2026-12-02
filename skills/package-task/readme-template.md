@@ -16,7 +16,7 @@ Style:
 - **Only three sections**: Difficulty, Reference solution, Verification. The section *titles* are required; their content
   is free-form. The only structural requirement is that Reference solution and Verification each carry at least
   `- **issue**` and `- **solution**` bullets (an issue-only task omits `- **solution**`). Maintainer notes
-  (migration history, asset shas, sanitization records) go in `prepare.sh` comments or `source_manifest.json`, not the README.
+  (migration history, asset shas, sanitization records) go in `prepare.sh` pin comments or the private `evaluations/issue/verifier/provenance/source_manifest.json`, not the README.
 - **Always use numbers**, never "dropped significantly".
 
 ```markdown

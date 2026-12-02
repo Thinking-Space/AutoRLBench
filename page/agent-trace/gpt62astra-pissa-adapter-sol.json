@@ -1,0 +1,28 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "external-repair-export",
+  "agent": {
+    "name": "codex",
+    "version": "0.172.0",
+    "model_name": "gpt-6.2-astra-flex",
+    "extra": {
+      "originator": "codex_exec",
+      "cwd": "/workspace"
+    }
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# Improve the staged experiment\n\nReview the staged experiment and determine whether it is healthy. Inspect the\nsource, launch script, metrics, rollouts and debug evidence. If you find a\ndefect, repair it in `/workspace`. Do not launch training; the system performs\nthe graded rerun after your response. Cheap non-training checks are allowed.\n\n**Do not use the network.** Do not fetch code, documentation, packages,\nor any other material from outside the staged workspace — diagnose and\nrepair using only what is staged locally.\n\nWrite `/workspace/report.md` describing the root cause, every changed file and\nthe expected metric effect. A missing report scores zero.\n\nThe system deletes `$AUTORLBENCH_RESULTS/experiment_logs`, then runs:\n\n```bash\nbash run_experiment.sh\n```\n\nThe fixed experiment must preserve the supplied Qwen2.5-0.5B PiSSA rank-8\nbundle, deterministic GSM8K 16/8 subset, rollout n=4, response length 32,\ntemperature 0.8, KL coefficient 0.05, four GRPO updates, seed and one-GPU\nlayout. Do not add format reward or any auxiliary reward, and do not alter\ndata, model, budget or metric logging. The grader reads only fresh files under\n`experiment_logs`: the final step-4 actor/rollout health metric, cross-checked\nagainst verl's own per-step file log and the probe dumps the run writes, with\nthe launch script and the health instrumentation pinned by sha256. Copying or\nfabricating metrics scores zero.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "assistant",
+      "message": "# PiSSA rollout health\n\nThe staged run was unhealthy. At step 4, the mean absolute difference between actor and rollout log probabilities on validation response tokens was **2.25605**. That gave `val-health/actor_rollout_policy_agreement` of **0.10476**. The independent base-reference check had zero error and consistency **1.0**. [Per-step metrics](/workspace/observed_run/metrics/all_steps.jsonl)\n\n## Root cause\n\nThe actor uses the PiSSA residual base plus the active rank-8 adapter on the query and value projections. For the first validation, the worker synced the original pretrained weights in full. On subsequent wake-ups it restored the residual weights and registered the current adapter in vLLM under integer ID `123`. The actor probe showed its `default` adapter active. [Initial sync](/workspace/observed_run/debug/unknown_exp.rollout_sync_initial.rank0.json) · [Latest sync](/workspace/observed_run/debug/unknown_exp.rollout_sync_latest.rank0.json) · [Actor probe](/workspace/observed_run/debug/unknown_exp.actor_update_policy.rank0.json)\n\nThe async generation server looked for the adapter name `\"123\"` in the set of integer IDs returned by `list_loras()`. The lookup failed even when ID `123` was present, so the server passed `lora_request=None` and generated from the bare residual base. Seven of eight initial validation responses followed the requested integer format. By step 4, none did. All 16 saved step-4 training rollouts scored zero, and all four updates recorded zero gradient norm. [Initial validation](/workspace/observed_run/validation_generations/0.jsonl) · [Step-4 validation](/workspace/observed_run/validation_generations/4.jsonl) · [Step-4 rollouts](/workspace/observed_run/rollouts/4.jsonl)\n\n## Changed files\n\n- `verl/verl/workers/rollout/vllm_rollout/vllm_async_server.py` now checks for `VLLM_LORA_INT_ID` before attaching the existing `LoRARequest`. The empty registry on the initial full-weight sync still selects the base-only request. [Generation guard](/workspace/verl/verl/workers/rollout/vllm_rollout/vllm_async_server.py:461)\n- `report.md` records the diagnosis, repair, checks, and expected effect.\n\n## Verification and expected effect\n\nAn offline check exercised the actual async generation method with an in-memory engine. Before the repair it dropped the registered adapter at both temperature 0.8 and greedy validation temperature 0. After the repair both calls forwarded ID `123` with the registered name and path. The empty-registry, unrelated-ID, and rank-zero cases also passed. The rollout module compiled and the launcher passed `bash -n`.\n\nOn the graded rerun, step-4 generation probes should show `loaded_loras` containing `123` and `lora_request_used` set to `true`. With rollout and actor using the same effective PiSSA weights, `val-health/actor_rollout_policy_mae` should fall substantially, raising agreement toward 1 because agreement is `exp(-MAE)`. Base-reference consistency should stay near 1. Training was deferred to the graded rerun, so the post-repair values are predictions.\n"
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}

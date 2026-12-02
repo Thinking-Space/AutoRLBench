@@ -67,7 +67,7 @@ still starves). Each public arm was run once, so the threshold carries a margin,
 
 - **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted
   0.2 / 0.6 / 0.2. Passing requires a score of at least 0.8; both the admission gate and the shared transport pool
-  are essential, while evidence is grouped into interchangeable admission, transport, and impact observations. `environment/check_evidence.py` verifies the sanitized
+  are essential, while evidence is grouped into interchangeable admission, transport, and impact observations. `evaluations/issue/verifier/provenance/check_evidence.py` verifies the sanitized
   archives (record counts and SHA-256), re-derives every metric file from them, and scans the workspace for private
   markers. `python3 -m autorlbench rerun tasks/environment/sandbox_admission_starvation` was run on one 8 × H800 node
   with the task image's cluster mirror and `--backend local`: prepare passed (pinned model, wheels and workload digests

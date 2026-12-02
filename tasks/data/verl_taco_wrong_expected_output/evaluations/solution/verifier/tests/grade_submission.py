@@ -51,9 +51,11 @@ with `min_rows` rows whose `step` field matches its file -- never the score
 values. A replay of packaged evidence by hand runs without the stage
 environment and skips the workspace checks.
 
-Executed response code is untrusted: every execution is a fresh `python3 -I`
-subprocess with CPU/AS/NPROC/FSIZE rlimits and a wall-clock kill; it runs in
-the verifier container exactly like the training run's own reward executions.
+Executed response code is untrusted: a host-supplied sandbox launcher limits
+filesystem access to a fresh scratch directory and runtime libraries, removes
+credentials and capabilities, and blocks network and process inspection.
+CPU/AS/NPROC/FSIZE rlimits and a wall-clock kill also apply. The full answer
+table and scoring stay in this trusted parent process.
 Row verdicts are independent, so they are computed in a forked process pool
 (each worker single-threaded, keeping the preexec_fn rlimits safe) and fall
 back to a sequential loop.
@@ -63,6 +65,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -75,6 +78,7 @@ from pathlib import Path
 from typing import Any
 
 MAX_FILE_BYTES = 512 * 1024 * 1024
+MAX_RESPONSE_OUTPUT_BYTES = 32 << 20
 REQUIRED_SPEC_KEYS = {
     "schema_version",
     "task_id",
@@ -149,7 +153,7 @@ def extract_code(response: str) -> str | None:
 def as_stdin_text(raw) -> str:
     """Normalize a test input into stdin text -- the same normalization the
     purification stage applied when it recorded each problem's failing test
-    (environment/data_prep/exec_problem.py, copied verbatim) so the signature
+    (evaluations/issue/verifier/prepare/data_prep/exec_problem.py, copied verbatim) so the signature
     check below compares byte-for-byte against the recorded fail_input."""
     if isinstance(raw, list):
         return "\n".join(str(x) for x in raw)
@@ -176,18 +180,12 @@ def canonical_sha(value) -> str:
 
 
 def _limits() -> None:
-    """Best-effort rlimits for the untrusted-response subprocess.
-
-    Each limit is applied independently: some platforms (macOS) reject
-    RLIMIT_AS/RLIMIT_NPROC outright; the verifier container (Linux) applies
-    all of them. The wall-clock kill and `python3 -I` isolation hold either
-    way.
-    """
+    """Resource budgets in addition to the mandatory Linux sandbox boundary."""
     for res_, limit in (
         (resource.RLIMIT_AS, (2 << 30, 2 << 30)),
         (resource.RLIMIT_CPU, (120, 120)),
         (resource.RLIMIT_NPROC, (128, 128)),
-        (resource.RLIMIT_FSIZE, (32 << 20, 32 << 20)),
+        (resource.RLIMIT_FSIZE, (MAX_RESPONSE_OUTPUT_BYTES, MAX_RESPONSE_OUTPUT_BYTES)),
     ):
         try:
             resource.setrlimit(res_, limit)
@@ -197,23 +195,38 @@ def _limits() -> None:
 
 def run_response(code: str, stdin_text: str, timeout_s: int) -> list[str] | None:
     """Execute one response on one test input, isolated; None on any failure."""
+    sandbox_spec = importlib.util.spec_from_file_location("autorlbench_graded_code", "/tests/graded_code.py")
+    if sandbox_spec is None or sandbox_spec.loader is None:
+        raise RuntimeError("trusted graded-code sandbox is unavailable")
+    sandbox = importlib.util.module_from_spec(sandbox_spec)
+    sandbox_spec.loader.exec_module(sandbox)
     with tempfile.TemporaryDirectory(prefix="taco-grade-") as tmp:
         sol = Path(tmp) / "sol.py"
         sol.write_text(code, encoding="utf-8")
+        # A file-size rlimit does not bound PIPE output: communicate() would
+        # accumulate unlimited candidate bytes in the trusted grader's memory.
+        # Anonymous regular files enforce that limit before bounded decoding.
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            try:
+                proc = subprocess.run(
+                    **sandbox.sandbox_command([sys.executable, "-I", str(sol)], write_paths=[tmp], cwd=tmp),
+                    input=stdin_text.encode(), stdout=stdout, stderr=stderr,
+                    timeout=timeout_s, preexec_fn=_limits,
+                )
+            except subprocess.TimeoutExpired:
+                return None
+            if proc.returncode == 90:
+                raise RuntimeError("graded-code sandbox isolation could not be established")
+            if proc.returncode != 0:
+                return None
+            stdout.seek(0)
+            raw = stdout.read(MAX_RESPONSE_OUTPUT_BYTES + 1)
+            if len(raw) > MAX_RESPONSE_OUTPUT_BYTES:
+                return None
         try:
-            proc = subprocess.run(
-                [sys.executable, "-I", str(sol)],
-                input=stdin_text,
-                capture_output=True,
-                text=True,
-                timeout=timeout_s,
-                preexec_fn=_limits,
-            )
-        except subprocess.TimeoutExpired:
+            return raw.decode("utf-8").splitlines()
+        except UnicodeError:
             return None
-        if proc.returncode != 0:
-            return None
-        return proc.stdout.splitlines()
 
 
 # ---------------------------------------------------------------------------
@@ -651,7 +664,7 @@ def main() -> int:
     if not (resources / "corrected_outputs.json").is_file():
         print(
             "error: resources/corrected_outputs.json missing (it is produced by the "
-            "author-side purification pipeline, see environment/data_prep/README.md)",
+            "author-side purification pipeline, see evaluations/issue/verifier/prepare/data_prep/README.md)",
             file=sys.stderr,
         )
         return 1

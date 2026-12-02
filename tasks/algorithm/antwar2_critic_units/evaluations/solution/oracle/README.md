@@ -1,0 +1,7 @@
+# Repair and calibration
+
+Apply reference.patch in the prepared task directory. It sets the existing PPOConfig.normalize_returns flag to False. Both runs standardize advantages for the policy gradient. The critic target at a terminal transition must equal the final shaped reward because its Bellman bootstrap is zero.
+
+The evidence directory contains all four updates from six PyTorch 2.2.2 CPU runs. Within each seed the two runs start with the same network and produce the same first training games and terminal rewards. Each update trains on two full, stochastic self-play episodes and evaluates two greedy episodes with both seat trajectories on held-out seeds 920101 and 920102. A step contains four terminal observations per split. The evaluation tracks consistency of the fitted target in raw GAE reward units. It does not measure critic prediction accuracy or strength against human players.
+
+The original-update log records an instrumented replay of the historical PPO experiment's first update, seed 7301. All four episode summaries and every recorded optimizer metric matched the archived update exactly. The 1,093 transitions include four terminal rewards between −1.519 and +1.519; their actual batch targets range from −5.018 to +3.972. [Original launch and archived training record](https://github.com/Aoraku/AutoRLBench/tree/2efdb8a2d4450a088ab1ba114a5c29a8b34a944b/tasks/algorithm/antwar2_ppo_opponents)

@@ -8,7 +8,7 @@ so bytes recorded on one host mismatch on another. What the task actually
 needs is that the bundle IS the intended rank-8 PiSSA decomposition of the
 recorded source model, which this script proves:
 
-* the source ``model.safetensors`` matches ``source_manifest.json``
+* the source ``model.safetensors`` matches ``source_model_pin.json``
   byte-for-byte (env-independent: it is downloaded, not derived);
 * every parameter outside the 48 LoRA targets is bitwise identical between
   the residual base and the source (PiSSA only rewrites its targets);
@@ -75,7 +75,7 @@ def main() -> None:
     parser.add_argument("--bundle", required=True, type=Path,
                         help="the derived pissa-r8 bundle dir")
     parser.add_argument("--manifest", type=Path,
-                        default=Path(__file__).with_name("source_manifest.json"),
+                        default=Path(__file__).with_name("source_model_pin.json"),
                         help="recorded source pins")
     args = parser.parse_args()
 

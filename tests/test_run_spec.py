@@ -288,6 +288,17 @@ class RerunStageTests(unittest.TestCase):
         self.assertEqual(runtime.request.env["LOG_DIR"], "/results/experiment_logs")
         self.assertEqual(runtime.request.env["STEPS"], "20")
 
+    def test_maintainer_rerun_does_not_receive_author_or_grading_materials(self) -> None:
+        write_spec(self.root / "task", VALID)
+        runtime, _ = self._call()
+        request = runtime.request
+        self.assertIsNone(request.host_environment)
+        self.assertIsNone(request.host_models)
+        self.assertIsNone(request.host_datasets)
+        self.assertEqual(request.host_task_root, self.root / "visible")
+        self.assertEqual(request.network, "none")
+        self.assertFalse(any("ORACLE" in key or "VERIFIER" in key for key in request.env))
+
     def test_declared_log_roots_are_cleared_first(self) -> None:
         write_spec(self.root / "task", VALID)
         stale = self.root / "results" / "experiment_logs" / "train.log"

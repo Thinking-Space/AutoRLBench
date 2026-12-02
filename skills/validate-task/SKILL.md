@@ -182,6 +182,21 @@ review report with a readiness verdict and actionable recommendations.
   instruction, or task metadata. Search the workspace for obvious answer-bearing
   patches, fixed files, and solution documents before allowing only verifier-side
   copies.
+- The agent-visible surface contains only `workspace/`, the instruction, and
+  necessary prepared runtime outputs. Never expose `environment/`, private
+  verifier/prepare inputs, global caches, grading resources, clean framework
+  checkouts, or Git history. Inspect the actual agent mounts and environment;
+  read-only access still leaks answers. Provenance and calibration records
+  belong in `evaluations/issue/verifier/provenance/`. Dataset selection truth
+  and author construction recipes belong in `evaluations/issue/verifier/prepare/`.
+- Inspect the post-prepare inputs too: no raw `.wandb` streams or cached Python
+  bytecode may reach the agent, and staged file timestamps must be uniform so
+  author edits cannot be identified by modification time. Confirm source bytes
+  and metrics are unchanged by this hygiene step. Preserve raw evidence privately.
+- Exercise sandbox denial with the actual agent UID and final network policy:
+  private files and peer process environments must be unreadable; public
+  source hosts and direct external IPs must be unreachable. A successful
+  model API call or offline environment flag is not proof of isolation.
 
 ### 6. Verifier and scoring
 

@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import stat
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -226,21 +227,41 @@ class HarborTaskMaterializerTests(FixtureTestCase):
         with self.assertRaisesRegex(HarborAdapterError, "prebuilt image"):
             self.materialize(workspace=staged)
 
-    def test_verifier_shares_the_agent_container(self):
-        task_toml = self.toml(self.materialize())
+    def test_verifier_uses_a_separate_container(self):
+        task_dir = self.materialize()
+        task_toml = self.toml(task_dir)
 
-        self.assertIn('environment_mode = "shared"', task_toml)
-        self.assertIn('artifacts = [{ source = "/workspace", exclude = [', task_toml)
+        self.assertIn('environment_mode = "separate"', task_toml)
+        self.assertIn('artifacts = [{ source = "/workspace" }, { source = "/autorlbench/prepared" }]', task_toml)
+        self.assertIn('[verifier.environment]', task_toml)
         self.assertNotIn("AUTORLBENCH_ORACLE", task_toml.split("[verifier.env]")[0])
+        compose = (task_dir / "tests" / "docker-compose.yaml").read_text()
+        # Harbor uploads/chmods tests itself in the separate verifier. A read-only
+        # mount here prevents that upload and is not needed for agent isolation.
+        self.assertNotIn("target: /tests", compose)
+        self.assertTrue((task_dir / "tests" / "autorlbench-rerun.json").is_file())
+        self.assertNotIn("volumes:", compose)
+        self.assertIn("driver: nvidia", compose)
+        self.assertIn("working_dir: /workspace", compose)
+        self.assertIn("cap_drop: [NET_ADMIN, NET_RAW]", compose)
+        self.assertIn("no-new-privileges:true", compose)
 
-    def test_workspace_artifact_skips_weights_and_checkpoints(self):
+    def test_runtime_names_do_not_disclose_task_identity(self):
+        first = make_unit(self.package, "solution")
+        second = make_unit(self.package, "solution")
+        self.assertNotEqual(first.harbor_task_name, second.harbor_task_name)
+        self.assertNotIn(self.package.task_id, first.harbor_task_name)
+        task_dir = self.materialize()
+        self.assertIn('description = "AutoRLBench task"', self.toml(task_dir))
+
+    def test_workspace_transfer_preserves_inputs_for_separate_verification(self):
         artifacts = next(
             line for line in self.toml(self.materialize()).splitlines()
             if line.startswith("artifacts = ")
         )
 
-        for pattern in ("*.safetensors", "*.distcp", "*.pt"):
-            self.assertIn(json.dumps(pattern), artifacts)
+        self.assertNotIn("exclude", artifacts)
+        self.assertIn('source = "/autorlbench/prepared"', artifacts)
 
     def test_evaluation_solution_becomes_the_harbor_oracle_solution(self):
         solution = self.task_root / "evaluations" / "solution" / "solution"
@@ -271,6 +292,16 @@ class HarborTaskMaterializerTests(FixtureTestCase):
     def test_no_solution_without_solve_script(self):
         self.assertFalse((self.materialize() / "solution").exists())
 
+    def test_solution_timeout_covers_isolated_grading_without_a_training_spec(self):
+        self.assertIn("timeout_sec = 1800", self.toml(self.materialize()))
+
+    def test_isolated_grading_budgets_cover_all_fresh_passes(self):
+        for name, seconds in (("qwen3vl_geo3k", 9000), ("swe_grader_silent_mislabel", 6600),
+                              ("query_pool_gate_divergence", 6600)):
+            with self.subTest(task=name):
+                self.package = load_task_package(create_task(self.root, name))
+                self.assertIn(f"timeout_sec = {seconds}", self.toml(self.materialize()))
+
     def test_both_stages_get_mount_paths_offline_switches_and_task_env(self):
         task_toml = self.toml(self.materialize())
         agent_env, verifier_env = task_toml.split("[environment.env]")[1].split(
@@ -279,9 +310,11 @@ class HarborTaskMaterializerTests(FixtureTestCase):
 
         for section in (agent_env, verifier_env):
             self.assertIn(f'AUTORLBENCH_PREPARED = "{PREPARED_DIR}"', section)
-            self.assertIn(f'AUTORLBENCH_MODELS = "{MODELS_DIR}"', section)
-            self.assertIn(f'AUTORLBENCH_DATASETS = "{DATASETS_DIR}"', section)
-            self.assertIn(f'AUTORLBENCH_ENVIRONMENT = "{AUTORLBENCH_ENVIRONMENT_DIR}"', section)
+            self.assertIn('AUTORLBENCH_MODELS = ""', section)
+            self.assertIn('AUTORLBENCH_DATASETS = ""', section)
+            # The task's environment/ describes the staged defect; the variable is pinned
+            # empty because the harbor job mounts nothing at that path.
+            self.assertIn('AUTORLBENCH_ENVIRONMENT = ""', section)
             self.assertIn(f'BASH_ENV = "{ACTIVATE_HOOK}"', section)
             self.assertIn('HF_HUB_OFFLINE = "1"', section)
             self.assertIn('WANDB_MODE = "offline"', section)
@@ -308,16 +341,86 @@ class HarborTaskMaterializerTests(FixtureTestCase):
         # Harbor's docker environment does not support GPUs; declaring gpus makes trial initialization fail.
         self.assertNotIn("gpus", self.toml(self.materialize()))
 
-    def test_wrapper_activates_the_hook_and_writes_harbor_reward(self):
+    def test_wrapper_keeps_training_imports_out_of_grader_and_requires_receipt(self):
         task_dir = self.materialize()
         wrapper = (task_dir / "tests" / "test.sh").read_text(encoding="utf-8")
 
-        self.assertIn(f". {ACTIVATE_HOOK}", wrapper)
-        self.assertLess(
-            wrapper.index(ACTIVATE_HOOK), wrapper.index('bash "$AUTORLBENCH_VERIFIER/test.sh"')
-        )
+        self.assertNotIn(f". {ACTIVATE_HOOK}", wrapper)
+        self.assertIn("unset BASH_ENV ENV PYTHONPATH PYTHONHOME PYTHONUSERBASE", wrapper)
+        self.assertIn("isolated rerun receipt missing", wrapper)
+        self.assertIn("cd /tests", wrapper)
         self.assertIn("autorlbench-result.json", wrapper)
         self.assertIn("/logs/verifier/reward.txt", wrapper)
+
+    def run_wrapper(self, verifier_body, prior_result=None):
+        root = self.root / "wrapper-runtime"
+        if root.exists():
+            shutil.rmtree(root)
+        tests, logs, results, workspace = [root / name for name in ("tests", "logs", "results", "workspace")]
+        for path in (tests, logs, results, workspace):
+            path.mkdir(parents=True)
+        (tests / "test.sh").write_text(verifier_body)
+        if prior_result is not None:
+            (results / "result.json").write_text(json.dumps(prior_result))
+        wrapper = HarborTaskMaterializer._verifier_wrapper(None)
+        wrapper = wrapper.replace("cd /tests", "cd " + str(tests)).replace("/logs/verifier", str(logs))
+        env = {**os.environ, "AUTORLBENCH_EVALUATION_LEVEL": "issue", "AUTORLBENCH_WORKSPACE": str(workspace),
+               "AUTORLBENCH_RESULTS": str(results), "AUTORLBENCH_VERIFIER": str(tests), "AUTORLBENCH_RERUN_EXIT_CODE": "0"}
+        completed = subprocess.run(["bash", "-c", wrapper], env=env, capture_output=True, text=True, timeout=10)
+        result = json.loads((results / "result.json").read_text()) if (results / "result.json").exists() else None
+        return completed, (logs / "reward.txt").read_text().strip(), result
+
+    def test_verifier_failure_revokes_fresh_success_and_stale_success(self):
+        for script in ("exit 9\n", "echo '{\"passed\": true, \"score\": 1}' > \"$AUTORLBENCH_RESULTS/result.json\"\nexit 9\n"):
+            with self.subTest(script=script):
+                completed, reward, result = self.run_wrapper(script, prior_result={"passed": True, "score": 1})
+                self.assertEqual(completed.returncode, 9, completed.stderr)
+                self.assertEqual(reward, "0")
+                self.assertFalse(result["passed"])
+                self.assertEqual(result["score"], 0)
+                self.assertTrue(result["metrics"]["infrastructure_errors"])
+
+    def test_reward_uses_top_level_score_and_rejects_missing_fresh_result(self):
+        completed, reward, _ = self.run_wrapper("echo '{\"passed\": true, \"score\": 0.25, \"metrics\": {\"score\": 1}}' > \"$AUTORLBENCH_RESULTS/result.json\"\n")
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(reward, "0.25")
+        completed, reward, result = self.run_wrapper("exit 0\n", prior_result={"passed": True, "score": 1})
+        self.assertEqual(completed.returncode, 96)
+        self.assertEqual(reward, "0")
+        self.assertTrue(result["metrics"]["infrastructure_errors"])
+
+    def test_successful_exit_with_invalid_score_is_infrastructure_failure(self):
+        for value in ("null", "[]", '{"score": -1}', '{"score": 2}', '{"score": NaN}', '{"score": true}', '{"score": "1"}'):
+            with self.subTest(value=value):
+                script = "printf '%s' '" + value + "' > \"$AUTORLBENCH_RESULTS/result.json\"\n"
+                completed, reward, result = self.run_wrapper(script)
+                self.assertEqual(completed.returncode, 96, completed.stderr)
+                self.assertEqual(reward, "0")
+                self.assertEqual(result["score"], 0)
+                self.assertFalse(result["passed"])
+                self.assertTrue(result["metrics"]["infrastructure_errors"])
+
+    def test_training_command_is_private_host_control_not_verifier_shell(self):
+        (self.task_root / "run_spec.json").write_text(json.dumps({
+            "schema_version": 1, "command": "bash submitted_training.sh", "timeout_s": 15,
+        }))
+        task_dir = self.materialize()
+        wrapper = (task_dir / "tests/test.sh").read_text()
+        self.assertNotIn("submitted_training.sh", wrapper)
+        control = json.loads((task_dir / "tests/autorlbench-rerun.json").read_text())
+        self.assertEqual(control["spec"]["command"], "bash submitted_training.sh")
+        self.assertTrue((task_dir / "tests/graded_code.py").is_file())
+
+    def test_solution_grader_helpers_are_private_and_all_tasks_are_admitted(self):
+        task_dir = self.materialize()
+        self.assertTrue((task_dir / "tests/isolated_worker.py").is_file())
+        self.assertFalse((task_dir / "environment/isolated_worker.py").exists())
+        catalog = Path(__file__).resolve().parents[1] / "tasks"
+        tasks = sorted(catalog.glob("*/*/evaluations/solution"))
+        self.assertGreater(len(tasks), 7)
+        for solution in tasks:
+            with self.subTest(task=solution.parents[1].name):
+                HarborEvaluator()._load_unit(solution.parents[1], "solution", True)
 
     def test_each_task_gets_its_own_directory_under_one_batch(self):
         units = [
@@ -367,7 +470,7 @@ class HarborTaskMaterializerTests(FixtureTestCase):
         )
 
         self.assertEqual(manifest["docker_image"], EnvironmentImage(FIXTURE_REF).tag)
-        self.assertEqual(manifest["verifier_mode"], "shared")
+        self.assertEqual(manifest["verifier_mode"], "separate")
         self.assertNotIn("debian_mirror", manifest)
 
 
@@ -386,6 +489,30 @@ class HarborRunnerTests(unittest.TestCase):
         if create:
             prepared.tasks_dir.mkdir(parents=True)
         return prepared
+
+    def test_the_task_environment_is_never_mounted_into_the_job(self):
+        # The harbor job's containers are the agent's sandbox (verifier runs shared).
+        # environment/ carries prepare.sh, source_manifest.json and selection manifests
+        # that describe the staged defect -- mounting it is answer leakage, and prepare
+        # already ran before `harbor run`, so nothing at runtime needs it.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            environment = root / "environment"
+            environment.mkdir()
+            prepared = self._prepared(
+                root, environment=environment, prepared=str(root / "prepared")
+            )
+            config = HarborEvaluationConfig(
+                models_dir=root / "models", datasets_dir=root / "datasets"
+            )
+
+            mounts = HarborRunner._mounts(prepared, config)
+
+        targets = {mount["target"] for mount in mounts}
+        self.assertNotIn(AUTORLBENCH_ENVIRONMENT_DIR, targets)
+        self.assertEqual(targets, {PREPARED_DIR})
+        for mount in mounts:
+            self.assertTrue(mount["read_only"])
 
     @patch.object(HarborRunner, "_run_streaming")
     def test_runner_builds_a_secret_free_harbor_command(self, run_mock):
@@ -442,31 +569,34 @@ class HarborRunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "task materializer"):
                 HarborRunner().run(prepared, config)
 
+    def test_job_configuration_cannot_replace_the_managed_sandbox(self):
+        for flag in ("--config", "-c", "--extra-docker-compose", "--ek", "--environment-kwarg"):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "isolation policy"):
+                HarborRunner._validate_harbor_args((flag, "override.yaml"))
+
     @patch.object(HarborRunner, "_run_streaming")
-    def test_job_config_is_forwarded_without_overriding_its_output(self, run_mock):
-        run_mock.return_value.returncode = 0
-        run_mock.return_value.stdout = "Results written to configured/job/result.json\n"
-        run_mock.return_value.stderr = ""
+    def test_job_is_archived_only_after_the_runtime_finishes(self, run_mock):
+        def execute(argv, cwd, **kwargs):
+            runtime = Path(argv[argv.index("--jobs-dir") + 1]) / argv[argv.index("--job-name") + 1]
+            self.assertNotIn(self.package.task_id, str(runtime))
+            runtime.mkdir(parents=True)
+            (runtime / "result.json").write_text('{"completed": true}')
+            return MagicMock(returncode=0, stdout="", stderr="")
+        run_mock.side_effect = execute
         with tempfile.TemporaryDirectory() as temp_dir:
-            prepared = self._prepared(Path(temp_dir))
-
-            harbor_run = HarborRunner().run(
-                prepared,
-                HarborEvaluationConfig(harbor_args=("--config", "job.yaml")),
-            )
-
-        argv = run_mock.call_args.args[0]
-        self.assertEqual(argv[-2:], ["--config", "job.yaml"])
-        self.assertIn("--mounts-json", argv)
-        self.assertNotIn("--jobs-dir", argv)
-        self.assertNotIn("--job-name", argv)
-        self.assertEqual(
-            harbor_run.job_dir,
-            (Path.cwd() / "configured" / "job").resolve(),
-        )
+            root = Path(temp_dir)
+            archive_parent = root / self.package.task_id
+            prepared = self._prepared(root)
+            result = HarborRunner().run(prepared, HarborEvaluationConfig(harbor_args=(
+                "--jobs-dir", str(archive_parent), "--job-name", "named-result",
+            )))
+            self.assertTrue((result.job_dir / "result.json").is_file())
+            mapping = json.loads((result.job_dir / "autorlbench-job-archive.json").read_text())
+            self.assertEqual(mapping["archive_job_dir"], str(result.job_dir))
+            self.assertFalse(Path(mapping["runtime_job_dir"]).exists())
 
     @patch.object(HarborRunner, "_run_streaming")
-    def test_prepare_output_and_caches_are_mounted_read_only(self, run_mock):
+    def test_only_prepare_output_is_mounted_read_only(self, run_mock):
         run_mock.return_value.returncode = 0
         run_mock.return_value.stdout = ""
         run_mock.return_value.stderr = ""
@@ -484,23 +614,25 @@ class HarborRunnerTests(unittest.TestCase):
         by_target = {mount["target"]: mount for mount in mounts}
         self.assertEqual(
             set(by_target),
-            {PREPARED_DIR, AUTORLBENCH_ENVIRONMENT_DIR, MODELS_DIR, DATASETS_DIR},
+            {PREPARED_DIR},
         )
+        # The task's environment/ tree describes the staged defect; it must not be
+        # among the job mounts even though the unit carries a staged copy.
+        self.assertNotIn(AUTORLBENCH_ENVIRONMENT_DIR, by_target)
         self.assertEqual(by_target[PREPARED_DIR]["source"], str((root / "prep").resolve()))
-        self.assertEqual(
-            by_target[AUTORLBENCH_ENVIRONMENT_DIR]["source"],
-            str(self.package.paths.environment.resolve()),
-        )
-        self.assertEqual(by_target[MODELS_DIR]["source"], str((root / "models").resolve()))
+        self.assertNotIn(MODELS_DIR, by_target)
+        self.assertNotIn(DATASETS_DIR, by_target)
         for mount in mounts:
             self.assertEqual(mount["type"], "bind")
             self.assertTrue(mount["read_only"])
 
     @patch.object(HarborRunner, "_run_streaming")
-    def test_staged_environment_wins_over_the_repo_path(self, run_mock):
-        # The repo path spells out the task id, and /proc/mounts inside the container shows the
-        # bind-mount source -- so once HarborPreparer has staged environment/ into the run
-        # directory, that copy is what gets mounted.
+    def test_staged_environment_never_reaches_the_job(self, run_mock):
+        # The repo path spells out the task id, and /proc/mounts inside the container
+        # shows bind-mount sources -- but the deeper problem is the content: the tree
+        # describes the staged defect. Once HarborPreparer has staged environment/,
+        # the harbor job still mounts nothing from it: not the staged copy, not the
+        # repo path. Only TaskEvaluator's prepare container ever sees the tree.
         run_mock.return_value.returncode = 0
         run_mock.return_value.stdout = ""
         run_mock.return_value.stderr = ""
@@ -513,10 +645,8 @@ class HarborRunnerTests(unittest.TestCase):
         argv = run_mock.call_args.args[0]
         mounts = json.loads(argv[argv.index("--mounts-json") + 1])
         by_target = {mount["target"]: mount for mount in mounts}
-        self.assertEqual(
-            by_target[AUTORLBENCH_ENVIRONMENT_DIR]["source"],
-            str((root / "env").resolve()),
-        )
+        self.assertNotIn(AUTORLBENCH_ENVIRONMENT_DIR, by_target)
+        self.assertNotIn(str((root / "env").resolve()), json.dumps(mounts))
         self.assertNotIn(
             str(self.package.paths.environment),
             json.dumps(mounts),
@@ -578,6 +708,11 @@ class HarborRunnerTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "managed by AutoRLBench"):
                     HarborRunner().run(prepared, config)
 
+    def test_retained_agents_cannot_overlap_verification(self):
+        for flag in ("--stream", "--stream=true", "--no-delete"):
+            with self.assertRaisesRegex(ValueError, "isolation policy"):
+                HarborRunner._validate_harbor_args([flag])
+
     def test_a_job_holds_exactly_one_task(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -617,7 +752,16 @@ class HarborRunnerTests(unittest.TestCase):
 
         flat = " ".join(argv)
         self.assertIn("AUTORLBENCH_TASK_ID=task", flat)
+        self.assertIn("--network=none", argv)
         self.assertNotIn(self.package.task_id, flat)
+        # Same contract for the environment tree: no bind mount, empty variable.
+        self.assertNotIn(f":{AUTORLBENCH_ENVIRONMENT_DIR}", flat)
+        self.assertIn("AUTORLBENCH_ENVIRONMENT= ", flat)
+        self.assertNotIn(f"AUTORLBENCH_ENVIRONMENT={AUTORLBENCH_ENVIRONMENT_DIR}", flat)
+        self.assertNotIn(f":{MODELS_DIR}", flat)
+        self.assertNotIn(f":{DATASETS_DIR}", flat)
+        self.assertIn("isolate_agent_filesystem", argv[-1])
+        self.assertTrue(argv[-1].endswith(" && exec bash"))
 
     @patch.object(HarborRunner, "_run_streaming")
     def test_batch_suffix_keeps_user_job_names_apart(self, run_mock):
@@ -634,7 +778,8 @@ class HarborRunnerTests(unittest.TestCase):
             harbor_run = HarborRunner().run(prepared, config, job_name_suffix="t1")
 
         argv = run_mock.call_args.args[0]
-        self.assertEqual(argv[argv.index("--job-name") + 1], "night-t1")
+        self.assertNotIn("night-t1", argv)
+        self.assertTrue(argv[argv.index("--job-name") + 1].startswith("job-"))
         self.assertEqual(argv.count("--job-name"), 1)
         self.assertEqual(harbor_run.job_dir, (root / "jobs" / "night-t1").resolve())
 
@@ -656,10 +801,12 @@ class HarborRunnerTests(unittest.TestCase):
         argv = run_mock.call_args.args[0]
         # Trial-level agent/verifier logs land next to prepare.log; the fixed job name is
         # collision-free because the run directory itself is timestamped.
-        self.assertEqual(argv[argv.index("--jobs-dir") + 1], str(run_log.root))
-        self.assertEqual(argv[argv.index("--job-name") + 1], "harbor-job")
+        runtime_parent = (prepared.root / "runtime-jobs").resolve()
+        self.assertEqual(argv[argv.index("--jobs-dir") + 1], str(runtime_parent))
+        runtime_name = argv[argv.index("--job-name") + 1]
+        self.assertTrue(runtime_name.startswith("job-"))
         self.assertEqual(harbor_run.job_dir, (run_log.root / "harbor-job").resolve())
-        self.assertIn(str(run_log.root / "harbor-job" / "job.log"), run_log_text)
+        self.assertIn(str(runtime_parent / runtime_name / "job.log"), run_log_text)
         self.assertIn("trial.log", run_log_text)
 
     @patch.object(HarborRunner, "_run_streaming")
@@ -676,8 +823,8 @@ class HarborRunnerTests(unittest.TestCase):
             harbor_run = HarborRunner().run(prepared, config, run_log=run_log)
 
         argv = run_mock.call_args.args[0]
-        self.assertEqual(argv[argv.index("--jobs-dir") + 1], str(run_log.root))
-        self.assertEqual(argv[argv.index("--job-name") + 1], "night")
+        self.assertEqual(argv[argv.index("--jobs-dir") + 1], str((prepared.root / "runtime-jobs").resolve()))
+        self.assertNotIn("night", argv)
         self.assertEqual(argv.count("--job-name"), 1)
         self.assertEqual(harbor_run.job_dir, (run_log.root / "night").resolve())
 
@@ -735,8 +882,9 @@ class HarborRunnerTests(unittest.TestCase):
         package = self.package
         with tempfile.TemporaryDirectory() as temp_dir:
             parent = Path(temp_dir) / "harbor-tmp"
+            unit = make_unit(package, "solution")
             run_dir = HarborEvaluator._make_run_dir(
-                [make_unit(package, "solution")],
+                [unit],
                 parent,
             )
             try:
@@ -744,13 +892,19 @@ class HarborRunnerTests(unittest.TestCase):
                 # The run directory is an ancestor of every bind-mount source, and
                 # /proc/mounts inside the containers shows the full source path -- so
                 # the task id appears only as a digest, never spelled out.
-                digest = hashlib.sha256(package.task_id.encode("utf-8")).hexdigest()[:8]
                 self.assertTrue(
-                    run_dir.name.startswith(f"autorlbench-harbor-{digest}-solution-")
+                    run_dir.name.startswith(f"autorlbench-harbor-{unit.opaque_id}-solution-")
                 )
                 self.assertNotIn(package.task_id, run_dir.name)
             finally:
                 shutil.rmtree(run_dir)
+
+    def test_staging_parent_cannot_expose_catalog_identity(self):
+        unit = make_unit(self.package, "issue")
+        for component in (self.package.task_id.upper().replace("_", "-"),
+                          "b410425e", "TRL-DAPO-ACCUMULATION-NORMALIZATION"):
+            with self.subTest(component=component), self.assertRaisesRegex(ValueError, "task identity"):
+                HarborEvaluator._make_run_dir([unit], Path(self._fixture.name) / component)
 
     def test_temp_run_directory_is_named_for_the_batch(self):
         package = self.package
@@ -845,7 +999,7 @@ class HarborResultMapperTests(FixtureTestCase):
                 {
                     "trial_name": "trial-1",
                     "task_name": self.unit.harbor_task_name,
-                    "verifier_environment_mode": "shared",
+                    "verifier_environment_mode": "separate",
                     "verifier_result": {"rewards": {"reward": 0.75}},
                     "exception_info": None,
                 }
@@ -916,6 +1070,129 @@ class HarborResultMapperTests(FixtureTestCase):
         self.assertEqual(result.score, 0.0)
         self.assertIn("/workspace", result.metrics["infrastructure_errors"][0])
 
+    def test_special_workspace_artifact_fails_closed_without_hashing_it(self):
+        import os
+        os.mkfifo(self.trial_dir / "artifacts/workspace/pipe")
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0.0)
+        self.assertEqual(result.workspace_after_hash, "")
+        self.assertTrue(any("special file" in error for error in result.metrics["infrastructure_errors"]))
+
+    def test_symlink_workspace_root_fails_closed(self):
+        workspace = self.trial_dir / "artifacts/workspace"
+        shutil.rmtree(workspace)
+        workspace.symlink_to(self.package.paths.workspace, target_is_directory=True)
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0.0)
+        self.assertEqual(result.workspace_after_hash, "")
+
+    def test_missing_verifier_result_cannot_use_agent_artifact_or_harbor_reward(self):
+        (self.trial_dir / "verifier/autorlbench-result.json").unlink()
+        fallback = self.trial_dir / "artifacts/logs/artifacts/result.json"
+        fallback.parent.mkdir(parents=True)
+        fallback.write_text('{"passed": true, "score": 1}')
+        trial_path = self.trial_dir / "result.json"
+        trial = json.loads(trial_path.read_text())
+        trial["verifier_result"]["rewards"]["reward"] = 1
+        trial_path.write_text(json.dumps(trial))
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0)
+        self.assertIn("verifier result is missing", result.metrics["infrastructure_errors"][0])
+
+    def test_unsafe_verifier_result_fails_closed(self):
+        target = self.trial_dir / "verifier/autorlbench-result.json"
+        secret = self.root / "secret.json"
+        secret.write_text('{"passed": true, "score": 1, "private": "oracle"}')
+        for kind in ("symlink", "hardlink", "fifo", "invalid"):
+            with self.subTest(kind=kind):
+                target.unlink()
+                if kind == "symlink":
+                    target.symlink_to(secret)
+                elif kind == "hardlink":
+                    os.link(secret, target)
+                elif kind == "fifo":
+                    os.mkfifo(target)
+                else:
+                    target.write_text("not json")
+                result = self._map()
+                self.assertFalse(result.passed)
+                self.assertEqual(result.score, 0)
+                self.assertNotIn("private", result.metrics)
+                self.assertTrue(result.metrics["infrastructure_errors"])
+
+    def test_symlink_verifier_directory_fails_closed(self):
+        outside = self.root / "outside-verifier"
+        (self.trial_dir / "verifier").rename(outside)
+        (self.trial_dir / "verifier").symlink_to(outside, target_is_directory=True)
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0)
+
+    def test_symlink_artifact_manifest_fails_closed(self):
+        target = self.trial_dir / "artifacts/manifest.json"
+        outside = self.root / "manifest.json"
+        target.rename(outside)
+        target.symlink_to(outside)
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0)
+        self.assertIn("artifact manifest is invalid", result.metrics["infrastructure_errors"][0])
+
+    def test_only_valid_top_level_scores_are_authoritative(self):
+        target = self.trial_dir / "verifier/autorlbench-result.json"
+        for payload in ({"metrics": {"score": 1}}, {"score": True}, {"score": float("nan")},
+                        {"score": 2}, {"score": 1, "passed": "true"}):
+            with self.subTest(payload=payload):
+                target.write_text(json.dumps(payload))
+                result = self._map()
+                self.assertFalse(result.passed)
+                self.assertEqual(result.score, 0)
+                self.assertTrue(result.metrics["infrastructure_errors"])
+        target.write_text(json.dumps({"score": 0.5, "metrics": {"passed": True, "score": 1}}))
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0.5)
+        target.write_text(json.dumps({"score": 1, "passed": True, "pass": False}))
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0)
+
+    def test_report_writes_never_follow_existing_links(self):
+        secret = self.root / "secret.txt"
+        secret.write_text("private")
+        outputs = [self.trial_dir / "report.json", self.trial_dir / "autorlbench-harbor-command.json",
+                   self.job_dir / "autorlbench-report.json"]
+        for output in outputs:
+            output.symlink_to(secret)
+        result = self._map()
+        self.assertTrue(result.passed)
+        self.assertEqual(secret.read_text(), "private")
+        for output in outputs:
+            self.assertFalse(output.is_symlink())
+            self.assertIsInstance(json.loads(output.read_text()), dict)
+
+    def test_shared_verifier_results_cannot_receive_credit(self):
+        result_path = self.trial_dir / "result.json"
+        trial = json.loads(result_path.read_text())
+        trial["verifier_environment_mode"] = "shared"
+        result_path.write_text(json.dumps(trial))
+        result = self._map()
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0.0)
+        self.assertIn("isolated verifier", result.metrics["infrastructure_errors"][0])
+
+    def test_missing_prepared_artifact_fails_closed(self):
+        from dataclasses import replace
+        unit = replace(self.unit, prepared=self.root / "prepared")
+        prepared = replace(self.prepared, units=[unit])
+        result = self._report(prepared).trials[0]
+        self.assertFalse(result.passed)
+        self.assertEqual(result.score, 0.0)
+        self.assertIn("prepared inputs", result.metrics["infrastructure_errors"][0])
+
     def test_maps_all_trials_into_a_job_report(self):
         second_trial = self.job_dir / "trial-2"
         shutil.copytree(self.trial_dir, second_trial)
@@ -944,7 +1221,7 @@ class HarborResultMapperTests(FixtureTestCase):
                 {
                     "trial_name": "trial-2",
                     "task_name": other_unit.harbor_task_name,
-                    "verifier_environment_mode": "shared",
+                    "verifier_environment_mode": "separate",
                     "verifier_result": {"rewards": {"reward": 0.75}},
                     "exception_info": None,
                 }
@@ -1047,7 +1324,7 @@ class HarborResultMapperTests(FixtureTestCase):
                         {
                             "trial_name": "trial-1",
                             "task_name": self.unit.harbor_task_name,
-                            "verifier_environment_mode": "shared",
+                            "verifier_environment_mode": "separate",
                             "verifier_result": {"rewards": {"reward": 0.75}},
                             "exception_info": None,
                         }

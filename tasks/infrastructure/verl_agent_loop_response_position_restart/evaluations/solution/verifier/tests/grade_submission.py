@@ -7,9 +7,7 @@ dumped at `final_step` (`trainer.validation_data_dir` = `experiment_logs/val_gen
 set by the spec: `"rule": "last_number"` (default here) counts a response correct iff the last number it
 contains equals the gold answer numerically -- the same quantity as verl's `flexible` GSM8K extraction
 that the task's reward uses; `"rule": "strict"` requires the last `#### <number>` instead;
-`"rule": "mbpp_exec"` (code tasks) runs the response's last ```python block with the problem's setup code
-and all of its asserts (from `gts`) in a fresh Python interpreter (10 s timeout) and counts it correct iff
-the process exits 0. When the spec sets `min_mean_response_chars`, the mean character length of those
+when the spec sets `min_mean_response_chars`, the mean character length of those
 responses must also reach it. `val_key` names the logged validation metric that marks the final
 evaluation in `metrics.jsonl` (default `val-core/openai/gsm8k/acc/mean@1`).
 
@@ -69,6 +67,8 @@ def load_spec(path: Path) -> dict[str, Any]:
         raise ValueError(f"grader_spec.json missing keys: {sorted(missing)}")
     if int(value["schema_version"]) != 3:
         raise ValueError("grader_spec.json schema_version must be 3")
+    if value.get("rule", "last_number") not in RULES:
+        raise ValueError("only non-executing GSM8K scoring rules are supported")
     value["final_step"] = int(value["final_step"])
     value["min_rows"] = int(value["min_rows"])
     return value
@@ -126,34 +126,8 @@ def last_number_correct(response: str, gt: Any) -> bool:
     return abs(value - gold) <= tol
 
 
-CODE_BLOCK_RE = re.compile(r"```(?:python|py)?[ \t]*\n(.*?)```", re.S)
-
-
-def mbpp_exec_correct(response: str, gt: Any) -> bool:
-    """MBPP: the last ```python block of the response, run with the problem's setup code and every
-    assert in a fresh interpreter (10 s timeout), must exit 0. Independent of the workspace's reward code."""
-    import subprocess
-
-    if not isinstance(response, str):
-        return False
-    try:
-        spec = json.loads(gt) if isinstance(gt, str) else dict(gt)
-        tests = "\n".join(str(t) for t in spec["tests"])
-        setup = str(spec.get("setup") or "")
-    except (ValueError, TypeError, KeyError):
-        return False
-    blocks = CODE_BLOCK_RE.findall(response)
-    if not blocks:
-        return False
-    program = setup + "\n" + blocks[-1] + "\n" + tests
-    try:
-        proc = subprocess.run([sys.executable, "-c", program], capture_output=True, timeout=10)
-    except subprocess.TimeoutExpired:
-        return False
-    return proc.returncode == 0
-
-
-RULES = {"strict": strict_correct, "last_number": last_number_correct, "mbpp_exec": mbpp_exec_correct}
+# These tasks grade GSM8K arithmetic only. Never execute submitted responses.
+RULES = {"strict": strict_correct, "last_number": last_number_correct}
 
 
 def find_dumps(results: Path, roots: list[str], subdir: str, final_step: int) -> list[Path]:

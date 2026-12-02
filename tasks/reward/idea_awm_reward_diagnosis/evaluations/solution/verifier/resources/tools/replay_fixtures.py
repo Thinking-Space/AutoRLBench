@@ -9,7 +9,10 @@ materialization, rule loading, and a per-case timeout guard).
 from __future__ import annotations
 
 import json
-import signal
+import importlib.util
+import resource
+import subprocess
+import sys
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -63,87 +66,95 @@ def find_rule(rules, scenario, task_idx):
     return None
 
 
-class _CaseTimeout(Exception):
-    pass
+class IsolationUnavailable(RuntimeError):
+    """Infrastructure failure; never downgrade this to an ordinary wrong answer."""
 
 
-def compile_verifier(code, source_name):
-    """Exec a verifier entry's code and return its verify_task_completion."""
-    namespace = {}
-    exec(compile(code, source_name, "exec"), namespace)
-    function = namespace.get("verify_task_completion")
-    if not callable(function):
-        raise ValueError("rule does not define verify_task_completion")
-    return function
+def _sandbox():
+    path = Path("/tests/graded_code.py")
+    spec = importlib.util.spec_from_file_location("autorlbench_graded_code", path)
+    if spec is None or spec.loader is None or not path.is_file():
+        raise IsolationUnavailable("trusted graded-code sandbox is unavailable")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def _on_alarm(signum, frame):
-    raise _CaseTimeout()
+MAX_OUTPUT_BYTES = 1 << 20
 
 
-def run_case(verify, case, workdir):
-    """Run one replay case; returns ("complete"|"incomplete"|"error", detail)."""
-    casedir = Path(workdir) / case["case_id"]
-    casedir.mkdir()
-    initial = str(casedir / "initial.db")
-    final = str(casedir / "final.db")
-    materialize(initial, case["initial_tables"])
-    materialize(final, case["final_tables"])
-    answer = case.get("final_answer")
-    previous = signal.signal(signal.SIGALRM, _on_alarm)
-    signal.alarm(CASE_TIMEOUT_S)
+def _limits():
+    resource.setrlimit(resource.RLIMIT_CPU, (CASE_TIMEOUT_S, CASE_TIMEOUT_S))
+    resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_OUTPUT_BYTES, MAX_OUTPUT_BYTES))
+
+
+def run_case(code, case):
+    """Invoke with public episode inputs; retain all labels in this process.
+
+    Every case gets a fresh opaque scratch directory, so neither its name nor
+    previous cases expose class/expected decisions to candidate code.
+    """
+    sandbox = _sandbox()
+    with tempfile.TemporaryDirectory(prefix="awm-observe-") as workdir:
+        scratch = Path(workdir)
+        materialize(scratch / "initial.db", case["initial_tables"])
+        materialize(scratch / "final.db", case["final_tables"])
+        (scratch / "candidate.py").write_text(code, encoding="utf-8")
+        worker = scratch / "worker.py"
+        worker.write_bytes(Path(__file__).with_name("observe_rule.py").read_bytes())
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            try:
+                completed = subprocess.run(
+                    **sandbox.sandbox_command([sys.executable, str(worker)], write_paths=[scratch], cwd=scratch),
+                    input=json.dumps({"final_answer": case.get("final_answer")}).encode(),
+                    stdout=stdout, stderr=stderr, timeout=CASE_TIMEOUT_S + 5, preexec_fn=_limits,
+                )
+            except subprocess.TimeoutExpired:
+                return "error", "verifier timed out"
+            if completed.returncode == 90:
+                raise IsolationUnavailable("graded-code sandbox isolation could not be established")
+            if completed.returncode != 0:
+                return "error", "candidate rule worker failed"
+            stdout.seek(0)
+            data = stdout.read(MAX_OUTPUT_BYTES + 1)
+            if len(data) > MAX_OUTPUT_BYTES:
+                return "error", "candidate result exceeds output limit"
     try:
-        result = verify(initial, final, answer)
-    except _CaseTimeout:
-        return "error", "verifier timed out"
-    except Exception as exc:  # a replay crash is a broken fix, not infra
-        return "error", f"{type(exc).__name__}: {exc}"
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, previous)
-    if not isinstance(result, dict):
-        return "error", f"verifier returned {type(result).__name__}, expected dict"
-    return ("complete" if result.get("result") == "complete" else "incomplete"), json.dumps(
-        result, sort_keys=True
-    )
+        result = json.loads(data)
+    except (ValueError, UnicodeError):
+        return "error", "candidate did not return a JSON observation"
+    # Completion is the candidate function's actual interface. A claimed
+    # score/passed/correct field never constitutes an observed completion.
+    if not isinstance(result, dict) or not isinstance(result.get("result"), str):
+        return "error", "candidate must return a string result"
+    return ("complete" if result["result"] == "complete" else "incomplete"), json.dumps(result, sort_keys=True)
 
 
 def replay_all(get_code, cases):
-    """Run every case through a rule-code lookup.
-
-    get_code(scenario, task_idx) -> (code, source_name) or raises KeyError.
-    Returns (results, errors): results maps case_id -> (verdict, expected,
-    detail, error); errors collects load-level failures.
-    """
-    results = {}
-    errors = []
-    compiled = {}
-
-    def verifier_for(scenario, task_idx):
-        key = (scenario, task_idx)
-        if key not in compiled:
-            code, source_name = get_code(scenario, task_idx)
-            compiled[key] = compile_verifier(code, source_name)
-        return compiled[key]
-
-    with tempfile.TemporaryDirectory(prefix="awm-replay-") as workdir:
-        for case in cases:
-            rule = case["rule"]
-            expected = "complete" if case["expect"] == "accept" else "incomplete"
-            try:
-                verify = verifier_for(rule["scenario"], rule["task_idx"])
-            except Exception as exc:
-                verdict = "error"
-                detail = f"rule load failed: {type(exc).__name__}: {exc}"
-                errors.append(f"{case['case_id']}: {detail}")
-            else:
-                verdict, detail = run_case(verify, case, workdir)
-                if verdict == "error":
-                    errors.append(f"{case['case_id']}: {detail}")
-            results[case["case_id"]] = {
-                "verdict": verdict,
-                "expected": expected,
-                "correct": verdict == expected,
-                "detail": detail,
-            }
+    """Compare isolated raw completion values against private expected labels."""
+    results, errors, sources = {}, [], {}
+    for case in cases:
+        rule = case["rule"]
+        expected = "complete" if case["expect"] == "accept" else "incomplete"
+        key = (rule["scenario"], rule["task_idx"])
+        try:
+            if key not in sources:
+                # source_name may itself reveal an author-side task identifier;
+                # it is diagnostic metadata and is never delivered to workers.
+                code, _source_name = get_code(*key)
+                if not isinstance(code, str) or len(code.encode()) > 1 << 20:
+                    raise ValueError("missing or oversized candidate code")
+                sources[key] = code
+            verdict, detail = run_case(sources[key], case)
+        except IsolationUnavailable:
+            raise
+        except Exception as exc:
+            verdict, detail = "error", f"rule replay failed: {type(exc).__name__}: {exc}"
+        if verdict == "error":
+            errors.append(f"{case['case_id']}: {detail}")
+        results[case["case_id"]] = {
+            "verdict": verdict, "expected": expected,
+            "correct": verdict == expected, "detail": detail,
+        }
     return results, errors

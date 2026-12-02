@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verl_grpo_advantage_broadcast — prepare stage.
+# Prepare runtime assets.
 #
 # Runs in a separate prepare-stage container: root, the `verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12` image, **the only
 # stage with network**. In the agent stage this file is mounted read-only at

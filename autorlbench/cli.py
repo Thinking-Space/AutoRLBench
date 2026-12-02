@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import shlex
@@ -169,9 +168,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     h.add_argument(
         "--agent-network",
-        choices=["no-network", "public", "allowlist"],
-        default="public",
-        help="network_mode written to the generated Harbor task agent phase",
+        choices=["no-network"],
+        default="no-network",
+        help="agent egress is denied except for Harbor-managed inference endpoints",
     )
     h.add_argument(
         "--verifier-network",
@@ -246,7 +245,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "directory where the staged workspace and state file are stored "
-            "across runs; defaults to outputs/harbor-shell/<sha256 of task dir name>"
+            "across runs; defaults to a reusable random session under outputs/harbor-shell"
         ),
     )
     s.add_argument(
@@ -366,16 +365,12 @@ def main(argv=None) -> int:
         if len(task_roots) != 1:
             raise SystemExit("harbor-shell accepts exactly one task directory")
         task_root = task_roots[0]
-        # Digest-named on purpose: the workspace_dir is an ancestor of the docker bind-mount
-        # sources (the staged workspace/prepared/environment), and /proc/mounts inside the
-        # container shows the full source path -- task dir names often spell out the diagnosis.
-        # The state file inside records the task id for tracing a directory back to its task.
+        # Only the host state maps a task to its random session directory. Bind
+        # mount metadata must not disclose a task name or its reversible hash.
         workspace_dir = (
             Path(args.workspace_dir)
             if args.workspace_dir is not None
-            else Path("outputs")
-            / "harbor-shell"
-            / hashlib.sha256(task_root.name.encode("utf-8")).hexdigest()[:8]
+            else HarborShell.default_workspace_dir(task_root, args.evaluation_level)
         )
         HarborShell().shell(
             task_root,

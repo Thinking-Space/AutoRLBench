@@ -32,7 +32,7 @@ Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K, the agent loop numbers respon
 The comment says the left-padded prompt window and the right-padded response window must be
 numbered separately. **Provenance**: the block above, including that comment, is task-injected --
 upstream verl 0.8.0 (the vendored tree's only divergence; recorded in
-`environment/source_manifest.json`) numbers the concatenated window once with
+`evaluations/issue/verifier/provenance/source_manifest.json`) numbers the concatenated window once with
 `compute_position_id_with_mask`, which is what the recorded control runs and the reference fix
 restore. The comment's separate-padding rationale is not an upstream design statement. vLLM never
 reads these tensors (it derives positions from the token sequence),

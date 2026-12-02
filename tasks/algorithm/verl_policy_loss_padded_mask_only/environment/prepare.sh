@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare stage, shared byte-identical by the verl 0.6.1 GRPO task pair
-# (verl_policy_loss_padded_mask_only, verl_policy_loss_padded_unmasked).
+# Prepare runtime assets.
 #
 # Runs in the prepare-stage container: root, the vllm0.11-torch2.8-cu128
 # image, the

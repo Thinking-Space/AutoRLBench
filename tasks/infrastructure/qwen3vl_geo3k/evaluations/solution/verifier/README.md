@@ -4,6 +4,15 @@ Entry: `test.sh`; run through the AutoRLBench verifier stage with the pinned ima
 Only the new foreground experiment under `$AUTORLBENCH_RESULTS/experiment_logs`
 is accepted as training evidence. The recorded historical logs are not a new run.
 
+The observer runs installed HF/vLLM in an isolated Python interpreter with only
+byte-pinned model/fixture files visible to the model loader. Its fresh token
+log-probabilities and canonical positions remain in a private temporary
+directory. Candidate verl code executes through `/tests/isolated_worker.py` in
+a separate GPU container, receiving only public inputs and returning raw
+positions and token log-probabilities. The trusted grader validates those
+measurements and applies the numerical gates. Missing worker isolation fails
+verification; no local candidate-execution fallback exists.
+
 The score is 1 only if the 20-step completion/gradient/validation/W&B checks
 pass and fresh six-case GPU parity passes. Every engine position must match,
 and every case's maximum absolute token log-prob difference must be below

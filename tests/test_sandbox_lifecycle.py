@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import io
 import tempfile
 import unittest
@@ -250,14 +249,13 @@ class SandboxLifecycleTests(unittest.TestCase):
             "swe_slugfix/001: trial",
             "issue",
         )
-        # The prefix is the bind-mount source the agent can read from /proc/mounts, so it
-        # carries the task id only as a digest -- task ids often spell out the diagnosis.
+        # Bind-mount sources carry no reversible task identifier.
         self.assertRegex(
             prefix,
-            rf"^autorlbench-run-{hashlib.sha256('swe_slugfix/001: trial'.encode()).hexdigest()[:8]}"
-            r"-issue-\d{8}-\d{6}-\d{6}-$",
+            r"^autorlbench-run-[a-f0-9]{32}-issue-$",
         )
         self.assertNotIn("swe_slugfix", prefix)
+        self.assertNotEqual(prefix, TaskEvaluator._run_directory_prefix("swe_slugfix/001: trial", "issue"))
 
     def test_huggingface_mirror_reaches_the_prepare_stage_as_hf_endpoint(self):
         # Downloads happen in the prepare stage, so mirror settings can only enter through that stage's env vars.
