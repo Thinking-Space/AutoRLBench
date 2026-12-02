@@ -1,0 +1,97 @@
+{
+  "adapter_sha256": "b261702dd9d319b2250ad61545c878fda987d025e138cb6938ba7c8e9ed68879",
+  "ended_at_utc": "2026-12-02T02:01:35.514863+00:00",
+  "exit_status": 0,
+  "image": "ghcr.io/merak0514/autorlbench-justrl2@sha256:8d2eb1fe292a4e381915734b7854213002ca9bae6b50efab1bd8cc75cad14a8b",
+  "image_reference_note": "Public image name with the measured requested manifest digest; no internal registry alias retained.",
+  "megatron_revision": "f148a32b4385b758b66a77c9c3ad1641f1295d4b",
+  "processes": {
+    "independent_grader": {
+      "duration_s": 222.47452390938997,
+      "ended_at_utc": "2026-12-02T02:05:37.252845+00:00",
+      "error": null,
+      "omitted_fields": [
+        "argv",
+        "cwd"
+      ],
+      "returncode": 1,
+      "source_archive_member": "buggy/grade/receipt.json",
+      "source_sha256": "eecffa62b6c49de26f5cb53846c09712b9545573548920e8d4f1035866c6e70a",
+      "started_at_utc": "2026-12-02T02:01:54.776490+00:00",
+      "timed_out": false
+    },
+    "prepare_and_training": {
+      "duration_s": 1247.1869752760977,
+      "ended_at_utc": "2026-12-02T02:01:54.758879+00:00",
+      "error": null,
+      "omitted_fields": [
+        "argv",
+        "cwd"
+      ],
+      "returncode": 0,
+      "source_archive_member": "buggy/rerun_driver/receipt.json",
+      "source_sha256": "ea700d9e581d6e5f03721324894da97df278cf59f54a23bb90dea79d7a97f516",
+      "started_at_utc": "2026-12-02T01:41:07.570396+00:00",
+      "timed_out": false
+    }
+  },
+  "representation": "derived; selected runtime and process fields",
+  "rollout_seed": 42,
+  "runtime": {
+    "cuda": "12.9",
+    "executable": "/opt/sglang/bin/python3",
+    "gpu_count": 4,
+    "gpu_names": [
+      "NVIDIA H800",
+      "NVIDIA H800",
+      "NVIDIA H800",
+      "NVIDIA H800"
+    ],
+    "packages": {
+      "mbridge": "0.15.1",
+      "numpy": "1.26.4",
+      "ray": "2.59.0",
+      "safetensors": "0.8.0",
+      "sglang": "0.5.20.dev59+gc9660a7",
+      "transformer-engine": "2.17.0",
+      "transformers": "5.12.1"
+    },
+    "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+    "torch": "2.13.0+cu129"
+  },
+  "schema": "autorlbench-public-runtime-receipt-v1",
+  "seed": 1234,
+  "sources": [
+    {
+      "kind": "runtime_started",
+      "source_archive_member": "buggy/evidence/experiment_logs/ppo-seed1234/runtime_started.json",
+      "source_sha256": "77b1d6e57a51e14bbc690c2eaf43983fafe00d6878c10fc97199c550c42958a7"
+    },
+    {
+      "kind": "runtime_finished",
+      "source_archive_member": "buggy/evidence/experiment_logs/ppo-seed1234/runtime_finished.json",
+      "source_sha256": "370ad8fb418934e0be58605d836fa861e439f711aed8e3278c15d538a78690fd"
+    },
+    {
+      "kind": "runtime_preflight",
+      "source_sha256": "4902d36b265995745a390c02cb75e7165163b1e1af291815311e16d331f98ac1"
+    }
+  ],
+  "started_at_utc": "2026-12-02T01:44:04.184034+00:00",
+  "status": "recipe_returned",
+  "training_attention_backend": "fused",
+  "training_package_versions": {
+    "mbridge": "0.15.1",
+    "ray": "2.59.0",
+    "sglang": "0.5.20.dev59+gc9660a7",
+    "torch": "2.13.0+cu129",
+    "transformer-engine": "2.17.0",
+    "transformers": "5.12.1"
+  },
+  "transformations": [
+    "Selected runtime/version/GPU fields from preflight; omitted host, platform, machine paths and storage records.",
+    "Selected training metadata; omitted private run_dir.",
+    "Selected outer process timing/exit receipts; omitted private argv and cwd.",
+    "Represented the image by its public name and unchanged manifest digest."
+  ]
+}

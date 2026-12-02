@@ -1,0 +1,16 @@
+{
+  "train_args": "--hf-checkpoint assets/Qwen3-4B/ --ref-load assets/Qwen3-4B_torch_dist --load outputs/recorded-run/checkpoints --save outputs/recorded-run/checkpoints --save-interval 20  --prompt-data assets/dapo-math-17k/dapo-math-17k.jsonl --input-key prompt --label-key label --apply-chat-template --rollout-shuffle --rm-type deepscaler --num-rollout 300 --rollout-batch-size 8 --n-samples-per-prompt 8 --rollout-max-response-len 8192 --rollout-temperature 0.8 --global-batch-size 32 --balance-data  --optimizer adam --lr 1e-6 --lr-decay-style constant --weight-decay 0.1 --adam-beta1 0.9 --adam-beta2 0.98  --advantage-estimator ppo --critic-lr 1e-5 --num-critic-only-steps 1 --normalize-advantages --use-kl-loss --kl-loss-coef 0.00 --kl-loss-type k1 --kl-coef 0.00 --entropy-coef 0.00 --eps-clip 0.2   --tensor-model-parallel-size 1 --pipeline-model-parallel-size 2 --context-parallel-size 2 --recompute-granularity full --recompute-method uniform --recompute-num-layers 1 --use-dynamic-batch-size --max-tokens-per-gpu 16384  --rollout-num-gpus-per-engine 1 --sglang-mem-fraction-static 0.8 --sglang-max-running-requests 512  --attention-dropout 0.0 --hidden-dropout 0.0 --accumulate-allreduce-grads-in-fp32 --attention-softmax-in-fp32 --attention-backend flash --actor-num-nodes 1 --actor-num-gpus-per-node 4 --colocate  --num-rollout 3 --save-interval 1 --seed 1234 --rollout-seed 42 --no-gradient-accumulation-fusion --attention-backend fused --use-wandb --wandb-mode offline --wandb-project ppo-experiment --wandb-group recorded-run --wandb-dir outputs/recorded-run/wandb --disable-wandb-random-suffix ",
+  "num_gpus_per_node": 4,
+  "megatron_model_type": "qwen3-4B",
+  "megatron_path": "prepared/pysite",
+  "extra_env_vars": {
+    "PYTHONPATH": "prepared/pysite",
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "WANDB_MODE": "offline",
+    "WANDB_DISABLE_CODE": "true",
+    "RAY_USAGE_STATS_ENABLED": "0"
+  },
+  "job_lifetime": "launcher"
+}

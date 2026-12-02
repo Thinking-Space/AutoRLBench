@@ -1,0 +1,42 @@
+--- a/miles/backends/megatron_utils/actor.py
++++ b/miles/backends/megatron_utils/actor.py
+@@ -708,12 +708,31 @@
+         self._heartbeat.bump()
+         return TrainStepOutput(outcome=train_step_outcome)
+ 
++    def _restore_actor_weights_for_persistence(self) -> None:
++        # In colocated PPO the driver wakes an offloaded actor immediately
++        # before calling save_model().  With param-buffer CPU backup disabled,
++        # the memory-saver resume only rematerializes storage; it does not
++        # restore the trained values.  The actor backup is the authoritative
++        # post-update copy used by train()/weight sync, so restore it before
++        # serializing the native (or HF) checkpoint.  Keep this scoped to the
++        # actor and require an actual backup tag so critic/other roles and
++        # configurations without a host backup retain their existing path.
++        if (
++            self.role == "actor"
++            and getattr(self.args, "offload_train", False)
++            and self._enable_weight_backup
++            and "actor" in self.weights_backuper.backup_tags
++        ):
++            self._switch_model("actor")
++
+     @timer
+     def save_model(self, rollout_id: int, force_sync: bool = False) -> None:
+         self._heartbeat.bump()
+         if self.args.debug_rollout_only:
+             return
+ 
++        self._restore_actor_weights_for_persistence()
++
+         if self.args.async_save:
+             from megatron.training.async_utils import maybe_finalize_async_save
+ 
+@@ -763,6 +782,7 @@
+         """
+         self._heartbeat.bump()
+         assert self.snapshot_publisher is not None, "HF export requires a snapshot publisher"
++        self._restore_actor_weights_for_persistence()
+         save_hf_model(
+             self.args, rollout_id, self.model, publisher=self.snapshot_publisher, path=path, raise_on_error=True
+         )
