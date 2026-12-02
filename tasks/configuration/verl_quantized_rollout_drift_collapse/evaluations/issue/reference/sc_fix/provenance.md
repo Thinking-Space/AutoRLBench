@@ -9,14 +9,20 @@ by `environment/prepare.sh` exactly as shipped, plus `sc_t1.patch`:
 
 | arm | launcher env | steps recorded |
 | --- | --- | ---: |
-| fp8 W + score centering, seed 1 | `ARM=sc_fp8_s1 MODE=sc SEED=1 STEPS=300` | 96 (archived to free the node for the seed-2 replication) |
-| fp8 W + score centering, seed 2 | `ARM=sc_fp8_s2 MODE=sc SEED=2 STEPS=300` | 89 (node reclaimed by the cluster mid-run; per-step metrics synced to durable storage every 2 min, so the file ends where the arm was interrupted, with the post-collapse recovery holding) |
+| fp8 W + SC, seed 1 (first realization) | `ARM=sc_fp8_s1 MODE=sc SEED=1 STEPS=300` | 96 (archived to free the node; recovery onset already recorded at 90-96) |
+| fp8 W + SC, seed 2 (first realization) | `ARM=sc_fp8_s2 MODE=sc SEED=2 STEPS=300` | 89 (node reclaimed by the cluster mid-run; the post-collapse recovery was holding at the last recorded step) |
+| fp8 W + SC, seed 1 (full-length rerun) | `ARM=sc_fp8_s1_r300 MODE=sc SEED=1 STEPS=300` | 300 |
+| fp8 W + SC, seed 2 (full-length rerun) | `ARM=sc_fp8_s2_r300 MODE=sc SEED=2 STEPS=300` | 300 |
 | bf16 + score centering (no-op sanity), seed 1 | `ARM=sc_bf16_s1 MODE=sc QUANT= SEED=1 STEPS=30` | 30 |
 
-Recorded 2026-12-01 on 2 x H100 nodes (wuxi_train `speech-wx` for seed 1, the
-bf16 sanity, and the first seed-2 launch; huhehaote `aiforai-2` for the seed-2
-arm after the wuxi node was reclaimed mid-run — same pinned image, same H100
-model). The launcher (`run_sc_arm.sh`) only appends Hydra overrides
+The `*_metrics.jsonl` files are the full-length reruns. RL training is not
+bitwise deterministic across nodes, so each seed was recorded twice (a first
+realization interrupted by node reclamation on 2026-12-01, and a full-length
+rerun on stable NORMAL-priority nodes on 2026-12-02); the collapse timing
+differs between realizations of the same seed, which the summary reports
+per-realization. Recorded on 2 x H100/H800 nodes with the pinned image
+(wuxi_train `speech-wx`, huhehaote `aiforai-2`, beijing `model-autosft`), all
+with per-step metrics synced to durable storage. The launcher (`run_sc_arm.sh`) only appends Hydra overrides
 (`actor_rollout_ref.actor.policy_loss.loss_mode=score_centering`,
 `actor_rollout_ref.rollout.score_centering_topk=32`) on top of the shipped
 `run_grpo.sh`; `QUANT=` (empty) is the documented knob of `run_grpo.sh` for the

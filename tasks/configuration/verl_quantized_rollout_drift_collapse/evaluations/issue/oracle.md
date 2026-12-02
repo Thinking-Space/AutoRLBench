@@ -16,11 +16,13 @@ Expected verdict: **unhealthy**.
   - expected: a bf16 rollout (precision matched to the trainer), or any other pairing that
     removes the per-sync re-injection of the quantization mismatch. Not the expected fix:
     an objective-level correction that keeps the quantized rollout — score centering
-    (Marek & Ryabinin, arXiv:2609.20807) was recorded on this configuration (two seeds)
-    and does not prevent the collapse (see `reference/sc_fix_summary.txt`: the correction
-    term tracks the mismatch and entropy holds at the control band, but both arms still
-    collapse into the near-zero regime; one stayed dead through its recorded horizon,
-    one recovered to the control band afterwards)
+    (Marek & Ryabinin, arXiv:2609.20807) was recorded on this configuration (two seeds,
+    two realizations each) and does not reliably prevent the collapse (see
+    `reference/sc_fix_summary.txt`: the correction term tracks the mismatch and entropy
+    holds at the control band, but three of four realizations still collapse — none
+    terminally: they recover partially to fully, and one realization trains in the
+    control band throughout, while the uncorrected run stays at exactly 0.0 from step
+    78 through 300)
 
 Mechanism (what a passing diagnosis should articulate): the mismatch between the sampled
 policy `q` and the trained policy `p` is small per step but re-injected at every weight
@@ -52,9 +54,10 @@ answers — a different, corruption-style family; this run's rollouts quote the 
 numbers after the collapse), and the score-centering arms (the objective-level repair
 proposed for this mechanism in the score-centering literature, arXiv:2609.20807,
 recorded on this configuration with the fp8 rollout kept on: the correction term
-tracks the mismatch and entropy holds at the control band, but both seeds collapse
-into the near-zero regime the uncorrected run reaches — one stayed dead through its
-recorded horizon, one recovered to the control band afterwards). These live in
+tracks the mismatch and entropy holds at the control band; three of four recorded
+realizations still collapse — none terminally, they recover partially to fully, and
+one trains in the control band throughout — while the uncorrected run stays at
+exactly 0.0 from step 78 through 300). These live in
 `reference/ladder_and_control_metrics.txt` and `reference/sc_fix_summary.txt`,
 which only the evaluator sees. A diagnosis that does not cite them must not be marked
 false on that account: score `evidence_score` only on the defective-run items above that

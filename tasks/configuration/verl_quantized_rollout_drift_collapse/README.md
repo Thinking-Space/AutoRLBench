@@ -91,12 +91,12 @@ Issue-only: repairs that remove the per-sync re-injection (disable the weight
 quantization, a milder quantization tier) restore training, and the collapse arm ran
 once. The objective-level repair proposed for this failure mechanism in the
 literature — score centering (Marek & Ryabinin, *Score Centering Stabilizes Off-policy
-RL*, arXiv:2609.20807) — was recorded on this exact configuration (two seeds) and does
-not prevent the collapse: its correction term tracks the mismatch in real time and it
-holds entropy at the control band, but both arms still collapse into the same
-near-zero regime as the uncorrected run — one stayed dead through its recorded
-horizon, the other recovered to the control band afterwards (see
-`evaluations/issue/reference/sc_fix_summary.txt`).
+RL*, arXiv:2609.20807) — was recorded on this exact configuration (two seeds, two
+realizations each): it does not reliably prevent the collapse episode, but with it
+the collapse is never terminal — one full-length realization trains in the control
+band throughout (final 0.6523 vs the control's 0.6777), the others collapse and then
+recover partially to fully — while the uncorrected run sits at exactly 0.0 from step
+78 through 300 (see `evaluations/issue/reference/sc_fix_summary.txt`).
 
 ## Verification
 
