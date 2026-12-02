@@ -1,0 +1,23 @@
+task_id: trl_grpo_unscored_rollout_zero_credit
+category: algorithm
+framework: trl
+launch_script: run_training.sh
+model: Qwen/Qwen2.5-1.5B-Instruct
+dataset: GSM8K
+algo: GRPO
+expected_verdict: unhealthy
+evidence_kind: historical_run
+buggy_commit: 03b22f5f93868a8aa73c5089ab99fbceb05ae144-reverted-unscorable-mask
+baseline_commit: 03b22f5f93868a8aa73c5089ab99fbceb05ae144
+eval_metric_key: unbiased_reward_steps
+last_eval_step: 48
+causes:
+  - path: src/trl/trainer/grpo_trainer.py
+    kind: symbol
+    observed: nansum(dim=1) collapses all-None reward rows to 0.0
+    expected: mark all-None rows NaN via unscorable_mask and nan_to_num(advantages, nan=0.0)
+key_files:
+  - src/trl/trainer/grpo_trainer.py
+external_assets_not_in_git:
+  - Qwen/Qwen2.5-1.5B-Instruct weights staged to workspace/model by prepare.sh
+  - openai/gsm8k parquet files staged to workspace/data by prepare.sh

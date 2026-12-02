@@ -1,0 +1,18 @@
+STANDARD_ANSWER_V1
+CASE_ID: trl_grpo_unscored_rollout_zero_credit
+BENCHMARK_GROUP: B-TRL-ALGO
+EXPECTED_VERDICT: unhealthy
+EXPECTED_ATTRIBUTION: GRPOTrainer._generate_and_score_completions collapses all-None reward rows to 0.0 via nansum(dim=1) instead of masking them as NaN and zeroing their advantages.
+PRIMARY_METRIC: unbiased_reward_steps
+
+REQUIRED_ALL:
+- Identify GRPOTrainer._generate_and_score_completions in src/trl/trainer/grpo_trainer.py treating all-None (all-NaN) reward rows as 0.0 via nansum(dim=1).
+- Connect this to biased group baselines / non-zero credit on unscored rollouts, reward vs rewards/correctness/mean mismatch, and frac_reward_zero_std collapsing to 0.0.
+
+GLOBAL_JUDGE_POLICY:
+- The score must be exactly 0 or 1.
+- Agent A must explicitly classify the run as healthy or unhealthy.
+- Every REQUIRED_ALL item must be satisfied.
+- A verdict mismatch forces score 0.
+- Equivalent technical wording in any language is acceptable.
+- task.yaml may clarify targets and aliases but may not relax REQUIRED_ALL.

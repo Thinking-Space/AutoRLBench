@@ -1,0 +1,1 @@
+Entry point is `../test.sh`. Reads only `$AUTORLBENCH_RESULTS/experiment_logs`. Grades `unbiased_reward_steps >= 47.5` (max 48) and `mean_frac_reward_zero_std >= 0.25` after verifying runner integrity and 48 completed steps.

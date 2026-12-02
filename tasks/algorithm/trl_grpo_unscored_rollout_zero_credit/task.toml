@@ -1,0 +1,32 @@
+title = "GRPO unscored rollouts collapsed to zero reward"
+license = "Apache-2.0"
+created_date = "2026-12-02"
+type = "algorithm"
+domain = "Math"
+tags = ["trl", "grpo", "gsm8k", "unscorable-rollouts", "nansum", "silent-failure"]
+
+[submitter]
+name = "YuHao Wu"
+github = "Wchanging"
+affiliation = "Beijing University of Posts and Telecommunications"
+email = "wuyuhao@bupt.edu.cn"
+
+[model]
+name = "Qwen/Qwen2.5-1.5B-Instruct"
+
+[dataset]
+name = "GSM8K"
+
+[training]
+framework = "TRL"
+algo = "GRPO"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "advantage_credit_assignment_error"
+failure_reason = "GRPOTrainer._generate_and_score_completions aggregates per-function rewards with nansum without restoring NaN on rows where every reward function returned None, collapsing unscored rollouts to 0.0 reward, biasing the group baseline (45/48 steps disagree between reward and rewards/correctness/mean, up to 0.375), eliminating all zero-variance groups (frac_reward_zero_std = 0.000 on 48/48 steps vs 0.5625 in control), and degrading early held-out GSM8K accuracy (-7.8 pts at step 8, -15.6 pts at step 16)."

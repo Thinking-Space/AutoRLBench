@@ -1,0 +1,12 @@
+category: implementation
+framework: trl
+task: trl_grpo_unscored_rollout_zero_credit
+verdict: unhealthy
+root_cause:
+  - src/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_and_score_completions collapses all-None reward rows to 0.0 via nansum(dim=1) instead of marking them NaN and zeroing their advantages
+evidence_metrics:
+  - reward != rewards/correctness/mean on 45/48 steps (max gap 0.3750)
+  - frac_reward_zero_std == 0.0000 on 48/48 steps (control 0.5625)
+fix:
+  must:
+    - restore unscorable_mask = torch.isnan(rewards_per_func).all(dim=1) and set rewards[unscorable_mask] = torch.nan before normalization and logging, then nan_to_num(advantages, nan=0.0)
