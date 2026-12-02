@@ -1,0 +1,36 @@
+title = "Unverified rubric cache, block-count prefix masking, and nonzero AdamW variance damp medical OPSD"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "Medical QA"
+tags = ["criterion-cache-collision", "prefix-mask-truncation", "adamw-moment-preseeding", "multi-subsystem-compound"]
+
+[submitter]
+name = "Junwei He"
+github = "jweihe"
+affiliation = "ModelBest"
+
+[model]
+name = "Qwen/Qwen3-4B (student) + Qwen/Qwen3-8B (teacher & rubric judge)"
+
+[dataset]
+name = "Medical Rubric QA (4,096 train / 128 held-out)"
+
+[training]
+framework = "verl"
+algo = "opsd"
+script = "scripts/run_train.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 4
+prepare = "environment/prepare.sh"
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "Three independent implementation bugs cripple cross-model OPSD even though held-out val-core/medical_heldout/acc/mean@1 rises gently (0.6421 -> 0.6755 on seed 42; 0.6490 -> 0.6670 on seed 73): (1) verl/verl/experimental/teacher_loop/teacher_manager.py::_lookup_criterion_text accepts any occupied 12-bit SHA-256 slot in data/criterion_cache.parquet without comparing the stored 32-byte digest, substituting unrelated clinical criteria on 118,681/122,800 (96.65%) training criteria; (2) verl/verl/trainer/ppo/ray_trainer.py::_update_actor masks distillation response_mask with kd_block_count = ceil(R/16) instead of kd_token_count = R, discarding 93.69% of generated tokens; and (3) verl/verl/workers/config/optimizer.py::build_optimizer pre-seeds empty AdamW exp_avg_sq with p^2 instead of zeros, inflating bias-corrected v_hat and keeping generalized_jsd/loss flat (0.1120 -> 0.1111) vs repaired (0.1030 -> 0.0515) where val-core/medical_heldout/acc/mean@1 reaches 0.6960 (seed 42) and 0.7235 (seed 73)."
