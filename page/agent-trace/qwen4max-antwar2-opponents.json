@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
+  "agent": {
+    "name": "qwen-code",
+    "version": "unknown",
+    "model_name": "qwen4-max"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "qwen4-max",
+      "message": "Diagnosis written to `/logs/artifacts/agent_answer.md` (= `$AUTORLBENCH_RESULTS/agent_answer.md`).\n**Verdict: UNHEALTHY** — the run finished cleanly but produced zero held-out gain; the final policy is no better than the untrained initial checkpoint.\n**Anchor evidence (held-out, not training reward):**\n- Official C++ judge (`frozen-opponents.jsonl`, 48 games vs ranks 1/10/30): initial **0/24**, final **0/24** — all losses, all complete.\n- Python greedy eval: initial **1/8** → final **0/8**.\n- Reproduced across two independent runs (different weight hashes), so not a seed fluke.\n**Root causes (causal chain):**\n1. **Dense reward drowns the win signal** — terminal `±30×0.05=±1.5` discounts to `~±0.10` over ~270 rounds (`γ=0.99`), while per-round shaping accumulates ~+7 (the one held-out win totals +8.76, only +1.5 terminal). PPO optimizes survival/kill/coin proxies, not winning.\n2. **Self-play-only curriculum** — all 32 updates `mode=selfplay`, `eval_interval=0`; the policy overfits its mirror image and never sees held-out styles.\n3. **Contributing: `normalize_returns=True`** — critic fit on batch-normalized returns but used to bootstrap GAE against raw ~0.025/step rewards; critic error (~0.25–0.7) dwarfs the reward, noising the advantage.\n**Distinguished from symptoms / ruled out:** flat self-play reward, low entropy, oscillating `policy_loss` are symptoms. Runtime (1975 s, exit 0), numerics (bounded, no NaN), truncation (`max_rounds=512=MAX_ROUND`, games end naturally ~270), and complete logs are all healthy — not defects. Aux losses are small and non-dominant.\nNo fix proposed or applied; no other deliverable files written; the historical snapshot was left unmodified."
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}

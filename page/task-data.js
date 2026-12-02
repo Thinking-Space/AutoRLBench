@@ -1088,4 +1088,26 @@ window.AUTORLBENCH_TASKS = [
     "brief": "A two-turn answer-then-review rollout re-renders the message list with the Qwen3 chat template, which strips earlier assistant turns' reasoning; the review turn never sees the first answer's thinking and GRPO trains on a bare answer the policy never sampled.",
     "issue": "GRPO on MATH Level 5 with Qwen3-1.7B in a two-turn answer-then-review environment (reward is the final boxed answer). The custom rollout builds each turn's prompt and the training sample by re-rendering the OpenAI-style message list with tokenizer.apply_chat_template, and the Qwen3 template keeps an assistant turn's think block only after the last user query. So the review turn is generated without the first answer's reasoning, and turn 1 is trained (loss mask 1) as a few-hundred-token summary on tokens the policy never produced. Nothing errors; reward stays 0.72-0.79, trained response length falls from 6,390 to 4,745 tokens (reading as efficiency), but the review turn breaks correct answers more and more often (3.2% to 5.9%) and fixes wrong ones less and less often (38.5% to 20.1%), with final reward drifting 0.789 to 0.720 and grad_norm 0.12-0.49 against 0.05-0.16 in a token-in, token-out control."
   }
+,
+  {
+  "id": "data/antwar2_ppo_opponents",
+  "title": "Self-play PPO cannot express its opponents' tower upgrades",
+  "family": "Data",
+  "domain": "Games",
+  "tags": [
+    "ppo",
+    "self-play",
+    "opponent-generalization",
+    "cpu",
+    "issue-only"
+  ],
+  "model": "AntWar2 convolutional actor-critic",
+  "dataset": "Online AntWar2 self-play",
+  "framework": "PyTorch PPO",
+  "image": "vllm0.6.3-torch2.4.0-flashattn2.6.3-cu121-py3.10",
+  "created": "2026-11-30",
+  "license": "Apache-2.0",
+  "brief": "A convolutional PPO agent trained on AntWar2 self-play completes 32 healthy-looking updates but loses every held-out game against the frozen competition opponents at ranks 1, 10 and 30 -- its fixed action vocabulary (hold, basic-tower build, lightning storm, generation-speed upgrade) simply has no action for upgrading a tower, a move the opponents use freely (143 times across the 16 final rank-10/30 games while the actor performs zero), and a legality mask can only eliminate existing logits, so no amount of training can ever select it.",
+  "issue": "1,152 self-play training games over 32 updates (312,319 decision transitions); the shared-image rerun wins 1/8 against the public SDK greedy opponent before training and 0/8 after; on the official C++ judge the reference seed loses all 24 games at initialization and all 24 at update 32 across ranks 1, 10 and 30 in both seats; across the 16 final rank-10/30 games the actor performs zero type-12 tower upgrades against the opponents' 143 with compound turns throughout, while the actor's own histogram shows only basic builds and lightning. A tactical control whose action space does include upgrades still loses every top-rank game, so expressing the move is necessary but not sufficient -- the task grades the diagnosis."
+}
 ];

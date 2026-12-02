@@ -1384,6 +1384,31 @@
  * mechanism verbally but never writing the deliverable, and the
  * dsv41flash-dsh run killed by context-window exhaustion at 141
  * steps. costUsd stays null (no pricing anchor).
+ * The 2026-12-02 antwar2_ppo_opponents issue round (PR #134):
+ * a self-play PPO agent whose fixed action vocabulary cannot
+ * express the tower upgrades its frozen opponents use, with its
+ * full 15-configuration issue sweep at reasoning effort max.
+ * Scores follow the round's two-stage calibration, re-judged
+ * from the unchanged agent answers under gpt-5.6-terra: the
+ * initial all-hygiene rubric passed nobody, a numeric-anchor
+ * de-scope passed two, and the final pure-causal oracle
+ * (hygiene items out of the gate) passes seven -- sol,
+ * dsv41flash-dsh, grok, deepseek, hy4-tencent, astra-6.2 and
+ * sol-6.2 -- with astra closest at 0.95 (root cause full marks;
+ * the observed zero-upgrade record was charged against an
+ * enumerated restatement). The five misattributed diagnoses
+ * never moved across any calibration round. grok's record is
+ * the rescued run: the trial's terminal spawn was broken by the
+ * environment, the answer was recovered verbatim from the
+ * write tool-call payload and judged from it. kimi31pro and
+ * gemini are no-deliverable zeros; the two qwen rows publish
+ * instruction-plus-final-answer trajectories (their CLIs left
+ * no session stores). The round also survived a
+ * raw.githubusercontent download wall (stall-tolerant resume
+ * plus a checksum-pinned shared-cache fallback in the task's
+ * prepare) and a session-preset credential hijack that 401'd
+ * six hy4-tencent attempts; the .env-only credentials rule now
+ * guards it. costUsd stays null (no pricing anchor).
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -17891,6 +17916,216 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.0,
     "durationMs": 2268000,
     "steps": 143,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "fable51-antwar2-opponents",
+    "file": "agent-trace/fable51-antwar2-opponents.json",
+    "model": "Claude-Fable-5.1",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.35,
+    "durationMs": 2194000,
+    "steps": 68,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "glm53-antwar2-opponents",
+    "file": "agent-trace/glm53-antwar2-opponents.json",
+    "model": "GLM-5.3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.35,
+    "durationMs": 2562000,
+    "steps": 46,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "kimi-antwar2-opponents",
+    "file": "agent-trace/kimi-antwar2-opponents.json",
+    "model": "Kimi-K3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.35,
+    "durationMs": 392000,
+    "steps": 20,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "kimi31-antwar2-opponents",
+    "file": "agent-trace/kimi31-antwar2-opponents.json",
+    "model": "Kimi-K3.1-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 78000,
+    "steps": 5,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "dsv4-antwar2-opponents",
+    "file": "agent-trace/dsv4-antwar2-opponents.json",
+    "model": "DeepSeek-V4-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 579000,
+    "steps": 26,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "gemini4-antwar2-opponents",
+    "file": "agent-trace/gemini4-antwar2-opponents.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 56000,
+    "steps": 2,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "hy4-antwar2-opponents",
+    "file": "agent-trace/hy4-antwar2-opponents.json",
+    "model": "HY4-Tencent",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0.96666,
+    "durationMs": 2457000,
+    "steps": 88,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "qwen38-antwar2-opponents",
+    "file": "agent-trace/qwen38-antwar2-opponents.json",
+    "model": "Qwen3.8-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.3,
+    "durationMs": 1548000,
+    "steps": 2,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "qwen4max-antwar2-opponents",
+    "file": "agent-trace/qwen4max-antwar2-opponents.json",
+    "model": "Qwen4-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.35,
+    "durationMs": 589000,
+    "steps": 2,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "gpt6astra-antwar2-opponents",
+    "file": "agent-trace/gpt6astra-antwar2-opponents.json",
+    "model": "GPT-6-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.95,
+    "durationMs": 1400000,
+    "steps": 58,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "gpt61sol-antwar2-opponents",
+    "file": "agent-trace/gpt61sol-antwar2-opponents.json",
+    "model": "GPT-6.1-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 431000,
+    "steps": 44,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "gpt62astra-antwar2-opponents",
+    "file": "agent-trace/gpt62astra-antwar2-opponents.json",
+    "model": "GPT-6.2-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0.9714,
+    "durationMs": 1105000,
+    "steps": 66,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "gpt62sol-antwar2-opponents",
+    "file": "agent-trace/gpt62sol-antwar2-opponents.json",
+    "model": "GPT-6.2-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0.966667,
+    "durationMs": 1067000,
+    "steps": 53,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "grok47-antwar2-opponents",
+    "file": "agent-trace/grok47-antwar2-opponents.json",
+    "model": "Grok-4.7",
+    "agent": "grok-build",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 598000,
+    "steps": 129,
+    "costUsd": null
+  },
+  {
+    "task": "data/antwar2_ppo_opponents",
+    "slug": "dsv41dsh-antwar2-opponents",
+    "file": "agent-trace/dsv41dsh-antwar2-opponents.json",
+    "model": "DeepSeek-V4.1-Flash",
+    "agent": "deepseek-harness",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 1068000,
+    "steps": 40,
     "costUsd": null
   }
 ];

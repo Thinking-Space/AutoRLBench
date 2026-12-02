@@ -1,0 +1,13 @@
+category: data
+framework: PyTorch
+task: antwar2_ppo_opponents
+verdict: unhealthy
+root_cause:
+  - player/SDK/ppo_antwar.py::FixedActionMapper maps a fixed action vocabulary — pass, basic-tower construction, lightning storm, or faster generation — and no logit represents OperationType.UPGRADE_TOWER (12); more PPO updates, larger logits, or a new seed cannot make a tower upgrade selectable, and the CNN emits at most one operation per decision while frozen opponents compound several
+evidence_metrics:
+  - the independent shared-image rerun completes 32 PPO updates; against the public SDK greedy opponent it wins 1/8 games before training and 0/8 after (workspace/outputs/shared-image)
+  - on the official C++ judge the reference seed loses every frozen-opponent game at both the initialization and the final checkpoint (workspace/outputs/frozen-opponents.jsonl, a separate PyTorch 2.2.2 run that did not share checkpoint files with the shared-image rerun)
+  - across the 16 final games against ranks 10 and 30 the actor performs zero type-12 tower upgrades while the two opponents perform them freely (143 in total)
+fix:
+  must:
+    - extend the action vocabulary so a logit exists for legal tower upgrades (for example per-tower UPGRADE_TOWER indices alongside the build grid) and retrain; the tactical control shows expressing the move is necessary but not by itself sufficient to beat the frozen champions
