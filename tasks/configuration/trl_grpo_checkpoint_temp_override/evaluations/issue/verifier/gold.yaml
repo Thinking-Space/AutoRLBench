@@ -1,0 +1,13 @@
+category: hyperparameter
+framework: trl
+task: trl_grpo_checkpoint_temp_override
+verdict: unhealthy
+root_cause:
+  - src/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn omits use_model_defaults=False in unwrapped_model.generate under transformers 4.57.6, silently overriding GRPOConfig(temperature=1.0, top_p=1.0) with Qwen3-1.7B checkpoint defaults (temperature=0.6, top_p=0.95)
+evidence_metrics:
+  - train.log warning showing temperature=0.6 and top_p=0.95 override
+  - mean train/unique_completion_ratio = 0.9518 (control 0.9987) and mean entropy = 0.0950 (control 0.1285)
+  - step-24 eval/gsm8k_acc = 0.6953 (control 0.7500)
+fix:
+  must:
+    - pass use_model_defaults=False (or prevent checkpoint generation_config.json defaults from overwriting requested temperature=1.0 and top_p=1.0) in unwrapped_model.generate

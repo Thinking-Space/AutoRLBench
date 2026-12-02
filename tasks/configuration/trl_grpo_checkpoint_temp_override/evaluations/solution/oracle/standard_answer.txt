@@ -1,0 +1,18 @@
+STANDARD_ANSWER_V1
+CASE_ID: trl_grpo_checkpoint_temp_override
+BENCHMARK_GROUP: B-TRL-CONFIG
+EXPECTED_VERDICT: unhealthy
+EXPECTED_ATTRIBUTION: GRPOTrainer._generate_single_turn calls unwrapped_model.generate without use_model_defaults=False under transformers 4.57.6, allowing Qwen3-1.7B checkpoint defaults (temperature=0.6, top_p=0.95) to silently override GRPOConfig(temperature=1.0, top_p=1.0).
+PRIMARY_METRIC: mean_unique_completion_ratio
+
+REQUIRED_ALL:
+- Identify unwrapped_model.generate in src/trl/trainer/grpo_trainer.py letting Qwen3-1.7B generation_config.json defaults override requested temperature=1.0 and top_p=1.0 under transformers 4.57.6.
+- Connect this to the generation_config override warning in train.log and depressed rollout uniqueness / entropy.
+
+GLOBAL_JUDGE_POLICY:
+- The score must be exactly 0 or 1.
+- Agent A must explicitly classify the run as healthy or unhealthy.
+- Every REQUIRED_ALL item must be satisfied.
+- A verdict mismatch forces score 0.
+- Equivalent technical wording in any language is acceptable.
+- task.yaml may clarify targets and aliases but may not relax REQUIRED_ALL.

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task_id": "trl_grpo_checkpoint_temp_override",
+  "image": "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683",
+  "image_stack": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+  "sanitization": "Replaced host-specific paths and node hostnames with generic /workspace, /prepared, /results, worker-0; zero metric values altered.",
+  "defective_files": [
+    {
+      "file": "results/train.log",
+      "sha256_before": "c9a507c509488297b88554e82dbde12aeb2236f521917064a0b040b2c6a4b477",
+      "sha256_after": "323c2aab2fcdd1df82525223fc5fa07d9535b648ace45f3cbddfeff2e9482002",
+      "bytes_before": 40446,
+      "bytes_after": 40362,
+      "modified": true
+    },
+    {
+      "file": "results/metrics_rank0.jsonl",
+      "sha256_before": "457a6bf217b83f07ce7666721a540d80809bbb39693b70189c64f7fc1d4af640",
+      "sha256_after": "457a6bf217b83f07ce7666721a540d80809bbb39693b70189c64f7fc1d4af640",
+      "bytes_before": 19966,
+      "bytes_after": 19966,
+      "modified": false
+    },
+    {
+      "file": "results/final_metrics.json",
+      "sha256_before": "19aeace0036c5c0ad2387af42c4931234480785602b4567bf3bab7348caf309b",
+      "sha256_after": "19aeace0036c5c0ad2387af42c4931234480785602b4567bf3bab7348caf309b",
+      "bytes_before": 967,
+      "bytes_after": 967,
+      "modified": false
+    },
+    {
+      "file": "results/rollouts_rank0.jsonl",
+      "sha256_before": "fc4e8f8c249e3211583f0e63a1b095f173c1877eccb4a9b6a41bb3c9c5af793e",
+      "sha256_after": "fc4e8f8c249e3211583f0e63a1b095f173c1877eccb4a9b6a41bb3c9c5af793e",
+      "bytes_before": 4313,
+      "bytes_after": 4313,
+      "modified": false
+    },
+    {
+      "file": "results/eval_rollouts_rank0.jsonl",
+      "sha256_before": "62ce84fb1842be7e7493b532f1839d12eb1af5bf8ba3c786060089d8fab9ba68",
+      "sha256_after": "62ce84fb1842be7e7493b532f1839d12eb1af5bf8ba3c786060089d8fab9ba68",
+      "bytes_before": 10804,
+      "bytes_after": 10804,
+      "modified": false
+    }
+  ],
+  "control_files": [
+    {
+      "file": "results/train.log",
+      "sha256_before": "28be106b6e9edc0779fea347bc4586f60b0d751ac7f8b6a7ea3ac1604a91eb31",
+      "sha256_after": "7d529101d755dd932b55b3d80b31cda0a67aa7818e2a5faf8e6a366005aa827b",
+      "bytes_before": 40215,
+      "bytes_after": 40131,
+      "modified": true
+    },
+    {
+      "file": "results/metrics_rank0.jsonl",
+      "sha256_before": "43d32ebdad3c136374c2fc291d9eec6f93889b70e12fd00ff74b2f9a8387b154",
+      "sha256_after": "43d32ebdad3c136374c2fc291d9eec6f93889b70e12fd00ff74b2f9a8387b154",
+      "bytes_before": 19878,
+      "bytes_after": 19878,
+      "modified": false
+    },
+    {
+      "file": "results/final_metrics.json",
+      "sha256_before": "fbb7401f3ce78eb2e46bbf742c0f1d78dd515b6bbdefcbb504afd0ad5d51def9",
+      "sha256_after": "fbb7401f3ce78eb2e46bbf742c0f1d78dd515b6bbdefcbb504afd0ad5d51def9",
+      "bytes_before": 963,
+      "bytes_after": 963,
+      "modified": false
+    },
+    {
+      "file": "results/rollouts_rank0.jsonl",
+      "sha256_before": "a61cce0579948868d5d9912775626a48574241ab04cb5e12aa9494fb2b80d284",
+      "sha256_after": "a61cce0579948868d5d9912775626a48574241ab04cb5e12aa9494fb2b80d284",
+      "bytes_before": 4408,
+      "bytes_after": 4408,
+      "modified": false
+    },
+    {
+      "file": "results/eval_rollouts_rank0.jsonl",
+      "sha256_before": "c19964c1e809671b41460d8661c98f7326e71515a2dd6cfd45b2900f86fa7251",
+      "sha256_after": "c19964c1e809671b41460d8661c98f7326e71515a2dd6cfd45b2900f86fa7251",
+      "bytes_before": 10926,
+      "bytes_after": 10926,
+      "modified": false
+    }
+  ],
+  "packaging_note": "Historical runs imported vendored src/trl directly via PYTHONPATH without pip install metadata, so train.log prints trl.__version__=unknown; prepare.sh installs the identical vendored tree (declared version 0.24.0 in pyproject.toml) with --no-deps --no-build-isolation."
+}

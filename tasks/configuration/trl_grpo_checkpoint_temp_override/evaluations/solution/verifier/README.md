@@ -1,0 +1,1 @@
+Grades `mean_unique_completion_ratio` across all 24 steps (`>= 0.985`), gated on `temp_override_warnings == 0` in `train.log` and `mean_entropy >= 0.112`. Calibrated on 1 run/arm (seed 42): defective `0.9518` / `0.0950` / `1` warning, control `0.9987` / `0.1285` / `0` warnings; thinnest margin `0.0137` on uniqueness and `0.0165` on entropy.
