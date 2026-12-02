@@ -1,0 +1,38 @@
+{
+  "category": "algorithm",
+  "framework": "verl",
+  "task": "verl_medical_qa_policy_training",
+  "verdict": "unhealthy",
+  "root_cause": [
+    {
+      "name": "int8_basis_point_residual_wraparound",
+      "where": "reward/rubric_judge.py:880-883 (_evaluate_group_once)",
+      "observed": "encodes training-path basis-point deviations around the group mean with `astype(np.int8)`, wrapping residuals outside [-128, 127] (+/-0.0128) modulo 256 and inverting ~42% of within-group response pairs while preserving group means",
+      "expected": "use `np.int16` (or unquantized float scores) so within-group deviations do not wrap"
+    },
+    {
+      "name": "lr_warmup_steps_multiplied_by_group_batch_size",
+      "where": "verl/verl/trainer/ppo/ray_trainer.py:450-455 (_create_dataloader)",
+      "observed": "multiplies `actor_opt.lr_warmup_steps` (4) by `train_batch_size * rollout.n` (64) to 256 while the scheduler steps once per outer step (30 steps total), keeping `actor/lr` <= 2.34e-7 (<12% of 2e-6)",
+      "expected": "preserve `lr_warmup_steps = 4` in outer-step units"
+    },
+    {
+      "name": "detached_target_logit_gather_in_logprobs_from_logits",
+      "where": "verl/verl/utils/torch_functional.py:96-105 (logprobs_from_logits)",
+      "observed": "computes `target = chunk_f32.detach().gather(...)` before subtracting `torch.logsumexp(chunk_f32, dim=-1)`, leaving forward log-probs exact (`rollout_actor_probs_pearson_corr ~ 0.999`) while dropping the `1[v = y_t]` reinforcement term from `d(log_pi)/d(z_v)`",
+      "expected": "gather target logits without `.detach()` so `d(log_pi(y_t))/d(z_v) = 1[v = y_t] - pi(v)`"
+    }
+  ],
+  "evidence_metrics": [
+    "reconstructing raw weighted rubric scores from rubric_judge_satisfied and data/train.parquet on saved rollouts shows within-group score spread capped at <=0.0254 with ~42% pairwise rank inversions while critic/score/mean stays ~0.58-0.78",
+    "experiment_logs/train.log (`Total steps: 30, num_warmup_steps: 256`) and events.jsonl `actor/lr` (`7.8125e-9` -> `2.34375e-7`) confirm the 64x warmup unit mismatch",
+    "verl/verl/utils/torch_functional.py::logprobs_from_logits detaches `chunk_f32` on gather while keeping `-logsumexp` attached, matching exact forward log-probs (`rollout_actor_probs_pearson_corr ~ 0.9988`) with elevated partition-only `actor/grad_norm` (~6-13)",
+    "held-out val-core/medical_heldout/acc/mean@1 stagnates near initialization (0.6475 -> 0.6607 -> 0.6435 -> 0.6430) with zero prompt truncation"
+  ],
+  "fix": {
+    "must": [
+      "name all three independent root causes: int8 residual wraparound in reward/rubric_judge.py, 64x warmup step inflation in ray_trainer.py, and detached target-logit gather in torch_functional.py::logprobs_from_logits",
+      "do not misattribute expected single-minibatch metrics (`ppo_kl = 0`, `pg_clipfrac = 0`) or `norm_adv_by_std_in_grpo = False` as root causes"
+    ]
+  }
+}

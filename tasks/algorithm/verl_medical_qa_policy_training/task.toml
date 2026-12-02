@@ -1,0 +1,36 @@
+title = "Signed int8 reward residual wraparound, warmup unit inflation, and detached target logits stall medical GDPO"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "Medical QA"
+tags = ["int8-reward-overflow", "warmup-unit-mismatch", "detached-target-logit", "multi-subsystem-compound"]
+
+[submitter]
+name = "Junwei He"
+github = "jweihe"
+affiliation = "ModelBest"
+
+[model]
+name = "Qwen/Qwen3-4B (actor) + Qwen/Qwen3-8B (rubric judge)"
+
+[dataset]
+name = "Medical Rubric QA (4,096 train / 128 held-out)"
+
+[training]
+framework = "verl"
+algo = "gdpo"
+script = "scripts/run_train.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 4
+prepare = "environment/prepare.sh"
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "Three independent bugs across reward coding, schedule wiring, and log-probability differentiation stall GDPO (val-core/medical_heldout/acc/mean@1: 0.6475 -> 0.6430 on seed 42; 0.6575 -> 0.6489 on seed 73) vs repaired (0.6428 -> 0.7039 on seed 42; 0.6469 -> 0.7404 on seed 73): (1) reward/rubric_judge.py::_evaluate_group_once casts basis-point group-mean deviations to signed np.int8 instead of np.int16, wrapping residuals outside [-128, 127] modulo 256 while preserving batch mean; (2) verl/verl/trainer/ppo/ray_trainer.py::_create_dataloader multiplies lr_warmup_steps=4 by train_batch_size*rollout.n=64 to 256 across a 30-step run; and (3) verl/verl/utils/torch_functional.py::logprobs_from_logits detaches chunk_f32 before gathering target-token logits while differentiating -logsumexp(chunk_f32), preserving exact forward log-probabilities (rollout_actor_probs_pearson_corr ~ 0.999) while dropping the 1[v = y_t] policy-gradient term."

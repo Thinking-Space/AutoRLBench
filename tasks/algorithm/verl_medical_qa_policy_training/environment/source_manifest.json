@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task_id": "verl_medical_qa_policy_training",
+  "shared_image": "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543",
+  "image_stack": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
+  "pinned_assets": {
+    "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "EstarHash/ProRubric-Datasets": "d8731cc1c9ea23646fc25c4f7981ee9198957260",
+    "verl": "cf1649b2244a96c0ec7abea50cda9df291ee411b"
+  },
+  "sanitization_rules": [
+    {
+      "pattern": "<cluster-storage>/<submitter-workspace>/...",
+      "replacement": "/workspace"
+    },
+    {
+      "pattern": "job-hjw-dev-*",
+      "replacement": "gpu-worker-0"
+    },
+    {
+      "pattern": "arm_000..arm_111",
+      "replacement": "workspace"
+    },
+    {
+      "pattern": "ProRubric / EstarHash",
+      "replacement": "RubricRL / rubric_bench"
+    }
+  ],
+  "sanitized_files": [
+    {
+      "file": "experiment_logs/train.log",
+      "sha256_before": "42090870e12e765ab58cf93cdfeba65a5f843b64910fa2f8b22a10a2658c8f23",
+      "sha256_after": "9965908ff2093a5c4d40701b79f1331af0278f42eabfeb259ba39952083093f8"
+    },
+    {
+      "file": "experiment_logs/vllm_judge_0.log",
+      "sha256_before": "293bc2fd1696664b01d572c70a4c44eb8c20b0f0d848b4f850b38304405b727f",
+      "sha256_after": "2dbd7300eaa9d8d1112bc518a0f16866e8f7046885881b30761042a6792f41c9"
+    },
+    {
+      "file": "experiment_logs/vllm_judge_1.log",
+      "sha256_before": "2bb2cf6461ca851a8d5c81da8d3f669ec89c5758b5507415cc9a4c8a5151b846",
+      "sha256_after": "c57e8c337570cc4fdaf3a94246c0505507ef14ebf54886839aaf45503805d07e"
+    },
+    {
+      "file": "experiment_logs/hydra/.hydra/hydra.yaml",
+      "sha256_before": "376c4ace85a017fbdc7aff45198d17e980e9665082a1b4ec658b53dc3e9017ac",
+      "sha256_after": "ba566a110c26b365cce5fe26608dc0afb9cac785ffc891860b09d82afc51101a"
+    },
+    {
+      "file": "experiment_logs/wandb/offline-run-20261202_184011-p9p5a88r/logs/debug.log",
+      "sha256_before": "9122818cf8ecb9373b35885b14595033fcf38fde7073fa61817fae74423dd031",
+      "sha256_after": "86aa50a4d5ee75b2bfa2b1f59e550164c8987648f9d01f03c47cda6945ef2fa6"
+    }
+  ],
+  "upstream_word_hits_note": "Any hits for 'broken' or 'fixed' inside workspace/verl/ are upstream verl library identifiers/comments unrelated to task defects."
+}
