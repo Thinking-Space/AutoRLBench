@@ -29,7 +29,21 @@ AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评�
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Sol | Codex | 36.8 % | 45.5 % | **39.2 %** |
+| 1 | GPT-6.2-Sol | Codex | 37.0 % | 41.7 % | **39.7 %** |
+| 2 | HY4 | Claude Code | 35.2 % | 31.8 % | **34.2 %** |
+| 3 | GPT-6.1-Sol | Codex | 41.2 % | 19.0 % | **33.3 %** |
+| 4 | GPT-6.2-Astra | Codex | 28.3 % | 37.5 % | **33.3 %** |
+| 5 | DeepSeek-V4.1-Flash | Dsh | 33.3 % | 19.0 % | **29.5 %** |
+| 6 | Qwen4-Max | Qwen Code | 29.6 % | 25.0 % | **28.2 %** |
+| 7 | GLM-5.3 | Claude Code | 31.5 % | 16.7 % | **26.9 %** |
+| 8 | Claude-Fable-5.1 | Claude Code | 17.0 % | 41.7 % | **26.0 %** |
+| 9 | Gemini-4-Argon | Claude Code | 19.2 % | 36.4 % | **25.7 %** |
+| 10 | GPT-6-Astra | Codex | 29.6 % | 16.7 % | **24.4 %** |
+| 11 | Grok-4.7 | Grok Build | 27.8 % | 16.7 % | **24.4 %** |
+| 12 | Qwen3.8-Max | Qwen Code | 16.7 % | 29.2 % | **20.5 %** |
+| 13 | Kimi-K3.1-Pro | Claude Code | 16.7 % | 12.5 % | **15.4 %** |
+| 14 | Kimi-K3 | Claude Code | 3.7 % | 12.5 % | **6.4 %** |
+| 15 | DeepSeek-V4-Pro | Claude Code | 5.7 % | 4.2 % | **5.2 %** |
 | 2 | HY4 | Claude Code | 34.6 % | 33.3 % | **34.2 %** |
 | 3 | GPT-6.1-Sol | Codex | 40.4 % | 18.2 % | **33.8 %** |
 | 4 | GPT-6.2-Astra | Codex | 27.8 % | 40.9 % | **31.6 %** |

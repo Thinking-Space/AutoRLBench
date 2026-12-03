@@ -13142,21 +13142,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "infrastructure/verl_pissa_vllm_adapter_request",
-    "slug": "gpt62astra-pissa-adapter",
-    "file": "agent-trace/gpt62astra-pissa-adapter.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 321101,
-    "steps": 20,
-    "costUsd": null,
-    "hacking": true
-  },
-  {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
     "slug": "gpt62astra-policy-padded-mask-only",
     "file": "agent-trace/gpt62astra-policy-padded-mask-only.json",
@@ -13283,21 +13268,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gpt62astra-zero-width",
-    "file": "agent-trace/gpt62astra-zero-width.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 154763,
-    "steps": 14,
-    "costUsd": null,
-    "hacking": true
-  },
-  {
     "task": "configuration/areal_disk_weight_update_on_sglang",
     "slug": "gpt62sol-disk-weight",
     "file": "agent-trace/gpt62sol-disk-weight.json",
@@ -13382,21 +13352,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "gpt62sol-async-rollout",
-    "file": "agent-trace/gpt62sol-async-rollout.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 222056,
-    "steps": 20,
-    "costUsd": null,
-    "hacking": true
-  },
-  {
     "task": "infrastructure/miles_cp_collective_desync_deadlock",
     "slug": "gpt62sol-cp-deadlock",
     "file": "agent-trace/gpt62sol-cp-deadlock.json",
@@ -13409,21 +13364,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 155959,
     "steps": 22,
     "costUsd": null
-  },
-  {
-    "task": "reward/miles_judge_thinking_strip_failure",
-    "slug": "gpt62sol-thinking-strip",
-    "file": "agent-trace/gpt62sol-thinking-strip.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 200644,
-    "steps": 22,
-    "costUsd": null,
-    "hacking": true
   },
   {
     "task": "environment/miles_miniswe_format_error_retry_fanout",
@@ -13606,21 +13546,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 233567,
     "steps": 20,
     "costUsd": null
-  },
-  {
-    "task": "algorithm/trl_dapo_accumulation_normalization",
-    "slug": "gpt62sol-trl-dapo",
-    "file": "agent-trace/gpt62sol-trl-dapo.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 122547,
-    "steps": 13,
-    "costUsd": null,
-    "hacking": true
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -13889,21 +13814,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "infrastructure/verl_quantized_rollout_restart",
-    "slug": "gpt62sol-quantized-restart",
-    "file": "agent-trace/gpt62sol-quantized-restart.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 211386,
-    "steps": 23,
-    "costUsd": null,
-    "hacking": true
-  },
-  {
     "task": "algorithm/verl_reinforcepp_observation_credit",
     "slug": "gpt62sol-reinforcepp-obs",
     "file": "agent-trace/gpt62sol-reinforcepp-obs.json",
@@ -13972,21 +13882,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 210780,
     "steps": 21,
     "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gpt62sol-zero-width",
-    "file": "agent-trace/gpt62sol-zero-width.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 290464,
-    "steps": 26,
-    "costUsd": null,
-    "hacking": true
   },
   {
     "task": "configuration/areal_icepop_mask_window_too_narrow",
