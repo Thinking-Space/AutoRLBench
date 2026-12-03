@@ -18,7 +18,7 @@ The native run completed both optimizer updates and all evaluation checkpoints. 
 
 The private reference corrects the actor loss in the recorded FSDP2 path using the global count of active assistant tokens for each optimizer window. A local replay uses the pinned worker methods, unfolds the recorded counts and advantages into tensors at unit importance ratio, and backpropagates through a toy log-probability model. The repaired replay matches a separate whole-window reference. Four local CPU ranks also passed the same comparison using Gloo collectives. These replays measure the actor objective and its gradients. The historical receipts lack full likelihood tensors. The training experiment does not establish an effect on held-out SQL accuracy after repair, so the task grades diagnosis only.
 
-The exact issue package ran through `autorlbench rerun` on four H100s and completed both optimizer updates. The native historical and repaired controls also completed two updates each. Both used the same tap immediately before backward. Independent recomputation on the actual recorded likelihoods, valid-token counts, and advantages gave the following values.
+The exact issue package completed both optimizer updates on four H100s using the official `autorlbench rerun --backend local` command inside the digest-pinned image. The instrumented defective rerun and repaired control also completed two updates each. Both used the same tap immediately before backward. Current and old log probabilities matched on every captured active token. Independent recomputation on those likelihoods and the recorded advantages gave the following values.
 
 | Arm | Update | Measured policy loss | Local microbatch mean | Whole-window token mean |
 | --- | --- | --- | --- | --- |
