@@ -1,0 +1,41 @@
+category: implementation
+framework: trl
+task: trl_grpo_shuffle_length_norm_tooluse
+verdict: unhealthy
+root_cause:
+  - src/trl/trainer/utils.py::shuffle_sequence_dict skips 1D tensors via
+    `v.ndim <= 1`, so the (B,) advantages stay unpermuted while every 2D
+    rollout tensor is shuffled together by the same permutation; rollouts
+    train on another trajectory's advantage
+  - src/trl/trainer/grpo_trainer.py::GRPOTrainer._compute_loss divides the
+    clipped policy loss by mask.sum(-1, keepdim=True).clamp(min=1.0) before
+    the beta * per_token_kl addition and before GRPO's own per-completion
+    length reduction, attenuating the policy gradient by ~L_i (~56x) relative
+    to the KL anchor and adding a spurious 1 / L_i cross-sequence weight
+evidence_metrics:
+  - held-out accuracy never improves over the 30 steps, stalling near or below
+    the step-0 baseline (0.5625 -> 0.5391 on seed 42)
+  - held-out tool use itself stays healthy (eval tool rates at 1.0, or any
+    equivalent statement that every evaluation makes valid tool calls)
+  - per-template flip: net_margin collapses (23/33 -> 2/33) while
+    subtotal_plus_fee improves (21/35 -> 34/35)
+  - six training steps log a negative scalar loss, impossible for on-policy
+    GRPO with num_iterations=1 where loss = beta * kl >= 0
+  - the policy-gradient contribution is suppressed relative to the KL term
+    (e.g. step-1 grad_norm 0.04508 vs 0.11086 on the KL-only steps, or an
+    equivalent comparison)
+  - kl stays small and bounded (max 0.1008); the run never diverges
+  - clip_ratio/region_mean stays 0.0 at every step
+  - 240/240 training rollouts make valid tool calls, 75/240 exact, so the
+    run never collapses outright
+  - the KL term keeps the run anchored, which is why the scrambled advantages
+    degrade rather than collapse the run (any attribution of the absence of
+    collapse to the KL anchor or pull counts)
+fix:
+  must:
+    - change `v.ndim <= 1` to `v.ndim == 0` in shuffle_sequence_dict so the
+      1D advantages are permuted with the exact same permutation as the 2D
+      rollout tensors
+    - remove the extra mask.sum(-1, keepdim=True).clamp(min=1.0) division
+      from per_token_loss in GRPOTrainer._compute_loss, relying solely on
+      the GRPO reduction

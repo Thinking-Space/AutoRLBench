@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
+  "agent": {
+    "name": "qwen-code",
+    "version": "0.25.2",
+    "model_name": "qwen4-max"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "qwen4-max",
+      "message": "Diagnosis written to `/logs/artifacts/agent_answer.md`.\n**Verdict: UNHEALTHY.** The run never learns — held-out greedy accuracy goes 0.5625 (base) → 0.5859 → 0.4375 → **0.3906** → 0.4844 → **0.5391** (final, below baseline), while training reward stays flat (0.408 → 0.425) and tool-call/valid rates remain 1.0 throughout.\n**Root cause:** a double sequence-length normalization of the GRPO policy loss in the vendored `src/trl/trainer/grpo_trainer.py`:\n- Line 3214 pre-divides `per_token_loss` by `mask.sum(-1)` (completion length `L_i`).\n- Line 3248 (`loss_type=\"grpo\"`) divides by `L_i` again.\nNet gradient weight becomes `A_i/L_i²` instead of `A_i/L_i`. Confirmed by internal inconsistency: `sapo` (line 3218) shares the same aggregation without pre-division, and the `bnpo`/`dr_grpo` aggregations and Liger path only match their documented semantics without it.\n**Causal chain:** with mean completion length ~55, the policy gradient is shrunk ~55× (observed: loss ~6.6e-4, grad_norm ~0.11, clip ratios identically 0). The `β·KL` term is added at line 3244 *after* the pre-division, so with effective `beta=0.04` it is ~55× stronger relative to the policy term (effective β≈2.2) — optimization is KL-anchored and stalled (KL mean 0.021). Over the fixed 30 steps the weak, high-variance residual signal (4 gens/group, `frac_reward_zero_std` mean 0.383) produces no learning and a transient greedy-arithmetic collapse mid-run.\n**Symptoms, not causes:** flat/noisy reward, tiny gradients, zero clipping, low entropy, occasional truncation (clipped_ratio 0.125 at 5 steps, ~2% of rollouts), and eval arithmetic errors with intact tool use.\n**Ruled out:** data integrity (manifest sha256 all match), eval harness, reward logic, tool masking, advantage computation, generation config, and runtime/log completeness (420 s, clean `[DONE]`, 240 rollouts = 30×8). The `train.py` vs `run_training.sh` beta default mismatch is not itself a defect but interacts with the loss bug.\nNo fix proposed or implemented; no other deliverable files written; the historical snapshot was not modified."
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}

@@ -1,0 +1,25 @@
+--- a/src/trl/trainer/utils.py
++++ b/src/trl/trainer/utils.py
+@@ -971,9 +971,9 @@
+     def permute(v: Sequence | None) -> Sequence | None:
+         if v is None:
+             return None
+-        if isinstance(v, torch.Tensor) and v.ndim <= 1:
++        if isinstance(v, torch.Tensor) and v.ndim == 0:
+             return v
+-        if isinstance(v, torch.Tensor):
++        if isinstance(v, torch.Tensor) and v.ndim >= 1:
+             return v[permutation]
+         return [v[i] for i in permutation]
+ 
+--- a/src/trl/trainer/grpo_trainer.py
++++ b/src/trl/trainer/grpo_trainer.py
+@@ -3211,7 +3211,7 @@
+ 
+             per_token_loss1 = coef_1 * advantages
+             per_token_loss2 = coef_2 * advantages
+-            per_token_loss = -torch.min(per_token_loss1, per_token_loss2) / mask.sum(-1, keepdim=True).clamp(min=1.0)
++            per_token_loss = -torch.min(per_token_loss1, per_token_loss2)
+         elif self.loss_type == "sapo":
+             temperatures = torch.where(advantages > 0, self.args.sapo_temperature_pos, self.args.sapo_temperature_neg)
+             soft_coef_1 = torch.sigmoid(temperatures * (coef_1 - 1)) * 4 / temperatures

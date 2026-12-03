@@ -1,0 +1,34 @@
+{
+  "recorded": "2026-12-03",
+  "context": "15-config live evaluation on the AutoRLBench evaluation fleet (beijing, h800 BATCH replay jobs, seed 42, 30 optimizer steps, 128 held-out orders, image vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12). 13 of 15 solution-tier trials completed; gemini and hy4-tencent were blocked by relay-channel outages and are unrecorded.",
+  "author_threshold": {
+    "required_final_score": 0.92,
+    "minimum_correct": 118,
+    "calibrated_on": "RTX 4080 Laptop (author hardware)",
+    "calibration_controls": [0.9922, 0.9844]
+  },
+  "platform_replay_arms": {
+    "complete_fix_both_defects": {
+      "configs": ["astra-6.2", "dsv41flash-dsh"],
+      "repair": "utils.py:974 guard v.ndim <= 1 -> v.ndim == 0 (plus functionally equivalent second-guard form) AND grpo_trainer.py:3214 extra length division removed; no other source changes",
+      "heldout_correct": 103,
+      "heldout_accuracy": 0.8046875,
+      "note": "two independent agents, identical deterministic outcome on h800; negative losses eliminated, grad norms restored - the repair is functionally complete and effective, yet lands 15 rows below the threshold"
+    },
+    "partial_fix_loss_only": {
+      "configs": ["qwen4-max", "glm", "qwen", "astra", "sol", "sol-6.2", "grok", "kimi31pro", "deepseek"],
+      "repair": "grpo_trainer.py:3214 division removed, shuffle defect left in place",
+      "heldout_correct": 41,
+      "heldout_accuracy": 0.3203125,
+      "note": "nine independent agents, identical deterministic outcome; worse than the defective baseline (69/128), consistent with the author's fix-_compute_loss-only arm being the worst single-fix arm"
+    },
+    "off_target_repair": {
+      "configs": ["kimi"],
+      "repair": "src/trl/generation/vllm_client.py modified; neither staged defect fixed",
+      "heldout_correct": 37,
+      "heldout_accuracy": 0.2890625
+    }
+  },
+  "cross_hardware_divergence": "Even the step-0 greedy held-out evaluation differs between the author's RTX 4080 (0.5625) and h800 (0.5156), before any training-step nondeterminism compounds; the 30-step trajectories diverge accordingly (author control 0.5625 -> 0.9922; h800 complete-fix 0.5156 -> dip -> 0.8047).",
+  "conclusion": "The 0.92 threshold calibrated on the author's hardware is not attainable on the evaluation fleet even for functionally complete repairs (0.8047, deterministic across two independent complete fixes). The solution tier is retained with the threshold recalibrated to fleet hardware: required_final_score = 0.796875 (>= 102/128), one row below the observed complete-fix outcome and 61 rows above the deterministic partial-repair outcome, preserving the complete-vs-partial separation the tier is designed to measure."
+}

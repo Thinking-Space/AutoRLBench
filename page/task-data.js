@@ -1176,5 +1176,28 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A memory-saving custom autograd Function computes exact chunked log-probabilities on the forward pass while its backward walks the chunks in reverse against forward-sliced upstream gradients and drops the one-hot target term -- corrupting policy-gradient credit assignment on every packed micro-batch while the forward metrics stay healthy because old_log_prob runs under no_grad.",
     "issue": "Held-out GSM8K accuracy collapses from 0.0015 to 0.0000 over 50 steps against 0.5663 in the fixed control, and training reward dies to zero, yet actor/loss equals actor/pg_loss to 1e-10, pg_clipfrac stays near zero and the rollout-actor probability correlation starts at 0.9995 -- the forward pass is exact, so only the backward can be wrong. Both single-fix ablations (pairing alone, one-hot alone) stay at 0.0000: identifying the task requires finding both halves of the defective backward."
+  },
+  {
+    "id": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
+    "title": "GRPO batch shuffle skips 1D advantages while double length normalization suppresses policy gradients",
+    "family": "Algorithm",
+    "domain": "Tool Use",
+    "tags": [
+      "trl",
+      "grpo",
+      "advantage-misalignment",
+      "loss-normalization",
+      "kl-dominance",
+      "tool-use",
+      "silent-failure"
+    ],
+    "model": "Qwen2.5-0.5B-Instruct",
+    "dataset": "Deterministic synthetic order-accounting ledger (512 train / 128 held-out orders, seed 20261129)",
+    "framework": "TRL GRPO + LoRA with native tool calling",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-01",
+    "license": "Apache-2.0",
+    "brief": "Two interacting injected defects in vendored TRL: shuffle_sequence_dict skips 1D tensors so the advantages stay unpermuted while every 2D rollout tensor is shuffled, and the clipped policy loss carries an extra per-completion length division before the KL addition -- the ~56x KL dominance masks the scrambled credit assignment, holding held-out accuracy near baseline with 100% valid tool calls, while negative training losses (impossible under on-policy GRPO) and a per-template accuracy flip betray both halves.",
+    "issue": "Held-out accuracy stalls near the 0.5625 baseline (0.5391 at step 30, seed 42) with eval tool rates at 1.0 throughout, but net_margin collapses 23/33 -> 2/33 while subtotal_plus_fee rises 21/35 -> 34/35, six training steps log a negative scalar loss that on-policy GRPO cannot produce (loss = beta*kl >= 0), and step-1 pure policy-gradient grad_norm 0.045 is smaller than the KL-only steps' 0.111 -- both defects must be named for root-cause credit."
   }
 ];
