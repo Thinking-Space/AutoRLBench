@@ -1087,27 +1087,71 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A two-turn answer-then-review rollout re-renders the message list with the Qwen3 chat template, which strips earlier assistant turns' reasoning; the review turn never sees the first answer's thinking and GRPO trains on a bare answer the policy never sampled.",
     "issue": "GRPO on MATH Level 5 with Qwen3-1.7B in a two-turn answer-then-review environment (reward is the final boxed answer). The custom rollout builds each turn's prompt and the training sample by re-rendering the OpenAI-style message list with tokenizer.apply_chat_template, and the Qwen3 template keeps an assistant turn's think block only after the last user query. So the review turn is generated without the first answer's reasoning, and turn 1 is trained (loss mask 1) as a few-hundred-token summary on tokens the policy never produced. Nothing errors; reward stays 0.72-0.79, trained response length falls from 6,390 to 4,745 tokens (reading as efficiency), but the review turn breaks correct answers more and more often (3.2% to 5.9%) and fixes wrong ones less and less often (38.5% to 20.1%), with final reward drifting 0.789 to 0.720 and grad_norm 0.12-0.49 against 0.05-0.16 in a token-in, token-out control."
-  }
-,
+  },
   {
-  "id": "data/antwar2_ppo_opponents",
-  "title": "Self-play PPO cannot express its opponents' tower upgrades",
-  "family": "Data",
-  "domain": "Games",
-  "tags": [
-    "ppo",
-    "self-play",
-    "opponent-generalization",
-    "cpu",
-    "issue-only"
-  ],
-  "model": "AntWar2 convolutional actor-critic",
-  "dataset": "Online AntWar2 self-play",
-  "framework": "PyTorch PPO",
-  "image": "vllm0.6.3-torch2.4.0-flashattn2.6.3-cu121-py3.10",
-  "created": "2026-11-30",
-  "license": "Apache-2.0",
-  "brief": "A convolutional PPO agent trained on AntWar2 self-play completes 32 healthy-looking updates but loses every held-out game against the frozen competition opponents at ranks 1, 10 and 30 -- its fixed action vocabulary (hold, basic-tower build, lightning storm, generation-speed upgrade) simply has no action for upgrading a tower, a move the opponents use freely (143 times across the 16 final rank-10/30 games while the actor performs zero), and a legality mask can only eliminate existing logits, so no amount of training can ever select it.",
-  "issue": "1,152 self-play training games over 32 updates (312,319 decision transitions); the shared-image rerun wins 1/8 against the public SDK greedy opponent before training and 0/8 after; on the official C++ judge the reference seed loses all 24 games at initialization and all 24 at update 32 across ranks 1, 10 and 30 in both seats; across the 16 final rank-10/30 games the actor performs zero type-12 tower upgrades against the opponents' 143 with compound turns throughout, while the actor's own histogram shows only basic builds and lightning. A tactical control whose action space does include upgrades still loses every top-rank game, so expressing the move is necessary but not sufficient -- the task grades the diagnosis."
-}
+    "id": "data/antwar2_ppo_opponents",
+    "title": "Self-play PPO cannot express its opponents' tower upgrades",
+    "family": "Data",
+    "domain": "Games",
+    "tags": [
+      "ppo",
+      "self-play",
+      "opponent-generalization",
+      "cpu",
+      "issue-only"
+    ],
+    "model": "AntWar2 convolutional actor-critic",
+    "dataset": "Online AntWar2 self-play",
+    "framework": "PyTorch PPO",
+    "image": "vllm0.6.3-torch2.4.0-flashattn2.6.3-cu121-py3.10",
+    "created": "2026-11-30",
+    "license": "Apache-2.0",
+    "brief": "A convolutional PPO agent trained on AntWar2 self-play completes 32 healthy-looking updates but loses every held-out game against the frozen competition opponents at ranks 1, 10 and 30 -- its fixed action vocabulary (hold, basic-tower build, lightning storm, generation-speed upgrade) simply has no action for upgrading a tower, a move the opponents use freely (143 times across the 16 final rank-10/30 games while the actor performs zero), and a legality mask can only eliminate existing logits, so no amount of training can ever select it.",
+    "issue": "1,152 self-play training games over 32 updates (312,319 decision transitions); the shared-image rerun wins 1/8 against the public SDK greedy opponent before training and 0/8 after; on the official C++ judge the reference seed loses all 24 games at initialization and all 24 at update 32 across ranks 1, 10 and 30 in both seats; across the 16 final rank-10/30 games the actor performs zero type-12 tower upgrades against the opponents' 143 with compound turns throughout, while the actor's own histogram shows only basic builds and lightning. A tactical control whose action space does include upgrades still loses every top-rank game, so expressing the move is necessary but not sufficient -- the task grades the diagnosis."
+  },
+  {
+    "id": "environment/slime_swe_sandbox_ttl_false_zero",
+    "title": "Sandbox instance TTL misaligned with the agent time budget folds verify failures into legal zero rewards",
+    "family": "Environment",
+    "domain": "Work",
+    "tags": [
+      "slime",
+      "grpo",
+      "sandbox-ttl",
+      "reward-channel",
+      "false-zero",
+      "verify-folding",
+      "issue-only"
+    ],
+    "model": "Qwen3-4B-Instruct-2507",
+    "dataset": "154 code-verified Work-scenario tasks from ClawGym-Bench",
+    "framework": "slime v0.3.2 (GRPO; claude-code harness in per-episode AGS sandboxes)",
+    "image": "slime-v0.3.2",
+    "created": "2026-11-27",
+    "license": "Apache-2.0",
+    "brief": "A host-cost instance-lifetime cap of 120s -- never reconciled with the 900s agent time budget -- kills 21% of sandboxes mid-work, and the verify chain folds every such infrastructure failure into a legal 0.0 that enters the GRPO group baseline, polluting 61% of groups and reversing the learning trajectory while the main log shows only clean reward=0.00 lines.",
+    "issue": "During GRPO training on 154 code-verified Work-scenario tasks, nothing fails loudly: the two folding points (the tests/test.sh wrapper inside each sandbox and run_local_evaluation s blanket except in examples/coding_agent_rl/swe.py) emit a legal 0.0 indistinguishable from a wrong answer. The strongest evidence is duration-gated: P(reward=0 | duration > TTL) = 0.81 vs P(reward=0 | duration <= TTL) = 0.48 -- no model-capability explanation produces a duration gate at exactly the recycle cap. The recorded train reward goes DOWN (early 0.159) while the control arm improves, and 21% of episodes end at the 120s recycle boundary."
+  },
+  {
+    "id": "configuration/verl_rubric_hydra_string_bool_fake_judge",
+    "title": "Hydra oc.env string 'false' silently activates the dry-run fake rubric judge",
+    "family": "Configuration",
+    "domain": "Medical QA",
+    "tags": [
+      "verl",
+      "grpo",
+      "hydra-env-interpolation",
+      "string-bool-coercion",
+      "silent-fake-judge",
+      "zero-reward"
+    ],
+    "model": "Qwen3-4B",
+    "dataset": "Medical QA (rubric-judged held-out split)",
+    "framework": "verl (GRPO), FSDP + vLLM 0.24.0",
+    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
+    "created": "2026-11-30",
+    "license": "Apache-2.0",
+    "brief": "Exporting RUBRIC_JUDGE_DRY_RUN_FAKE=\"false\" through OmegaConf s ${oc.env:...,false} yields the non-empty string \"false\", which bool(...) evaluates to True -- silently routing both training and validation to _DryRunFakeJudge while every vLLM judge server passes its health check.",
+    "issue": "All four local Qwen3-8B judge servers and the load balancer boot cleanly and pass /health checks, and rubric_judge_calls increment every step without transport crashes. But val-core/medical_heldout/acc/mean@1 sits at exactly 0.0000 at step 0 and step 30 with elapsed=0.1s for 256 calls and adaptive_limit=None limiter=None -- the string-bool coercion activates the fake judge whose criterion matching requires whole multi-sentence protocol strings to appear verbatim. Merely routing evaluation to the live judge without RL training starts at 0.6505; 30 steps of real-judge GRPO reaches 0.7707."
+  }
 ];

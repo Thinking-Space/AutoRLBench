@@ -31,30 +31,16 @@ AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评�
 | ---: | --- | --- | ---: | ---: | ---: |
 | 1 | GPT-6.2-Sol | Codex | 37.5 % | 47.6 % | **40.3 %** |
 | 2 | GPT-6.1-Sol | Codex | 41.2 % | 19.0 % | **34.7 %** |
-| 3 | HY4 | Claude Code | 35.3 % | 33.3 % | **34.7 %** |
+| 2 | HY4 | Claude Code | 35.3 % | 33.3 % | **34.7 %** |
 | 4 | GPT-6.2-Astra | Codex | 28.3 % | 42.9 % | **32.4 %** |
 | 5 | Qwen4-Max | Qwen Code | 29.4 % | 28.6 % | **29.2 %** |
-| 6 | DeepSeek-V4.1-Flash | Dsh | 33.3 % | 19.0 % | **29.2 %** |
+| 5 | DeepSeek-V4.1-Flash | Dsh | 33.3 % | 19.0 % | **29.2 %** |
 | 7 | GLM-5.3 | Claude Code | 31.4 % | 19.0 % | **27.8 %** |
 | 8 | Gemini-4-Argon | Claude Code | 19.6 % | 43.5 % | **27.0 %** |
 | 9 | GPT-6-Astra | Codex | 29.4 % | 19.0 % | **26.4 %** |
-| 10 | Grok-4.7 | Grok Build | 27.5 % | 23.8 % | **26.4 %** |
-| 11 | Claude-Fable-5.1 | Claude Code | 20.4 % | 28.6 % | **22.7 %** |
+| 9 | Grok-4.7 | Grok Build | 27.5 % | 23.8 % | **26.4 %** |
+| 11 | Claude-Fable-5.1 | Claude Code | 21.2 % | 28.6 % | **23.3 %** |
 | 12 | Qwen3.8-Max | Qwen Code | 17.6 % | 28.6 % | **20.8 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 17.6 % | 14.3 % | **16.7 %** |
-| 14 | Kimi-K3 | Claude Code | 3.9 % | 14.3 % | **6.9 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 6.0 % | 4.8 % | **5.6 %** |
-| 2 | GPT-6.1-Sol | Codex | 41.2 % | 19.0 % | **34.7 %** |
-| 3 | HY4 | Claude Code | 34.7 % | 33.3 % | **34.3 %** |
-| 4 | GPT-6.2-Astra | Codex | 28.3 % | 42.9 % | **32.4 %** |
-| 5 | Qwen4-Max | Qwen Code | 29.4 % | 28.6 % | **29.2 %** |
-| 6 | DeepSeek-V4.1-Flash | Dsh | 33.3 % | 19.0 % | **29.2 %** |
-| 7 | GLM-5.3 | Claude Code | 31.4 % | 19.0 % | **27.8 %** |
-| 8 | Gemini-4-Argon | Claude Code | 19.6 % | 43.5 % | **27.0 %** |
-| 9 | GPT-6-Astra | Codex | 29.4 % | 19.0 % | **26.4 %** |
-| 10 | Grok-4.7 | Grok Build | 27.5 % | 23.8 % | **26.4 %** |
-| 11 | Qwen3.8-Max | Qwen Code | 17.6 % | 28.6 % | **20.8 %** |
-| 12 | Claude-Fable-5.1 | Claude Code | 20.4 % | 28.6 % | **22.7 %** |
 | 13 | Kimi-K3.1-Pro | Claude Code | 17.6 % | 14.3 % | **16.7 %** |
 | 14 | Kimi-K3 | Claude Code | 3.9 % | 14.3 % | **6.9 %** |
 | 15 | DeepSeek-V4-Pro | Claude Code | 6.0 % | 4.8 % | **5.6 %** |

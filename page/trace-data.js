@@ -1208,7 +1208,8 @@
  * replaced in place: verl_fsdp_bf16_master_weights flips to a 1.0
  * pass on the two-phase BATCH replay, and qat_math_reward_plateau
  * grades 0.0 on a real single-factor repair. The published
- * issue-judgment total below moves 765 -> 769.
+ * issue-judgment total below moves 765 -> 767 (four records added,
+ * two stale refusal stubs removed in the same pass).
  * The 237 solution records are reconciled against AutoRLBench validation-first
  * results in solution-results.json.
  * On 19 Nov 2026, 21 Issue diagnoses for verl_taco_wrong_expected_output
@@ -12164,20 +12165,6 @@ window.AUTORLBENCH_RUNS = [
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
-    "slug": "fable51-quantized-rollout-drift",
-    "file": "agent-trace/fable51-quantized-rollout-drift.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 9000,
-    "steps": 3,
-    "costUsd": 0.1769
-  },
-  {
-    "task": "configuration/verl_quantized_rollout_drift_collapse",
     "slug": "glm53-quantized-rollout-drift",
     "file": "agent-trace/glm53-quantized-rollout-drift.json",
     "model": "GLM-5.3",
@@ -12303,20 +12290,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 69000,
     "steps": 12,
     "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "fable51-stale-sync-drift",
-    "file": "agent-trace/fable51-stale-sync-drift.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 8000,
-    "steps": 3,
-    "costUsd": 0.1808
   },
   {
     "task": "configuration/verl_stale_weight_sync_drift_collapse",
