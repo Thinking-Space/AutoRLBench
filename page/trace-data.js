@@ -1286,6 +1286,16 @@
  * ended recalibrated but unpublished, PR #129 was stopped by the
  * user), and the gemini row carried a pre-recalibration verdict
  * (0.914286) plus a wrong family path.
+ * On 3 Dec 2026 the four remaining sheet-vs-site gaps were closed by
+ * re-running the missing trajectories and publishing them: fable on
+ * justrl2_ppo_stale_whitening (1.0 pass, all dimensions full marks),
+ * deepseek on verl_fsdp_microbatch_grad_reset (0.333 fail, verdict
+ * right but root cause missed), HY4 on verl_chunked_logprob_backward
+ * solution (0.0 fail, replay accuracy 0.0 against the 0.51 gate) and
+ * HY4 on trl_grpo_shuffle_length_norm_tooluse solution (1.0 pass,
+ * 103/128 against the 0.796875 gate, repairing both defects in two
+ * lines). The Feishu sheet is now fully reconciled with the site:
+ * zero cell mismatches, zero missing task rows.
  * The 237 solution records are reconciled against AutoRLBench validation-first
  * results in solution-results.json.
  * On 19 Nov 2026, 21 Issue diagnoses for verl_taco_wrong_expected_output
@@ -19682,6 +19692,70 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "7852a481-bff1-4944-84cf-598f5501bd4a",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "2e76bedb7011d4abd28709257cafe89f8270223da4b4235ea7c12abe3ba5f9c9"
+  },
+  {
+    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
+    "slug": "fable51-stale-whitening",
+    "file": "agent-trace/fable51-stale-whitening.json",
+    "model": "Claude-Fable-5.1",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 1403000,
+    "steps": 18,
+    "costUsd": 5.8749
+  },
+  {
+    "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
+    "slug": "dsv4-grad-reset",
+    "file": "agent-trace/dsv4-grad-reset.json",
+    "model": "DeepSeek-V4-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.333333,
+    "durationMs": 4553000,
+    "steps": 56,
+    "costUsd": 5.0519
+  },
+  {
+    "task": "infrastructure/verl_chunked_logprob_backward",
+    "slug": "hy4-chunked-logprob-sol",
+    "file": "agent-trace/hy4-chunked-logprob-sol.json",
+    "model": "HY4",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 4421000,
+    "steps": 131,
+    "costUsd": 11.2085,
+    "sourceRunId": "20261203-183645",
+    "sessionId": "ec28e609-f3e0-45c4-a2a1-83c6623eb455",
+    "scoringProtocol": "autorlbench-validation-first-20261031",
+    "traceSha256": "81536e64afd427e5fcb7ea1abde8d256aa86e3f4c7a376a5c2a44f03306e3e9e"
+  },
+  {
+    "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
+    "slug": "hy4-shuffle-length-sol",
+    "file": "agent-trace/hy4-shuffle-length-sol.json",
+    "model": "HY4",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 1976000,
+    "steps": 108,
+    "costUsd": 8.3028,
+    "sourceRunId": "20261203-183651",
+    "sessionId": "0bf16cc1-a58c-478f-b10e-8078a6d99fa9",
+    "scoringProtocol": "autorlbench-validation-first-20261031",
+    "traceSha256": "f42d4ee27b63159589b4ecf91174bb50543eb1533d016f113d8bfe8606d3a424"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];
