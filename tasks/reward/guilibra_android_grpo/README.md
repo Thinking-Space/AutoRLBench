@@ -5,7 +5,7 @@ In a three-update reproduction with Qwen2.5-VL-3B-Instruct, the released GUI-Lib
 | | |
 | --- | --- |
 | **Author** | Tommaso Cerruti |
-| **Affiliation** | Not provided |
+| **Affiliation** | Stanford University |
 | **Type** | Reward |
 | **Domain** | GUI grounding |
 | **Tags** | Android, multimodal, weighted GRPO |
