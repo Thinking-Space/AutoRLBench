@@ -1,0 +1,343 @@
+{
+  "total": 48,
+  "heldout_accuracy": 0.4792,
+  "heldout_mean_reward": 0.6083,
+  "records": [
+    {
+      "id": "air_q1",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT COUNT(DISTINCT passenger) FROM bookings WHERE confirmed = 1"
+    },
+    {
+      "id": "air_q2",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT DISTINCT passenger FROM bookings WHERE cabin = 'Business' AND confirmed = 1"
+    },
+    {
+      "id": "air_q3",
+      "db_id": "airline_ops",
+      "exact": false,
+      "reward": 0.6,
+      "response": "```sql\nSELECT DISTINCT booking_id FROM bookings WHERE cabin = 'Business' AND origin = 'ZRH' AND confirmed = 1;\n```"
+    },
+    {
+      "id": "air_q4",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT SUM(price) FROM bookings WHERE cabin = 'Business' AND confirmed = 1"
+    },
+    {
+      "id": "air_q5",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT COUNT(DISTINCT flight_id) FROM bookings WHERE confirmed = 1"
+    },
+    {
+      "id": "air_q6",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT cabin FROM bookings WHERE confirmed = 1 ORDER BY flight_id"
+    },
+    {
+      "id": "cin_q1",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT COUNT(DISTINCT T2.movie_id) FROM screenings AS T1 JOIN cinema_box AS T2 ON T1.screen_id = T2.screen_id WHERE T1.active = 1"
+    },
+    {
+      "id": "cin_q2",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT DISTINCT T2.title\nFROM screenings AS T1\nJOIN cinema_box AS T2 ON T1.movie_id = T2.movie_id\nWHERE T1.imax = 1 AND T1.active = 1;\n```"
+    },
+    {
+      "id": "cin_q3",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT DISTINCT T2.title FROM screenings AS T1 JOIN cinema_box AS T2 ON T1.movie_id = T2.movie_id WHERE T2.genre = 'SciFi' AND T1.imax = 1"
+    },
+    {
+      "id": "cin_q4",
+      "db_id": "cinema_box",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT SUM(sold) FROM screenings WHERE imax = 1 AND active = 1"
+    },
+    {
+      "id": "cin_q5",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.6,
+      "response": "SELECT COUNT(DISTINCT screen_id) FROM screenings WHERE active = 1 AND imax = 1"
+    },
+    {
+      "id": "cin_q6",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT DISTINCT T2.city FROM screenings AS T1 JOIN (\n    SELECT T1.movie_id, COUNT(*) as num FROM screenings AS T1 JOIN movies AS T2 ON T1.movie_id = T2.movie_id WHERE T2.genre = 'SciFi' OR T2.genre = 'Drama' OR T2.genre = 'Comedy'\n    GROUP BY T1.movie_id\n) AS T2 ON T1.screen_id = T2.movie_id WHERE T1.active"
+    },
+    {
+      "id": "saa_q1",
+      "db_id": "saas_billing",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT COUNT(DISTINCT account_id) FROM invoices WHERE paid = 1"
+    },
+    {
+      "id": "saa_q2",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT DISTINCT org_name FROM saas_billing WHERE paid = 1 AND auto_pay = 1;\n```"
+    },
+    {
+      "id": "saa_q3",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT DISTINCT T2.org_name FROM saas_billing AS T1 JOIN (\n    SELECT account_id, org_name FROM invoices WHERE plan = 'Enterprise' AND region = 'EU'\n) AS T2 ON T1.account_id = T2.account_id;\n```"
+    },
+    {
+      "id": "saa_q4",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT SUM(paid) FROM invoices WHERE account_id IN (\n    SELECT inv_id FROM saas_billing WHERE org_name = 'Enterprise' AND plan = 'Enterprise'\n)\nGROUP BY plan;\n```"
+    },
+    {
+      "id": "saa_q5",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT COUNT(DISTINCT account_id) FROM saas_billing WHERE paid = 1 AND auto_pay = 1"
+    },
+    {
+      "id": "saa_q6",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.6,
+      "response": "```sql\nSELECT DISTINCT region FROM invoices WHERE paid = 1;\n```"
+    },
+    {
+      "id": "pay_q1",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT COUNT(DISTINCT emp_id) FROM timesheets WHERE approved = 1"
+    },
+    {
+      "id": "pay_q2",
+      "db_id": "payroll_hr",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT DISTINCT T2.emp_name FROM timesheets AS T1 JOIN payroll_hr AS T2 ON T1.ts_id = T2.ts_id WHERE T1.approved = 1 AND T1.overtime = 1"
+    },
+    {
+      "id": "pay_q3",
+      "db_id": "payroll_hr",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT DISTINCT T2.emp_name FROM timesheets AS T1 JOIN payroll_hr AS T2 ON T1.ts_id = T2.ts_id WHERE T2.dept = 'Eng' AND T1.remote = 1;\n```"
+    },
+    {
+      "id": "pay_q4",
+      "db_id": "payroll_hr",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT SUM(overtime) FROM timesheets WHERE emp_id IN (SELECT emp_id FROM payroll_hr WHERE dept = 'Sales' AND remote = 1) AND approved = 1"
+    },
+    {
+      "id": "pay_q5",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT COUNT(DISTINCT emp_id) FROM timesheets WHERE approved = 1 AND overtime = 1"
+    },
+    {
+      "id": "pay_q6",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT dept FROM timesheets WHERE approved = 1 ORDER BY ts_id"
+    },
+    {
+      "id": "air_q7",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT AVG(price) FROM bookings WHERE cabin = 'Business' AND confirmed = 1"
+    },
+    {
+      "id": "air_q8",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT DISTINCT origin FROM bookings WHERE cabin = 'Business' AND confirmed = 1"
+    },
+    {
+      "id": "air_q9",
+      "db_id": "airline_ops",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT COUNT(DISTINCT passenger) FROM bookings WHERE confirmed = 1 AND flight_id IN (SELECT flight_id FROM bookings WHERE booking_id IN (SELECT booking_id FROM bookings WHERE flight_id = (SELECT flight_id FROM flights WHERE origin = 'ZRH')));"
+    },
+    {
+      "id": "air_q10",
+      "db_id": "airline_ops",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT T2.passenger FROM bookings AS T1 JOIN airline_ops AS T2 ON T1.flight_id = T2.flight_id WHERE T1.confirmed = 1"
+    },
+    {
+      "id": "air_q11",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT MIN(price) FROM bookings WHERE cabin = 'Business' AND confirmed = 1"
+    },
+    {
+      "id": "air_q12",
+      "db_id": "airline_ops",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT DISTINCT passenger FROM bookings WHERE confirmed = 1"
+    },
+    {
+      "id": "cin_q7",
+      "db_id": "cinema_box",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT AVG(sold) FROM screenings WHERE active = 1 AND imax = 1"
+    },
+    {
+      "id": "cin_q8",
+      "db_id": "cinema_box",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT DISTINCT city FROM screenings WHERE active = 1 AND imax = 1"
+    },
+    {
+      "id": "cin_q9",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT COUNT(DISTINCT T2.movie_id) FROM screenings AS T1 JOIN cinema_box AS T2 ON T1.screen_id = T2.screen_id WHERE T2.city = 'Zurich' AND T1.active = 1"
+    },
+    {
+      "id": "cin_q10",
+      "db_id": "cinema_box",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT title FROM screenings WHERE active = 1 ORDER BY screen_id LIMIT 10"
+    },
+    {
+      "id": "cin_q11",
+      "db_id": "cinema_box",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT MAX(sold) FROM screenings WHERE genre = 'SciFi' AND active = 1"
+    },
+    {
+      "id": "cin_q12",
+      "db_id": "cinema_box",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT DISTINCT T2.title FROM screenings AS T1 JOIN cinema_box AS T2 ON T1.movie_id = T2.movie_id WHERE T1.active = 1"
+    },
+    {
+      "id": "saa_q7",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT AVG(auto_pay) FROM invoices WHERE account_id IN (\n    SELECT inv_id FROM saas_billing WHERE plan = 'Enterprise'\n)\n```"
+    },
+    {
+      "id": "saa_q8",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT DISTINCT region FROM saas_billing WHERE paid = 1 AND auto_pay = 1"
+    },
+    {
+      "id": "saa_q9",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT COUNT(DISTINCT T2.account_id) FROM invoices AS T1 JOIN saas_billing AS T2 ON T1.inv_id = T2.inv_id WHERE T2.plan = 'Enterprise' AND T1.paid = 1"
+    },
+    {
+      "id": "saa_q10",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT DISTINCT T2.org_name FROM invoices AS T1 JOIN (\n    SELECT inv_id, COUNT(*) as count\n    FROM invoices\n    GROUP BY inv_id\n    HAVING count > 1\n) AS T2 ON T1.inv_id = T2.inv_id;\n```"
+    },
+    {
+      "id": "saa_q11",
+      "db_id": "saas_billing",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT MIN(amount) FROM invoices WHERE plan = 'Enterprise' AND paid = 1"
+    },
+    {
+      "id": "saa_q12",
+      "db_id": "saas_billing",
+      "exact": false,
+      "reward": 0.2,
+      "response": "```sql\nSELECT DISTINCT org_name FROM saas_billing WHERE paid = 1;\n```"
+    },
+    {
+      "id": "pay_q7",
+      "db_id": "payroll_hr",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT AVG(overtime) FROM timesheets WHERE emp_id IN (SELECT emp_id FROM payroll_hr WHERE dept = 'Sales' AND remote = 1)"
+    },
+    {
+      "id": "pay_q8",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT DISTINCT dept FROM timesheets WHERE approved = 1 AND overtime = 1"
+    },
+    {
+      "id": "pay_q9",
+      "db_id": "payroll_hr",
+      "exact": false,
+      "reward": 0.2,
+      "response": "SELECT COUNT(DISTINCT T2.emp_id) FROM timesheets AS T1 JOIN payroll_hr AS T2 ON T1.ts_id = T2.ts_id WHERE T1.dept = 'Eng' AND T1.remote = 1 AND T1.approved = 1"
+    },
+    {
+      "id": "pay_q10",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT emp_name FROM timesheets WHERE approved = 1 ORDER BY ts_id"
+    },
+    {
+      "id": "pay_q11",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "SELECT SUM(hours) FROM timesheets WHERE approved = 1 AND overtime = 1"
+    },
+    {
+      "id": "pay_q12",
+      "db_id": "payroll_hr",
+      "exact": true,
+      "reward": 1.0,
+      "response": "```sql\nSELECT DISTINCT emp_name FROM timesheets WHERE approved = 1;\n```"
+    }
+  ]
+}

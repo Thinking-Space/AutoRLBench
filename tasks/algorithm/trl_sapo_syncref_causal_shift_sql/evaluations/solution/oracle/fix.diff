@@ -1,0 +1,33 @@
+--- a/src/trl/trainer/callbacks.py
++++ b/src/trl/trainer/callbacks.py
+@@ -124,7 +124,7 @@
+     @staticmethod
+     def _sync_target_model(model, target_model, alpha):
+         for target_param, copy_param in zip(target_model.parameters(), model.parameters(), strict=True):
+-            copy_param.data.mul_(1.0 - alpha).add_(target_param.data, alpha=alpha)
++            target_param.data.mul_(1.0 - alpha).add_(copy_param.data, alpha=alpha)
+ 
+     @staticmethod
+     def sync_target_model(model, target_model, alpha):
+
+--- a/src/trl/trainer/grpo_trainer.py
++++ b/src/trl/trainer/grpo_trainer.py
+@@ -1523,7 +1523,8 @@
+ 
+             # Only add logits_to_keep if the model supports it
+             if "logits_to_keep" in self.model_kwarg_keys:
+-                model_inputs["logits_to_keep"] = logits_to_keep
++                # We add 1 to `logits_to_keep` because the last logits of the sequence is later excluded
++                model_inputs["logits_to_keep"] = logits_to_keep + 1
+ 
+             model_inputs["use_cache"] = False  # only used in generation; set False to suppress warnings
+ 
+@@ -1534,6 +1535,8 @@
+ 
+             outputs = model(**model_inputs)
+             logits = outputs.logits
++            # Exclude the last value: it corresponds to the next token pred
++            logits = logits[:, :-1, :]  # (B, L-1, H)
+             # Only keep the last logits_to_keep. For model that support logits_to_keep, this is a no-op.
+             logits = logits[:, -logits_to_keep:, :]  # (B, logits_to_keep, H)
+             # Divide logits by sampling temperature.

@@ -1,0 +1,37 @@
+title = "Inverted SyncRefModelCallback overwrites policy weights and masks missing causal logit shift in SAPO"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "Text-to-SQL"
+tags = ["ref-model-sync", "causal-shift", "logprob-alignment", "sapo", "text-to-sql", "silent-failure"]
+
+[submitter]
+name = "Lingfeng Jin"
+github = "LingFengJ"
+affiliation = "ETH Zurich"
+
+[model]
+name = "Qwen/Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "Multi-snapshot SQLite Text-to-SQL RLVR benchmark (6 train DBs / 36 train questions; 4 disjoint held-out DBs / 48 held-out questions, 3 SQLite snapshots per DB)"
+
+[training]
+framework = "TRL"
+algo = "SAPO (GRPOTrainer with loss_type=sapo and SyncRefModelCallback)"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+TORCH_COMPILE_DISABLE = "1"
+TORCHINDUCTOR_COMPILE_THREADS = "1"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "SyncRefModelCallback._sync_target_model swaps target_param and copy_param so every 2 steps the active policy is blended 85% back toward the frozen step-0 reference model, while GRPOTrainer._get_per_token_logps_and_entropies passes logits_to_keep without +1 and omits the causal shift logits[:, :-1, :], scoring each completion token from its own position rather than the preceding position; the inverted sync hides the causal-shift collapse as a quiet plateau (0.5000 -> 0.4792 / 0.5000 on seeds 42 / 43) against 0.7708 / 0.8958 in the control."
