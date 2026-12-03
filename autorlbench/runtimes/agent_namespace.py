@@ -35,6 +35,10 @@ ENV_KEYS = frozenset({
     "CLAUDE_CONFIG_DIR", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "IS_SANDBOX",
     "FORCE_AUTO_BACKGROUND_TASKS", "ENABLE_BACKGROUND_TASKS", "CUDA_VISIBLE_DEVICES",
     "NVIDIA_VISIBLE_DEVICES", "NVIDIA_DRIVER_CAPABILITIES", "LD_LIBRARY_PATH",
+    # Thinking-budget override for gateway model aliases whose upstream rejects
+    # thinking budgets (claude-code sends one at effort=max); run_trial only
+    # forwards it when explicitly set, so every other config is unaffected.
+    "MAX_THINKING_TOKENS",
 })
 
 
