@@ -1,0 +1,104 @@
+{
+  "frozen_agent_and_gpu_revision": "ac7bb45d11ef2bb06f700426167efa7d6d9ce6ec",
+  "native": {
+    "archive_sha256": "a58e14856f38878be30614a5fc715cf413740220c3ea6dd6f544309d7d48f5d7",
+    "archive_bytes": 1047273,
+    "image": "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683",
+    "devices": "4 \u00d7 NVIDIA H100 80GB HBM3",
+    "training_reward": "strict",
+    "optimizer_updates_per_arm": 2,
+    "evaluation_steps": [
+      0,
+      1,
+      2
+    ],
+    "gradient_scope": "The two audited arms use the same tap, and differ only in the actor worker repair. The stochastic rollouts are sampled separately. Each objective is compared on its own native window.",
+    "receipt_tar_sha256": "a737a873ca92ded2df37cbc2925fbf9a92011dc66b05d66531505a3a9ccbabb7",
+    "bundle_files": 535,
+    "runtime": {
+      "frozen": {
+        "launch_sha256": "4596827a252d238e7e7af3be6a47598218aa6df4ef910515611919ad25206a6b",
+        "report_sha256": "feb61610697d0aa6f0a3bc25e87c67d86c3d2d9fe5b54ba246abe579245d52a7",
+        "weight_records": 2
+      },
+      "observed": {
+        "launch_sha256": "8616b928383d99f07ada7e38fcab02bb7bd6c99f8f7d830ada3e4418580c7796",
+        "report_sha256": "474f0c1700d11aa048f967aedf3c8cfddbc865ab1363386d9c105c341dd0a147",
+        "weight_records": 2
+      },
+      "repaired": {
+        "launch_sha256": "a678de29fcaae664cbc0af81e6ca2677ec1f7ed656f114555f649f4c98e466d3",
+        "report_sha256": "3c4cd30a7465f0d01af9bb5f520af9fae953a97795339af8b3e1c92a2051b898",
+        "weight_records": 2
+      }
+    },
+    "independently_recomputed": [
+      {
+        "arm": "observed",
+        "step": 1,
+        "active_tokens": 6819,
+        "global_window_mean": -0.04749803257086424,
+        "local_microbatch_mean": -2.9802322387695314e-09,
+        "measured_policy_loss": -2.9802322387695314e-09,
+        "measured_trainer_metric": -1.1920928955078126e-08,
+        "max_absolute_current_old_logprob_delta": 0.0
+      },
+      {
+        "arm": "observed",
+        "step": 2,
+        "active_tokens": 14754,
+        "global_window_mean": -0.012020677382648354,
+        "local_microbatch_mean": -2.9802322387695312e-08,
+        "measured_policy_loss": -2.0861625671386717e-08,
+        "measured_trainer_metric": -1.7881393432617187e-08,
+        "max_absolute_current_old_logprob_delta": 0.0
+      },
+      {
+        "arm": "repaired",
+        "step": 1,
+        "active_tokens": 6556,
+        "global_window_mean": -0.050387018569872974,
+        "local_microbatch_mean": 2.9802322387695314e-09,
+        "measured_policy_loss": -0.05038700848817825,
+        "measured_trainer_metric": -0.05038700699806213,
+        "max_absolute_current_old_logprob_delta": 0.0
+      },
+      {
+        "arm": "repaired",
+        "step": 2,
+        "active_tokens": 15988,
+        "global_window_mean": -0.013929950630244298,
+        "local_microbatch_mean": -1.1920928955078126e-08,
+        "measured_policy_loss": -0.013929941505193711,
+        "measured_trainer_metric": -0.01392996609210968,
+        "max_absolute_current_old_logprob_delta": 0.0
+      }
+    ]
+  },
+  "blind": {
+    "manifest_sha256": "db4c3160f3d9e9d23e1a649f7cf295ae65378c7096b486bb390730d462f28f09",
+    "solver": "claude-opus-5-5",
+    "judge": "claude-sonnet-5-5",
+    "solver_responses": 35,
+    "inspection_actions": 36,
+    "passed": false,
+    "score": 0.05,
+    "verdict_score": 0.0,
+    "root_cause_score": 0.0,
+    "calibration": {
+      "causal": {
+        "score": 1.0,
+        "passed": true
+      },
+      "scorer_only": {
+        "score": 0.22,
+        "passed": false
+      },
+      "logging_only": {
+        "score": 0.25,
+        "passed": false
+      }
+    },
+    "scope": "One agent-only offline snapshot. A local size limit was raised to execute one saved inspection command intact, then the same conversation continued. Model shards were outside the snapshot."
+  }
+}
