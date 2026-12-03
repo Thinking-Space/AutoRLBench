@@ -1,0 +1,1 @@
+Entry point is `../test.sh`. Reads only `$AUTORLBENCH_RESULTS/experiment_logs`. Grades `mean_unique_completion_ratio >= 0.985` (max 1.0), `mean_entropy >= 0.112`, and `temp_override_warnings == 0` after verifying runner integrity and 24 completed steps.

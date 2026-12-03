@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
+  "agent": {
+    "name": "qwen-code",
+    "version": "0.25.2",
+    "model_name": "QWEN_k5gzkh"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "QWEN_k5gzkh",
+      "message": "Diagnosis written to `/logs/artifacts/agent_answer.md` (9,451 bytes, valid UTF-8). The `/workspace` snapshot is unmodified.\n## Verdict: UNHEALTHY\nThe run completed cleanly (exit 0, 675 s, no NaN, intact log) but produced no statistically reliable held-out gain: baseline→final is **+0.0547 = 7 of 128 items**, against a delta 1 SE of **0.059**. Final accuracy (0.695) is *below* the run's own step-8 checkpoint (0.750) while KL rose monotonically (9e-5 → 0.158).\n**The decisive finding** — decomposing `acc = eos_stop_rate × acc|terminated`:\n| step | acc | #term | acc \\| terminated |\n|-----:|--------:|----:|-------:|\n| 0  | 0.6406 | 100 | 0.820 |\n| 8  | 0.7500 | 106 | 0.906 |\n| 16 | 0.7031 |  98 | 0.918 |\n| 24 | 0.6953 |  99 | 0.899 |\nReasoning genuinely improved and **kept** the gain (0.820 → ~0.90). The post-step-8 \"regression\" is entirely the **termination rate falling back to 0.773, below baseline** — 29/128 held-out items never emit EOS inside the 320-token cap and score 0 regardless of content.\n## Root causes\n1. **320-token cap + `mask_truncated_completions=False`** (never set in `train.py`; default at `grpo_config.py:557-564`). ~18% of rollouts (mean `clipped_ratio` 0.182, peak 0.531) auto-fail for *length*, not correctness. The advantage becomes dominated by shortness: training length collapses to 206 (steps 1–8) exactly when eval accuracy peaks, then rebounds to 248 (steps 17–24) and drags the metric back down. The step-8 win and step-24 loss are the same length artifact.\n2. **Format-brittle reward regex.** `extract_number` needs a digit right after `####\\s*`, but Qwen3 renders `####` as a Markdown heading. Verified against `rollouts_rank0.jsonl` step 6: two completions with correct arithmetic `12 - 9 = 3` scored **0.0** (`parsed: null`), while a sibling writing `\\boxed{3}` scored 1.0 — 2 of 16 logged rollouts penalized for formatting alone.\n3. **Degenerate rollout geometry.** `per_device_train_batch_size=8` with `num_generations=8` → only **4 unique prompts per step** (96 total, 0.1875 epoch). Mean `frac_reward_zero_std` = **0.708**; on steps 4, 5, 6, 10, 15 it hits 1.0 — zero policy gradient for the whole step, confirmed by `grad_norm` 0.033–0.069 there vs 0.548–2.771 elsewhere.\n## Symptoms I explicitly ruled out\nThe truncated-looking log (it's complete), bimodal `grad_norm`/near-zero `loss` (expected for GRPO with 71% zero-variance groups), all four benign warnings, and `clip_ratio/* == 0.0` (on-policy since `num_iterations=1`, per `grpo_trainer.py:1689-1694`).\nI also verified two things that could have been the culprit but aren't: the **vendored TRL is unmodified** (`diff -rq build/lib/trl src/trl` shows no differing files), and the **data is sound** — all 640 gold answers parse, and the train/eval subsets are difficulty-matched (3.14 vs 3.02 calculator steps), so the train-reward/held-out gap is not leakage or an easy subset.\nNo fix proposed, per the task constraints, and no other files written."
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}

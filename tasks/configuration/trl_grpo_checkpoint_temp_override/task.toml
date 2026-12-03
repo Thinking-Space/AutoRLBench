@@ -1,0 +1,32 @@
+title = "Checkpoint generation defaults silently override GRPO rollout temperature"
+license = "Apache-2.0"
+created_date = "2026-12-02"
+type = "configuration"
+domain = "Math"
+tags = ["trl", "grpo", "gsm8k", "temperature-override", "generation-config", "silent-failure"]
+
+[submitter]
+name = "YuHao Wu"
+github = "Wchanging"
+affiliation = "Beijing University of Posts and Telecommunications"
+email = "wuyuhao@bupt.edu.cn"
+
+[model]
+name = "Qwen/Qwen3-1.7B"
+
+[dataset]
+name = "GSM8K"
+
+[training]
+framework = "TRL"
+algo = "GRPO"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "generation_config_precedence_bug"
+failure_reason = "Unmodified TRL v0.24.0 calls unwrapped_model.generate without use_model_defaults=False under transformers 4.57.6, so Qwen3-1.7B's checkpoint generation_config.json silently overrides GRPOConfig(temperature=1.0, top_p=1.0) to temperature=0.6 and top_p=0.95 during rollouts while training scores at temperature=1.0; rollout uniqueness drops to 0.9518 (control 0.9987), mean entropy drops to 0.0950 (control 0.1285), and step-24 held-out GSM8K accuracy ends at 69.5% vs 75.0% in control."

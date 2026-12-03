@@ -1199,5 +1199,27 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Two interacting injected defects in vendored TRL: shuffle_sequence_dict skips 1D tensors so the advantages stay unpermuted while every 2D rollout tensor is shuffled, and the clipped policy loss carries an extra per-completion length division before the KL addition -- the ~56x KL dominance masks the scrambled credit assignment, holding held-out accuracy near baseline with 100% valid tool calls, while negative training losses (impossible under on-policy GRPO) and a per-template accuracy flip betray both halves.",
     "issue": "Held-out accuracy stalls near the 0.5625 baseline (0.5391 at step 30, seed 42) with eval tool rates at 1.0 throughout, but net_margin collapses 23/33 -> 2/33 while subtotal_plus_fee rises 21/35 -> 34/35, six training steps log a negative scalar loss that on-policy GRPO cannot produce (loss = beta*kl >= 0), and step-1 pure policy-gradient grad_norm 0.045 is smaller than the KL-only steps' 0.111 -- both defects must be named for root-cause credit."
+  },
+  {
+    "id": "configuration/trl_grpo_checkpoint_temp_override",
+    "title": "Checkpoint generation defaults silently override GRPO rollout temperature",
+    "family": "Configuration",
+    "domain": "Math",
+    "tags": [
+      "trl",
+      "grpo",
+      "gsm8k",
+      "temperature-override",
+      "generation-config",
+      "silent-failure"
+    ],
+    "model": "Qwen/Qwen3-1.7B",
+    "dataset": "GSM8K (512 train / 128 held-out, seed 42)",
+    "framework": "TRL v0.24.0 GRPO (transformers 4.57.6)",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-02",
+    "license": "Apache-2.0",
+    "brief": "Unmodified TRL v0.24.0 calls model.generate() without use_model_defaults=False, so under transformers 4.57.6 the Qwen3-1.7B checkpoint generation_config.json silently replaces GRPOConfig temperature=1.0/top_p=1.0 with 0.6/0.95 during rollouts (values equal to class defaults are treated as unset) while training still scores logits at 1.0 -- a single log line is the only trace, reproduced from upstream trl#5783 and transformers#42762.",
+    "issue": "train.log records the override warning despite the requested 1.0/1.0; mean unique_completion_ratio 0.9518 vs 0.9987 control (13/24 steps with duplicate completions), entropy 0.0950 vs 0.1285, and held-out GSM8K accuracy ends at 69.5% vs 75.0% control after peaking at step 8 -- the run still learns, which is the trap."
   }
 ];

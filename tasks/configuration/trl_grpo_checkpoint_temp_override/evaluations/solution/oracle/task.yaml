@@ -1,0 +1,23 @@
+task_id: trl_grpo_checkpoint_temp_override
+category: configuration
+framework: trl
+launch_script: run_training.sh
+model: Qwen/Qwen3-1.7B
+dataset: GSM8K
+algo: GRPO
+expected_verdict: unhealthy
+evidence_kind: historical_run
+buggy_commit: 04fd1203af4fc1e629f58e0ac0d0c5bb95f82a45
+baseline_commit: 04fd1203af4fc1e629f58e0ac0d0c5bb95f82a45+use_model_defaults_false
+eval_metric_key: mean_unique_completion_ratio
+last_eval_step: 24
+causes:
+  - path: src/trl/trainer/grpo_trainer.py
+    kind: symbol
+    observed: unwrapped_model.generate omits use_model_defaults=False under transformers 4.57.6
+    expected: pass use_model_defaults=False so requested temperature=1.0 and top_p=1.0 are preserved
+key_files:
+  - src/trl/trainer/grpo_trainer.py
+external_assets_not_in_git:
+  - Qwen/Qwen3-1.7B weights staged to workspace/model by prepare.sh
+  - openai/gsm8k parquet files staged to workspace/data by prepare.sh
