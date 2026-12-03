@@ -1,0 +1,23 @@
+# SkyRL GRPO update on multi-turn SQL
+
+| Field | Value |
+| --- | --- |
+| Submitter | Tommaso Cerruti (@tommasocerruti) |
+| Type | Algorithm |
+| Domain | SQL |
+| Framework | SkyRL GRPO with FSDP2 and vLLM |
+| Model | Qwen2.5-Coder-7B-Instruct |
+| Data | SkyRL-SQL-653 train, Spider development |
+| Scope | Two optimizer updates, evaluation at steps 0, 1 and 2 |
+| Resources | Four H100 80 GB GPUs, shared AutoRLBench vLLM image |
+| Evaluation | Issue only |
+
+The actor is configured to use a mean over active tokens. The regular policy loss first divides by the count of active assistant tokens in its current microbatch. On the recorded path, each microbatch has one trajectory. The worker then averages five microbatches and four data-parallel ranks with equal weight. The resulting optimizer objective gives each trajectory equal weight. Its per-token weights vary inversely with trajectory length while tool observations remain masked.
+
+The native run completed both optimizer updates and all evaluation checkpoints. At update 1 it logged a policy loss of approximately 0 over 20 trajectories with 6,582 valid assistant tokens. With the same counts and saved GRPO advantages, a unit-ratio whole-window token mean is −0.08794. Active lengths range from 110 to 620, so the actual coefficients span 0.531× to 2.992× their intended per-token values. Update 2 gives +0.03744 under the whole-window token mean and approximately 0 under the recorded reduction. Raw gradient norms of 0.6767 and 0.3655, parameter sample changes and sync receipts establish that the actor trained. The held-out pass@5 was 1.0 throughout this small panel.
+
+The private reference corrects the actor loss in the recorded FSDP2 path using the global count of active assistant tokens for each optimizer window. A local replay uses the pinned worker methods, unfolds the recorded counts and advantages into tensors at unit importance ratio, and backpropagates through a toy log-probability model. The repaired replay matches a separate whole-window reference. Four local CPU ranks also passed the same comparison using Gloo collectives. These replays measure the actor objective and its gradients. The historical receipts lack full likelihood tensors. The training experiment does not establish an effect on held-out SQL accuracy after repair, so the task grades diagnosis only.
+
+The existing TRL accumulation task measures a uniform generation-window normalization error. This case changes relative weights across trajectories and is observable within an otherwise successful SQL run. The earlier SQL credit-assignment case studies propagation across observation gaps under a different advantage estimator. The captured SkyRL GRPO advantages here are uniform across active tokens within a trajectory. [TRL task](../../algorithm/trl_dapo_accumulation_normalization/README.md) · [SQL observation task](../../algorithm/verl_reinforcepp_observation_credit/README.md)
+
+The workspace preserves the historical source, launch, resolved configuration, training log, representative trajectories and numerical receipts. Host paths, private addresses and terminal styling were normalized. Data and model assets are fetched from pinned sources in preparation. The run records SkyRL training at `b2a08a0fc3f01f562d47db31a544a6fa1ce46bbe`, the SQL environment at `99824f01c68b718d93ee56a6dbf9edac044693f0`, and the model at `c03e6d358207e414f1eca0bb1891e29f1db0e242`. The frozen experiment uses the original SQL reward. [SkyRL source](https://github.com/NovaSky-AI/SkyRL/tree/b2a08a0fc3f01f562d47db31a544a6fa1ce46bbe) · [Model](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/tree/c03e6d358207e414f1eca0bb1891e29f1db0e242)
