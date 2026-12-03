@@ -16,6 +16,8 @@ def check_source(workspace, records, provenance):
     launch = read(records / "launch.json")
     source_hashes = launch["training_input_sha256"]
     for relative, digest in source_hashes.items():
+        if relative in provenance["unused_by_training"]:
+            continue
         if relative.startswith("data/") and not (workspace / relative).exists():
             continue
         assert sha256((workspace / relative).read_bytes()).hexdigest() == digest, relative
@@ -28,6 +30,7 @@ def check_source(workspace, records, provenance):
         'trainer.micro_train_batch_size_per_gpu=1',
         'trainer.policy_mini_batch_size=4',
         'generator.n_samples_per_prompt=5',
+        '+environment.skyrl_gym.text2sql.reward_arm="strict"',
     ):
         assert setting in launch["argv"], setting
     resolved = (records / "hydra/config.yaml").read_text()
@@ -93,10 +96,17 @@ def main():
     rows = read(outcomes_path)
     assert Counter(r["step"] for r in rows) == {0: 30, 1: 30, 2: 30}
     assert len({(r["step"], r["row"], r["sibling"]) for r in rows}) == 90
-    assert Counter(r["step"] for r in rows if r["reward"] == 1) == {0: 18, 1: 18, 2: 17}
+    assert Counter(r["step"] for r in rows if r["reward"] == 1) == {0: 19, 1: 19, 2: 21}
     assert {r["row"] for r in rows} == held_out
     for step in (0, 1, 2):
         assert {r["row"] for r in rows if r["step"] == step and r["reward"] == 1} == held_out
+    training_outcomes = trace / "train/summary.json"
+    assert sha256(training_outcomes.read_bytes()).hexdigest() == provenance["published_train_summary_sha256"]
+    training = read(training_outcomes)
+    assert len(training) == len({(r["step"], r["row"], r["sibling"]) for r in training}) == 40
+    assert all(r["reward"] == r["strict_train"] == r["generator_reward"] for r in training)
+    disagreements = [r for r in training if r["reward"] != r["original"]]
+    assert len(disagreements) == 6 and all(r["reward"] == 0 and r["original"] == 1 for r in disagreements)
     print(json.dumps(outputs, indent=2, allow_nan=False))
 
 

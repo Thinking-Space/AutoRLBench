@@ -28,8 +28,8 @@
 - trainer.ckpt_interval=-1
 - trainer.hf_save_interval=-1
 - trainer.resume_mode="none"
-- trainer.ckpt_path="/run/experiment/checkpoints"
-- trainer.export_path="/run/experiment/exports"
+- trainer.ckpt_path="/run/evidence/strict/checkpoints"
+- trainer.export_path="/run/evidence/strict/exports"
 - trainer.eval_batch_size=6
 - trainer.eval_before_train=true
 - trainer.eval_interval=1
@@ -37,7 +37,7 @@
 - trainer.dump_data_batch=false
 - trainer.logger="console"
 - trainer.project_name="sql-reward-compatibility"
-- trainer.run_name="original-11"
+- trainer.run_name="strict-11"
 - generator.backend="vllm"
 - generator.num_inference_engines=1
 - generator.inference_engine_tensor_parallel_size=4
@@ -55,10 +55,10 @@
 - generator.apply_overlong_filtering=false
 - environment.env_class="text2sql"
 - environment.skyrl_gym.text2sql.db_path="/workspace/data/db_files"
-- +environment.skyrl_gym.text2sql.reward_arm="original"
+- +environment.skyrl_gym.text2sql.reward_arm="strict"
 - +environment.skyrl_gym.text2sql.run_seed=11
 - +environment.skyrl_gym.text2sql.train_variants="/workspace/data/train_variants"
-- +environment.skyrl_gym.text2sql.trace_dir="/run/experiment/trace"
+- +environment.skyrl_gym.text2sql.trace_dir="/run/evidence/strict/trace"
 - generator.sampling_params.max_generate_length=3000
 - generator.sampling_params.temperature=0.6
 - generator.sampling_params.top_p=0.95

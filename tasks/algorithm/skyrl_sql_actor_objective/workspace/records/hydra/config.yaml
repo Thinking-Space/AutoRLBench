@@ -157,11 +157,11 @@ trainer:
   seed: 11
   resume_mode: none
   resume_path: null
-  ckpt_path: /run/experiment/checkpoints
+  ckpt_path: /run/evidence/strict/checkpoints
   max_ckpts_to_keep: -1
   ckpt_interval: -1
   hf_save_interval: -1
-  export_path: /run/experiment/exports
+  export_path: /run/evidence/strict/exports
   bf16: true
   epochs: 1
   update_epochs_per_batch: 1
@@ -181,7 +181,7 @@ trainer:
   target_modules: all-linear
   exclude_modules: null
   project_name: sql-reward-compatibility
-  run_name: original-11
+  run_name: strict-11
   logger: console
   dump_data_batch: false
   dump_eval_results: false
@@ -258,10 +258,10 @@ environment:
     max_env_workers: 32
     text2sql:
       db_path: /workspace/data/db_files
-      reward_arm: original
+      reward_arm: strict
       run_seed: 11
       train_variants: /workspace/data/train_variants
-      trace_dir: /run/experiment/trace
+      trace_dir: /run/evidence/strict/trace
     llm_as_a_judge:
       model: gpt-4o-mini
       base_url: null
