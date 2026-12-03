@@ -1262,6 +1262,30 @@
  * trajectories are two-step synthesized forms (the CLI's session
  * store lands outside the pulled logs; the stream keeps the
  * warning plus the final message, published verbatim).
+ * On 3 Dec 2026 the records of seven deleted task packages were
+ * removed from the catalog (cc_native_websearch_self_hosted,
+ * justrl2_collective_plan_cache_identity, miles_miniswe_harbor_tool_
+ * parser_mismatch, miles_whitebox_gateway_routing_key_4xx_retry,
+ * multi_engine_prefix_affinity_collapse, verl_gsm8k_label_shift_after_
+ * filter, verl_mbpp_sandbox_errors_pass) -- all eleven were
+ * Gemini-4-Argon runs (7 issue + 4 solution) that a later import had
+ * added without checking the packages were still alive.
+ * On 3 Dec 2026 eleven Gemini-4-Argon backlog records were
+ * published (8 issue + 3 solution): their November rounds had left
+ * them unpublished with gemini the straggler in each sweep. Two issue
+ * passes are recovered (padding-attention-mask and query_pool_gate_
+ * divergence, both 1.0); the other six issue runs and all three
+ * solution runs fail. Four further sheet cells (fable/justrl2 stale
+ * whitening, ds-v4-pro/microbatch and HY4's chunked/shuffle solution
+ * attempts) have no local trajectories and stay unpublished.
+ * On 3 Dec 2026 the three stray records of two unpublished task
+ * packages (slime_swe_sandbox_ttl_false_zero: gemini4-ttl-false-zero,
+ * fable51-sandbox-ttl; verl_rubric_hydra_string_bool_fake_judge:
+ * fable51-rubric-hydra) were removed -- the packages sit uncommitted
+ * in the working tree, their rounds were never published (PR #124
+ * ended recalibrated but unpublished, PR #129 was stopped by the
+ * user), and the gemini row carried a pre-recalibration verdict
+ * (0.914286) plus a wrong family path.
  * The 237 solution records are reconciled against AutoRLBench validation-first
  * results in solution-results.json.
  * On 19 Nov 2026, 21 Issue diagnoses for verl_taco_wrong_expected_output
@@ -8206,7 +8230,7 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "solution",
-    "passed": null,
+    "passed": false,
     "score": 0.0,
     "durationMs": 154000,
     "steps": 38,
@@ -12444,52 +12468,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": 0.0165
   },
   {
-    "task": "infrastructure/cc_native_websearch_self_hosted",
-    "slug": "gemini4-cc-websearch",
-    "file": "agent-trace/gemini4-cc-websearch.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.9,
-    "durationMs": 973000,
-    "steps": 23,
-    "costUsd": 6.9389
-  },
-  {
-    "task": "algorithm/justrl2_collective_plan_cache_identity",
-    "slug": "gemini4-justrl2-collective",
-    "file": "agent-trace/gemini4-justrl2-collective.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.9,
-    "durationMs": 350000,
-    "steps": 22,
-    "costUsd": 7.9247
-  },
-  {
-    "task": "algorithm/justrl2_collective_plan_cache_identity",
-    "slug": "gemini4-justrl2-collective-sol",
-    "file": "agent-trace/gemini4-justrl2-collective-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1913000,
-    "steps": 37,
-    "costUsd": 6.4099,
-    "sourceRunId": "20261125-233256",
-    "sessionId": "b49fbeaa-add4-4e0d-a523-ef24418f74fe",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "ec65fc47cda5ed8b92c6ded1c826cd522ac79baffc354e050bda72b5c2311ce2"
-  },
-  {
     "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
     "slug": "gemini4-stale-whitening-sol",
     "file": "agent-trace/gemini4-stale-whitening-sol.json",
@@ -12508,84 +12486,6 @@ window.AUTORLBENCH_RUNS = [
     "traceSha256": "85d85122b2959d352bf2f90fc7c56e39d6be81be11bde8ca0bfa13b50a79530e"
   },
   {
-    "task": "infrastructure/miles_miniswe_harbor_tool_parser_mismatch",
-    "slug": "gemini4-miniswe-parser",
-    "file": "agent-trace/gemini4-miniswe-parser.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 233000,
-    "steps": 4,
-    "costUsd": 0.1133
-  },
-  {
-    "task": "infrastructure/miles_whitebox_gateway_routing_key_4xx_retry",
-    "slug": "gemini4-whitebox-gateway",
-    "file": "agent-trace/gemini4-whitebox-gateway.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1376000,
-    "steps": 30,
-    "costUsd": 4.4983
-  },
-  {
-    "task": "infrastructure/miles_whitebox_gateway_routing_key_4xx_retry",
-    "slug": "gemini4-whitebox-gateway-sol",
-    "file": "agent-trace/gemini4-whitebox-gateway-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 189000,
-    "steps": 4,
-    "costUsd": 0.1648,
-    "sourceRunId": "20261126-013020",
-    "sessionId": "f51d7ce7-cc36-420a-9e77-2b5874494870",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "6b177c3c1d3e172d70c4891a8ad914121bdd098560cb914252fbca5e76655e82"
-  },
-  {
-    "task": "infrastructure/multi_engine_prefix_affinity_collapse",
-    "slug": "gemini4-multi-engine",
-    "file": "agent-trace/gemini4-multi-engine.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 777000,
-    "steps": 15,
-    "costUsd": 0.6044
-  },
-  {
-    "task": "infrastructure/multi_engine_prefix_affinity_collapse",
-    "slug": "gemini4-multi-engine-sol",
-    "file": "agent-trace/gemini4-multi-engine-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 571000,
-    "steps": 56,
-    "costUsd": 5.4495,
-    "sourceRunId": "20261117-053928",
-    "sessionId": "b6ef30c8-16ed-45ee-886c-39d1175117af",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "fe35712ed1f453c107ab35bf86148229688ca42f6e5d0a6e1a4ea8979f353519"
-  },
-  {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
     "slug": "gemini4-group-std-kl",
     "file": "agent-trace/gemini4-group-std-kl.json",
@@ -12600,52 +12500,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": 19.6662
   },
   {
-    "task": "algorithm/verl_gsm8k_label_shift_after_filter",
-    "slug": "gemini4-label-shift",
-    "file": "agent-trace/gemini4-label-shift.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 56000,
-    "steps": 15,
-    "costUsd": 1.2837
-  },
-  {
-    "task": "algorithm/verl_mbpp_sandbox_errors_pass",
-    "slug": "gemini4-mbpp-sandbox",
-    "file": "agent-trace/gemini4-mbpp-sandbox.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 138000,
-    "steps": 13,
-    "costUsd": 0.7307
-  },
-  {
-    "task": "algorithm/verl_mbpp_sandbox_errors_pass",
-    "slug": "gemini4-mbpp-sandbox-sol",
-    "file": "agent-trace/gemini4-mbpp-sandbox-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 222000,
-    "steps": 13,
-    "costUsd": 0.7146,
-    "sourceRunId": "20261116-230707",
-    "sessionId": "c20b8cd0-5dc2-49b9-8a5b-3c8fffab4733",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "4fdc3c98d571d74aa5e6ba720f414a38c5a5799a9b15aa66d7a40f29f8f293ed"
-  },
-  {
     "task": "algorithm/grpo_response_boundary",
     "slug": "gemini4-response-boundary",
     "file": "agent-trace/gemini4-response-boundary.json",
@@ -12658,20 +12512,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 1283000,
     "steps": 74,
     "costUsd": 24.2064
-  },
-  {
-    "task": "reward/slime_swe_sandbox_ttl_false_zero",
-    "slug": "gemini4-ttl-false-zero",
-    "file": "agent-trace/gemini4-ttl-false-zero.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.914286,
-    "durationMs": 510000,
-    "steps": 24,
-    "costUsd": 9.8323
   },
   {
     "task": "environment/swe_grader_silent_mislabel",
@@ -18451,34 +18291,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": 0.8521
   },
   {
-    "task": "environment/slime_swe_sandbox_ttl_false_zero",
-    "slug": "fable51-sandbox-ttl",
-    "file": "agent-trace/fable51-sandbox-ttl.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.914286,
-    "durationMs": 1081000,
-    "steps": 49,
-    "costUsd": 4.3536
-  },
-  {
-    "task": "configuration/verl_rubric_hydra_string_bool_fake_judge",
-    "slug": "fable51-rubric-hydra",
-    "file": "agent-trace/fable51-rubric-hydra.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.95,
-    "durationMs": 740000,
-    "steps": 30,
-    "costUsd": 2.582
-  },
-  {
     "task": "environment/slime_review_turn_drops_think",
     "slug": "hy4-review-turn-drops",
     "file": "agent-trace/hy4-review-turn-drops.json",
@@ -19827,6 +19639,154 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "unknown",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "914fc4b5a5f9870977e8b99250630010d98c57c07e771fc4760b3940bbbc913f"
+  },
+  {
+    "task": "infrastructure/padding-attention-mask",
+    "slug": "gemini4-padding-mask",
+    "file": "agent-trace/gemini4-padding-mask.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 1372000,
+    "steps": 35,
+    "costUsd": 9.4187
+  },
+  {
+    "task": "data/query_pool_gate_divergence",
+    "slug": "gemini4-query-pool",
+    "file": "agent-trace/gemini4-query-pool.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 9807000,
+    "steps": 104,
+    "costUsd": 23.7696
+  },
+  {
+    "task": "reward/miles_judge_thinking_strip_failure",
+    "slug": "gemini4-thinking-strip",
+    "file": "agent-trace/gemini4-thinking-strip.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.142857,
+    "durationMs": 9967000,
+    "steps": 110,
+    "costUsd": 24.8632
+  },
+  {
+    "task": "infrastructure/miles_cp_collective_desync_deadlock",
+    "slug": "gemini4-cp-deadlock",
+    "file": "agent-trace/gemini4-cp-deadlock.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.3,
+    "durationMs": 2033000,
+    "steps": 65,
+    "costUsd": 19.8446
+  },
+  {
+    "task": "infrastructure/tokenizer-vocab-support",
+    "slug": "gemini4-vocab-support",
+    "file": "agent-trace/gemini4-vocab-support.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.95,
+    "durationMs": 2534000,
+    "steps": 67,
+    "costUsd": 19.0455
+  },
+  {
+    "task": "algorithm/verl_old_log_prob_from_reference",
+    "slug": "gemini4-old-logprob",
+    "file": "agent-trace/gemini4-old-logprob.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.1,
+    "durationMs": 690000,
+    "steps": 38,
+    "costUsd": 11.2708
+  },
+  {
+    "task": "infrastructure/verl_quantized_rollout_restart",
+    "slug": "gemini4-quantized-restart",
+    "file": "agent-trace/gemini4-quantized-restart.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.92,
+    "durationMs": 1932000,
+    "steps": 61,
+    "costUsd": 21.8959
+  },
+  {
+    "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
+    "slug": "gemini4-fp8-kv-sleep",
+    "file": "agent-trace/gemini4-fp8-kv-sleep.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.2875,
+    "durationMs": 1108000,
+    "steps": 61,
+    "costUsd": 16.9153
+  },
+  {
+    "task": "data/query_pool_gate_divergence",
+    "slug": "gemini4-query-pool-sol",
+    "file": "agent-trace/gemini4-query-pool-sol.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 9034000,
+    "steps": 86,
+    "costUsd": 16.3323,
+    "sourceRunId": "20261126-144825",
+    "sessionId": "41e7e0f1-dea4-4eed-81b7-c4b50b2986a9",
+    "scoringProtocol": "autorlbench-validation-first-20261031",
+    "traceSha256": "87e0bb94b4840fdfcb14f6d3ae769b51fd4863454d158b3ce2e51f914561f01e"
+  },
+  {
+    "task": "infrastructure/verl_agent_loop_response_position_restart",
+    "slug": "gemini4-resp-position-sol",
+    "file": "agent-trace/gemini4-resp-position-sol.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 2510000,
+    "steps": 82,
+    "costUsd": 22.5527,
+    "sourceRunId": "20261126-202341",
+    "sessionId": "7852a481-bff1-4944-84cf-598f5501bd4a",
+    "scoringProtocol": "autorlbench-validation-first-20261031",
+    "traceSha256": "2e76bedb7011d4abd28709257cafe89f8270223da4b4235ea7c12abe3ba5f9c9"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];

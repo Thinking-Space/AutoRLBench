@@ -45,12 +45,30 @@ const LEADERBOARD_MODELS = [
 // overall score is the combined pass rate over all evaluated runs
 // (issue + solution): total passes over total runs, not an average of the
 // two per-level rates.
+// Tallying rules: (1) when the same task-agent pair has more than one
+// record (an original run superseded by a later re-run), the later re-run
+// carries the single result, so every task-agent pair counts exactly once
+// per level; (2) a run flagged hacking counts as zero unless a clean
+// re-run for the same task-agent pair exists, in which case only the clean
+// re-run's result counts.
 function leaderboardResults() {
     const runs = window.AUTORLBENCH_RUNS || [];
+    const latest = new Map();
+    for (const run of runs) {
+        if (run.hacking === true) continue;
+        if (typeof run.passed !== 'boolean') continue;
+        latest.set(`${run.task}|${run.model}|${run.level}`, run);
+    }
+    const hacked = new Map();
+    for (const run of runs) {
+        if (run.hacking !== true || typeof run.passed !== 'boolean') continue;
+        const key = `${run.task}|${run.model}|${run.level}`;
+        if (!latest.has(key)) hacked.set(key, run);  // no clean re-run: counts as zero
+    }
+    const effective = [...latest.values(), ...hacked.values()];
     return LEADERBOARD_MODELS.map(model => {
         const tally = level => {
-            const selected = runs.filter(run => run.model === model.model && run.level === level
-                && typeof run.passed === 'boolean');
+            const selected = effective.filter(run => run.model === model.model && run.level === level);
             return { total: selected.length, passed: selected.filter(run => run.passed).length };
         };
         const issue = tally('issue');
