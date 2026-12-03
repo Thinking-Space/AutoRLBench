@@ -29,21 +29,21 @@ AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评�
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Sol | Codex | 37.5 % | 47.6 % | **40.3 %** |
-| 2 | GPT-6.1-Sol | Codex | 41.2 % | 19.0 % | **34.7 %** |
-| 2 | HY4 | Claude Code | 35.3 % | 33.3 % | **34.7 %** |
-| 4 | GPT-6.2-Astra | Codex | 28.3 % | 42.9 % | **32.4 %** |
-| 5 | Qwen4-Max | Qwen Code | 29.4 % | 28.6 % | **29.2 %** |
-| 5 | DeepSeek-V4.1-Flash | Dsh | 33.3 % | 19.0 % | **29.2 %** |
-| 7 | GLM-5.3 | Claude Code | 31.4 % | 19.0 % | **27.8 %** |
+| 1 | GPT-6.2-Sol | Codex | 36.8 % | 45.5 % | **39.2 %** |
+| 2 | HY4 | Claude Code | 34.6 % | 33.3 % | **34.2 %** |
+| 3 | GPT-6.1-Sol | Codex | 40.4 % | 18.2 % | **33.8 %** |
+| 4 | GPT-6.2-Astra | Codex | 27.8 % | 40.9 % | **31.6 %** |
+| 5 | Qwen4-Max | Qwen Code | 28.8 % | 31.8 % | **29.7 %** |
+| 6 | GLM-5.3 | Claude Code | 30.8 % | 22.7 % | **28.4 %** |
+| 6 | DeepSeek-V4.1-Flash | Dsh | 32.7 % | 18.2 % | **28.4 %** |
 | 8 | Gemini-4-Argon | Claude Code | 19.6 % | 43.5 % | **27.0 %** |
-| 9 | GPT-6-Astra | Codex | 29.4 % | 19.0 % | **26.4 %** |
-| 9 | Grok-4.7 | Grok Build | 27.5 % | 23.8 % | **26.4 %** |
-| 11 | Claude-Fable-5.1 | Claude Code | 21.2 % | 28.6 % | **23.3 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 17.6 % | 28.6 % | **20.8 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 17.6 % | 14.3 % | **16.7 %** |
-| 14 | Kimi-K3 | Claude Code | 3.9 % | 14.3 % | **6.9 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 6.0 % | 4.8 % | **5.6 %** |
+| 9 | GPT-6-Astra | Codex | 28.8 % | 18.2 % | **25.7 %** |
+| 9 | Grok-4.7 | Grok Build | 26.9 % | 22.7 % | **25.7 %** |
+| 11 | Claude-Fable-5.1 | Claude Code | 20.8 % | 31.8 % | **24.0 %** |
+| 12 | Qwen3.8-Max | Qwen Code | 17.3 % | 27.3 % | **20.3 %** |
+| 13 | Kimi-K3.1-Pro | Claude Code | 17.3 % | 13.6 % | **16.2 %** |
+| 14 | Kimi-K3 | Claude Code | 3.8 % | 13.6 % | **6.8 %** |
+| 15 | DeepSeek-V4-Pro | Claude Code | 5.9 % | 4.5 % | **5.5 %** |
 
 
 ## 任务
@@ -89,12 +89,12 @@ advantage 广播替换了逐样本 advantage，导致策略崩溃。
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/data/verl_taco_difficulty_mismatch/">
-<img src="assets/task-data.jpeg" alt="Data" width="100%">
+<a href="tasks/environment/sandbox_admission_starvation/">
+<img src="assets/task-environment.jpeg" alt="Environment" width="100%">
 </a>
-<strong>Data</strong> · issue<br>
-<a href="tasks/data/verl_taco_difficulty_mismatch/"><b>训练数据太难</b></a><br>
-训练集是 TACO <code>VERY_HARD</code>、验证集是 <code>EASY</code>，held-out 准确率跌回起点以下。
+<strong>Environment</strong> · issue · solution<br>
+<a href="tasks/environment/sandbox_admission_starvation/"><b>Sandbox admission gate starves async rollouts</b></a><br>
+An admission gate admits rollouts strictly in order, so asynchronous generation starves later slots.
 </td>
 <td width="50%" valign="top">
 <a href="tasks/infrastructure/verl_moe_token_normalization/">

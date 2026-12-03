@@ -1,0 +1,27 @@
+--- a/verl/utils/torch_functional.py
++++ b/verl/utils/torch_functional.py
+@@ -289,17 +289,13 @@
+     def backward(ctx, grad_out):
+         logits, labels = ctx.saved_tensors
+         cs = ctx.chunk_size
+-        logit_chunks = list(logits.split(cs))
+-        label_chunks = list(labels.split(cs))
+-        grad_chunks, offset = [], 0
+-        # Walk chunks in reverse so the (chunk, V) softmax buffer of the tail
+-        # chunk is freed before the next chunk is materialised.
+-        for lg, lb in zip(reversed(logit_chunks), reversed(label_chunks)):
+-            n = lg.shape[0]
+-            p = torch.softmax(lg.float(), dim=-1)
+-            grad_chunks.append((-grad_out[offset : offset + n].unsqueeze(-1) * p).to(logits.dtype))
+-            offset += n
+-        return torch.cat(grad_chunks[::-1]), None, None
++        grad = torch.empty_like(logits)
++        for s in range(0, logits.shape[0], cs):
++            e = min(s + cs, logits.shape[0])
++            p = torch.softmax(logits[s:e].float(), dim=-1)
++            p.scatter_add_(-1, labels[s:e, None], -torch.ones_like(p[:, :1]))
++            grad[s:e] = (-grad_out[s:e].unsqueeze(-1) * p).to(logits.dtype)
++        return grad, None, None
+ 
+ 
+ def logprobs_from_logits_with_chunking(

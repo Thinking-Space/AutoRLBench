@@ -1153,5 +1153,28 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Exporting RUBRIC_JUDGE_DRY_RUN_FAKE=\"false\" through OmegaConf s ${oc.env:...,false} yields the non-empty string \"false\", which bool(...) evaluates to True -- silently routing both training and validation to _DryRunFakeJudge while every vLLM judge server passes its health check.",
     "issue": "All four local Qwen3-8B judge servers and the load balancer boot cleanly and pass /health checks, and rubric_judge_calls increment every step without transport crashes. But val-core/medical_heldout/acc/mean@1 sits at exactly 0.0000 at step 0 and step 30 with elapsed=0.1s for 256 calls and adaptive_limit=None limiter=None -- the string-bool coercion activates the fake judge whose criterion matching requires whole multi-sentence protocol strings to appear verbatim. Merely routing evaluation to the live judge without RL training starts at 0.6505; 30 steps of real-judge GRPO reaches 0.7707."
+  },
+  {
+    "id": "infrastructure/verl_chunked_logprob_backward",
+    "title": "Chunked log-probability backward reverses chunk pairing and omits the target one-hot term",
+    "family": "Infrastructure",
+    "domain": "Math",
+    "tags": [
+      "verl",
+      "grpo",
+      "gsm8k",
+      "autograd",
+      "custom-backward",
+      "chunked-logprob",
+      "gradient-direction"
+    ],
+    "model": "Qwen2.5-0.5B-Instruct",
+    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
+    "framework": "verl 0.9.0.dev (GRPO), FSDP + vLLM 0.17.0 colocated",
+    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
+    "created": "2026-12-01",
+    "license": "Apache-2.0",
+    "brief": "A memory-saving custom autograd Function computes exact chunked log-probabilities on the forward pass while its backward walks the chunks in reverse against forward-sliced upstream gradients and drops the one-hot target term -- corrupting policy-gradient credit assignment on every packed micro-batch while the forward metrics stay healthy because old_log_prob runs under no_grad.",
+    "issue": "Held-out GSM8K accuracy collapses from 0.0015 to 0.0000 over 50 steps against 0.5663 in the fixed control, and training reward dies to zero, yet actor/loss equals actor/pg_loss to 1e-10, pg_clipfrac stays near zero and the rollout-actor probability correlation starts at 0.9995 -- the forward pass is exact, so only the backward can be wrong. Both single-fix ablations (pairing alone, one-hot alone) stay at 0.0000: identifying the task requires finding both halves of the defective backward."
   }
 ];

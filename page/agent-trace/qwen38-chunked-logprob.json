@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
+  "agent": {
+    "name": "qwen-code",
+    "version": "0.25.2",
+    "model_name": "QWEN_k5gzkh"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "QWEN_k5gzkh",
+      "message": "Diagnosis complete and verified. `/logs/artifacts/agent_answer.md` (8115 bytes, 136 lines, valid UTF-8) is the only deliverable written; the `/workspace` snapshot is untouched.\n## Verdict: UNHEALTHY\nThe run finished all 50 steps cleanly — no crash, NaN, OOM, or infra fault — but held-out GSM8K accuracy went **0.15% → 1.44% → 0.61% → 0.08% → 0.00% → 0.00%**. Training destroyed capability rather than building it.\n## Root cause: reward/answer-format contract mismatch\n`verl/utils/reward_score/gsm8k.py` extracts answers in `strict` mode only via `re.findall(\"#### (\\-?[0-9\\.\\,]+)\", ...)`, returning `0` otherwise. Qwen2.5-0.5B-Instruct ignores the prompt's `####` instruction and emits `\\boxed{N}`.\nThe decisive evidence is pre-gradient, from `val_generations/0.jsonl` (`val_before_train=True`, n=1319):\n- **350 outputs (26.5%) are numerically correct inside `\\boxed{}` and scored 0.0**\n- only 2 (0.2%) used `####`; 2.4% contained `####` at all vs. 48.8% `\\boxed{}`\n- reported acc 0.15% vs. **26.7% true capability**\nThe first record is canonical: Janet's ducks, `gts='18'`, model correctly derives 9 × $2 = $18, writes `\\boxed{18}`, gets `score=0.0`. Coherent, on-topic step-0 generations also exonerate the tokenizer and chat template.\n## Causal chain\n1. Reward density ~0.8% instead of ~27% (`critic/score/mean`=0.0078 → 8/1024 responses).\n2. **GRPO starves** — recomputed from `rollouts/*.jsonl`: zero-variance (zero-advantage) groups = 93.8% at step 1 → 94.5% → 99.2% → **100%** at step 50.\n3. Surviving gradient is ~1–32 samples of noise, with **every stabilizer off** (`use_kl_loss=False`, `use_kl_in_reward=False`, `entropy_coeff=0`): `grad_norm` 2.1→18.5, `ppo_kl`→0.18, entropy oscillating 0.55→0.09→0.58→0.135.\n4. The **`####` surface pattern** is reinforced, not arithmetic: rewarded median length 732 chars (step 1) → 117 chars (step 20), with corrupted content earning reward 1.0. Held-out at step 20 shows `####` compliance up 2.4%→23.8% while accuracy stays 0.61% and median output is 59 chars.\n5. Capability collapses (response length 321→~94 tokens), then even the `####` habit decays (23.8%→0.3%).\n6. **Self-locking terminal state from step 25**: `critic/score/max=0.0` → advantages, loss, and grad_norm all exactly 0.0. The last 26 of 50 steps produced zero gradient.\n## Ruled out (not causal)\n- **Truncation**: only 4.5% of step-0 responses hit the 512 cap (median 280 tokens, p95 497) — cannot explain a 26.5-point gap. `prompt_length/clip_ratio`=0.0 throughout, so `data.truncation=error` never fired.\n- **Aborts**: `response/aborted_ratio`=0.0 every step.\n- **Truncated log**: `train.log` and `metrics.jsonl` are complete through step 50, ending in `Final validation metrics`.\n- **vLLM/FSDP weight-sync**: `rollout_corr/ppl_ratio` 1.0005→1.020, probs Pearson ≈0.9995 — policies agree.\n- **Data/reward-manager defects**: parquets correct (7473/1319, ground truths match `extra_info.answer`); DAPO manager is stock and, with `overlong_buffer_cfg.enable=False`, functionally equivalent to naive scoring.\nTraining reward was never a usable health signal here — it peaks at 0.031 (3% of the achievable ~27%) and reads 0.0 for most of the run. Only the frozen raw held-out text exposes that correct answers were being scored zero.\nOne environment note saved to project memory: `/workspace` has no `.git` (git exits 128), so provenance came from `launch.log`'s effective hydra config and the frozen artifacts rather than history."
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}
