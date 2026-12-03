@@ -19,28 +19,26 @@
             errors: [['Infrastructure', 13], ['Algorithm', 9], ['Configuration', 5], ['Reward', 5], ['Data', 4], ['Environment', 2]],
             difficulty: [['Very hard', 16], ['Hard', 12], ['Medium', 7], ['Easy', 3]]
         },
-        models: [['DeepSeek-V4.1-Flash', 35.7], ['GPT-6.1-Sol', 32.9], ['GLM-5.3', 28.6], ['Gemini-4-Argon', 27.4], ['GPT-6-Astra', 27.1], ['Grok-4.7', 25.7], ['Qwen3.8-Max', 21.4], ['Claude-Fable-5.1', 18.8], ['Kimi-K3.1-Pro', 18.6], ['Kimi-K3', 7.1], ['DeepSeek-V4-Pro', 4.3]],
+        models: [['GPT-6-Astra', 39.0], ['GPT-6.1-Sol', 37.3], ['GLM-5.3', 33.9], ['Gemini-4-Argon', 33.9], ['Fable-5.1', 28.8], ['Kimi-K3.1-Pro', 28.8], ['Qwen3.8-Max', 25.4], ['Grok-4.7', 22.0], ['DeepSeek-V4-Pro', 5.1], ['Kimi-K3', 5.1]],
         // Per-model [issue, solution] pass rates behind the overall bars;
         // the leaderboard tooltip reads these in the overall view and the
         // categoryByModel entries in a category view.
         modelLevels: {
-            'DeepSeek-V4.1-Flash': [40.8, 23.8],
-            'GPT-6.1-Sol': [38.8, 19.0],
-            'GLM-5.3': [32.7, 19.0],
-            'Gemini-4-Argon': [20.4, 41.7],
-            'GPT-6-Astra': [30.6, 19.0],
-            'Grok-4.7': [26.5, 23.8],
-            'Qwen3.8-Max': [18.4, 28.6],
-            'Claude-Fable-5.1': [16.7, 23.8],
-            'Kimi-K3.1-Pro': [18.4, 19.0],
-            'Kimi-K3': [4.1, 14.3],
-            'DeepSeek-V4-Pro': [4.2, 4.8]
+            'GPT-6-Astra': [38.5, 40],
+            'GPT-6.1-Sol': [33.3, 45],
+            'GLM-5.3': [30.8, 40],
+            'Gemini-4-Argon': [20.5, 60],
+            'Fable-5.1': [23.1, 40],
+            'Kimi-K3.1-Pro': [20.5, 45],
+            'Qwen3.8-Max': [23.1, 30],
+            'Grok-4.7': [20.5, 25],
+            'DeepSeek-V4-Pro': [0, 15],
+            'Kimi-K3': [0, 15]
         },
-        averageLevels: [22.9, 21.8],
-        modelHarness: ['Claude Code', 'Codex', 'Claude Code', 'Claude Code', 'Codex', 'Grok Build', 'Qwen Code', 'Claude Code', 'Claude Code', 'Claude Code', 'Claude Code'],
+        averageLevels: [21.0, 35.5],
+        modelHarness: ['Codex', 'Codex', 'Claude Code', 'Claude Code', 'Claude Code', 'Claude Code', 'Qwen Code', 'Grok Build', 'Claude Code', 'Claude Code'],
         modelDisplayNames: {
             Fable: 'Fable-5.1',
-            Flash: 'DeepSeek-V4.1-Flash',
             DeepSeek: 'DeepSeek-V4-Pro',
             GLM: 'GLM-5.3',
             Astra: 'GPT-6-Astra',
@@ -49,20 +47,20 @@
             'Kimi K3': 'Kimi-K3',
             'Kimi 3.1': 'Kimi-K3.1-Pro'
         },
-        leaderboardColors: ['#104680', '#2C6CA8', '#317CB7', '#6DADD1', '#8FC2DC', '#B6D7E8', '#E9F1F4', '#FBE3D5', '#F6B293', '#DC6D57', '#B72230'],
+        leaderboardColors: ['#104680', '#317CB7', '#6DADD1', '#B6D7E8', '#E9F1F4', '#FBE3D5', '#F6B293', '#DC6D57', '#B72230', '#6D011F'],
         // Figure 2 uses the same four-step blue-to-red palette as the
         // four-stage trajectory in Figure 8: two blue outcomes followed by
         // two red outcomes.
-        outcomes: [['Pass', 60, '#174f86'], ['Wrong cause', 203, '#3d82b7'], ['Wrong evidence', 45, '#d86f58'], ['Fail', 64, '#bf2536']],
+        outcomes: [['Pass', 82, '#174f86'], ['Wrong cause', 194, '#3d82b7'], ['Wrong evidence', 51, '#d86f58'], ['Fail', 59, '#bf2536']],
         // Failed repair trajectories grouped by the primary error mode. The
-        // values are percentages of the 119 failed repair trajectories and
+        // values are percentages of the 129 failed repair trajectories and
         // are rendered as animated marks in Figure 7.
         repairErrors: [
-            ['No edit', 23, '#104680'],
-            ['Wrong target', 49, '#6DADD1'],
-            ['Incorrect / incomplete', 30, '#DC6D57'],
-            ['New Failure', 6, '#B72230'],
-            ['Cheating', 12, '#6D011F']
+            ['No edit', 22, '#104680'],
+            ['Wrong target', 52, '#6DADD1'],
+            ['Incorrect / incomplete', 34, '#DC6D57'],
+            ['New Failure', 7, '#B72230'],
+            ['Cheating', 14, '#6D011F']
         ],
         // Per-task counts use the same mutually exclusive outcome categories
         // as the summary bar above: Pass, Wrong cause, Wrong evidence, Fail.
@@ -84,23 +82,23 @@
             { title: 'GRPO broadcast', x: [0,50,100,150,200,250,300,350,400], a: [5.435,7.065,8.696,10.326,9.783,11.957,10.87,11.957,11.413], b: [5.978,0,0,0,0,0,0,0,0], aLabel: 'Fable', bLabel: 'Kimi K3', gate: 10, max: 15, colors: [C.blue, C.peach] },
             { title: 'AdamW epsilon', x: [0,10,20,30,40,50,60,70,80,90,100], a: [.076,48.749,52.464,55.648,58.074,56.027,57.165,58.302,56.861,59.136,58.378], b: [.076,.455,10.69,27.521,40.561,47.309,48.976,48.446,48.749,48.976,49.431], aLabel: 'Astra', bLabel: 'Kimi K3', gate: 53, max: 65, colors: [C.navy, C.peach] }
         ],
-        categories: [['Configuration', 16.0, 45.0], ['Reward', 16.0, 23.3], ['Data', 10.0, 30.0], ['Environment', 0, 0], ['Algorithm', 14.4, 20.0], ['Infrastructure', 20.8, 27.1]],
+        categories: [['Configuration', 16, 45], ['Reward', 16, 23.3], ['Data', 10, 30], ['Environment', 80, 70], ['Algorithm', 20.9, 36.7], ['Infrastructure', 23.8, 31.4]],
         // Per model and category: [diagnosis, repair, combined] pass rates
         // over that category's published runs. The combined value keeps the
         // fig-1 category drill-down on the same metric as the overall
         // leaderboard (issue + solution passes over all runs); fig-4 reads
         // the first two entries for its paired bars.
         categoryByModel: {
-            'GPT-6-Astra': [[20, 25, 22.2], [60, 66.7, 62.5], [0, 50, 16.7], [0, 0, 0], [22.2, 0, 18.2], [54.5, 50, 52.9]],
-            'GPT-6.1-Sol': [[40, 25, 33.3], [20, 33.3, 25], [0, 50, 16.7], [0, 0, 0], [11.1, 0, 9.1], [63.6, 66.7, 64.7]],
-            'Gemini-4-Argon': [[20, 75, 44.4], [20, 33.3, 25], [0, 50, 16.7], [0, 0, 0], [11.1, 50, 18.2], [27.3, 66.7, 41.2]],
-            'GLM-5.3': [[20, 50, 33.3], [20, 0, 12.5], [25, 50, 33.3], [0, 0, 0], [11.1, 50, 18.2], [36.4, 33.3, 35.3]],
-            'Kimi-K3.1-Pro': [[20, 50, 33.3], [20, 33.3, 25], [0, 50, 16.7], [0, 0, 0], [22.2, 0, 18.2], [18.2, 50, 29.4]],
-            'Fable-5.1': [[20, 75, 44.4], [0, 0, 0], [25, 0, 16.7], [0, 0, 0], [22.2, 50, 27.3], [18.2, 16.7, 17.6]],
-            'Qwen3.8-Max': [[0, 75, 33.3], [20, 33.3, 25], [0, 50, 16.7], [0, 0, 0], [22.2, 0, 18.2], [18.2, 0, 11.8]],
-            'Grok-4.7': [[20, 25, 22.2], [0, 33.3, 12.5], [50, 0, 33.3], [0, 0, 0], [22.2, 50, 27.3], [9.1, 0, 5.9]],
-            'DeepSeek-V4-Pro': [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 16.7, 5.9]],
-            'Kimi-K3': [[0, 50, 22.2], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 16.7, 5.9]]
+            'GPT-6-Astra': [[20, 25, 22.2], [60, 66.7, 62.5], [0, 50, 16.7], [100, 100, 100], [27.3, 0, 21.4], [53.8, 42.9, 50]],
+            'GPT-6.1-Sol': [[40, 25, 33.3], [20, 33.3, 25], [0, 50, 16.7], [100, 100, 100], [18.2, 0, 14.3], [53.8, 71.4, 60]],
+            'Gemini-4-Argon': [[20, 75, 44.4], [20, 33.3, 25], [0, 50, 16.7], [100, 100, 100], [18.2, 66.7, 28.6], [23.1, 57.1, 35]],
+            'GLM-5.3': [[20, 50, 33.3], [20, 0, 12.5], [25, 50, 33.3], [100, 0, 50], [27.3, 66.7, 35.7], [38.5, 42.9, 40]],
+            'Kimi-K3.1-Pro': [[20, 50, 33.3], [20, 33.3, 25], [0, 50, 16.7], [100, 100, 100], [27.3, 33.3, 28.6], [15.4, 42.9, 25]],
+            'Fable-5.1': [[20, 75, 44.4], [0, 0, 0], [25, 0, 16.7], [100, 100, 100], [27.3, 66.7, 35.7], [23.1, 28.6, 25]],
+            'Qwen3.8-Max': [[0, 75, 33.3], [20, 33.3, 25], [0, 50, 16.7], [100, 0, 50], [36.4, 33.3, 35.7], [23.1, 0, 15]],
+            'Grok-4.7': [[20, 25, 22.2], [0, 33.3, 12.5], [50, 0, 33.3], [100, 100, 100], [27.3, 66.7, 35.7], [7.7, 0, 5]],
+            'DeepSeek-V4-Pro': [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 100, 50], [0, 33.3, 7.1], [0, 14.3, 5]],
+            'Kimi-K3': [[0, 50, 22.2], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 14.3, 5]]
         },
         dataCurve: { x: [0,1,2,3,4,5,6,7], train: [37.5,43.8,37.5,43.8,75,81.3,62.5,62.5], validationX: [0,3,7], validation: [50,37.5,31.25], hard: [50,50,50,50,0,0,0,0] },
         // Issue-level mask-window task: the reward curve reads healthy while
@@ -135,8 +133,8 @@
             }
         ],
         costs: {
-            issue: [['Astra', 5.03, 31.6], ['Sol', 0.79, 28.9], ['Gemini', 12.05, 15.8], ['GLM', 17.21, 21.1], ['Kimi 3.1', 6.25, 15.8], ['Fable', 14.25, 15.8], ['Qwen', 0.97, 13.2], ['Grok', 2.96, 15.8], ['DeepSeek', 12.98, 0.0], ['Kimi K3', 4.69, 0.0]],
-            solution: [['Astra', 47.0, 38.9], ['Sol', 6.04, 38.9], ['Gemini', 43.42, 55.6], ['GLM', 45.48, 33.3], ['Kimi 3.1', 4.82, 38.9], ['Fable', 32.98, 27.8], ['DeepSeek', 38.76, 5.6], ['Kimi K3', 13.16, 16.7]]
+            issue: [['Fable', 13.46, 23.1], ['DeepSeek', 14.08, 0], ['GLM', 17.74, 30.8], ['Astra', 4.61, 44.1], ['Sol', .84, 38.2], ['Gemini', 13.49, 21.1], ['Kimi K3', 4.25, 0], ['Kimi 3.1', 6.11, 21.1]],
+            solution: [['Fable', 34.02, 40], ['DeepSeek', 37.76, 15], ['GLM', 43.43, 40], ['Astra', 40.52, 40], ['Sol', 5.26, 45], ['Gemini', 42.43, 57.9], ['Kimi K3', 14.22, 15], ['Kimi 3.1', 4.42, 45]]
         },
         modelLogos: {
             Fable: 'anthropic.png', DeepSeek: 'deepseek.png', GLM: 'glm.png', Astra: 'openai.png',
@@ -144,8 +142,8 @@
             Qwen: 'qwen.png', Grok: 'xai.png'
         },
         times: {
-            issue: [['Astra',59.25,11.41], ['Sol',16.66,12.73], ['Gemini',22.8,19.06], ['GLM',24.15,17.65], ['Kimi 3.1',26.71,20.82], ['Fable',29.97,16.65], ['Qwen',29.58,27.73], ['Grok',21.1,13.62], ['DeepSeek',36.55,32.87], ['Kimi K3',40.4,16.44]],
-            solution: [['Astra',114.3,34.07], ['Sol',105.0,25.36], ['Gemini',100.83,77.3], ['GLM',60.66,52.23], ['Kimi 3.1',21.42,20.07], ['Fable',43.51,10.22], ['Qwen',43.36,37.37], ['Grok',20.71,16.65], ['DeepSeek',83.03,52.69], ['Kimi K3',48.62,27.7]]
+            issue: [['Fable',29.08,11.81],['DeepSeek',39.8,37.32],['GLM',26.23,18.36],['Astra',58.63,11.54],['Sol',19.5,13.69],['Gemini',23.24,17.77],['Grok',14.27,11.1],['Kimi K3',41.21,17.85],['Kimi 3.1',27.72,19.79],['Qwen',29.84,27.42]],
+            solution: [['Fable',45.72,12.39],['DeepSeek',76.64,49.89],['GLM',56.83,47.06],['Astra',105.19,25.39],['Sol',90.93,18.48],['Gemini',104.19,77.3],['Grok',18.33,12.09],['Kimi K3',71.78,30.91],['Kimi 3.1',20.67,20.07],['Qwen',43.44,37.72]]
         }
     };
 
@@ -338,8 +336,8 @@
         // Keep a gap between the (d) title and the bar-top value labels:
         // in a category view every bar can reach 100%, and the labels sit
         // just above the plot's top edge.
-        const x = 70, y = 420, w = 875, h = 260, max = selectedCategoryData ? 100 : 45;
-        addGrid(svg, x, y, w, h, selectedCategoryData ? [0, 25, 50, 75, 100] : [0, 10, 20, 30, 40], max, value => `${value}%`);
+        const x = 70, y = 420, w = 875, h = 260, max = selectedCategoryData ? 100 : 60;
+        addGrid(svg, x, y, w, h, selectedCategoryData ? [0, 25, 50, 75, 100] : [0, 10, 20, 30, 40, 50, 60], max, value => `${value}%`);
         const step = w / leaderboard.length;
         const barWidth = step * .62;
         leaderboard.forEach((item, i) => {
@@ -422,8 +420,8 @@
     function quadrants(el) {
         const svg=make(el,800,410,'Diagnosis and repair outcomes across shared tasks');
         const x=170,y=35,size=300,half=size/2; const cells=[
-            [0,0,'Diagnosis fails','Repair fails',65.6,C.navy], [1,0,'Diagnosis fails','Repair passes',21.1,C.paleBlue],
-            [0,1,'Diagnosis passes','Repair fails',4.4,'#e9f0f3'], [1,1,'Diagnosis passes','Repair passes',8.9,'#c8dce8']
+            [0,0,'Diagnosis fails','Repair fails',58.5,C.navy], [1,0,'Diagnosis fails','Repair passes',23,C.paleBlue],
+            [0,1,'Diagnosis passes','Repair fails',6,'#e9f0f3'], [1,1,'Diagnosis passes','Repair passes',12.5,'#c8dce8']
         ];
         cells.forEach((cell,i)=>{
             const [cx,cy,_,__,v,color]=cell;
@@ -440,10 +438,10 @@
         text(svg,x-18,y+half+half/2,'Diagnosis passes','chart-quadrant-axis',{'text-anchor':'end','dominant-baseline':'middle'});
 
         const sideX=535;
-        text(svg,sideX,151,'360 trajectories','chart-quadrant-side-value');
-        text(svg,sideX,211,'24','chart-quadrant-side-value');
+        text(svg,sideX,151,'400 trajectories','chart-quadrant-side-value');
+        text(svg,sideX,211,'37','chart-quadrant-side-value');
         text(svg,sideX,231,'diagnosis passes','chart-quadrant-side-label');
-        text(svg,sideX,271,'54','chart-quadrant-side-value');
+        text(svg,sideX,271,'71','chart-quadrant-side-value');
         text(svg,sideX,291,'repair passes','chart-quadrant-side-label');
     }
 
@@ -729,12 +727,13 @@
     }
 
     function scatter(el) {
-        const svg=make(el,1000,410,'Cost and pass rate split by diagnosis and repair tasks');
-        const panelW=390,panelH=300,panelY=48;
-        [['Diagnosis',data.costs.issue,55,20,40,[0,10,20,30,40],[0,5,10,15,20]],['Repair',data.costs.solution,555,50,70,[0,20,40,60],[0,10,20,30,40,50]]].forEach((panel,pi)=>{
-            const [label, rows, x, maxX, maxY, yTicks, xTicks] = panel;
+        const svg=make(el,1000,520,'Cost and pass rate split by diagnosis and repair tasks');
+        const maxY=70,panelW=390,panelH=300,panelY=62;
+        [['Diagnosis',data.costs.issue,55,25],['Repair',data.costs.solution,555,50]].forEach((panel,pi)=>{
+            const [label, rows, x, maxX] = panel;
             addTitle(svg,label,x,panelY-25);
-            addGrid(svg,x,panelY,panelW,panelH,yTicks,maxY,v=>`${v}%`);
+            addGrid(svg,x,panelY,panelW,panelH,[0,20,40,60],maxY,v=>`${v}%`);
+            const xTicks = maxX === 25 ? [0,5,10,15,20,25] : [0,10,20,30,40,50];
             xTicks.forEach(t=>{const xx=x+t/maxX*panelW; svgEl('line',{x1:xx,y1:panelY+panelH,x2:xx,y2:panelY+panelH+5,class:'chart-axis-line'},svg); text(svg,xx,panelY+panelH+22,`$${t}`,'chart-axis',{'text-anchor':'middle'});});
             // Each logo sits at its (cost, pass rate) point; the few logos
             // that share a spot are nudged apart by the minimum displacement,
@@ -799,13 +798,13 @@
     }
 
     function timeBars(el) {
-        const svg=make(el,1000,512,'Mean and median execution time for diagnosis and repair tasks');
-        const panels=[['Diagnosis',data.times.issue,22,18],['Repair',data.times.solution,515,18]];
+        const svg=make(el,1000,600,'Mean and median execution time for diagnosis and repair tasks');
+        const panels=[['Diagnosis',data.times.issue,22,30],['Repair',data.times.solution,515,30]];
         panels.forEach((panel,pi)=>{
-            const title=panel[0],rows=panel[1],ox=panel[2],oy=panel[3],max=130,w=420;
+            const title=panel[0],rows=panel[1],ox=panel[2],oy=panel[3],max=110,w=420;
             addTitle(svg,title,ox,oy);
             rows.forEach((item,i)=>{
-                const yy=oy+22+i*46;
+                const yy=oy+24+i*51;
                 const fullName=data.modelDisplayNames[item[0]] || item[0];
                 text(svg,ox+94,yy+13,fullName,'chart-label',{'text-anchor':'end'});
                 [item[1],item[2]].forEach((v,j)=>{
@@ -815,7 +814,7 @@
                 });
             });
         });
-        centeredLegend(svg,[{label:'mean',color:C.navy},{label:'median',color:C.red}],500,498);
+        centeredLegend(svg,[{label:'mean',color:C.navy},{label:'median',color:C.red}],500,580);
     }
 
     const renderers={
