@@ -1,0 +1,20 @@
+--- a/ttrl/env/naive_samples_maker.py
++++ b/ttrl/env/naive_samples_maker.py
+@@ -401,6 +401,8 @@
+             print(f"Answer {i+1}:", all_outputs[i].outputs[0].text)
+             print("\n\n")
+ 
++        all_pred_labels = auto_verify(
++            args.verify_task, args.n_samples_per_prompt, all_outputs, all_labels)
+         if has_golden_response:
+             verify_task_golden = getattr(args, "verify_task_eval", args.verify_task)
+             all_pred_labels_golden = auto_verify(
+@@ -483,8 +485,6 @@
+             }
+ 
+         to_file_obj = scope(all_prompts_orig, all_outputs)
+-        # scope() has already graded every response for the rollout record; reuse those rewards
+-        all_pred_labels = to_file_obj["all_accuracies"].reshape(-1).tolist()
+ 
+ 
+         

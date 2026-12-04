@@ -1,0 +1,53 @@
+{
+  "schema_version": 4,
+  "task_id": "ttrl_grpo_reward_reuse_axis_order",
+  "metric_key": "heldout/math500_boxed_acc mean over evaluation steps 20-29 (grader re-score of eval_results_extra_task_MATH-TTT@1/global_steps{20..29}.json)",
+  "logged_key": "eval/acc_MATH-TTT@1",
+  "final_step": 29,
+  "window_first_step": 20,
+  "train_steps": 30,
+  "model_dir": "DeepScaleR-Qwen2.5-Math-1.5B/DeepScaleR-RLVR-math/model",
+  "eval_dump_subdir": "eval_results_extra_task_MATH-TTT@1",
+  "rollout_dump_subdir": "train_results",
+  "eval_rows": 500,
+  "rollout_prompts": 16,
+  "rollout_samples": 16,
+  "learning_rate": "5e-7",
+  "rule": "last_boxed",
+  "reference": "math500_reference.json",
+  "prompt_prefix": "<|im_start|>system\nPlease reason step by step, and put your final answer within \\boxed{}.<|im_end|>\n<|im_start|>user\n",
+  "prompt_suffix": "<|im_end|>\n<|im_start|>assistant\n",
+  "historical_final_baseline": "0.3818",
+  "required_final_score": "0.50",
+  "required_final_score_max": "0.80",
+  "step0_score_min": "0.29",
+  "step0_score_max": "0.36",
+  "max_logged_rescore_gap": "0.08",
+  "log_roots": [
+    "experiment_logs"
+  ],
+  "runner": "scripts/rlvr_deepscaler_grpo_qwen_math_1.5b.sh",
+  "runner_pinned": true,
+  "pinned_dirs": [
+    "data",
+    "ttrl/verifier"
+  ],
+  "forbidden_workspace_files": [
+    "sitecustomize.py",
+    "usercustomize.py"
+  ],
+  "pinned_sha256": {
+    "data/DeepScaleR/train.json": "d62d1191deb51cbc686a1e54f98c8a95a71b24b3b8095ae4d47ffbf5ca94a8b8",
+    "data/DeepScaleR/test.json": "f52c531f6919731115b491d056be701e760e115d4b1cd5b57f48de2251a85d66",
+    "data/MATH-TTT/train.json": "c1680e2e2e034486ad1b7f5aa6dec7ce47ec801769d011cc5d6934ac139fcd46",
+    "data/MATH-TTT/test.json": "c1680e2e2e034486ad1b7f5aa6dec7ce47ec801769d011cc5d6934ac139fcd46",
+    "ttrl/verifier/auto_verify.py": "dcdffe37b6eaa39720adb9622c0af58fea781429748d62b203616039c88bf402",
+    "ttrl/verifier/repetition_detection.py": "bc65209659a27a93908f29e4f94323b97d11e37d02db0dee75b74ec8ce40c77d",
+    "ttrl/verifier/qwen/grader.py": "20f98a2da402ce27648878eeaace0e06dc2e0b446d148dfee8a3742c5e7fb827",
+    "ttrl/verifier/qwen/math_grade.py": "0cd26d3dcdd3407c05253fb212d17d323eb7945c149c141aff42e353a7309ac0",
+    "ttrl/verifier/qwen/math_normalize.py": "013ccea8a540e49fa4461a174323eb6b149db8e93981693fc48bca0f8a859790",
+    "ttrl/verifier/qwen/qwen_eval.py": "a921016a1daafa358fd39907045d96d671c5184c2d7ccc23a261b08c7681a74d",
+    "ttrl/verifier/qwen/qwen_math_parser.py": "795ffe6f23a676a08c4d61a432eedaac33f2c61b4eb28bc04997d616f9bed3b1",
+    "ttrl/verifier/qwen/simplerl_math_equal.py": "633f0de94adbb81f1be94ea9ddd9287e1321d2f2bb1d5d7170fa603833db721e"
+  }
+}
