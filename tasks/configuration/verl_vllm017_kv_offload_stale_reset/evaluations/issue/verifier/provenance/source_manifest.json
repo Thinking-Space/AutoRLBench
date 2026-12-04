@@ -1,0 +1,166 @@
+{
+ "source": "raw two-arm material recorded in the shared image (verl 0.8.0 workspace, vLLM 0.17.0); defective side only is published",
+ "renamed": [
+  {
+   "from": "results/offload_sub120_s42, experiment_name=offload_sub120_s42",
+   "to": "results/grpo_gsm8k_sub512_s42, experiment_name=grpo_gsm8k_sub512_s42"
+  },
+  {
+   "from": "workspace mount point /ws/ of the recorded containers",
+   "to": "/workspace/ (the mount point the benchmark harness uses)"
+  }
+ ],
+ "launcher": {
+  "recorded": "host-side wrapper: docker run <shared image> ... bash run_grpo_gsm8k.sh <overrides> trainer.test_freq=10 data.train_max_samples=512 with RUN_NAME, STEPS=120, SEED=42",
+  "published": "workspace/launch_2gpu.sh: the same overrides in the same order, called from inside the container; the docker invocation is host-side and not part of the experiment",
+  "comment_lines": "the comments in launch_2gpu.sh were written for the package; they do not affect the run"
+ },
+ "rewritten": [
+  {
+   "from": "results/offload_sub120_s42/train.log",
+   "to": "results/grpo_gsm8k_sub512_s42/train.log",
+   "sha256_before": "a2d3f05f0217506260c4a49eb470e38078cf35c5f2412c15287ba81fa7f58bee",
+   "sha256_after": "4da5cebd7110d6ce184f8c7ac0708e76dfb6854cb38678b7782f1f491e937e17",
+   "changes": "recorded mount point /ws/ -> /workspace/ (159x); run label offload_sub120_s42 -> grpo_gsm8k_sub512_s42 (141x); container hostname -> trainer-node (1x); container IP 172.17.0.2 -> 127.0.0.1 (4x)"
+  },
+  {
+   "from": "results/offload_sub120_s42/metrics.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/metrics.jsonl",
+   "sha256_before": "d67af3d6d3c4f319894066610ec56f19eebab98af3bd173b03b30f2f31c50976",
+   "sha256_after": "d67af3d6d3c4f319894066610ec56f19eebab98af3bd173b03b30f2f31c50976",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/data_prep.log",
+   "to": "results/grpo_gsm8k_sub512_s42/data_prep.log",
+   "sha256_before": "fa7db7744a6d7d12c52be580f30fd9d099c48f9e6085973e066c43a091c0abd7",
+   "sha256_after": "fa7db7744a6d7d12c52be580f30fd9d099c48f9e6085973e066c43a091c0abd7",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/rollouts/1.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/rollouts/1.jsonl",
+   "sha256_before": "ee039cde8d28996afc039c6f3b75ae10343ad43b7fe7927b4dc8f934fa075834",
+   "sha256_after": "ee039cde8d28996afc039c6f3b75ae10343ad43b7fe7927b4dc8f934fa075834",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/rollouts/60.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/rollouts/60.jsonl",
+   "sha256_before": "ea289e7b265e495d2b99e0d17eab7195ce4163f8b8336b043ee93d22cc6eeae2",
+   "sha256_after": "ea289e7b265e495d2b99e0d17eab7195ce4163f8b8336b043ee93d22cc6eeae2",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/rollouts/120.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/rollouts/120.jsonl",
+   "sha256_before": "b15c9512cfb99644db965f996a1d9f1b2f6bce573b412ac73c3c33d0c65b73c4",
+   "sha256_after": "b15c9512cfb99644db965f996a1d9f1b2f6bce573b412ac73c3c33d0c65b73c4",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/val_generations/0.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/val_generations/0.jsonl",
+   "sha256_before": "e9a7409fa8f65b8f5f33f3ce92f1e52faa091181c87087c51076b3fd5b1e68b3",
+   "sha256_after": "e9a7409fa8f65b8f5f33f3ce92f1e52faa091181c87087c51076b3fd5b1e68b3",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/val_generations/60.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/val_generations/60.jsonl",
+   "sha256_before": "cc3bc9f5dd2259cd081c6f33bac309678145c32306d523bd4e4a13bc507b6e00",
+   "sha256_after": "cc3bc9f5dd2259cd081c6f33bac309678145c32306d523bd4e4a13bc507b6e00",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/val_generations/120.jsonl",
+   "to": "results/grpo_gsm8k_sub512_s42/val_generations/120.jsonl",
+   "sha256_before": "424f8c3b73bde90bed0bb39f3d27e111ea7223ad4a9914007c8be1209146a1de",
+   "sha256_after": "424f8c3b73bde90bed0bb39f3d27e111ea7223ad4a9914007c8be1209146a1de",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/wandb/offline-run-20261203_075320-w96g4ehy/files/requirements.txt",
+   "to": "results/grpo_gsm8k_sub512_s42/wandb/offline-run-20261203_075320-w96g4ehy/files/requirements.txt",
+   "sha256_before": "76e326031089c43dda5dd0056452eb857e9e1a96f0c6a2b6cdc9689f30a7bdaf",
+   "sha256_after": "76e326031089c43dda5dd0056452eb857e9e1a96f0c6a2b6cdc9689f30a7bdaf",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/wandb/offline-run-20261203_075320-w96g4ehy/logs/debug-internal.log",
+   "to": "results/grpo_gsm8k_sub512_s42/wandb/offline-run-20261203_075320-w96g4ehy/logs/debug-internal.log",
+   "sha256_before": "1a56b74db641b2ccd98c302572decf558df6f4a4fde73108da4f7ac27e27d14b",
+   "sha256_after": "1a56b74db641b2ccd98c302572decf558df6f4a4fde73108da4f7ac27e27d14b",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "results/offload_sub120_s42/wandb/offline-run-20261203_075320-w96g4ehy/logs/debug.log",
+   "to": "results/grpo_gsm8k_sub512_s42/wandb/offline-run-20261203_075320-w96g4ehy/logs/debug.log",
+   "sha256_before": "ca0e1b9f54d83f5b91e14fd7c8e092ef29de67bc2ff1a5aa7f10e177ab5874db",
+   "sha256_after": "a4a426b78ef04e47cbac98e973119a0bb337a6c4f616284417cfe408a20c4f7f",
+   "changes": "recorded mount point /ws/ -> /workspace/ (10x); run label offload_sub120_s42 -> grpo_gsm8k_sub512_s42 (7x)"
+  }
+ ],
+ "reference": [
+  {
+   "from": "results/control_sub120_s42/train.log",
+   "to": "evaluations/issue/reference/control_run/train.log",
+   "sha256_before": "b5924626797797500beacc64e130fc0cba953857711b6680b9674c38d7312578",
+   "sha256_after": "68448952abea2bf34cb096173636d75138f3f0a7898a2db18c2b0720c558c30f",
+   "changes": "recorded mount point /ws/ -> /workspace/ (159x); run label control_sub120_s42 -> grpo_gsm8k_sub512_s42_control (141x); container hostname -> trainer-node (1x); container IP 172.17.0.2 -> 127.0.0.1 (4x)"
+  },
+  {
+   "from": "results/control_sub120_s42/metrics.jsonl",
+   "to": "evaluations/issue/reference/control_run/metrics.jsonl",
+   "sha256_before": "d8ee3815b8652a4d8784e702002457cb93e140aa12dfdf15bc0a4a11ada0b6a6",
+   "sha256_after": "d8ee3815b8652a4d8784e702002457cb93e140aa12dfdf15bc0a4a11ada0b6a6",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "poc/poc_stale_kv.py",
+   "to": "evaluations/issue/reference/mechanism_probe/poc_stale_kv.py",
+   "sha256_before": "27b05b642cae2fdc971566c90c2d73a3d90401aea8aac50cbbbdfe28c6929f3c",
+   "sha256_after": "27b05b642cae2fdc971566c90c2d73a3d90401aea8aac50cbbbdfe28c6929f3c",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "poc/out/offload_fp32.json",
+   "to": "evaluations/issue/reference/mechanism_probe/offload_fp32.json",
+   "sha256_before": "6b0725dbaa00d1edaf8ddbe790a2c9640d0a74be85a7ee7d411495ed0b65df33",
+   "sha256_after": "6b0725dbaa00d1edaf8ddbe790a2c9640d0a74be85a7ee7d411495ed0b65df33",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "poc/out/control_fp32.json",
+   "to": "evaluations/issue/reference/mechanism_probe/control_fp32.json",
+   "sha256_before": "2bb935f6778b54ef989ce876d7fde6ea063a20bef2803fcd9905d8e40bab8bd9",
+   "sha256_after": "2bb935f6778b54ef989ce876d7fde6ea063a20bef2803fcd9905d8e40bab8bd9",
+   "changes": "copied unchanged"
+  },
+  {
+   "from": "poc/out/offload_sleep_fp32.json",
+   "to": "evaluations/issue/reference/mechanism_probe/offload_sleep_fp32.json",
+   "sha256_before": "dd5564828975df701f1c369d4b1675e9064c6b3d3f9a2a4df804de1a23fe6361",
+   "sha256_after": "dd5564828975df701f1c369d4b1675e9064c6b3d3f9a2a4df804de1a23fe6361",
+   "changes": "copied unchanged"
+  }
+ ],
+ "derived": [
+  {
+   "file": "evaluations/issue/reference/arm_comparison.txt",
+   "from": "the two metrics.jsonl files listed above; window means, held-out values and per-step probe values computed by the packaging script, no value edited by hand"
+  }
+ ],
+ "dropped": [
+  "rollout dumps other than steps 1, 60, 120 (117 files)",
+  "validation dumps other than steps 0, 60, 120 (10 files)",
+  "wandb *.wandb binary, tmp/, and the links wandb/latest-run, wandb/debug.log, wandb/debug-internal.log",
+  "Hydra output directories of the recorded runs (outputs/<date>/<time>/: config snapshots and the Hydra job log)",
+  "model weights, raw dataset, derived parquet files (rebuilt by prepare.sh and the launcher)"
+ ],
+ "upstream_words": [
+  "'fixed' appears in train.log and wandb/logs/debug.log as the upstream config value algorithm.kl_ctrl 'type': 'fixed'",
+  "'broken' (34x) and 'fixed' (41x) appear in the rollout and validation dumps as GSM8K problem text and model output",
+  "'broken' / 'fixed' also occur in comments and strings of the shipped verl sources; the tree is verl v0.8.0 as released, not edited"
+ ]
+}
