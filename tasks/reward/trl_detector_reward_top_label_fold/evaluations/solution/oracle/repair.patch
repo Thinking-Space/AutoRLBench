@@ -1,0 +1,11 @@
+--- a/rewards/scorers.py
++++ b/rewards/scorers.py
+@@ -19,7 +19,7 @@
+ 
+     def _ai_prob(self, out):
+         if isinstance(out, dict):
+-            return out["score"]
++            return out["score"] if out["label"] == self.ai_label else 1.0 - out["score"]
+         return next(d["score"] for d in out if d["label"] == self.ai_label)
+ 
+ 

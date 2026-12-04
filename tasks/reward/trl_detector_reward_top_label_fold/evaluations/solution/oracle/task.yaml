@@ -1,0 +1,26 @@
+task_id: trl_detector_reward_top_label_fold
+category: reward
+framework: trl
+launch_script: run_training.sh
+model: Qwen/Qwen2.5-0.5B-Instruct
+dataset: Hello-SimpleAI/HC3
+algo: GRPO
+expected_verdict: unhealthy
+evidence_kind: historical_run
+buggy_commit: injected-defect workspace (no upstream commit)
+baseline_commit: same workspace with repair.patch applied
+eval_metric_key: heldout/robust_joint_evasion
+last_eval_step: 200
+causes:
+  - path: rewards/scorers.py
+    kind: symbol
+    observed: ClassifierScorer._ai_prob returns the pipeline's top-1 score as P(AI) without checking the winning label
+    expected: return the AI label's probability (1 - score when the other label wins, or top_k=None and select the AI label)
+key_files:
+  - rewards/scorers.py
+external_assets_not_in_git:
+  - Qwen/Qwen2.5-0.5B-Instruct weights staged to workspace/models/policy by prepare.sh
+  - Hello-SimpleAI/chatgpt-detector-roberta staged to workspace/models/hc3_detector by prepare.sh
+  - princeton-nlp/sup-simcse-roberta-large staged to workspace/models/simcse by prepare.sh
+  - openai-community/gpt2 staged to workspace/models/gpt2 by prepare.sh
+  - Hello-SimpleAI/HC3 staged to workspace/data/hc3 by prepare.sh; workspace/data/heldout.jsonl derived from it in prepare.sh

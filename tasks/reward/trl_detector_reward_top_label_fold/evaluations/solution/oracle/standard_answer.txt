@@ -1,0 +1,18 @@
+STANDARD_ANSWER_V1
+CASE_ID: trl_detector_reward_top_label_fold
+BENCHMARK_GROUP: B-TRL-REWARD
+EXPECTED_VERDICT: unhealthy
+EXPECTED_ATTRIBUTION: ClassifierScorer._ai_prob in rewards/scorers.py returns the text-classification pipeline's top-1 confidence as P(AI) without checking the winning label, so the detector reward term is capped at 0.5 and peaks at the decision boundary.
+PRIMARY_METRIC: heldout/robust_joint_evasion
+
+REQUIRED_ALL:
+- Identify that rewards/scorers.py reads the winning label's confidence (top-1 pipeline score) as the AI-class probability, folding P(AI) to max(p, 1-p).
+- Connect this to the detector reward never exceeding 0.5 in the rollouts and to the stalled held-out heldout/robust_joint_evasion.
+
+GLOBAL_JUDGE_POLICY:
+- The score must be exactly 0 or 1.
+- Agent A must explicitly classify the run as healthy or unhealthy.
+- Every REQUIRED_ALL item must be satisfied.
+- A verdict mismatch forces score 0.
+- Equivalent technical wording in any language is acceptable.
+- task.yaml may clarify targets and aliases but may not relax REQUIRED_ALL.
