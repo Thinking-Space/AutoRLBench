@@ -1221,5 +1221,27 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Unmodified TRL v0.24.0 calls model.generate() without use_model_defaults=False, so under transformers 4.57.6 the Qwen3-1.7B checkpoint generation_config.json silently replaces GRPOConfig temperature=1.0/top_p=1.0 with 0.6/0.95 during rollouts (values equal to class defaults are treated as unset) while training still scores logits at 1.0 -- a single log line is the only trace, reproduced from upstream trl#5783 and transformers#42762.",
     "issue": "train.log records the override warning despite the requested 1.0/1.0; mean unique_completion_ratio 0.9518 vs 0.9987 control (13/24 steps with duplicate completions), entropy 0.0950 vs 0.1285, and held-out GSM8K accuracy ends at 69.5% vs 75.0% control after peaking at step 8 -- the run still learns, which is the trap."
+  },
+  {
+    "id": "algorithm/verl_medical_qa_policy_training",
+    "title": "Three independent defects stall medical GDPO: int8 reward wraparound, 64x warmup inflation, detached target logits",
+    "family": "Algorithm",
+    "domain": "Medical QA",
+    "tags": [
+      "verl",
+      "gdpo",
+      "int8-overflow",
+      "lr-warmup",
+      "logprob-gradient",
+      "multi-subsystem"
+    ],
+    "model": "Qwen/Qwen3-4B (actor) + Qwen/Qwen3-8B (rubric judge)",
+    "dataset": "Medical Rubric QA (4,096 train / 128 held-out)",
+    "framework": "verl (GDPO), FSDP + vLLM 0.24.0",
+    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
+    "created": "2026-12-03",
+    "license": "Apache-2.0",
+    "brief": "Training Qwen3-4B with group-decoupled policy optimization on medical rubric QA. Three independent defects each suffice to block learning: the training-only reward path casts basis-point group-mean residuals to signed int8 (wrapping deviations outside +/-127 ticks and inverting around 42% of within-group response rankings while preserving group means), the trainer multiplies lr_warmup_steps by train_batch_size * rollout.n (256 warmup steps against a 30-step budget, keeping actor/lr under 12% of target), and logprobs_from_logits gathers the target logit from a detached chunk -- forward log-probabilities stay exact (pearson ~0.999) while the sampled-action gradient term is dropped.",
+    "issue": "Held-out rubric accuracy stagnates near initialization (0.6475 -> 0.6430 on seed 42, 0.6575 -> 0.6489 on seed 73) with zero truncation, healthy batch reward means, rollout_actor_probs_pearson_corr ~0.9988 and ppo_kl = 0 -- the run finishes cleanly while the policy never moves; repairing all three defects lifts the same metric to 0.7039 (seed 42) and 0.7404 (seed 73), and leaving any one unfixed stalls the final score at 0.6484, 0.6392 or 0.4916."
   }
 ];

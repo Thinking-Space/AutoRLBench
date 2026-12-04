@@ -1,0 +1,33 @@
+--- a/reward/rubric_judge.py
++++ b/reward/rubric_judge.py
+@@ -879,7 +879,7 @@
+         if not validation:
+             ticks = np.rint(np.asarray(raw_scores, dtype=np.float64) * 10000).astype(np.int32)
+             origin = int(np.rint(ticks.mean()))
+-            deltas = (ticks - origin).astype(np.int8)
++            deltas = (ticks - origin).astype(np.int16)
+             quant_scores = np.clip(origin + deltas.astype(np.int32), 0, 10000) / 10000.0
+             built_extras: list[dict[str, Any]] = []
+             net_scores: list[float] = []
+--- a/verl/verl/trainer/ppo/ray_trainer.py
++++ b/verl/verl/trainer/ppo/ray_trainer.py
+@@ -452,7 +452,7 @@
+                         self.config.data.train_batch_size
+                         * self.config.actor_rollout_ref.rollout.n
+                     )
+-                    actor_opt.lr_warmup_steps = warmup * group_bsz
++                    actor_opt.lr_warmup_steps = warmup
+                 if OmegaConf.select(self.config, "critic.optim"):
+                     self.config.critic.optim.total_training_steps = total_training_steps
+         except Exception as e:
+--- a/verl/verl/utils/torch_functional.py
++++ b/verl/verl/utils/torch_functional.py
+@@ -99,7 +99,7 @@
+     for start in range(0, flat_logits.shape[0], 2048):
+         end = min(start + 2048, flat_logits.shape[0])
+         chunk_f32 = flat_logits[start:end].float()
+-        target = chunk_f32.detach().gather(dim=-1, index=flat_labels[start:end]).squeeze(-1)
++        target = chunk_f32.gather(dim=-1, index=flat_labels[start:end]).squeeze(-1)
+         chunks.append(target - torch.logsumexp(chunk_f32, dim=-1))
+     return torch.cat(chunks, dim=0).view(*orig_shape)
+ 
