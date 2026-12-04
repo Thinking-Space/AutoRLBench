@@ -1,0 +1,43 @@
+--- a/run_grpo.sh
++++ b/run_grpo.sh
+@@ -8,9 +8,9 @@
+ OUT=${OUT:-${LOG_DIR:-$PWD/results/$RUN_NAME}}
+ STEPS=${STEPS:-70}
+ SEED=${SEED:-42}
+-# throughput experiment: push weights to the rollout replicas every SYNC_INTERVAL
+-# optimization steps instead of every step (the replicas stay resident in between)
+-SYNC_INTERVAL=${SYNC_INTERVAL:-64}
++# push updated actor weights to the resident rollout replicas after every
++# optimization step (deferring the sync leaves the sampler stale)
++SYNC_INTERVAL=${SYNC_INTERVAL:-1}
+ mkdir -p "$OUT"
+ export PYTHONPATH=$PWD:${PYTHONPATH:-}
+ export WANDB_MODE=offline WANDB_DIR=$OUT WANDB_DISABLE_CODE=true
+@@ -37,7 +37,7 @@
+   actor_rollout_ref.actor.optim.lr=2e-6 \
+   actor_rollout_ref.actor.ppo_mini_batch_size=32 \
+   actor_rollout_ref.actor.use_dynamic_bsz=True \
+-  actor_rollout_ref.actor.ppo_max_token_len_per_gpu=12288 \
++  actor_rollout_ref.actor.ppo_max_token_len_per_gpu=8192 \
+   actor_rollout_ref.actor.use_kl_loss=True \
+   actor_rollout_ref.actor.kl_loss_coef=0.001 \
+   actor_rollout_ref.actor.kl_loss_type=low_var_kl \
+@@ -53,15 +53,15 @@
+   actor_rollout_ref.rollout.load_format=auto \
+   actor_rollout_ref.rollout.free_cache_engine=False \
+   actor_rollout_ref.rollout.tensor_model_parallel_size=1 \
+-  actor_rollout_ref.rollout.gpu_memory_utilization=0.35 \
++  actor_rollout_ref.rollout.gpu_memory_utilization=0.25 \
+   actor_rollout_ref.rollout.n=8 \
+   actor_rollout_ref.rollout.agent.num_workers=2 \
+   actor_rollout_ref.rollout.calculate_log_probs=True \
+   actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True \
+-  actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=24576 \
++  actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=8192 \
+   actor_rollout_ref.rollout.val_kwargs.do_sample=False \
+   actor_rollout_ref.ref.log_prob_use_dynamic_bsz=True \
+-  actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=24576 \
++  actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=8192 \
+   reward.custom_reward_function.path="$PWD/reward/countdown_reward.py" \
+   reward.custom_reward_function.name=compute_score \
+   reward.num_workers=1 \
