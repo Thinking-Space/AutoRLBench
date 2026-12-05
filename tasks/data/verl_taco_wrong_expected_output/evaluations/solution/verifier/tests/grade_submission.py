@@ -95,7 +95,7 @@ REQUIRED_SPEC_KEYS = {
 }
 
 # The prompt template the training parquets carry (byte-verified against the
-# sibling task's published data; the literal two-character \n before 'Use
+# originally published data; the literal two-character \n before 'Use
 # Standard Input format' is in the upstream data generation).
 PREFIX = (
     "Please write a python program to address the following QUESTION. "

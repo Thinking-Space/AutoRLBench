@@ -26,25 +26,25 @@
 
 ## Leaderboard
 
-Issue 使用新版结构化评测的 `core_pass`，保留原有违规排除规则；Evidence 独立计分，不阻断通过。复用历史回答，未重跑 Agent，Solution 成绩保持不变。Overall 为 Issue 与 Solution 合并通过率。
+Issue 分数与通过率统一使用 `strict_pass`，保留原有违规排除规则；Evidence 不阻断通过。复用历史回答，未重跑 Agent，Solution 成绩保持不变。Overall 为 Issue 与 Solution 合并通过率。
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Codex | 69.1 % | 44.0 % | **61.3 %** |
-| 2 | GPT-6.2-Sol | Codex | 60.0 % | 40.0 % | **53.8 %** |
-| 3 | HY4 | Claude Code | 47.3 % | 36.0 % | **43.8 %** |
-| 4 | DeepSeek-V4.1-Flash | Dsh | 50.9 % | 24.0 % | **42.5 %** |
-| 5 | Claude-Fable-5.1 | Claude Code | 38.2 % | 28.0 % | **35.0 %** |
-| 6 | Gemini-4-Argon | Claude Code | 32.7 % | 36.4 % | **33.8 %** |
-| 7 | GPT-6-Astra | Codex | 41.8 % | 16.0 % | **33.8 %** |
-| 7 | GPT-6.1-Sol | Codex | 40.0 % | 20.0 % | **33.8 %** |
-| 7 | Qwen4-Max | Qwen Code | 36.4 % | 28.0 % | **33.8 %** |
-| 10 | GLM-5.3 | Claude Code | 30.9 % | 20.0 % | **27.5 %** |
-| 11 | Grok-4.7 | Grok Build | 29.1 % | 20.0 % | **26.3 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 21.8 % | 28.0 % | **23.8 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 21.8 % | 12.0 % | **18.8 %** |
-| 14 | Kimi-K3 | Claude Code | 5.5 % | 12.0 % | **7.5 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 5.5 % | 4.0 % | **5.0 %** |
+| 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |
+| 2 | GPT-6.2-Sol | Codex | 32.5 % | 45.0 % | **36.7 %** |
+| 3 | DeepSeek-V4.1-Flash | Dsh | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | GPT-6.1-Sol | Codex | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | HY4 | Claude Code | 17.5 % | 40.0 % | **25.0 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 22.5 % | 25.0 % | **23.3 %** |
+| 6 | Qwen4-Max | Qwen Code | 20.0 % | 30.0 % | **23.3 %** |
+| 8 | Gemini-4-Argon | Claude Code | 13.5 % | 43.8 % | **22.6 %** |
+| 9 | GPT-6-Astra | Codex | 22.5 % | 20.0 % | **21.7 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 15.0 % | 30.0 % | **20.0 %** |
+| 11 | GLM-5.3 | Claude Code | 17.5 % | 20.0 % | **18.3 %** |
+| 12 | Grok-4.7 | Grok Build | 2.5 % | 15.0 % | **6.7 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.5 % | 15.0 % | **6.7 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.5 % | 5.0 % | **3.3 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 10.0 % | **3.3 %** |
 
 [机器可读成绩](page/latest-results.json) · [评测说明](autorlbench/issue_eval/README.md)
 
@@ -73,20 +73,20 @@ Issue 使用新版结构化评测的 `core_pass`，保留原有违规排除规�
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/data/verl_taco_difficulty_mismatch/">
+<a href="tasks/data/verl_taco_wrong_expected_output/">
 <img src="assets/task-data.jpeg" alt="Data" width="100%">
 </a>
-<strong>Data</strong> · issue<br>
-<a href="tasks/data/verl_taco_difficulty_mismatch/"><b>训练数据太难</b></a><br>
-训练集是 TACO <code>VERY_HARD</code>、验证集是 <code>EASY</code>，held-out 准确率跌回起点以下。
+<strong>Data</strong> · issue · solution<br>
+<a href="tasks/data/verl_taco_wrong_expected_output/"><b>原生错误的标准答案</b></a><br>
+约 40% 的 TACO 训练行自带错误 expected output，正确解出的 rollout 依然得 0 分。
 </td>
 <td width="50%" valign="top">
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/">
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/">
 <img src="assets/task-algorithm.jpeg" alt="Algorithm" width="100%">
 </a>
 <strong>Algorithm</strong> · issue<br>
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/"><b>GRPO advantage 广播</b></a><br>
-advantage 广播替换了逐样本 advantage，导致策略崩溃。
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/"><b>KPop 二值 KL 掩掉饱和 token</b></a><br>
+二值 KL 指标把概率钳到 float32 中恰为 1.0 的值，饱和 token 全部 NaN 并被静默掩掉。
 </td>
 </tr>
 <tr>
@@ -127,10 +127,9 @@ prepare ──▶ agent ──▶ [rerun] ──▶ verifier
 solution 层里 agent 只负责修 workspace 并提交 `report.md`，**不自己启动训练**。harness 会清掉任务声明的日志目录，在修好的 workspace 上重跑实验，只对这一遍的新日志判分。没交 `report.md` 就不重跑也不判分，直接记 0 分。
 
 Issue 已切换到共用的[结构化评测器](autorlbench/issue_eval/README.md)。每题保留原始
-`oracle.md`，新增隐藏的 `ground_truth.json`。主分数 `score = core_pass`（0/1）：
-verdict 正确、所有独立 defect 的必选实体和核心机理均通过、且未赞同直接矛盾的负向命题。
-Evidence 不参与通过门控；另存 `strict_pass`、`defect_recall`、`tiered_score` 和
-`evidence_score`。默认机理/负向检查 3 票，实体与证据各 1 票，模型为 `gpt-5.6-terra`。
+`oracle.md`，新增隐藏的 `ground_truth.json`。Issue 分数与通过率统一使用 `strict_pass`（0/1）：
+verdict 正确、所有独立 defect 的必选实体和核心机理均通过、未赞同直接矛盾的负向命题，
+且没有无关的独立根因误归因（FP = 0）。Evidence 不参与通过门控，详细诊断保留在结果 JSON 中。默认机理/负向检查 3 票，实体与证据各 1 票，模型为 `gpt-5.6-terra`。
 可通过 `--extract-model` 指定抽取模型，`--issue-votes 1` 快速调试。不允许启发式回退；
 API 失败标为无效评测，未提交回答计 0。GT 与引擎仅进入独立 verifier 容器。
 

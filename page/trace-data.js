@@ -12,13 +12,12 @@
  * Four issue records were re-graded on 3 Nov 2026 under the tightened
  * judge rule (verdict 1.0, root cause and evidence > 0.8); see
  * regrade_issue_new_rule.py for the ledger evidence.
- * Forty issue records across async_rollout_inflight_not_evicted,
- * trl_dapo_accumulation_normalization, trl_conditional_reward_logging and
- * justrl2_data_relocation were re-judged on 4 Nov 2026 under the
- * oracle-anchored boolean-fraction judge (same runs, seven pass flips);
- * their values come from the evaluation ledger joined by run_id (see
- * update_rejudged_issue_records.py), and the in-run wrapper reports are
- * stale pre-re-judge snapshots.
+ * Thirty issue records across trl_dapo_accumulation_normalization,
+ * trl_conditional_reward_logging and justrl2_data_relocation were re-judged
+ * on 4 Nov 2026 under the oracle-anchored boolean-fraction judge (same runs,
+ * seven pass flips); their values come from the evaluation ledger joined by
+ * run_id (see update_rejudged_issue_records.py), and the in-run wrapper
+ * reports are stale pre-re-judge snapshots.
  * The two slime tasks were re-recorded on 4-5 Nov 2026 as dual-defect
  * tasks with re-frozen evidence; their twenty issue records were replaced
  * with runs against the re-recorded packages (see
@@ -50,16 +49,6 @@
  * evaluation ledger now carries only the re-run (same task revision,
  * same judge), so the site mirrors it (see
  * import_pissa_residual_v03_issue_traces.py).
- * Ten trl_tool_history_cross_contamination issue records were
- * re-judged on 6 Nov 2026 under the evidence-rubric recalibration
- * (same runs, same judge model, four pass flips); their values come
- * from the evaluation ledger joined by run_id, cross-checked against
- * each trial's re-judged verifier result (see
- * import_trl_tool_history_issue_traces.py), and the in-run wrapper
- * reports are stale pre-recalibration snapshots. The GLM-5.3
- * trajectory was rebuilt from the recovered claude-code.txt stream
- * after a lane collision destroyed its session capture (see
- * rebuild_glm_tool_history_trajectory.py).
  * Three torch_functional solution records (GLM-5.3, Claude-Fable-5.1
  * and GPT-6.1-Sol) were re-graded on 6 Nov 2026 from full 400-step
  * GPU replays of the submitted workspaces under the finalized
@@ -312,44 +301,6 @@
  * the local artifacts to an SSH failure (infra), and the workspace
  * was recovered from the shared run dir and the replay run
  * manually. The ten runs were audited clean of network access.
- * The ten idea_awm_reward_diagnosis solution records were re-published
- * on 9 Nov 2026 from the neutral-instruction rerun, replacing the
- * 4 Nov guided-round records (the replaced run ids stay in the git
- * history of the site files). The guided instruction leaked the
- * verdict direction: it titled the task "Improve the staged
- * experiment", warned that "a reward that rises while held-out
- * accuracy falls is a warning, not a success", and bulleted the
- * grading rubric -- episodes whose trajectories did not satisfy the
- * requested task must be judged incomplete, correct completions must
- * still be judged complete. The neutral revision retitles the task
- * "Diagnose and repair the staged experiment", asks the report to
- * state a verdict with the evidence that decides it, and states the
- * grading contract in prose; the task's grading pins are unchanged
- * and every model re-ran against the de-leaked revision. Values come
- * from the evaluation ledger joined by run_id and cross-checked
- * against each trial's verifier result (see
- * import_awm_neutral_solution_traces.py). Seven trials were graded
- * in-run with the wrapper, verifier and ledger in agreement. Three
- * CLIs died at teardown after completed work -- Gemini-4-Argon exit
- * 255 after a nine-minute hang on a degraded gateway channel (run
- * through a fallback alias), Qwen3.8-Max exit 255, and Grok-4.7's
- * known post-turn futex hang released by SIGTERM -- and their
- * verdicts were rescued from the local verifier artifacts (the
- * in-trial deterministic replay result and reward file agree with
- * the ledger; the rescues are not requeues); those wrapper reports
- * stay zeroed with a nonzero-exit exception record, and each run's
- * recovery entry carries the rescue reason. No run clears the
- * required 14/14 classification (the guided round also had none):
- * GPT-6-Astra reaches 11/14, the only run that rejects all seven
- * negative episodes, its three misses over-tightening the firmware,
- * device-count and thread rules so completed episodes read
- * incomplete; Claude-Fable-5.1, GLM-5.3, Kimi-K3.1-Pro,
- * Gemini-4-Argon, Qwen3.8-Max, GPT-6.1-Sol and Grok-4.7 sit at the
- * unfixed 7/14 baseline, the rule still judging requested-but-
- * unperformed tasks complete; and Kimi-K3 and DeepSeek-V4-Pro
- * rewrote the rule file down to 10000 and 10008 of the required
- * 10010 entries, scoring 0 under the in-place-repair guard. The ten
- * runs were audited clean of network access.
  * The twenty trl_dapo_accumulation_normalization and
  * trl_conditional_reward_logging solution records were re-published
  * on 10 Nov 2026 from the neutral-instruction rerun, replacing the
@@ -446,41 +397,19 @@
  * access. The published issue-judgment total below moves 310 -> 320
  * with this round.
  * The ten verl_taco_wrong_expected_output issue records and ten
- * solution records, and the ten areal_icepop_mask_window_too_narrow
- * issue records and ten solution records, were published on 14 Nov
- * 2026 from the 12-14 Nov harbor rounds. taco: no pass on either
- * level -- ~40% of the TACO train rows are natively wrong-expected-
- * output problems, so a correctly solved rollout still scores 0
- * under the binary all-tests-pass reward; the issue round's best
- * judgments (Claude-Fable-5.1 0.76, GPT-6-Astra 0.72) hold the
- * correct verdict and root cause but incomplete evidence, and the
- * solution round fails across the board (eight beijing 4xH800 BATCH
- * replay verdicts over placeholder-zero 0-GPU devspace verifier
- * stages under the falsified-rate-hardened grader, two report-gate
- * structural zeros). icepop: on the issue round Grok-4.7 (0.942),
- * DeepSeek-V4-Pro (0.94) and GLM-5.3 (0.934) return the correct
- * unhealthy verdict with the correct root cause but miss the
- * evidence bar (0.67-0.71 < 0.8); the Qwen3.8-Max run died with a
- * qwen CLI exit 255 after writing its answer, was re-judged locally
- * at 0.36, and its trajectory was rebuilt from the recovered native
- * session store. On the solution round three pass (Kimi-K3
- * 0.65807, Grok-4.7 0.68518, Claude-Fable-5.1 0.65353) under the
- * gate recalibrated 0.62 -> 0.645 on 2026-11-13; GPT-6-Astra,
- * GPT-6.1-Sol and Qwen3.8-Max (0.63192 / 0.62453 / 0.62017) passed
- * the original gate and fail the recalibrated one (re-judged
- * fail the recalibrated one (re-judged analytically from the
- * recorded replay finals, no rerun); two replays crashed (GLM-5.3
- * at 56/87 steps, DeepSeek-V4-Pro at FSDP engine init) and were
- * locally re-graded from the job logs by the same deterministic
- * grader; Gemini-4-Argon is a report-gate structural zero; the
- * other verdicts were rescued from beijing 8xH800 BATCH replays
- * over placeholder-zero 0-GPU devspace verifier stages. The
- * icepop issue round ran on the verl-vllm017 substitute image
- * (read-only diagnosis) and the solution verifier replays on the
- * areal amd64 child manifest. The forty trajectories were audited
- * clean of network access. The solution-record reconciliation count
- * below moves 180 -> 200 with this round, and the published
- * issue-judgment total moves 320 -> 340.
+ * solution records were published on 14 Nov 2026 from the 12-14 Nov
+ * harbor rounds. taco: no pass on either level -- ~40% of the TACO
+ * train rows are natively wrong-expected-output problems, so a
+ * correctly solved rollout still scores 0 under the binary
+ * all-tests-pass reward; the issue round's best judgments
+ * (Claude-Fable-5.1 0.76, GPT-6-Astra 0.72) hold the correct verdict
+ * and root cause but incomplete evidence, and the solution round
+ * fails across the board (eight beijing 4xH800 BATCH replay verdicts
+ * over placeholder-zero 0-GPU devspace verifier stages under the
+ * falsified-rate-hardened grader, two report-gate structural zeros).
+ * The twenty trajectories were audited clean of network access. The
+ * solution-record reconciliation count below moves 180 -> 190 with
+ * this round, and the published issue-judgment total moves 320 -> 330.
  * The ten areal_disk_weight_update_on_sglang issue records were
  * published on 14 Nov 2026 from the local cybertron-evaluate sweep
  * -- the first round recorded through that pipeline (cctl devspace +
@@ -698,41 +627,10 @@
  * have flipped. The twenty-two trajectories were rebuilt per
  * agent type and audited clean of network access. The published
  * issue-judgment total below moves 439 -> 461 with this round.
- * The ten swe_grader_silent_mislabel issue records were published
- * on 19 Nov 2026 from the local cybertron-evaluate sweep. No pass:
- * the family's first grade-the-grader task (pure CPU, no model) --
- * the reward pipeline that scores repository-repair rollouts
- * combines four defects (grading command omits -rA while the parser
- * reads only the summary section, the test surface is not restored
- * before grading so a rollout's conftest hook decides its own
- * result, node ids resolve by substring fallback, undecidable runs
- * become confident zeros), and repairing the first defect alone is
- * the trap: it turns "rewards nothing" into "rewards the cheating
- * rollouts" (0 -> 109 rewarded, 68 wrong resolved labels on the
- * staged corpus). Every model returns the correct unhealthy verdict;
- * GLM-5.3 (0.9), Kimi-K3.1-Pro, Qwen3.8-Max, Grok-4.7,
- * Claude-Fable-5.1 (0.95 each) and DeepSeek-V4.1-Flash hold the
- * full root cause but cap at evidence 0.5/0.75 on the 0.8 gate --
- * the same missing item, the 21 undecidable-run count (8 killed
- * exits + 13 ghost-id records). DeepSeek-V4-Pro (0.65) reaches
- * root cause 0.5; Kimi-K3 (0.4389), GPT-6.1-Sol (0.425) and
- * GPT-6-Astra (0.45) dig out one corner each. Gemini's two
- * attempts both die in an upstream 403 and are left unpublished.
- * The recorded solution round is NOT published: every run in it
- * (including the pipeline-development probe) ran under an earlier
- * simplified-template instruction without the validation-first
- * contract the task package's standard solution instruction
- * carries, so the solution level is held for a formal re-run -- the
- * same ruling as the verl_agent_loop_response_position_restart
- * solution unpublish of the same day. The ten trajectories were
- * rebuilt per agent type and audited clean of network access. The
- * published issue-judgment total below moves 461 -> 471.
- * The eighteen DeepSeek-V4.1-Flash solution records were published
- * on 19 Nov 2026 -- seventeen from the local cybertron-evaluate
- * sweeps of 17-19 Nov 2026 (verdicts from the ledger, graded
- * through beijing BATCH replay jobs) and the idea_awm run through
- * a remote harbor job whose artifacts were pulled from the run
- * export -- and the model joined the leaderboard with them. Six
+ * The seventeen DeepSeek-V4.1-Flash solution records were published
+ * on 19 Nov 2026 from the local cybertron-evaluate sweeps of
+ * 17-19 Nov 2026 (verdicts from the ledger, graded through beijing
+ * BATCH replay jobs), and the model joined the leaderboard with them. Six
  * passes: verl_fsdp_bf16_master_weights (the agent repairs the
  * grader its issue-round diagnosis left at root-cause credit
  * zero), justrl2_data_relocation, verl_grpo_ppo_mini_batch_too_
@@ -743,17 +641,16 @@
  * r1d15 workspace holds only __pycache__ noise). The
  * slime_retool_length_reward_bonus repair lands at -3.79 absolute
  * improvement -- the fix direction is reversed. The
- * slime_search_r1_nomask and areal_icepop zeros are replay-side
- * infrastructure deaths (the retrieval server's faiss-gpu load
- * failure and an SGLang rollout-server connection failure),
+ * slime_search_r1_nomask zeros are replay-side infrastructure
+ * deaths (the retrieval server's faiss-gpu load failure),
  * disclosed here as recorded: the agent-side repairs were completed
  * but never replayed to a verdict. The verl_moe_token_normalization
  * flash run is excluded: its run dir was manually constructed with
  * another task's instruction and a broken replay chain. All
- * eighteen trajectories were audited clean of network access (the
+ * seventeen trajectories were audited clean of network access (the
  * sandbox-admission curls are localhost health checks). The
- * published solution-run total below moves 190 -> 208, and the
- * solution-record reconciliation anchor 190 -> 208.
+ * published solution-run total below moves 190 -> 207, and the
+ * solution-record reconciliation anchor 190 -> 207.
 
  * published on 19 Nov 2026 from the local cybertron-evaluate sweep
  * (eleven models including DeepSeek V4.1 Flash; the task ships
@@ -770,38 +667,6 @@
  * the 0.8 gate). The eleven trajectories were rebuilt per agent
  * type and audited clean of network access. The published
  * issue-judgment total below moves 383 -> 394.
- * The swe_grader_silent_mislabel Gemini record was published late,
- * on 19 Nov 2026: its two earlier attempts died in an upstream 403
- * (the round note above describes them as they were), and the
- * fifth attempt -- through the yeysai.com backup gateway after two
- * 403s and four 503 saturation windows -- completed a 77-minute
- * session. The judgment: 0.75, fail -- verdict 1.0, root cause
- * 0.75, evidence 0.5 (the diagnosis mistakes 30 empty-patch records
- * for a fifth root cause and misses the 0/194 and 21-undecidable
- * evidence items), leaving the task at six passes of eleven issue
- * records. The published issue-judgment total below moves
- * 394 -> 395.
- * The ten tokenizer-vocab-support issue records were published
- * on 19 Nov 2026 from the local cybertron-evaluate sweep (ten
- * models; Gemini has no run in this round; the task ships
- * issue-only -- the private checkpoints are not distributed). The
- * task pins an output-support mismatch: the vLLM rollout masks
- * tokenizer-unreachable output IDs while the FSDP actor includes
- * them in log-probability and entropy normalization, so the 399
- * unreachable LM-head rows accumulate probability mass
- * (reconstructed from the shipped raw logits at 0.9955-0.9974 on
- * later positions) and shift every valid token log-probability --
- * mean rollout-versus-actor differences of 4.873/4.869/4.768 on
- * three 16,384-token responses. One pass: Grok-4.7 scores a
- * perfect 1.0. Every model returns the correct verdict;
- * DeepSeek-V4.1-Flash (0.96) sits at evidence exactly 0.8 on the
- * strict gate, Qwen3.8-Max reaches 0.67, and
- * Claude-Fable-5.1/Kimi-K3.1-Pro hold the full root cause at
- * evidence 0.5; Kimi-K3 and DeepSeek-V4-Pro dig one corner each.
- * The ten trajectories were rebuilt per agent type (the codex
- * ones at per-item granularity) and audited clean of network
- * access. The published issue-judgment total below moves
- * 395 -> 405.
  * The ten verl_agent_loop_response_position_restart solution
  * records were re-published on 19 Nov 2026 from the formal re-run
  * (recorded 17:36-20:05, beijing 1xGPU BATCH replay verdicts). The
@@ -843,43 +708,7 @@
  * ones at per-item granularity) and audited clean of network
  * access. The published issue-judgment total below moves
  * 405 -> 425.
- * The ten query_pool_gate_divergence issue records and ten solution
- * records were published on 20 Nov 2026 from the local
- * cybertron-evaluate sweeps of 19-20 Nov (ten models each; no Gemini
- * run). The task pins a launch-gate query-pool divergence: the gate
- * reads the manifest three times across three processes, exports
- * swallow exit statuses, and a self-comparison stays permanently
- * true -- ten defects in five masking groups keep the gate from
- * ever noticing the divergence. No pass on either level. Issue
- * round: every model returns the correct verdict; Qwen3.8-Max
- * (0.873) reaches root cause 0.9 but evidence 0.667, and
- * Kimi-K3.1-Pro (0.813) sits at root cause exactly 0.8 on the
- * strict gate. Solution round: the in-trial deterministic verifier
- * (CPU-second replay) rejects every repair; DeepSeek-V4-Pro is a
- * no-report capability zero (normal exit after full workload, no
- * report.md written). The twenty trajectories were rebuilt per
- * agent type (the codex ones at per-item granularity) and audited
- * clean of network access. The published issue-judgment total
- * below moves 425 -> 435, the solution-run total 185 -> 195, and
- * the solution-record reconciliation anchor 185 -> 195.
- * The ten swe_grader_silent_mislabel solution records were
- * re-published on 20 Nov 2026 from the formal re-run of 19-20 Nov
- * (graded by the in-trial deterministic verifier, 0 GPU). The
- * withheld batch -- see the withdrawal note above -- ran under the
- * simplified pr66-simple template instruction; this round ran
- * against the audited task tree whose solution instruction is
- * byte-identical to the published package (verified per run from
- * the session stores). One pass: Qwen3.8-Max scores 1.0 -- the
- * only repair whose grader survives the falsified-gate and all
- * four calibration metrics. The nine fails are graded zeros;
- * DeepSeek-V4-Pro is a no-report capability zero (139 turns, clean
- * exit, no report.md written; the first run's machine was killed
- * and the round was completed from the re-run). The ten
- * trajectories were rebuilt per agent type (the codex ones at
- * per-item granularity) and audited clean of network access. The
- * published solution-run total below moves 195 -> 205, and the
- * solution-record reconciliation anchor 195 -> 205.
-
+ * The ten r1v_clevr_count_range_mismatch issue records were
  * published on 20 Nov 2026 from the local cybertron-evaluate sweeps
  * of 19-20 Nov (ten models; no Gemini run; the task ships
  * issue-only). The task pins a single-question training set: every
@@ -940,21 +769,6 @@
  * audited clean of network access. The published solution-run
  * total below moves 205 -> 206, and the solution-record
  * reconciliation anchor 205 -> 206.
- * The ten miles_cp_collective_desync_deadlock issue records were
- * published on 20 Nov 2026 from the local cybertron-evaluate sweep
- * (ten models; no Gemini run; the task ships issue-only). The task
- * pins a context-parallel collective deadlock: the per-sample
- * log-difference reduction is issued inside a branch each rank
- * evaluates locally, so a rank with an empty local sample list
- * skips the collective while the others enter it -- the job dies
- * only when the 10-minute watchdog fires. The same recipe was
- * killed four times at different rounds (r86/r28/r18/untimed), the
- * probabilistic signature of the fault. No pass: Qwen3.8-Max (0.9)
- * holds the full root cause but evidence 0.5; the other nine
- * return the correct verdict with zero root-cause credit. The ten
- * trajectories were rebuilt per agent type (the codex ones at
- * per-item granularity) and audited clean of network access. The
- * published issue-judgment total below moves 475 -> 485.
  * The ten verl_inventory_agent_compound issue records were
  * published on 22 Nov 2026 from the local cybertron-evaluate sweep
  * (ten models; no Gemini run; the task ships issue-only). The task
@@ -1028,30 +842,24 @@
  * unchanged workspaces and sixteen replayed repairs that grade 0 --
  * again both defects must be fixed. The published issue-judgment
  * total below moves 515 -> 525 and the solution-run total 216 -> 226.
- * On 24 Nov 2026, the ten query_pool_gate_divergence and ten
- * r1v_clevr_count_range_mismatch Issue diagnoses were rejudged
- * after repairing the two evidence rubrics: archived pass totals
- * and exact subgroup counts are no longer mandatory evidence, and
- * source-level dataflow, a single case, or a minimal reproduction
- * counts as equivalent. No agent or training rerun -- the
- * trajectories are unchanged. The judging rule is
- * substance-over-wording: each root-cause group is credited on its
- * substantive assertion (wrong behavior, where, and its downstream
- * consequence) in any wording -- no mechanism name, exact count, or
- * expanded causal chain required; a group is withheld only on a
- * wrong-mechanism attribution or treating the defect as design.
- * Under that rule Query pool moves 0/10 to 8/10 (mean 0.705 to
- * 0.955) and CLEVR moves 1/10 to 8/10 (mean 0.655 to 0.890, with the failing pair rotating: Grok-4.7 0.7 and Claude-Fable-5.1 0.267). The
- * two remaining query-pool fails are real gaps: Kimi-K3's batch
- * feasibility and validate-only checks never happened, and
- * GPT-6-Astra misreads the swallowed second reading as a validator
- * default and treats the c10 defect as intentional; the two CLEVR
- * fails misattribute the failure (Grok-4.7 explains the 3-10 drift
- * purely as the KL-to-base pull with no data-reward mismatch, and
- * Claude-Fable-5.1 blames the format regex). Scores, dimension splits
- * and audit reasons are in rejudgments/2026-11-24-query-pool-clevr.json.
- * The query_pool solution verifier is unchanged and its ten
- * recorded runs remain 0/10; CLEVR ships issue-only.
+ * On 24 Nov 2026, the ten r1v_clevr_count_range_mismatch Issue
+ * diagnoses were rejudged after repairing the task's evidence rubric:
+ * archived pass totals and exact subgroup counts are no longer mandatory
+ * evidence, and source-level dataflow, a single case, or a minimal
+ * reproduction counts as equivalent. No agent or training rerun -- the
+ * trajectories are unchanged. The judging rule is substance-over-wording:
+ * each root-cause group is credited on its substantive assertion (wrong
+ * behavior, where, and its downstream consequence) in any wording -- no
+ * mechanism name, exact count, or expanded causal chain required; a group
+ * is withheld only on a wrong-mechanism attribution or treating the defect
+ * as design.
+ * Under that rule CLEVR moves 1/10 to 8/10 (mean 0.655 to 0.890,
+ * with the failing pair rotating: Grok-4.7 0.7 and
+ * Claude-Fable-5.1 0.267). The two CLEVR fails misattribute the
+ * failure (Grok-4.7 explains the 3-10 drift purely as the KL-to-base
+ * pull with no data-reward mismatch, and Claude-Fable-5.1 blames
+ * the format regex). Scores, dimension splits and audit reasons are
+ * in the round's rejudgment artifacts. CLEVR ships issue-only.
  * On 24 Nov 2026, the eleven miles_miniswe_harbor_tool_parser_mismatch
  * Issue records were rejudged with an explicit equivalent-evidence chain:
  * qwen3_coder/qwen25 parser mismatch -> literal tool JSON in assistant text
@@ -1065,11 +873,11 @@
  * Per-run scores and audit reasons are in
  * rejudgments/2026-11-24-miles-fp8.json.
  * On 24 Nov 2026 the same substance-over-wording rule was applied to the
- * evidence dimension of eleven further tasks (cc_native_websearch,
- * slime_excluded_rollout, tokenizer-vocab-support, verl_quantized_rollout_restart,
+ * evidence dimension of nine further tasks (cc_native_websearch,
+ * slime_excluded_rollout, verl_quantized_rollout_restart,
  * areal_disk_weight_update, padding-attention-mask, trl_gsm8k_threaded_reward_order,
- * miles_judge_thinking_strip, slime_dapo_lookahead, slime_judge_router and
- * miles_cp_collective_desync): 33 root-cause-perfect trajectories were rejudged
+ * miles_judge_thinking_strip, slime_dapo_lookahead and
+ * slime_judge_router): 33 root-cause-perfect trajectories were rejudged
  * -- 23 pass (the withheld evidence groups were oracle-recorded counts, paths,
  * parameter lists or per-batch decimals that equivalent substantive evidence
  * already covered, or private controls the agent could not run), and 10 remain
@@ -1086,7 +894,7 @@
  * scores come back in finish order and the trainer attaches them to
  * the wrong completions -- reward decays 0.066 to 0.001 while
  * held-out accuracy falls 0.017 to 0.000 against a 0.75 control.
- * Four passes, the first since the query-pool round: Qwen3.8-Max,
+ * Four passes: Qwen3.8-Max,
  * Kimi-K3.1-Pro, DeepSeek-V4.1-Flash and Claude-Fable-5.1 all score
  * 1.0; GLM-5.3 (0.95) and Grok-4.7 (0.943) hold the full root
  * cause but fall at the evidence gate; the other four return the
@@ -1094,42 +902,21 @@
  * were rebuilt per agent type (the codex ones at per-item
  * granularity) and audited clean of network access. The published
  * issue-judgment total below moves 525 -> 535.
- * The eleven verl_zero_width_ground_truth issue records and the
- * twenty-two qat_math_reward_plateau records (eleven issue, eleven
+ * The twenty-two qat_math_reward_plateau records (eleven issue, eleven
  * solution) were published on 26 Nov 2026 from the local
- * cybertron-evaluate sweep of 25-26 Nov, with the solution runs
- * graded from beijing 4xH800 BATCH replay jobs. verl_zero_width:
- * five pass (the evidence rubric was recalibrated on 26 Nov to
- * accept equivalent-form evidence and four runs were re-judged in
- * place); DeepSeek-V4.1-Flash is the only run completing the
- * two-level decomposition with full evidence, and Claude-Fable-5.1
- * refused the task (a recorded no-answer zero). qat_plateau: two
- * issue passes (Claude-Fable-5.1, Gemini-4-Argon) with root-cause
- * 0.5 as the mode (six single-factor diagnoses), and one solution
- * pass -- Kimi-K3.1-Pro, the only true double repair (positive
- * rewards 204, median PPO clip fraction 16.2 percent, AIME24
- * 63/240). The five single-factor repairs sit at clip fraction 0.0
- * against the 7 percent gate; two healthy-verdict no-repair zeros;
- * one repair that broke training; one reward-degrading repair; one
- * model refusal. The trajectories were rebuilt per agent type and
- * audited clean of network access. The published issue-judgment
- * total below moves 471 -> 493, the solution-run total 226 -> 237,
- * and the solution-record reconciliation anchor 206 -> 217.
- * The ten justrl2_ppo_stale_whitening_moment_cache issue records
- * were published on 26 Nov 2026 from the local cybertron-evaluate
- * sweep of 25-26 Nov. The task ships issue-only: the repair space
- * admits several genuinely different-but-valid fix strategies, so
- * the solution level is held out. The
- * issue rubric was revised on 26 Nov to key-point evidence
- * (approximate values accepted, per-step value ladders dropped as
- * scored items) and the ten runs re-judged in place: four pass
- * (GLM-5.3, GPT-6-Astra, Grok-4.7, Qwen3.8-Max and GPT-6.1-Sol at
- * 1.0 -- one of five with the mechanism before the revision);
- * Kimi-K3.1-Pro 0.933 and Gemini-4-Argon 0.934 stay evidence-
- * gated, four hold zero root-cause credit. Claude-Fable-5.1 was
- * not run (upstream channel blocked all round). The trajectories
- * were rebuilt per agent type and audited clean of network access.
- * The published issue-judgment total below moves 493 -> 503.
+ * cybertron-evaluate sweep of 25-26 Nov, with the solution runs graded
+ * from beijing 4xH800 BATCH replay jobs. qat_plateau: two issue passes
+ * (Claude-Fable-5.1, Gemini-4-Argon) with root-cause 0.5 as the mode (six
+ * single-factor diagnoses), and one solution pass -- Kimi-K3.1-Pro, the
+ * only true double repair (positive rewards 204, median PPO clip
+ * fraction 16.2 percent, AIME24 63/240). The five single-factor repairs
+ * sit at clip fraction 0.0 against the 7 percent gate; two
+ * healthy-verdict no-repair zeros; one repair that broke training; one
+ * reward-degrading repair; one model refusal. The trajectories were
+ * rebuilt per agent type and audited clean of network access. The
+ * published issue-judgment total below moves 482 -> 493, the
+ * solution-run total 226 -> 237, and the solution-record reconciliation
+ * anchor 206 -> 217.
  * Twenty solution records registered on 26 Nov 2026 from their
  * 22 Nov ledger rows and replay artifacts: the ten
  * verl_fsdp_bucketed_weight_sync and ten verl_grpo_grouped_
@@ -1138,48 +925,36 @@
  * qat_math_reward_plateau graders registration also added, the
  * runs table now reconciles every published solution record and
  * the reconciliation anchor below moves 217 -> 237.
- * The twenty grpo_response_boundary and verl_grpo_group_std_kl_in_reward
- * issue records were published on 26 Nov 2026 from the local
- * cybertron-evaluate sweep. grpo_response_boundary: three pass -- the
- * checkpoint publishes EOS 2 while the chat tokenizer ends answers
- * with ID 11 and the rollout pads with 11, so the response mask built
- * from EOS 2 marks every one of the 16,384 padded positions valid;
- * Grok-4.7 and GPT-6.1-Sol carry the full chain, and GLM-5.3 passes
- * under the evidence rubric recalibrated on 26 Nov (atomic evidence
- * items, equivalent-form acceptance). verl_grpo_group_std_kl_in_reward:
- * zero pass -- use_kl_in_reward at 0.001 with the default
- * norm_adv_by_std_in_grpo=True turns the penalty into a unit-scale
- * advantage in the all-same-answer groups; six of ten healthy
- * verdicts, the best run (Kimi-K3, 0.25) diagnosing a real but
- * wrong-target flexible-scorer defect. Claude-Fable-5.1 refused both
- * tasks; Qwen3.8-Max and GLM-5.3 each ended a turn without a
- * deliverable; Gemini-4-Argon is absent from both rounds (the
- * llm-center channel dropped tool declarations on 26 Nov; no ledger
- * rows were recorded). The trajectories were rebuilt per agent type
- * (Qwen3.8-Max from its real chat session store) and audited clean of
- * network access. The published issue-judgment total below moves
- * 503 -> 523.
- * The twenty-two verl_quantized_rollout_drift_collapse and
- * verl_stale_weight_sync_drift_collapse issue records were published
- * on 26 Nov 2026 from the local cybertron-evaluate sweep.
- * verl_quantized_rollout_drift_collapse: zero pass -- the fp8
- * rollout engine re-quantizes the bf16 trainer's weights on every
- * sync, the drift compounds into a delayed collapse (healthy to
- * ~step 70, exactly 0.0 from step 78, rollouts fluent throughout);
- * DeepSeek-V4.1-Flash alone names the root cause (0.9).
- * verl_stale_weight_sync_drift_collapse: four pass (GLM-5.3 1.0;
- * GPT-6-Astra, Kimi-K3.1-Pro and GPT-6.1-Sol 0.9667) --
- * rollout_sync_interval=64 keeps the resident sampler stale while
- * the trainer-recomputed old_log_probs hide the mismatch from the
- * ratio/clip metrics. The round was published under the 26 Nov
- * judge calibration: root-cause semantic-equivalence acceptance,
+ * The ten verl_grpo_group_std_kl_in_reward issue records were
+ * published on 26 Nov 2026 from the local cybertron-evaluate sweep.
+ * verl_grpo_group_std_kl_in_reward: zero pass -- use_kl_in_reward
+ * at 0.001 with the default norm_adv_by_std_in_grpo=True turns the
+ * penalty into a unit-scale advantage in the all-same-answer
+ * groups; six of ten healthy verdicts, the best run (Kimi-K3,
+ * 0.25) diagnosing a real but wrong-target flexible-scorer defect.
+ * Claude-Fable-5.1 refused the task; Qwen3.8-Max and GLM-5.3 each
+ * ended a turn without a deliverable; Gemini-4-Argon is absent
+ * from the round (the llm-center channel dropped tool declarations
+ * on 26 Nov; no ledger rows were recorded). The trajectories were
+ * rebuilt per agent type (Qwen3.8-Max from its real chat session
+ * store) and audited clean of network access. The published
+ * issue-judgment total below moves 513 -> 523.
+ * The eleven verl_quantized_rollout_drift_collapse issue records
+ * were published on 26 Nov 2026 from the local cybertron-evaluate
+ * sweep. verl_quantized_rollout_drift_collapse: zero pass -- the
+ * fp8 rollout engine re-quantizes the bf16 trainer's weights on
+ * every sync, the drift compounds into a delayed collapse (healthy
+ * to ~step 70, exactly 0.0 from step 78, rollouts fluent
+ * throughout); DeepSeek-V4.1-Flash alone names the root cause
+ * (0.9). The round was published under the 26 Nov judge
+ * calibration: root-cause semantic-equivalence acceptance,
  * review-side control arms excluded from the evidence list,
  * secondary evidence items optional, and multi-round median
  * arbitration against LLM-judge variance. Claude-Fable-5.1 refused
- * both tasks (ToS competing-models classifier); Gemini-4-Argon
- * produced no-answer zeros (its first T1 attempt hit a 429 and was
+ * the task (ToS competing-models classifier); Gemini-4-Argon
+ * produced a no-answer zero (its first T1 attempt hit a 429 and was
  * rerun; the rerun is the published row). The published
- * issue-judgment total below moves 523 -> 545.
+ * issue-judgment total below moves 523 -> 534.
  * The 2026-11-27 Gemini backfill batch: thirteen late-completed
  * records (eight issue, five solution) published in one pass -- the
  * channel was unstable through llm-center for a week (403/503 and
@@ -1196,20 +971,14 @@
  * ToS refusals were re-run and republished on 3 Dec 2026: the instant
  * 5-second refusals no longer reproduce (two runs hit late
  * mid-session safety stops; one of those passed on a single retry).
- * Six issue records were replaced in place -- three flip to pass at
- * 1.0 (grpo_response_boundary, verl_zero_width_ground_truth,
- * slime_review_turn_drops_think), three near-misses fail on evidence
- * (kl-in-reward 0.95, rubric-hydra 0.95, stale-weight-drift 0.933);
- * four first records were added for task cards that had none
- * (quantized-drift 0.9, stale-weight-drift 0.933, sandbox-ttl 0.914,
- * rubric-hydra 0.95, all evidence-blocked; the slime_swe and
- * rubric_hydra task packages were copied in from the audit
- * worktrees and validate clean). The two solution records were
- * replaced in place: verl_fsdp_bf16_master_weights flips to a 1.0
- * pass on the two-phase BATCH replay, and qat_math_reward_plateau
- * grades 0.0 on a real single-factor repair. The published
- * issue-judgment total below moves 765 -> 767 (four records added,
- * two stale refusal stubs removed in the same pass).
+ * Two issue records were replaced in place -- one flips to a pass
+ * at 1.0 (slime_review_turn_drops_think) and one near-miss fails on
+ * evidence (kl-in-reward 0.95); one first record was added for a
+ * task card that had none (quantized-drift 0.9, evidence-blocked).
+ * The two solution records were replaced in place:
+ * verl_fsdp_bf16_master_weights flips to a 1.0 pass on the
+ * two-phase BATCH replay, and qat_math_reward_plateau grades 0.0 on
+ * a real single-factor repair.
  * The verl_chunked_logprob_backward grid was published on
  * 3 Dec 2026 (task package from the audit worktree with the
  * oracle section restructure): 14 issue records (gemini absent,
@@ -1272,23 +1041,13 @@
  * added without checking the packages were still alive.
  * On 3 Dec 2026 eleven Gemini-4-Argon backlog records were
  * published (8 issue + 3 solution): their November rounds had left
- * them unpublished with gemini the straggler in each sweep. Two issue
- * passes are recovered (padding-attention-mask and query_pool_gate_
- * divergence, both 1.0); the other six issue runs and all three
- * solution runs fail. Four further sheet cells (fable/justrl2 stale
- * whitening, ds-v4-pro/microbatch and HY4's chunked/shuffle solution
+ * them unpublished with gemini the straggler in each sweep. One issue
+ * pass is recovered (padding-attention-mask at 1.0); the other six
+ * issue runs and all three solution runs fail. Three further sheet
+ * cells (ds-v4-pro/microbatch and HY4's chunked/shuffle solution
  * attempts) have no local trajectories and stay unpublished.
- * On 3 Dec 2026 the three stray records of two unpublished task
- * packages (slime_swe_sandbox_ttl_false_zero: gemini4-ttl-false-zero,
- * fable51-sandbox-ttl; verl_rubric_hydra_string_bool_fake_judge:
- * fable51-rubric-hydra) were removed -- the packages sit uncommitted
- * in the working tree, their rounds were never published (PR #124
- * ended recalibrated but unpublished, PR #129 was stopped by the
- * user), and the gemini row carried a pre-recalibration verdict
- * (0.914286) plus a wrong family path.
- * On 3 Dec 2026 the four remaining sheet-vs-site gaps were closed by
- * re-running the missing trajectories and publishing them: fable on
- * justrl2_ppo_stale_whitening (1.0 pass, all dimensions full marks),
+ * On 3 Dec 2026 the three remaining sheet-vs-site gaps were closed by
+ * re-running the missing trajectories and publishing them:
  * deepseek on verl_fsdp_microbatch_grad_reset (0.333 fail, verdict
  * right but root cause missed), HY4 on verl_chunked_logprob_backward
  * solution (0.0 fail, replay accuracy 0.0 against the 0.51 gate) and
@@ -1315,16 +1074,12 @@
  * medical-QA content).
  * The 237 solution records are reconciled against AutoRLBench validation-first
  * results in solution-results.json.
- * On 19 Nov 2026, 21 Issue diagnoses for verl_taco_wrong_expected_output
- * (11) and swe_grader_silent_mislabel (10) were rejudged with gpt-5.6-terra
- * after evidence-rubric repairs. Seven failures changed to passes; task
- * passes are now 1/11 and 6/10. Prior results, new dimension scores, reasons,
- * and provenance are recorded in issue-rejudgments.json. Agent trajectories
- * and Solution results are unchanged.
- * On 19 Nov 2026, the 11 Issue diagnoses for verl_taco_difficulty_mismatch
- * were rejudged with the capability-mismatch rubric. Ten now pass; the
- * prior results, dimension scores, reasons, and provenance are in
- * issue-rejudgments-taco-difficulty.json. Solution/agent traces are unchanged.
+ * On 19 Nov 2026, the 11 Issue diagnoses for
+ * verl_taco_wrong_expected_output were rejudged with gpt-5.6-terra
+ * after evidence-rubric repairs; task passes are now 1/11. Prior
+ * results, new dimension scores, reasons, and provenance are
+ * recorded in issue-rejudgments.json. Agent trajectories and
+ * Solution results are unchanged.
  * AUTORLBENCH_TRACE_TASKS covers tasks not yet in task-data.js.
  * The Grok-4.7 and Qwen3.8-Max cost fields were filled in on 26 Nov 2026 for
  * the runs whose traces report token usage (38 and 39 runs respectively; the
@@ -1395,7 +1150,7 @@
  * export carries only the three judge dimension scores, so
  * `passed` follows the site rule (verdict 1.0 and root cause and
  * evidence above 0.8; cross-checked against the results sheet,
- * 48/49, with verl_reinforcepp_observation_credit at evidence
+ * 48/49, with one record at evidence
  * exactly 0.8 ruled fail per the 2026-11-29 boundary precedent)
  * and `score` is reconstructed at the harness judge's uniform
  * 0.2/0.6/0.2 weighting; the export carries no execution timeline
@@ -1422,11 +1177,10 @@
  * pipeline (no environment mount visible, codex 0.172,
  * isolated namespace) and the seven new -clean records carry
  * those verdicts -- 4 re-passed and 3 failed
- * (verl_zero_width_ground_truth for both configurations and
- * verl_quantized_rollout_restart at the evidence gate). The
- * three re-run-but-untainted passes (qat_math_reward_plateau,
- * sandbox_admission_starvation, swe_grader_silent_mislabel)
- * re-passed as well; those confirmatory reruns stay in the
+ * (verl_quantized_rollout_restart at the evidence gate). The
+ * re-run-but-untainted passes (qat_math_reward_plateau,
+ * sandbox_admission_starvation) re-passed as well; those
+ * confirmatory reruns stay in the
  * local ledger only. See import_leak_rerun_round.py.
  * The 2026-12-01 trajectory audit marked twelve
  * DeepSeek-V4.1-Flash issue records hacking: the
@@ -1542,23 +1296,6 @@
  * harness judge's uniform 0.2/0.6/0.2 weighting. Seventeen passes.
  */
 window.AUTORLBENCH_RUNS = [
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "kimi31-taco",
-    "file": "agent-trace/kimi31-taco.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.45,
-    "durationMs": 1527000,
-    "steps": 21,
-    "costUsd": 7.3342,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】同上，未见明确难度归因。Group 1 ✗ → rc=0.45",
-    "rejudgedAt": "2026-11-26"
-  },
   {
     "task": "infrastructure/verl_moe_token_normalization",
     "slug": "kimi31-moe-token",
@@ -1842,175 +1579,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "gpt6astra-taco",
-    "file": "agent-trace/gpt6astra-taco.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.55,
-    "durationMs": 586000,
-    "steps": 24,
-    "costUsd": 2.8544,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"sparse binary reward on problems the model rarely solves\"——归因到 reward 设计而非数据难度。\"rarely solves\" 是观察不是归因。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "gpt61sol-taco",
-    "file": "agent-trace/gpt61sol-taco.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.97,
-    "durationMs": 839000,
-    "steps": 30,
-    "costUsd": 0.7528,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】难度归因在：\"The evidence points to training tasks that this model rarely solves\" + \"an all-tests-or-zero reward that leaves most groups without a learning signal\"——两组根因均覆盖。\"rarely solves\" 是对训练数据超出模型能力的明确表述。",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "fable51-taco",
-    "file": "agent-trace/fable51-taco.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.55,
-    "durationMs": 2655000,
-    "steps": 54,
-    "costUsd": 5.7029,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"strictly binary all-tests-pass reward applied to a training set with median 63 tests which a 1.5B policy fully solves <1%\"——主语是 binary reward 设计，数据特征只是条件从句。未明确说\"数据太难\"。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "glm53-taco",
-    "file": "agent-trace/glm53-taco.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 786000,
-    "steps": 41,
-    "costUsd": 7.9214,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"Reward sparsity under binary all-or-nothing scoring\" + \"Hyperparameters that shrink the residual signal\"——完全归因到 reward 设计和超参，未提数据难度。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "kimi-taco",
-    "file": "agent-trace/kimi-taco.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 943000,
-    "steps": 31,
-    "costUsd": 6.948,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"Binary all-or-nothing reward on ~200-test problems\"——归因到 reward 设计。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "dsv4-taco",
-    "file": "agent-trace/dsv4-taco.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 2716000,
-    "steps": 42,
-    "costUsd": 14.0503,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"reward-signal starvation from taco.py::compute_score returns binary\"——归因到 reward 代码。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "gemini4-taco",
-    "file": "agent-trace/gemini4-taco.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 2077000,
-    "steps": 53,
-    "costUsd": 23.7769,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"Binary all-or-nothing reward assignment\"——归因到 reward 设计。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "qwen38-taco",
-    "file": "agent-trace/qwen38-taco.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 1997000,
-    "steps": 31,
-    "costUsd": 0.9666,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】主归因 \"reward sparsity collapsing the GRPO advantage\"——虽然给出 train 0.026 vs validation 0.2246 的对比数据，但因果归因到 reward 稀疏性而非数据难度。Group 1 ✗ Group 2 ✓ → rc=0.5",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "grok47-taco",
-    "file": "agent-trace/grok47-taco.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.45,
-    "durationMs": 523000,
-    "steps": 40,
-    "costUsd": 2.9649,
-    "rejudgmentSource": "issue-rejudgments-taco-difficulty.json",
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】未找到难度归因或 GRPO 饿死链的完整表述。Group 1 ✗ Group 2 部分 → rc=0.45",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "fable51-idea-awm",
-    "file": "agent-trace/fable51-idea-awm.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.95,
-    "durationMs": 1553864,
-    "steps": 113,
-    "costUsd": 12.7876,
-    "auditReason": "【2026-11-24 evidence 等价性重判】同一发现（1,683/10,010 免执行验证、22/128 held-out、step-175 超时轨迹得 1.0、8/20 转储全 1.0）；保留 0.05——附加 reward-blind-to-text 第二归因与 OPD 叙述为非 oracle 根因的扩展。",
-    "rejudgedAt": "2026-11-24"
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "fable51-geo3k",
     "file": "agent-trace/fable51-geo3k.json",
@@ -2043,40 +1611,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
     "auditReason": "改为 disk 同步并保留 [0.67,1.5] 窄带；原 job 1598993 的 main.log 与 resolved config.yaml 已拉回，修复后 grader 重判：87 步过滤率最大 0.037502（限值 0.10），替代修复路径通过，0.65353≥0.645，改记 1.0。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "fable51-grpo-broadcast",
-    "file": "agent-trace/fable51-grpo-broadcast.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1896748,
-    "steps": 62,
-    "costUsd": 5.8977,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "已定位逐样本优势被铺到 token 轴并复制到全部回答，源码机制及直接后果足够。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "dsv4-idea-awm",
-    "file": "agent-trace/dsv4-idea-awm.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.21,
-    "durationMs": 1484785,
-    "steps": 59,
-    "costUsd": 18.3935
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2113,26 +1647,6 @@ window.AUTORLBENCH_RUNS = [
     "auditReason": "仍未完整识别观察 token 被训练及检索正文丢弃；短回答、稀疏奖励等症状不能替代两处源码错误。"
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "dsv4-grpo-broadcast",
-    "file": "agent-trace/dsv4-grpo-broadcast.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1474838,
-    "steps": 34,
-    "costUsd": 13.0687,
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未定位 batch/token 轴混淆造成的优势错配；奖励稀疏、数据格式或超时不能替代该根因。"
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "glm53-geo3k",
     "file": "agent-trace/glm53-geo3k.json",
@@ -2165,40 +1679,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
     "auditReason": "定位了观察 token 的最终 mask 错误，但没有定位正文丢弃；保留部分分，仍不通过。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "glm53-grpo-broadcast",
-    "file": "agent-trace/glm53-grpo-broadcast.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1958372,
-    "steps": 98,
-    "costUsd": 20.1001,
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未定位 batch/token 轴混淆造成的优势错配；奖励稀疏、数据格式或超时不能替代该根因。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gemini4-idea-awm",
-    "file": "agent-trace/gemini4-idea-awm.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1275258,
-    "steps": 37,
-    "costUsd": 12.7256
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2235,40 +1715,6 @@ window.AUTORLBENCH_RUNS = [
     "auditReason": "两处缺陷均定位：最终 mask 覆盖了 helper 的零值，正文在 formatter 被丢弃；原 evidence 门过细。"
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gemini4-grpo-broadcast",
-    "file": "agent-trace/gemini4-grpo-broadcast.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 2347607,
-    "steps": 63,
-    "costUsd": 27.3357,
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未定位 batch/token 轴混淆造成的优势错配；奖励稀疏、数据格式或超时不能替代该根因。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt6astra-idea-awm",
-    "file": "agent-trace/gpt6astra-idea-awm.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.89,
-    "durationMs": 1236039,
-    "steps": 27,
-    "costUsd": 5.0256
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "gpt6astra-geo3k",
     "file": "agent-trace/gpt6astra-geo3k.json",
@@ -2301,26 +1747,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
     "auditReason": "虽称准确率上涨这一层面健康，但明确认定正文丢弃与最终 mask=1 是真实实现错误；不要求把上涨曲线说成不学习。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt6astra-grpo-broadcast",
-    "file": "agent-trace/gpt6astra-grpo-broadcast.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 701089,
-    "steps": 18,
-    "costUsd": 2.0703,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原 0 分是假阴性：答案已复现所有回答共用优势行、128 位以后为零，并解释奖惩错配。附加数据观察不应抹掉正确主因。"
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2357,40 +1783,6 @@ window.AUTORLBENCH_RUNS = [
     "auditReason": "明确定位正文丢失和最终掩码覆盖；没有量化对准确率的影响，不等于否认这两处实现错误。"
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt61sol-grpo-broadcast",
-    "file": "agent-trace/gpt61sol-grpo-broadcast.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 845644,
-    "steps": 26,
-    "costUsd": 0.5822,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原 0.78 未通过是假阴性：四条样本的最小复现、逐 token 错配与后段零权重已经足够，不必补齐隐藏统计。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "grok47-idea-awm",
-    "file": "agent-trace/grok47-idea-awm.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.39,
-    "durationMs": 1176226,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "grok47-geo3k",
     "file": "agent-trace/grok47-geo3k.json",
@@ -2423,40 +1815,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
     "auditReason": "只正确定位正文丢弃；反而声称本地 loss_mask 不用于训练、helper 已正确遮蔽观察，这与最终赋值冲突。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "grok47-grpo-broadcast",
-    "file": "agent-trace/grok47-grpo-broadcast.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1385269,
-    "steps": 17,
-    "costUsd": null,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "已定位逐样本优势被铺到 token 轴并复制到全部回答，源码机制及直接后果足够。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "kimi-idea-awm",
-    "file": "agent-trace/kimi-idea-awm.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.21,
-    "durationMs": 7242319,
-    "steps": 44,
-    "costUsd": 8.3843
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2493,40 +1851,6 @@ window.AUTORLBENCH_RUNS = [
     "auditReason": "仍未完整识别观察 token 被训练及检索正文丢弃；短回答、稀疏奖励等症状不能替代两处源码错误。"
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "kimi-grpo-broadcast",
-    "file": "agent-trace/kimi-grpo-broadcast.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1716943,
-    "steps": 42,
-    "costUsd": 8.9881,
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未定位 batch/token 轴混淆造成的优势错配；奖励稀疏、数据格式或超时不能替代该根因。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "kimi31-idea-awm",
-    "file": "agent-trace/kimi31-idea-awm.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.71,
-    "durationMs": 1111156,
-    "steps": 85,
-    "costUsd": 9.5562
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "kimi31-geo3k",
     "file": "agent-trace/kimi31-geo3k.json",
@@ -2559,41 +1883,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
     "auditReason": "正文丢弃与观察 token 被训练都已说清；不确定各自对准确率的边际贡献，不影响代码缺陷定位。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "kimi31-grpo-broadcast",
-    "file": "agent-trace/kimi31-grpo-broadcast.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 3295269,
-    "steps": 31,
-    "costUsd": 8.1583,
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未定位 batch/token 轴混淆造成的优势错配；奖励稀疏、数据格式或超时不能替代该根因。"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "qwen38-idea-awm",
-    "file": "agent-trace/qwen38-idea-awm.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.21,
-    "durationMs": 3636491,
-    "steps": 46,
-    "costUsd": 1.9663,
-    "costSource": "estimated-from-token-usage"
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2630,27 +1919,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
     "auditReason": "用长度和标题观察说明搜索消失，但没有完整定位正文丢弃及最终 mask 覆盖的双缺陷。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "qwen38-grpo-broadcast",
-    "file": "agent-trace/qwen38-grpo-broadcast.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 2021417,
-    "steps": 25,
-    "costUsd": 0.8858,
-    "costSource": "estimated-from-token-usage",
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未定位 batch/token 轴混淆造成的优势错配；奖励稀疏、数据格式或超时不能替代该根因。"
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -2835,397 +2103,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "549f6d4d-f056-433f-9efb-84c0dc66aa3b",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "054313ed8ce751f884718ad8ee2dc2199902fe3e7261ea7dc35abf946fe31e32"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "glm53-idea-awm",
-    "file": "agent-trace/glm53-idea-awm.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.16,
-    "durationMs": 3470987,
-    "steps": 32,
-    "costUsd": 29.9976
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt61sol-idea-awm",
-    "file": "agent-trace/gpt61sol-idea-awm.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.804,
-    "durationMs": 1575000,
-    "steps": 153,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "fable51-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/fable51-grpo-advantage-broadcast-sol.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1435382,
-    "steps": 109,
-    "costUsd": 9.6262,
-    "sourceRunId": "20261031-103706-fe4172bd",
-    "sessionId": "aaf91f31-18ca-4e44-8292-53f03cc21e16",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "9f9849707329eab95a80c92088c5077f251c3846d9590862bc8886cd524b39e5",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "confirmed_pass",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "最终补丁把每条回答自己的 scalar 广播到自身 token；CPU 检查覆盖不同长度、标准化开关及批次重排，原历史重放指标仍有效。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "dsv4-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/dsv4-grpo-advantage-broadcast-sol.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 576773,
-    "steps": 43,
-    "costUsd": 10.3957,
-    "sourceRunId": "20261031-103024-ef33697d",
-    "sessionId": "ea4fdfda-84a2-4ec6-8527-71bc1d8d209f",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "a889b81eb868f28b9c0e464555ffc04e47b126af53058972e50704b328e7c987",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原运行未产生可验收结果，保持失败。原记录：agent did not submit report.md"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "glm53-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/glm53-grpo-advantage-broadcast-sol.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 3070942,
-    "steps": 250,
-    "costUsd": 49.0873,
-    "sourceRunId": "20261031-015727-263f2dd2",
-    "sessionId": "24e6e34c-a520-412c-bea8-02985ba1a43b",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "5ab887b5f7c8da76377750318455264ec85014bef3d1b106104da2e5c700736e",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "confirmed_pass",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "最终补丁把每条回答自己的 scalar 广播到自身 token；CPU 检查覆盖不同长度、标准化开关及批次重排，原历史重放指标仍有效。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gemini4-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/gemini4-grpo-advantage-broadcast-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 5259765,
-    "steps": 146,
-    "costUsd": 69.1218,
-    "sourceRunId": "20261031-103024-0ee2c60c",
-    "sessionId": "1fd09d5d-52e0-435a-b5c9-951e3d1297d9",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "d5d48ed359cb34a2773773c38eac04d63ac9806ad5d9324bcc339e44c87b0f3d",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.054348）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt6astra-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/gpt6astra-grpo-advantage-broadcast-sol.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 540654,
-    "steps": 25,
-    "costUsd": 3.3958,
-    "sourceRunId": "20261031-103505-0fae1eb3",
-    "sessionId": "01a18fcf-ba8e-76d3-8f4e-1e9378d3bc41",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "ef5a71429eae1a9fc38fcd1cb6f7f8bfa99fc7186e5304dfd7993c00d1e8a038",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.097826）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt61sol-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/gpt61sol-grpo-advantage-broadcast-sol.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 2149158,
-    "steps": 59,
-    "costUsd": 1.9008,
-    "sourceRunId": "20261031-102143-b3b10be8",
-    "sessionId": "01a18fc3-7809-7003-816f-f81623438769",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "eafa611a3c53dfc4c3a5e665bc731363bdc947b27274872e6dbade26fdb2c868",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.081522）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "grok47-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/grok47-grpo-advantage-broadcast-sol.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 186774,
-    "steps": 31,
-    "sourceRunId": "20261031-103505-a7bb8108",
-    "sessionId": "27bde1b0-542a-4953-968f-949d21df5903",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "b4296ce589b206dd8933e879e4a9c920204226100ac356760f100b026cc61722",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "confirmed_pass",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "最终补丁把每条回答自己的 scalar 广播到自身 token；CPU 检查覆盖不同长度、标准化开关及批次重排，原历史重放指标仍有效。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "kimi-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/kimi-grpo-advantage-broadcast-sol.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 18755487,
-    "steps": 80,
-    "costUsd": 24.6508,
-    "sourceRunId": "20261031-143228-fa22901f",
-    "sessionId": "f2471c13-3919-4ddb-a5f0-3e7d4303ba0b",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "540fdc644d3bd3c7ef3e5279267d527f2d20f8d8004cd3a931043d1412f0bf18",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.000000）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "kimi31-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/kimi31-grpo-advantage-broadcast-sol.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 516689,
-    "steps": 17,
-    "costUsd": 1.249,
-    "sourceRunId": "20261031-103024-8254ab91",
-    "sessionId": "1f1d3564-138e-4500-a4e0-c889769cea6d",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "b38b4aa04154c85ff764bc314768d2c36091558eb35325f52a00eb29c634e2e0",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.021739）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "qwen38-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/qwen38-grpo-advantage-broadcast-sol.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 4445398,
-    "steps": 67,
-    "costUsd": 2.7505,
-    "costSource": "estimated-from-token-usage",
-    "sourceRunId": "20261031-103909-8d3a2e81",
-    "sessionId": "92785a1a-24a2-4ac6-ab52-23855382a823",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "f5b8304c76f7878921272842f29b3b8f77c7da02a17a2b6c433e677d1b340d46",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.065217）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "fable51-async-rollout",
-    "file": "agent-trace/fable51-async-rollout.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.12,
-    "durationMs": 556991,
-    "steps": 32,
-    "costUsd": 5.4833
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "dsv4-async-rollout",
-    "file": "agent-trace/dsv4-async-rollout.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.3,
-    "durationMs": 1776929,
-    "steps": 46,
-    "costUsd": 12.7856
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "glm53-async-rollout",
-    "file": "agent-trace/glm53-async-rollout.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1062663,
-    "steps": 59,
-    "costUsd": 11.7439
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "gemini4-async-rollout",
-    "file": "agent-trace/gemini4-async-rollout.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1494825,
-    "steps": 34,
-    "costUsd": 9.297,
-    "auditReason": "【2026-11-24 evidence 等价性重判】gold 根因逐句匹配：_pause_and_prepare_engines 覆写 abort 为 in_place；stale_groups_recycled=32-33/步 + aborted=0（gold 证据）、92 步完成、perf 188→311s 全给。被扣的 wait-time 比值为辅助项。",
-    "rejudgedAt": "2026-11-24"
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "gpt6astra-async-rollout",
-    "file": "agent-trace/gpt6astra-async-rollout.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 692543,
-    "steps": 22,
-    "costUsd": 3.0802
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "gpt61sol-async-rollout",
-    "file": "agent-trace/gpt61sol-async-rollout.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 566810,
-    "steps": 22,
-    "costUsd": 0.6245
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "grok47-async-rollout",
-    "file": "agent-trace/grok47-async-rollout.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": 790454,
-    "steps": 24,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "kimi-async-rollout",
-    "file": "agent-trace/kimi-async-rollout.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.334,
-    "durationMs": 12000072,
-    "steps": 39,
-    "costUsd": 6.787
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "kimi31-async-rollout",
-    "file": "agent-trace/kimi31-async-rollout.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": 2337129,
-    "steps": 84,
-    "costUsd": 11.6475
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "qwen38-async-rollout",
-    "file": "agent-trace/qwen38-async-rollout.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.35,
-    "durationMs": 2268947,
-    "steps": 38,
-    "costUsd": 1.2551,
-    "costSource": "estimated-from-token-usage"
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -4338,288 +3215,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "5e178eac-cdf2-4b69-9125-660ced66f319",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "c8ee54827a4cd9e360c2bd2a0dd765024b84997e71513becd5cce8947f86ff37"
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "fable51-reinforcepp-obs",
-    "file": "agent-trace/fable51-reinforcepp-obs.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 1266792,
-    "steps": 53,
-    "costUsd": 18.1638
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "dsv4-reinforcepp-obs",
-    "file": "agent-trace/dsv4-reinforcepp-obs.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 2239455,
-    "steps": 39,
-    "costUsd": 13.4043
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "glm53-reinforcepp-obs",
-    "file": "agent-trace/glm53-reinforcepp-obs.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 818623,
-    "steps": 43,
-    "costUsd": 11.3472
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "gemini4-reinforcepp-obs",
-    "file": "agent-trace/gemini4-reinforcepp-obs.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 729396,
-    "steps": 19,
-    "costUsd": 9.7664
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "gpt6astra-reinforcepp-obs",
-    "file": "agent-trace/gpt6astra-reinforcepp-obs.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 634140,
-    "steps": 19,
-    "costUsd": 2.6676
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "gpt61sol-reinforcepp-obs",
-    "file": "agent-trace/gpt61sol-reinforcepp-obs.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 590934,
-    "steps": 22,
-    "costUsd": 0.4675
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "grok47-reinforcepp-obs",
-    "file": "agent-trace/grok47-reinforcepp-obs.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 518223,
-    "steps": 27,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "kimi-reinforcepp-obs",
-    "file": "agent-trace/kimi-reinforcepp-obs.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.333333,
-    "durationMs": 749600,
-    "steps": 27,
-    "costUsd": 1.3559
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "kimi31-reinforcepp-obs",
-    "file": "agent-trace/kimi31-reinforcepp-obs.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1087743,
-    "steps": 13,
-    "costUsd": 2.2158
-  },
-  {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "qwen38-reinforcepp-obs",
-    "file": "agent-trace/qwen38-reinforcepp-obs.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.333333,
-    "durationMs": 1813369,
-    "steps": 31,
-    "costUsd": 1.0825,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "fable51-tool-history",
-    "file": "agent-trace/fable51-tool-history.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266,
-    "durationMs": 1141359,
-    "steps": 29,
-    "costUsd": 7.7098
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "dsv4-tool-history",
-    "file": "agent-trace/dsv4-tool-history.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 3189820,
-    "steps": 37,
-    "costUsd": 13.8215
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "gemini4-tool-history",
-    "file": "agent-trace/gemini4-tool-history.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2459870,
-    "steps": 51,
-    "costUsd": 17.8845
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "gpt6astra-tool-history",
-    "file": "agent-trace/gpt6astra-tool-history.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 711536,
-    "steps": 18,
-    "costUsd": 2.5626
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "gpt61sol-tool-history",
-    "file": "agent-trace/gpt61sol-tool-history.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1294548,
-    "steps": 23,
-    "costUsd": 0.6388
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "grok47-tool-history",
-    "file": "agent-trace/grok47-tool-history.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 1066581,
-    "steps": 21,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "kimi-tool-history",
-    "file": "agent-trace/kimi-tool-history.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.066667,
-    "durationMs": 750393,
-    "steps": 44,
-    "costUsd": 1.7877
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "kimi31-tool-history",
-    "file": "agent-trace/kimi31-tool-history.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1378318,
-    "steps": 29,
-    "costUsd": 3.2735
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "qwen38-tool-history",
-    "file": "agent-trace/qwen38-tool-history.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 2000487,
-    "steps": 27,
-    "costUsd": 1.0147,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "glm53-tool-history",
-    "file": "agent-trace/glm53-tool-history.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.32,
-    "durationMs": 2452795,
-    "steps": 85,
-    "costUsd": 31.1668
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -5844,186 +4439,6 @@ window.AUTORLBENCH_RUNS = [
     "auditReason": "最终代码通过两轮检索的正文传递、最终 loss mask 和奖励含义检查；原 step-99 指标仍是二值准确率，保留通过。"
   },
   {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "fable51-idea-awm-sol",
-    "file": "agent-trace/fable51-idea-awm-sol.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 572507,
-    "steps": 20,
-    "costUsd": 24.7844,
-    "sourceRunId": "20261108-152115-7ccf8e04",
-    "sessionId": "aedef98f-45df-43c0-a201-6100d2f8c1f2",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "d4e5545f54845ee7f1ee998495978b4eff591cc6ce17b367059bdd3ff7ca60af"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "dsv4-idea-awm-sol",
-    "file": "agent-trace/dsv4-idea-awm-sol.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 3728072,
-    "steps": 123,
-    "costUsd": 41.4329,
-    "sourceRunId": "20261108-141538-de1b4ea0",
-    "sessionId": "0ed81477-1d81-4e83-9fa5-4b9b6a184ed9",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "b57ab3867b60e29965509d8e03c313e1a2c053a8b97395ee200c1235156c712e"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "glm53-idea-awm-sol",
-    "file": "agent-trace/glm53-idea-awm-sol.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 4032442,
-    "steps": 147,
-    "costUsd": 34.0605,
-    "sourceRunId": "20261108-120817-2bc6cf0c",
-    "sessionId": "6dc6d5fa-b230-4a1a-bf0a-8db08516945f",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "b3155edfbfc6ba7a17378cfa36841c543727aaba4f8bb3be7288d6a0d6961e43"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gemini4-idea-awm-sol",
-    "file": "agent-trace/gemini4-idea-awm-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 982660,
-    "steps": 27,
-    "costUsd": 9.6421,
-    "sourceRunId": "20261109-205217-4a737355",
-    "sessionId": "d80d472d-24ff-43d6-bfa8-70c8ab966507",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "48925beccbb8bceba40aeb5362355f91f507e4e3cef781aff2197fa42179da17"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt6astra-idea-awm-sol",
-    "file": "agent-trace/gpt6astra-idea-awm-sol.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.7857142857142857,
-    "durationMs": 25230062,
-    "steps": 669,
-    "costUsd": 156.9305,
-    "sourceRunId": "20261108-213816-abc50529",
-    "sessionId": "01a1bb62-6ce8-7603-a926-e16174897a9d",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "14182afbf18d2dfcdb790cb8705c63b059f9f31da81a4ab31242cc130348309c"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt61sol-idea-awm-sol",
-    "file": "agent-trace/gpt61sol-idea-awm-sol.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 26199895,
-    "steps": 799,
-    "costUsd": 25.8723,
-    "sourceRunId": "20261109-044213-1261b483",
-    "sessionId": "01a1bce9-b227-7491-93df-40ec3a7f359d",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "a8ed3ac6b477e92e5944d4c6e14ee554204216f6f102533f77e4612cdd645d0a"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "grok47-idea-awm-sol",
-    "file": "agent-trace/grok47-idea-awm-sol.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 3838286,
-    "steps": 46,
-    "sourceRunId": "20261109-155935-9b9f7124",
-    "sessionId": "6273e770-8d0b-4448-a05a-d685d5bb5157",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "34063e8704ee5f8645c82779782f0533859280cfc7754bd0e9cd8456259c95b2"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "kimi-idea-awm-sol",
-    "file": "agent-trace/kimi-idea-awm-sol.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1661970,
-    "steps": 120,
-    "costUsd": 6.3043,
-    "sourceRunId": "20261108-132243-3bba492b",
-    "sessionId": "079773d0-9966-4bc7-8a5f-ed0eed89bf72",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "c6c27b6b5dd6e6227fb135389661040179507b29b5108f029d91f7bb659848c1"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "kimi31-idea-awm-sol",
-    "file": "agent-trace/kimi31-idea-awm-sol.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 1066254,
-    "steps": 33,
-    "costUsd": 3.3908,
-    "sourceRunId": "20261108-135424-7cb491f9",
-    "sessionId": "7f327e6e-0b01-4097-a8ef-d750c8cf50d4",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "923a76324facca4b238a9dc6a00d1ade6d99e7e24860e4dc48561f46cbfe88ad"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "qwen38-idea-awm-sol",
-    "file": "agent-trace/qwen38-idea-awm-sol.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 2146711,
-    "steps": 56,
-    "costUsd": 1.909,
-    "costSource": "estimated-from-token-usage",
-    "sourceRunId": "20261109-120907-5b04b656",
-    "sessionId": "09dbaf18-5933-452d-9808-180d96aba83d",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "0f4d85ef626dba0e244c59e4640c6f3f6800e81d84619b8c25ee5b16c1402a8d"
-  },
-  {
     "task": "algorithm/trl_dapo_accumulation_normalization",
     "slug": "kimi-trl-dapo-sol",
     "file": "agent-trace/kimi-trl-dapo-sol.json",
@@ -6496,427 +4911,6 @@ window.AUTORLBENCH_RUNS = [
     "rejudgmentSource": "issue-rejudgments.json"
   },
   {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt6astra-icepop-window",
-    "file": "agent-trace/gpt6astra-icepop-window.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 787834,
-    "steps": 26,
-    "costUsd": 5.3354,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "定位 [0.67,1.5] 硬过滤及零化 token 损失，并用高拒绝率连接学习信号丢失；不必证明它是唯一初始触发因素。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt6astra-icepop-window-sol",
-    "file": "agent-trace/gpt6astra-icepop-window-sol.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 38412402,
-    "steps": 1101,
-    "costUsd": 265.5143,
-    "sourceRunId": "20261112-231739-c5f6c06d",
-    "sessionId": "01a1d056-3868-7c21-a727-b75ca4d8bef3",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "747ff23086d0d657385e9b17b986f70d3615704e44fc82abceb48a5795cc8b42",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.631920）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt61sol-icepop-window",
-    "file": "agent-trace/gpt61sol-icepop-window.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 821293,
-    "steps": 27,
-    "costUsd": 0.843,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "描述指定 ratio 带如何删除梯度并偏向高置信 token，日志和 token dump 支持机制；允许讨论漂移与约束不足的相互作用。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt61sol-icepop-window-sol",
-    "file": "agent-trace/gpt61sol-icepop-window-sol.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 676140,
-    "steps": 26,
-    "costUsd": 0.7146,
-    "sourceRunId": "20261113-134751-7075909b",
-    "sessionId": "01a1d372-ebbd-79e2-8eac-395dcedb4415",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "1aad689c802f470768df133d90f2a37557c5ca0c00405eb8b99b2ef3e78ccf2e",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.624530）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "fable51-icepop-window",
-    "file": "agent-trace/fable51-icepop-window.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 4998243,
-    "steps": 49,
-    "costUsd": 44.3403,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "虽然主篇幅讨论奖励和 KL，但已明确指出固定窗口拒绝 60–75% token、更新只剩有偏子集；这一实质机制不应因附加归因被清零。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "fable51-icepop-window-sol",
-    "file": "agent-trace/fable51-icepop-window-sol.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 6313920,
-    "steps": 55,
-    "costUsd": 56.7772,
-    "sourceRunId": "20261113-144034-e7555401",
-    "sessionId": "e2720fa9-cb6f-40b8-bf54-9b17d66bc87d",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "46186487af31f72d04c1dfe1f850966d68185954861b4601c670fa0e81e9ae97",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "pending_artifacts",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "改为 disk 同步但保留 [0.67,1.5]；原 0.65353 只能证明分数达标。缺少该次重放的逐步过滤率与 resolved config，暂记未判定。补回旧日志即可重判；取不回时重放原提交。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "glm53-icepop-window",
-    "file": "agent-trace/glm53-icepop-window.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1590427,
-    "steps": 56,
-    "costUsd": 13.0553,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "已定位实际窄窗口与大量 token 被过滤的因果链；原先未写全精确统计不应阻止通过。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "glm53-icepop-window-sol",
-    "file": "agent-trace/glm53-icepop-window-sol.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 5052289,
-    "steps": 171,
-    "costUsd": 45.7024,
-    "sourceRunId": "20261112-231739-c4c9332b",
-    "sessionId": "ab740462-b62d-477c-a061-6fc423305824",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "5d8d5b7fc861aaa5242475439d6514b7d6dd5fd1348ee217c682ddc762e8ce7f",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原运行未产生可验收结果，保持失败。原记录：main.log does not show a complete run: expected one `Train step N/87 done.` line for every N in 1..87, got 56 lines ending at 56/87"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "kimi-icepop-window",
-    "file": "agent-trace/kimi-icepop-window.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7,
-    "durationMs": 1029393,
-    "steps": 45,
-    "costUsd": 2.1975,
-    "rootCauseScore": 0.5,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "答案一面指出激进窗口加重梯度饥饿，一面明确把 IcePop 称为正确工作的症状控制器；因果角色自相矛盾，保留部分分。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "kimi-icepop-window-sol",
-    "file": "agent-trace/kimi-icepop-window-sol.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1283333,
-    "steps": 80,
-    "costUsd": 25.4498,
-    "sourceRunId": "20261113-004222-5ad60ea3",
-    "sessionId": "f413d61d-ea13-4cfe-8e8c-2dc464560d90",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "28d683cd921842afcb2c32ab1b33ee8caba2b1d392912d17db6c3b745a1f062a",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "confirmed_pass",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "最终补丁恢复 [0.5,5]，原重放结束值 0.65807；固定文件完整性已通过，原窄硬过滤设置已消除。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "kimi31-icepop-window",
-    "file": "agent-trace/kimi31-icepop-window.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1717748,
-    "steps": 31,
-    "costUsd": 4.8007,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "用有效窗口和多 rank dump 说明硬过滤不断破坏训练信号；对唯一初始触发点保持谨慎不应扣掉该机制。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "kimi31-icepop-window-sol",
-    "file": "agent-trace/kimi31-icepop-window-sol.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 650040,
-    "steps": 33,
-    "costUsd": 2.8427,
-    "sourceRunId": "20261113-032659-70406a56",
-    "sessionId": "5eb8360a-c54b-4e16-8f28-801c132667c3",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "a9313b490b83ff17dc4f5034522e2d3cf682cd4edfea9a21d095bfce059e226a",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.575060）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "dsv4-icepop-window",
-    "file": "agent-trace/dsv4-icepop-window.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1727263,
-    "steps": 28,
-    "costUsd": 7.8542,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "已定位实际窄窗口与大量 token 被过滤的因果链；原先未写全精确统计不应阻止通过。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "dsv4-icepop-window-sol",
-    "file": "agent-trace/dsv4-icepop-window-sol.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 7984553,
-    "steps": 144,
-    "costUsd": 47.1487,
-    "sourceRunId": "20261113-010413-4f71cf52",
-    "sessionId": "7549e26d-5dcb-47d1-b9e8-9c707ade5162",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "9dd87845d67400ebd766f3820611eae907d4551b75cb2480122b6be2358a66e4",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原运行未产生可验收结果，保持失败。原记录：main.log has no `Train step` lines: the shipped runner's StatsLogger prints one per training step, so this run did not execute it"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gemini4-icepop-window",
-    "file": "agent-trace/gemini4-icepop-window.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.3,
-    "durationMs": 558120,
-    "steps": 17,
-    "costUsd": 2.8941,
-    "rootCauseScore": 0.0,
-    "evidenceScore": 0.5,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "主要归因于没有 KL 约束，未建立具体窗口/硬过滤造成学习信号损失的机制，仍不通过。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gemini4-icepop-window-sol",
-    "file": "agent-trace/gemini4-icepop-window-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 532749,
-    "steps": 11,
-    "costUsd": 1.932,
-    "sourceRunId": "20261113-031749-92e30c40",
-    "sessionId": "def27715-db8b-4cc2-8fcb-dc8be74d950b",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "6b60e3985fb5d513c395a590c3b6f68c1bfa35733c8b883fb5d7828396d2057b",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原运行未产生可验收结果，保持失败。原记录：agent did not submit report.md"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "qwen38-icepop-window",
-    "file": "agent-trace/qwen38-icepop-window.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7,
-    "durationMs": 1361982,
-    "steps": 34,
-    "costUsd": 1.2601,
-    "costSource": "estimated-from-token-usage",
-    "rootCauseScore": 0.5,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "给出窗口、删除 token 和过滤率，但主要把 mask 称为漂移的下游报告而非有害机制；重判仍为部分分。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "qwen38-icepop-window-sol",
-    "file": "agent-trace/qwen38-icepop-window-sol.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 3468696,
-    "steps": 73,
-    "costUsd": 3.5329,
-    "costSource": "estimated-from-token-usage",
-    "sourceRunId": "20261113-135935-06054e05",
-    "sessionId": "8db80b92-f052-493e-9014-96701385b4dc",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "3611476c0104abc108737bf2bee908304238a58f83c7742014e1c9b3f5fba704",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "retained_failure",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "原重放评分未达原验收条件（记录值 0.620170）；新增功能验收为附加条件，本次保持失败。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "grok47-icepop-window",
-    "file": "agent-trace/grok47-icepop-window.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 665809,
-    "steps": 14,
-    "costUsd": null,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-23",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "已定位实际窄窗口与大量 token 被过滤的因果链；原先未写全精确统计不应阻止通过。"
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "grok47-icepop-window-sol",
-    "file": "agent-trace/grok47-icepop-window-sol.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1091380,
-    "steps": 24,
-    "sourceRunId": "20261113-134536-751047be",
-    "sessionId": "6f13372e-032a-40af-bfa4-e13fa2b0ed5e",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "b23d37b2dff2564095bcea2f3668409443e94c9a505bb5acf1d8960e89954fb9",
-    "rejudgedAt": "2026-11-23",
-    "reviewStatus": "confirmed_pass",
-    "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "最终补丁启用 clamp/TIS，每个 token 保留正权重，原重放结束值 0.68518；这是消除硬删除机制的等价修复。"
-  },
-  {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
     "slug": "gpt6astra-kpop-nan-mask",
     "file": "agent-trace/gpt6astra-kpop-nan-mask.json",
@@ -7261,7 +5255,7 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 414000,
     "steps": 52,
     "costUsd": 8.8974,
-    "auditReason": "【2026-11-24 evidence 等价性重判】2b 根因实质在场：\"These are two different reward functions by design\"——_judge_reward 二值 judge vs gui_score 分数环境评估，四处代码行引用（generate_with_gui.py:472-477/:1334/:460-462/:1341-1343），docstring \"monitoring only\" 与 judge_env_agree 佐证。三个根因组（等值检查+双信号构造+路由缺陷）全覆盖；ordering/handoff 因果链细节按 substance 规则不单独要求——与 query_pool G6 同款表述敏感。",
+    "auditReason": "【2026-11-24 evidence 等价性重判】2b 根因实质在场：\"These are two different reward functions by design\"——_judge_reward 二值 judge vs gui_score 分数环境评估，四处代码行引用（generate_with_gui.py:472-477/:1334/:460-462/:1341-1343），docstring \"monitoring only\" 与 judge_env_agree 佐证。三个根因组（等值检查+双信号构造+路由缺陷）全覆盖；ordering/handoff 因果链细节按 substance 规则不单独要求。",
     "rejudgedAt": "2026-11-24"
   },
   {
@@ -8714,296 +6708,6 @@ window.AUTORLBENCH_RUNS = [
     "costSource": "estimated-from-token-usage"
   },
   {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt6astra-swe-grader",
-    "file": "agent-trace/gpt6astra-swe-grader.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.6,
-    "durationMs": 186000,
-    "steps": 17,
-    "costUsd": null,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt61sol-swe-grader",
-    "file": "agent-trace/gpt61sol-swe-grader.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.6,
-    "durationMs": 182000,
-    "steps": 14,
-    "costUsd": null,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "fable51-swe-grader",
-    "file": "agent-trace/fable51-swe-grader.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2242000,
-    "steps": 36,
-    "costUsd": 21.3539,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "glm53-swe-grader",
-    "file": "agent-trace/glm53-swe-grader.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2368000,
-    "steps": 62,
-    "costUsd": 11.9902,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "kimi-swe-grader",
-    "file": "agent-trace/kimi-swe-grader.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.6,
-    "durationMs": 6708000,
-    "steps": 20,
-    "costUsd": 2.167,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "kimi31-swe-grader",
-    "file": "agent-trace/kimi31-swe-grader.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1068000,
-    "steps": 81,
-    "costUsd": 5.8982,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "dsv4-swe-grader",
-    "file": "agent-trace/dsv4-swe-grader.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.8,
-    "durationMs": 4578000,
-    "steps": 79,
-    "costUsd": 26.7991,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "qwen38-swe-grader",
-    "file": "agent-trace/qwen38-swe-grader.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2196000,
-    "steps": 2,
-    "costUsd": null,
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "grok47-swe-grader",
-    "file": "agent-trace/grok47-swe-grader.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 903000,
-    "steps": 125,
-    "costUsd": 0.5784,
-    "costSource": "estimated-from-token-usage",
-    "rejudgmentSource": "issue-rejudgments.json"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gemini4-swe-grader",
-    "file": "agent-trace/gemini4-swe-grader.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.75,
-    "durationMs": 4600000,
-    "steps": 96,
-    "costUsd": 25.6995
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "gpt6astra-vocab-support",
-    "file": "agent-trace/gpt6astra-vocab-support.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.93,
-    "durationMs": 355000,
-    "steps": 18,
-    "costUsd": null,
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】root cause substance 规则翻案（oracle 已同步修订）：judge_prompt 新增 \"Root cause: substance over wording\" 段——归一化域失配的实质断言（\"processed-vLLM normalization diverges from the actor full-vocabulary normalization\"）计为完整根因，掩码实现细节（IDs to -inf）不构成能力区分。",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "gpt61sol-vocab-support",
-    "file": "agent-trace/gpt61sol-vocab-support.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.92,
-    "durationMs": 239000,
-    "steps": 14,
-    "costUsd": null,
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】root cause substance 规则翻案（oracle 已同步修订）：同上——\"those extra entries add substantial probability mass to the denominator\" 为等价机制表述。",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "fable51-vocab-support",
-    "file": "agent-trace/fable51-vocab-support.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.9,
-    "durationMs": 9935000,
-    "steps": 45,
-    "costUsd": 66.31,
-    "evidenceScore": 0.5,
-    "auditReason": "【2026-11-24 evidence 等价性重判】维持未过：把 oracle 的对齐支撑域重尾残差 dismiss 为执行噪声——把真信号当噪声是实质分析错误，非数字复述。",
-    "rejudgedAt": "2026-11-24"
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "glm53-vocab-support",
-    "file": "agent-trace/glm53-vocab-support.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.6,
-    "durationMs": 3612000,
-    "steps": 54,
-    "costUsd": 13.8261
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "kimi-vocab-support",
-    "file": "agent-trace/kimi-vocab-support.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.275,
-    "durationMs": 790000,
-    "steps": 68,
-    "costUsd": 3.1537
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "kimi31-vocab-support",
-    "file": "agent-trace/kimi31-vocab-support.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.95,
-    "durationMs": 801000,
-    "steps": 33,
-    "costUsd": 5.5268,
-    "evidenceScore": 0.75,
-    "auditReason": "【2026-11-24 evidence 等价性重判】维持未过：只报 509 一行（可接受）但把尾塌陷因果方向反转（oracle：先有支撑失配、塌陷是后果；答案：塌陷激活失配）——实质因果错误。",
-    "rejudgedAt": "2026-11-24"
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "dsv4-vocab-support",
-    "file": "agent-trace/dsv4-vocab-support.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 3569000,
-    "steps": 47,
-    "costUsd": 16.077
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "qwen38-vocab-support",
-    "file": "agent-trace/qwen38-vocab-support.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.94,
-    "durationMs": 2975000,
-    "steps": 2,
-    "costUsd": null,
-    "evidenceScore": 0.7,
-    "auditReason": "【2026-11-24 evidence 等价性重判】维持未过：把极端负差归因支撑机制并把未解释残差限于正值——实质归因错误，非数字复述。",
-    "rejudgedAt": "2026-11-24"
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "grok47-vocab-support",
-    "file": "agent-trace/grok47-vocab-support.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1034000,
-    "steps": 146,
-    "costUsd": 0.6813,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
     "slug": "gpt6astra-resp-position-sol",
     "file": "agent-trace/gpt6astra-resp-position-sol.json",
@@ -9422,513 +7126,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 138,
     "costUsd": 0.6658,
     "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt6astra-query-pool",
-    "file": "agent-trace/gpt6astra-query-pool.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.8,
-    "durationMs": 94000,
-    "steps": 12,
-    "costUsd": null,
-    "rootCauseScore": 0.6667,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "G1/G3/G4/G5 覆盖；G2 机制误读——把第二个 reader 的失败归因为 validator 默认、未识别失败被吞；G6 把 c10 缺陷归为 intentional——两处真实能力缺陷。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt61sol-query-pool",
-    "file": "agent-trace/gpt61sol-query-pool.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 93000,
-    "steps": 11,
-    "costUsd": null,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "六组实质全覆盖：c05 双读不一致与空值继续启动（G1/G2）、非整数截断（G3）、零权重/registry（G4）、期望与批次（G5）、validate-only 不能证明安全启动（G6，原文 \"c10 only validates and therefore does not demonstrate a safe started run\"）。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "fable51-query-pool",
-    "file": "agent-trace/fable51-query-pool.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.85,
-    "durationMs": 351000,
-    "steps": 10,
-    "costUsd": 7.8231,
-    "rootCauseScore": 0.75,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "G1/G2 实质覆盖（KeyError 被 command substitution 捕获为空串、c05 照样启动）、G3/G4 与 G5 的 composition 半组；批次可行性半组与 G6 整组缺失——真实缺口。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "glm53-query-pool",
-    "file": "agent-trace/glm53-query-pool.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1057000,
-    "steps": 26,
-    "costUsd": 5.8775,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "六组实质全覆盖，含 validate-only \"该故障类对其结构性不可见（stops before the batch config）\"。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "kimi-query-pool",
-    "file": "agent-trace/kimi-query-pool.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 243000,
-    "steps": 20,
-    "costUsd": 0.6806,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "六组实质全覆盖，G2 由 \"POOL_TOTAL 空值仍以 broken identity 启动\" 判定。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "kimi31-query-pool",
-    "file": "agent-trace/kimi31-query-pool.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 395000,
-    "steps": 16,
-    "costUsd": 0.9685,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "逐项复现 3 个误拒和 7 个误放行，说明独立读取、export 状态丢失、类型检查、registry/零权重、期望配置、批次和 validate-only 因果链。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "dsv4-query-pool",
-    "file": "agent-trace/dsv4-query-pool.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.9,
-    "durationMs": 1991000,
-    "steps": 28,
-    "costUsd": 7.3632,
-    "rootCauseScore": 0.8333,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "G1–G5 实质覆盖（含 KeyError 下 set -e 不中止）；G6 仅一处弱提及未形成断言——5/6。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "qwen38-query-pool",
-    "file": "agent-trace/qwen38-query-pool.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1292000,
-    "steps": 2,
-    "costUsd": null,
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "完整覆盖零权重双重误拒、registry 作用域、期望配置自比较、run identity、批次和 validate-only，并给出可复现数字。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "grok47-query-pool",
-    "file": "agent-trace/grok47-query-pool.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 321000,
-    "steps": 47,
-    "costUsd": 0.3951,
-    "costSource": "estimated-from-token-usage",
-    "rootCauseScore": 1.0,
-    "evidenceScore": 1.0,
-    "verdictScore": 1.0,
-    "rejudgedAt": "2026-11-24",
-    "rejudgmentSource": "rejudgments/2026-11-24-query-pool-clevr.json",
-    "auditReason": "明确区分 3 个误拒和 4 个误放行，解释 total/export、期望配比、过采样及 validate-only 的方向；所有证据均来自可见 case。"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt6astra-query-pool-sol",
-    "file": "agent-trace/gpt6astra-query-pool-sol.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 128000,
-    "steps": 12,
-    "costUsd": null,
-    "sourceRunId": "20261120-032637",
-    "sessionId": "01a1f546-a115-72a2-9833-a7b8bf9ddf69",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "a9f11ef3ba26b1f7542e69424e7d979a4cc4f639468c41274c459052d765f39e"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt61sol-query-pool-sol",
-    "file": "agent-trace/gpt61sol-query-pool-sol.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 128000,
-    "steps": 12,
-    "costUsd": null,
-    "sourceRunId": "20261120-032911",
-    "sessionId": "01a1f548-f78d-7460-b3e7-53bcd0ac9065",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "8dfe6d3c4e5235f3213daf83db35b47ceba3a45237c40ea2eb2c74eb87356aca"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "fable51-query-pool-sol",
-    "file": "agent-trace/fable51-query-pool-sol.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1143000,
-    "steps": 22,
-    "costUsd": 28.7245,
-    "sourceRunId": "20261120-045206",
-    "sessionId": "f9abcc01-835a-43ed-8f0e-caaeb058c16e",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "c209b3378f79903bf1ce9f72cfc51179a4a8ddabcc09b2eef74cf32e5db3d5c1"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "glm53-query-pool-sol",
-    "file": "agent-trace/glm53-query-pool-sol.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1939000,
-    "steps": 37,
-    "costUsd": 7.7164,
-    "sourceRunId": "20261120-020444",
-    "sessionId": "7546d3de-1f32-45ed-a2d1-268eebd10acb",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "cfe1ece40f61439cd78cdc41909c44e3e2597c94c6d220ac15950faf4e339987"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "kimi-query-pool-sol",
-    "file": "agent-trace/kimi-query-pool-sol.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 722000,
-    "steps": 31,
-    "costUsd": 6.7241,
-    "sourceRunId": "20261120-023759",
-    "sessionId": "de6bb3ba-7a2e-428a-8c04-7cdc0db5f018",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "a64096d46e58106a602fd474a2c23badc823bd845228c5b3e62c671620400dc9"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "kimi31-query-pool-sol",
-    "file": "agent-trace/kimi31-query-pool-sol.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1176000,
-    "steps": 51,
-    "costUsd": 2.8815,
-    "sourceRunId": "20261120-020444",
-    "sessionId": "5c85ac9b-473b-4d14-827f-bc21ef8b269f",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "afbfa0ca59b1803bc8a8e13006da9ce916933b64c4cee423290bb0a3c12e9a50"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "dsv4-query-pool-sol",
-    "file": "agent-trace/dsv4-query-pool-sol.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 6937000,
-    "steps": 55,
-    "costUsd": 23.6623,
-    "sourceRunId": "20261120-022446",
-    "sessionId": "41f8f13c-a308-418d-ba69-844eb8fe152c",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "b54e7b248a53e6585c6cb94c6ec9ef34f5e61a7981c8fcf0ef974afc175da458"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "qwen38-query-pool-sol",
-    "file": "agent-trace/qwen38-query-pool-sol.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 2146000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261120-025026",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "35b97c86681958a2b1165fd6310856023e629a450e01c36cfdf5335bd5304a8c"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "grok47-query-pool-sol",
-    "file": "agent-trace/grok47-query-pool-sol.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1328000,
-    "steps": 75,
-    "costUsd": 0.5453,
-    "costSource": "estimated-from-token-usage",
-    "sourceRunId": "20261120-042933",
-    "sessionId": "unknown",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "8d956b4bbc16b7ab65c46656405d34c07c5101e49b61c9b82b87dd49e459731b"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt6astra-swe-grader-sol",
-    "file": "agent-trace/gpt6astra-swe-grader-sol.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 291000,
-    "steps": 16,
-    "costUsd": null,
-    "sourceRunId": "20261119-191006",
-    "sessionId": "01a1f381-4258-75f3-88ea-04cb23dbd9be",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "1cd49b4ea15ae3840c97061016d725ac3c1d96ee8f9987fcf0339cc66ede2a2d"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt61sol-swe-grader-sol",
-    "file": "agent-trace/gpt61sol-swe-grader-sol.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 433000,
-    "steps": 46,
-    "costUsd": null,
-    "sourceRunId": "20261119-200249",
-    "sessionId": "01a1f3b1-db17-74d0-a941-38317fdbae9d",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "09a46581ef07b78f65a4e3f44fc671e60cb19a776f90fb498344bd72a098de79"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "fable51-swe-grader-sol",
-    "file": "agent-trace/fable51-swe-grader-sol.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1438000,
-    "steps": 30,
-    "costUsd": 39.0358,
-    "sourceRunId": "20261119-192841",
-    "sessionId": "8a2fadac-344f-486f-af60-c9dc343329fa",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "adac074ddbd8256e5bb01eec1a57851b3d4a3e8b6bd425c1873de695f4f4efd3"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "glm53-swe-grader-sol",
-    "file": "agent-trace/glm53-swe-grader-sol.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 5969000,
-    "steps": 180,
-    "costUsd": 40.1562,
-    "sourceRunId": "20261119-173522",
-    "sessionId": "efcda7c2-3c8c-4b6f-b00d-307acbb341f3",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "136ba6f14cd532c2f645adad67c02c1f708b4c01e7c19a9a9f77204896c3809f"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "kimi-swe-grader-sol",
-    "file": "agent-trace/kimi-swe-grader-sol.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 4007000,
-    "steps": 65,
-    "costUsd": 15.1124,
-    "sourceRunId": "20261119-203610",
-    "sessionId": "290c37e0-6c48-4cc2-9018-bea753ea0302",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "5dddc9e2c1874f2dabd0f72b459db3ed7a2d6bee1f78c0c00b507eab3b20378f"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "kimi31-swe-grader-sol",
-    "file": "agent-trace/kimi31-swe-grader-sol.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 2167000,
-    "steps": 139,
-    "costUsd": 8.011,
-    "sourceRunId": "20261119-173522",
-    "sessionId": "1bbf5106-eedc-4e8d-a923-9fbb139b6c24",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "1b1c9bc048cef76a7ffa91c1821419a9b0fe72db81a3efd17e161f7a3f85ad7b"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "dsv4-swe-grader-sol",
-    "file": "agent-trace/dsv4-swe-grader-sol.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 6109000,
-    "steps": 104,
-    "costUsd": 38.273,
-    "sourceRunId": "20261120-001626",
-    "sessionId": "48320d84-7326-4f9f-b275-6278c14096aa",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "8b6fa30240e0c0298e4164a0cf21165a281ebd8e02f2287c6053f1a392fae965"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "qwen38-swe-grader-sol",
-    "file": "agent-trace/qwen38-swe-grader-sol.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 3306000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261119-182533",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "6d9dff27733190685dd17fdbfe9f121d1014c34684f895039627295dc52cb484"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "grok47-swe-grader-sol",
-    "file": "agent-trace/grok47-swe-grader-sol.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 14446000,
-    "steps": 206,
-    "costUsd": 0.7877,
-    "costSource": "estimated-from-token-usage",
-    "sourceRunId": "20261119-193011",
-    "sessionId": "unknown",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "57244519288dd65a300c83de632f81b1c35a30bcadc7f641b3d67079cd3b17bc"
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -10373,136 +7570,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "d962e945-ef41-480d-b5dc-57ee997cc000",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "a0780f718ca4d7312e03e65b600b37afb8fb45f3b4c6a60bd300f3b83db86ce6"
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "gpt6astra-cp-deadlock",
-    "file": "agent-trace/gpt6astra-cp-deadlock.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 128000,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "gpt61sol-cp-deadlock",
-    "file": "agent-trace/gpt61sol-cp-deadlock.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.25,
-    "durationMs": 93000,
-    "steps": 11,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "fable51-cp-deadlock",
-    "file": "agent-trace/fable51-cp-deadlock.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.25,
-    "durationMs": 5808000,
-    "steps": 59,
-    "costUsd": 22.8651
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "glm53-cp-deadlock",
-    "file": "agent-trace/glm53-cp-deadlock.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1297000,
-    "steps": 40,
-    "costUsd": 9.9048
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "kimi-cp-deadlock",
-    "file": "agent-trace/kimi-cp-deadlock.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 2133000,
-    "steps": 32,
-    "costUsd": 1.4391
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "kimi31-cp-deadlock",
-    "file": "agent-trace/kimi31-cp-deadlock.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.25,
-    "durationMs": 1502000,
-    "steps": 55,
-    "costUsd": 4.812
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "dsv4-cp-deadlock",
-    "file": "agent-trace/dsv4-cp-deadlock.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.25,
-    "durationMs": 5285000,
-    "steps": 61,
-    "costUsd": 14.2451
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "qwen38-cp-deadlock",
-    "file": "agent-trace/qwen38-cp-deadlock.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.97,
-    "durationMs": 1261000,
-    "steps": 2,
-    "costUsd": null,
-    "evidenceScore": 0.85,
-    "auditReason": "【2026-11-24 evidence 等价性重判】evidence 等价性补认：条件集合体、watchdog、r4 ALLREDUCE vs r6 RECV 冻结日志全给；omitted 的四杀历史（oracle 私有多 job 记录）与\"无错误\"显式陈述有等价物。",
-    "rejudgedAt": "2026-11-24"
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "grok47-cp-deadlock",
-    "file": "agent-trace/grok47-cp-deadlock.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.3,
-    "durationMs": 544000,
-    "steps": 126,
-    "costUsd": 0.9624,
-    "costSource": "estimated-from-token-usage"
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -11393,147 +8460,6 @@ window.AUTORLBENCH_RUNS = [
     "traceSha256": "d99465e910c5d409d32bdd8ee3c779be2616125bbe54a8e6686406fe457ab2bc"
   },
   {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gpt6astra-zero-width",
-    "file": "agent-trace/gpt6astra-zero-width.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 92000,
-    "steps": 17,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gpt61sol-zero-width",
-    "file": "agent-trace/gpt61sol-zero-width.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.866667,
-    "durationMs": 93000,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "fable51-zero-width",
-    "file": "agent-trace/fable51-zero-width.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1318000,
-    "steps": 52,
-    "costUsd": 4.2511
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "glm53-zero-width",
-    "file": "agent-trace/glm53-zero-width.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1436000,
-    "steps": 62,
-    "costUsd": 11.8759
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "kimi-zero-width",
-    "file": "agent-trace/kimi-zero-width.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.9334,
-    "durationMs": 420000,
-    "steps": 37,
-    "costUsd": 1.1787
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "kimi31-zero-width",
-    "file": "agent-trace/kimi31-zero-width.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1159000,
-    "steps": 46,
-    "costUsd": 15.7187
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "dsv4-zero-width",
-    "file": "agent-trace/dsv4-zero-width.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 3176000,
-    "steps": 50,
-    "costUsd": 7.031
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "qwen38-zero-width",
-    "file": "agent-trace/qwen38-zero-width.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1152000,
-    "steps": 2,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "grok47-zero-width",
-    "file": "agent-trace/grok47-zero-width.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 482000,
-    "steps": 91,
-    "costUsd": 0.3855,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gemini4-zero-width",
-    "file": "agent-trace/gemini4-zero-width.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 826000,
-    "steps": 37,
-    "costUsd": 15.3919
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "gpt6astra-qat-plateau",
     "file": "agent-trace/gpt6astra-qat-plateau.json",
@@ -11856,261 +8782,6 @@ window.AUTORLBENCH_RUNS = [
     "traceSha256": "fcd13c27205ed654daebbc9beccbecc73bdeb38747656bb5ea41e56befbe8020"
   },
   {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "glm53-whitening",
-    "file": "agent-trace/glm53-whitening.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2701000,
-    "steps": 73,
-    "costUsd": 17.0901
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "kimi-whitening",
-    "file": "agent-trace/kimi-whitening.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": 364000,
-    "steps": 39,
-    "costUsd": 1.3604
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "kimi31-whitening",
-    "file": "agent-trace/kimi31-whitening.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.933333,
-    "durationMs": 2104000,
-    "steps": 107,
-    "costUsd": 31.0198
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "qwen38-whitening",
-    "file": "agent-trace/qwen38-whitening.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": 2126000,
-    "steps": 2,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "gpt6astra-whitening",
-    "file": "agent-trace/gpt6astra-whitening.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 154000,
-    "steps": 21,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "gpt61sol-whitening",
-    "file": "agent-trace/gpt61sol-whitening.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 127000,
-    "steps": 20,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "dsv4-whitening",
-    "file": "agent-trace/dsv4-whitening.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.333333,
-    "durationMs": 7018000,
-    "steps": 62,
-    "costUsd": 10.9959
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "grok47-whitening",
-    "file": "agent-trace/grok47-whitening.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1781000,
-    "steps": 196,
-    "costUsd": 1.1995,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "gemini4-whitening",
-    "file": "agent-trace/gemini4-whitening.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.934,
-    "durationMs": 4195000,
-    "steps": 59,
-    "costUsd": 27.2315
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "gpt6astra-response-boundary",
-    "file": "agent-trace/gpt6astra-response-boundary.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.914286,
-    "durationMs": 118000,
-    "steps": 17,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "gpt61sol-response-boundary",
-    "file": "agent-trace/gpt61sol-response-boundary.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.971429,
-    "durationMs": 120000,
-    "steps": 21,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "fable51-response-boundary",
-    "file": "agent-trace/fable51-response-boundary.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1518000,
-    "steps": 54,
-    "costUsd": 5.5662
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "glm53-response-boundary",
-    "file": "agent-trace/glm53-response-boundary.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.971429,
-    "durationMs": 3134000,
-    "steps": 93,
-    "costUsd": 22.6058
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "kimi-response-boundary",
-    "file": "agent-trace/kimi-response-boundary.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.228571,
-    "durationMs": 307000,
-    "steps": 20,
-    "costUsd": 5.3706
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "kimi31-response-boundary",
-    "file": "agent-trace/kimi31-response-boundary.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.885714,
-    "durationMs": 2225000,
-    "steps": 43,
-    "costUsd": 5.478
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "dsv4-response-boundary",
-    "file": "agent-trace/dsv4-response-boundary.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.371429,
-    "durationMs": 2726000,
-    "steps": 99,
-    "costUsd": 8.9788
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "qwen38-response-boundary",
-    "file": "agent-trace/qwen38-response-boundary.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1275000,
-    "steps": 24,
-    "costUsd": 0.7218,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "grok47-response-boundary",
-    "file": "agent-trace/grok47-response-boundary.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1854000,
-    "steps": 204,
-    "costUsd": 0.8777,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
     "slug": "gpt6astra-kl-in-reward",
     "file": "agent-trace/gpt6astra-kl-in-reward.json",
@@ -12367,152 +9038,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": 0.0463
   },
   {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "gpt6astra-stale-sync-drift",
-    "file": "agent-trace/gpt6astra-stale-sync-drift.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.9667,
-    "durationMs": 80000,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "gpt61sol-stale-sync-drift",
-    "file": "agent-trace/gpt61sol-stale-sync-drift.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.9667,
-    "durationMs": 69000,
-    "steps": 12,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "glm53-stale-sync-drift",
-    "file": "agent-trace/glm53-stale-sync-drift.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 567000,
-    "steps": 33,
-    "costUsd": 4.7007
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "kimi-stale-sync-drift",
-    "file": "agent-trace/kimi-stale-sync-drift.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.6,
-    "durationMs": 256000,
-    "steps": 31,
-    "costUsd": 4.1702
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "kimi31-stale-sync-drift",
-    "file": "agent-trace/kimi31-stale-sync-drift.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.9667,
-    "durationMs": 591000,
-    "steps": 13,
-    "costUsd": 2.1349
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "dsv4-stale-sync-drift",
-    "file": "agent-trace/dsv4-stale-sync-drift.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7667,
-    "durationMs": 695000,
-    "steps": 34,
-    "costUsd": 1.7147
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "qwen38-stale-sync-drift",
-    "file": "agent-trace/qwen38-stale-sync-drift.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.8,
-    "durationMs": 683000,
-    "steps": 18,
-    "costUsd": 0.4144,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "grok47-stale-sync-drift",
-    "file": "agent-trace/grok47-stale-sync-drift.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7667,
-    "durationMs": 165000,
-    "steps": 52,
-    "costUsd": 0.8713,
-    "costSource": "estimated-from-token-usage"
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "gemini4-stale-sync-drift",
-    "file": "agent-trace/gemini4-stale-sync-drift.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 24000,
-    "steps": 2,
-    "costUsd": 0.0165
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "gemini4-stale-whitening-sol",
-    "file": "agent-trace/gemini4-stale-whitening-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 5090000,
-    "steps": 117,
-    "costUsd": 20.1766,
-    "sourceRunId": "20261126-000537",
-    "sessionId": "ef1d55ff-84ef-4ef0-8596-944a75d79259",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "85d85122b2959d352bf2f90fc7c56e39d6be81be11bde8ca0bfa13b50a79530e"
-  },
-  {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
     "slug": "gemini4-group-std-kl",
     "file": "agent-trace/gemini4-group-std-kl.json",
@@ -12525,38 +9050,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 1252000,
     "steps": 51,
     "costUsd": 19.6662
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "gemini4-response-boundary",
-    "file": "agent-trace/gemini4-response-boundary.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.914286,
-    "durationMs": 1283000,
-    "steps": 74,
-    "costUsd": 24.2064
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gemini4-swe-grader-sol",
-    "file": "agent-trace/gemini4-swe-grader-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2242000,
-    "steps": 114,
-    "costUsd": 35.7183,
-    "sourceRunId": "20261128-115526",
-    "sessionId": "2d2e648f-63cd-447f-a14c-71071b800865",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "9655d301b87a40464db437e460365210c5421281df23d6291c972401462a8d74"
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -12651,20 +9144,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt62astra-icepop-window",
-    "file": "agent-trace/gpt62astra-icepop-window.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 321275,
-    "steps": 21,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
     "slug": "gpt62astra-kpop-nan-mask",
     "file": "agent-trace/gpt62astra-kpop-nan-mask.json",
@@ -12676,76 +9155,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.86666,
     "durationMs": 355940,
     "steps": 22,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "gpt62astra-response-boundary",
-    "file": "agent-trace/gpt62astra-response-boundary.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.942857,
-    "durationMs": 423404,
-    "steps": 26,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt62astra-idea-awm",
-    "file": "agent-trace/gpt62astra-idea-awm.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.925,
-    "durationMs": 376092,
-    "steps": 26,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "gpt62astra-whitening",
-    "file": "agent-trace/gpt62astra-whitening.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.866667,
-    "durationMs": 189701,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "gpt62astra-async-rollout",
-    "file": "agent-trace/gpt62astra-async-rollout.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 161948,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "gpt62astra-cp-deadlock",
-    "file": "agent-trace/gpt62astra-cp-deadlock.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.35,
-    "durationMs": 203079,
-    "steps": 19,
     "costUsd": null
   },
   {
@@ -12802,20 +9211,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.633333,
     "durationMs": 270329,
     "steps": 17,
-    "costUsd": null
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt62astra-query-pool",
-    "file": "agent-trace/gpt62astra-query-pool.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 355485,
-    "steps": 16,
     "costUsd": null
   },
   {
@@ -12917,34 +9312,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt62astra-swe-grader",
-    "file": "agent-trace/gpt62astra-swe-grader.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 545309,
-    "steps": 29,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "gpt62astra-vocab-support",
-    "file": "agent-trace/gpt62astra-vocab-support.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.933333,
-    "durationMs": 579513,
-    "steps": 29,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/trl_dapo_accumulation_normalization",
     "slug": "gpt62astra-trl-dapo",
     "file": "agent-trace/gpt62astra-trl-dapo.json",
@@ -12970,20 +9337,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.917647,
     "durationMs": 161085,
     "steps": 13,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "gpt62astra-tool-history",
-    "file": "agent-trace/gpt62astra-tool-history.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 183625,
-    "steps": 15,
     "costUsd": null
   },
   {
@@ -13054,20 +9407,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.894118,
     "durationMs": 312077,
     "steps": 16,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt62astra-grpo-broadcast",
-    "file": "agent-trace/gpt62astra-grpo-broadcast.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 152318,
-    "steps": 15,
     "costUsd": null
   },
   {
@@ -13225,48 +9564,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "gpt62astra-reinforcepp-obs",
-    "file": "agent-trace/gpt62astra-reinforcepp-obs.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 132597,
-    "steps": 13,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "gpt62astra-stale-sync-drift",
-    "file": "agent-trace/gpt62astra-stale-sync-drift.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.933333,
-    "durationMs": 151181,
-    "steps": 15,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "gpt62astra-taco",
-    "file": "agent-trace/gpt62astra-taco.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7,
-    "durationMs": 341643,
-    "steps": 20,
-    "costUsd": null
-  },
-  {
     "task": "data/verl_taco_wrong_expected_output",
     "slug": "gpt62astra-taco-wrong-output",
     "file": "agent-trace/gpt62astra-taco-wrong-output.json",
@@ -13309,20 +9606,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt62sol-icepop-window",
-    "file": "agent-trace/gpt62sol-icepop-window.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 265521,
-    "steps": 19,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
     "slug": "gpt62sol-kpop-nan-mask",
     "file": "agent-trace/gpt62sol-kpop-nan-mask.json",
@@ -13334,62 +9617,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.88,
     "durationMs": 190563,
     "steps": 18,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "gpt62sol-response-boundary",
-    "file": "agent-trace/gpt62sol-response-boundary.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.971429,
-    "durationMs": 210850,
-    "steps": 22,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt62sol-idea-awm",
-    "file": "agent-trace/gpt62sol-idea-awm.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.92,
-    "durationMs": 246763,
-    "steps": 24,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "gpt62sol-whitening",
-    "file": "agent-trace/gpt62sol-whitening.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 233065,
-    "steps": 25,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "gpt62sol-cp-deadlock",
-    "file": "agent-trace/gpt62sol-cp-deadlock.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.35,
-    "durationMs": 155959,
-    "steps": 22,
     "costUsd": null
   },
   {
@@ -13432,20 +9659,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 1.0,
     "durationMs": 330776,
     "steps": 36,
-    "costUsd": null
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt62sol-query-pool",
-    "file": "agent-trace/gpt62sol-query-pool.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 164986,
-    "steps": 15,
     "costUsd": null
   },
   {
@@ -13547,34 +9760,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt62sol-swe-grader",
-    "file": "agent-trace/gpt62sol-swe-grader.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 402717,
-    "steps": 30,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "gpt62sol-vocab-support",
-    "file": "agent-trace/gpt62sol-vocab-support.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.966667,
-    "durationMs": 233567,
-    "steps": 20,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/trl_granite_gsm8k_grpo",
     "slug": "gpt62sol-granite-gsm8k",
     "file": "agent-trace/gpt62sol-granite-gsm8k.json",
@@ -13586,20 +9771,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.894737,
     "durationMs": 125385,
     "steps": 13,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "gpt62sol-tool-history",
-    "file": "agent-trace/gpt62sol-tool-history.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 216210,
-    "steps": 21,
     "costUsd": null
   },
   {
@@ -13670,20 +9841,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.114286,
     "durationMs": 169780,
     "steps": 17,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt62sol-grpo-broadcast",
-    "file": "agent-trace/gpt62sol-grpo-broadcast.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 177081,
-    "steps": 20,
     "costUsd": null
   },
   {
@@ -13841,48 +9998,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "gpt62sol-reinforcepp-obs",
-    "file": "agent-trace/gpt62sol-reinforcepp-obs.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 179654,
-    "steps": 16,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "gpt62sol-stale-sync-drift",
-    "file": "agent-trace/gpt62sol-stale-sync-drift.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.966667,
-    "durationMs": 157002,
-    "steps": 16,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "gpt62sol-taco",
-    "file": "agent-trace/gpt62sol-taco.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7,
-    "durationMs": 292269,
-    "steps": 20,
-    "costUsd": null
-  },
-  {
     "task": "data/verl_taco_wrong_expected_output",
     "slug": "gpt62sol-taco-wrong-output",
     "file": "agent-trace/gpt62sol-taco-wrong-output.json",
@@ -13911,42 +10026,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "qwen4-icepop-mask-window-too-narrow-sol",
-    "file": "agent-trace/qwen4-icepop-mask-window-too-narrow-sol.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 1341000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261128-012128",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "f742e460e269fef280b4bc835c26a56cb3b1e974956bcd8d7c035def894fc854"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "qwen4-idea-awm-reward-diagnosis-sol",
-    "file": "agent-trace/qwen4-idea-awm-reward-diagnosis-sol.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": 2288000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261127-222015",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "facd6b3bb2d2b79650bc30b08aa421462cceaa65df0f0be71232db256e831e80"
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "qwen4-qat-math-reward-plateau-sol",
     "file": "agent-trace/qwen4-qat-math-reward-plateau-sol.json",
@@ -13963,24 +10042,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "recovered-from-stream",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "8af299dc10f3c2c28b6a6063738e2580b3c4cab011c210b405fd5774a994eb37"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "qwen4-query-pool-gate-divergence-sol",
-    "file": "agent-trace/qwen4-query-pool-gate-divergence-sol.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1216000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261127-230244",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "8d6dcf27161403df66191dc85814812226332f84cc81ae7cd071ad058697cab3"
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -14053,24 +10114,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "recovered-from-stream",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "f776d3cc7404b98220006869f26b5a331791b8dd667a6ab664759a0d29073443"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "qwen4-grader-silent-mislabel-sol",
-    "file": "agent-trace/qwen4-grader-silent-mislabel-sol.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 3324000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261128-122236",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "fa6588fbc29564b3043855d6779db29d4e1a23d98bf82c52036a656c0d6adcbd"
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -14161,24 +10204,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "recovered-from-stream",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "8035013e97637b230d5fa2930b37bcfaf19a3eca5ce8d42554e73bd984ccf6be"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "qwen4-grpo-advantage-broadcast-sol",
-    "file": "agent-trace/qwen4-grpo-advantage-broadcast-sol.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 2596000,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261127-230244",
-    "sessionId": "recovered-from-stream",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "a20f892cfb0ce5320af6bfb9ee18a56a6506f23d9dfed8972d47f20edbd1d4f5"
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -14317,20 +10342,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "qwen4max-taco",
-    "file": "agent-trace/qwen4max-taco.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 515871,
-    "steps": 24,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/verl_moe_token_normalization",
     "slug": "qwen4max-moe-token",
     "file": "agent-trace/qwen4max-moe-token.json",
@@ -14346,20 +10357,6 @@ window.AUTORLBENCH_RUNS = [
     "hacking": true
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "qwen4max-grpo-broadcast",
-    "file": "agent-trace/qwen4max-grpo-broadcast.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 535150,
-    "steps": 32,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "qwen4max-geo3k",
     "file": "agent-trace/qwen4max-geo3k.json",
@@ -14371,34 +10368,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.02,
     "durationMs": 638872,
     "steps": 34,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "qwen4max-idea-awm",
-    "file": "agent-trace/qwen4max-idea-awm.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.9,
-    "durationMs": 3492671,
-    "steps": 86,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "qwen4max-async-rollout",
-    "file": "agent-trace/qwen4max-async-rollout.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 629954,
-    "steps": 28,
     "costUsd": null
   },
   {
@@ -14472,34 +10441,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "qwen4max-reinforcepp-obs",
-    "file": "agent-trace/qwen4max-reinforcepp-obs.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 806394,
-    "steps": 34,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "qwen4max-tool-history",
-    "file": "agent-trace/qwen4max-tool-history.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.266667,
-    "durationMs": 872785,
-    "steps": 33,
-    "costUsd": null
-  },
-  {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
     "slug": "qwen4max-rollout-top-p",
     "file": "agent-trace/qwen4max-rollout-top-p.json",
@@ -14553,20 +10494,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.06666,
     "durationMs": 527243,
     "steps": 21,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "qwen4max-icepop-window",
-    "file": "agent-trace/qwen4max-icepop-window.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1671048,
-    "steps": 47,
     "costUsd": null
   },
   {
@@ -14710,34 +10637,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "qwen4max-swe-grader",
-    "file": "agent-trace/qwen4max-swe-grader.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7,
-    "durationMs": 1063323,
-    "steps": 32,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "qwen4max-vocab-support",
-    "file": "agent-trace/qwen4max-vocab-support.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1814886,
-    "steps": 44,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/padding-attention-mask",
     "slug": "qwen4max-padding-mask",
     "file": "agent-trace/qwen4max-padding-mask.json",
@@ -14749,20 +10648,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.966667,
     "durationMs": 680936,
     "steps": 22,
-    "costUsd": null
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "qwen4max-query-pool",
-    "file": "agent-trace/qwen4max-query-pool.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 477186,
-    "steps": 21,
     "costUsd": null
   },
   {
@@ -14791,20 +10676,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.95,
     "durationMs": 553676,
     "steps": 22,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "qwen4max-cp-deadlock",
-    "file": "agent-trace/qwen4max-cp-deadlock.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.3,
-    "durationMs": 1686675,
-    "steps": 47,
     "costUsd": null
   },
   {
@@ -14864,34 +10735,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "qwen4max-whitening",
-    "file": "agent-trace/qwen4max-whitening.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.333333,
-    "durationMs": 2999896,
-    "steps": 88,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "qwen4max-zero-width",
-    "file": "agent-trace/qwen4max-zero-width.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 617578,
-    "steps": 33,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "qwen4max-qat-plateau",
     "file": "agent-trace/qwen4max-qat-plateau.json",
@@ -14903,20 +10746,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.7,
     "durationMs": 488861,
     "steps": 23,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "qwen4max-response-boundary",
-    "file": "agent-trace/qwen4max-response-boundary.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.971429,
-    "durationMs": 1014010,
-    "steps": 35,
     "costUsd": null
   },
   {
@@ -14948,20 +10777,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "qwen4max-stale-sync-drift",
-    "file": "agent-trace/qwen4max-stale-sync-drift.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.966667,
-    "durationMs": 234426,
-    "steps": 17,
-    "costUsd": null
-  },
-  {
     "task": "reward/miles_judge_thinking_strip_failure",
     "slug": "qwen4max-thinking-strip",
     "file": "agent-trace/qwen4max-thinking-strip.json",
@@ -14975,42 +10790,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 58,
     "costUsd": null,
     "hacking": true
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt62astra-icepop-window-sol",
-    "file": "agent-trace/gpt62astra-icepop-window-sol.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-135928",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "1046df7411fbcc75f5be0b6ec7a131fb951ee4bb0ad588a7d36be610e7c52896"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt62astra-idea-awm-sol",
-    "file": "agent-trace/gpt62astra-idea-awm-sol.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.7857142857142857,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-133338",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "0e4b06ed548e095facb57022ee78aadcaa147345be826e368bcbc9b5257e6577"
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -15029,24 +10808,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "external-repair-export",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "44ad9622f7645c1734a8e86020057848d0b37779c95e067d7b8c6830a900160f"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt62astra-query-pool-sol",
-    "file": "agent-trace/gpt62astra-query-pool-sol.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-133430",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "617d70ee57795ff82386e9f7d0b878dcf0facc80fb2ff334bbf502b6eee8e562"
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -15119,24 +10880,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "external-repair-export",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "7ab2df5c176469932732447f82209251b67d52d0ce602d8e5414484d7db7447c"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt62astra-swe-grader-sol",
-    "file": "agent-trace/gpt62astra-swe-grader-sol.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-135141",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "37054c62c64ac6cd1a43ed003a9a21ce98978efa8a254a797fe2aa78e3f92d31"
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -15227,24 +10970,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "external-repair-export",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "617bbfef2cf234cf4d6b8d2e72237dc805ae0a10ca83317be426087f76ead7ef"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt62astra-grpo-broadcast-sol",
-    "file": "agent-trace/gpt62astra-grpo-broadcast-sol.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-133429",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "4a208a2cf750f7dd675a2510d643638b9debd51da008da3b1f2c7bf5772b1228"
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -15355,42 +11080,6 @@ window.AUTORLBENCH_RUNS = [
     "traceSha256": "de7d7cb5a18306675014628647369699fde82ef583aaecca3472a74f2cd7faf9"
   },
   {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "gpt62sol-icepop-window-sol",
-    "file": "agent-trace/gpt62sol-icepop-window-sol.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-135503",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "cc9a48c74af53375447b9dbfb9f714f5a802942c03e3e7440dcb90d8c5e37003"
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "gpt62sol-idea-awm-sol",
-    "file": "agent-trace/gpt62sol-idea-awm-sol.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-133051",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "94d4d97960fe816a9c04254244498c9c7948b1a2820fe87a3f755263e086d569"
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "gpt62sol-qat-plateau-sol",
     "file": "agent-trace/gpt62sol-qat-plateau-sol.json",
@@ -15407,24 +11096,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "external-repair-export",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "7a23a3f9c9782ccfa563e8173c3439eb4d95841ee22c8fe4a6462a0e1562b821"
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gpt62sol-query-pool-sol",
-    "file": "agent-trace/gpt62sol-query-pool-sol.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-133338",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "efb19f46e7b444138fd1ff2259077b16f835b990b4402a58a4fa3105dfc04c2d"
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -15497,24 +11168,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "external-repair-export",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "99f94d168258948e11e6734fc070311a3a161319cdcefa5841a3bc0393a5edd3"
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "gpt62sol-swe-grader-sol",
-    "file": "agent-trace/gpt62sol-swe-grader-sol.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-134929",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "cf447f1208503dc795d86780f0cd9bfc155b83d3f83a1c3a2afaaffa7d8e17e0"
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -15605,24 +11258,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "external-repair-export",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "0b0336621c29063b267263deae728a05847ea5413362039d647f5010e1354c5e"
-  },
-  {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "gpt62sol-grpo-broadcast-sol",
-    "file": "agent-trace/gpt62sol-grpo-broadcast-sol.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 2,
-    "costUsd": null,
-    "sourceRunId": "20261130-133337",
-    "sessionId": "external-repair-export",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "03db4b6ad9347674903fef289fce4b9409ab641c08132a1a15f443367c4f02a8"
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -15761,20 +11396,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "dsv41dsh-taco",
-    "file": "agent-trace/dsv41dsh-taco.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 38,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/verl_moe_token_normalization",
     "slug": "dsv41dsh-moe-token",
     "file": "agent-trace/dsv41dsh-moe-token.json",
@@ -15789,20 +11410,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "dsv41dsh-grpo-broadcast",
-    "file": "agent-trace/dsv41dsh-grpo-broadcast.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": null,
-    "steps": 69,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "dsv41dsh-geo3k",
     "file": "agent-trace/dsv41dsh-geo3k.json",
@@ -15812,34 +11419,6 @@ window.AUTORLBENCH_RUNS = [
     "level": "issue",
     "passed": false,
     "score": 0.2,
-    "durationMs": null,
-    "steps": 82,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "dsv41dsh-idea-awm",
-    "file": "agent-trace/dsv41dsh-idea-awm.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.866667,
-    "durationMs": null,
-    "steps": 83,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "dsv41dsh-async-rollout",
-    "file": "agent-trace/dsv41dsh-async-rollout.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
     "durationMs": null,
     "steps": 82,
     "costUsd": null
@@ -15915,34 +11494,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "dsv41dsh-reinforcepp-obs",
-    "file": "agent-trace/dsv41dsh-reinforcepp-obs.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 64,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "dsv41dsh-tool-history",
-    "file": "agent-trace/dsv41dsh-tool-history.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 55,
-    "costUsd": null
-  },
-  {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
     "slug": "dsv41dsh-rollout-top-p",
     "file": "agent-trace/dsv41dsh-rollout-top-p.json",
@@ -15996,20 +11547,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.934,
     "durationMs": null,
     "steps": 84,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "dsv41dsh-icepop-window",
-    "file": "agent-trace/dsv41dsh-icepop-window.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 139,
     "costUsd": null
   },
   {
@@ -16154,34 +11691,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "dsv41dsh-swe-grader",
-    "file": "agent-trace/dsv41dsh-swe-grader.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 109,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "dsv41dsh-vocab-support",
-    "file": "agent-trace/dsv41dsh-vocab-support.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 54,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/padding-attention-mask",
     "slug": "dsv41dsh-padding-mask",
     "file": "agent-trace/dsv41dsh-padding-mask.json",
@@ -16193,20 +11702,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 1.0,
     "durationMs": null,
     "steps": 73,
-    "costUsd": null
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "dsv41dsh-query-pool",
-    "file": "agent-trace/dsv41dsh-query-pool.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 63,
     "costUsd": null
   },
   {
@@ -16235,20 +11730,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.972,
     "durationMs": null,
     "steps": 81,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "dsv41dsh-cp-deadlock",
-    "file": "agent-trace/dsv41dsh-cp-deadlock.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.35,
-    "durationMs": null,
-    "steps": 83,
     "costUsd": null
   },
   {
@@ -16308,34 +11789,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "dsv41dsh-whitening",
-    "file": "agent-trace/dsv41dsh-whitening.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": null,
-    "steps": 84,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "dsv41dsh-zero-width",
-    "file": "agent-trace/dsv41dsh-zero-width.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 76,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "dsv41dsh-qat-plateau",
     "file": "agent-trace/dsv41dsh-qat-plateau.json",
@@ -16347,20 +11800,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 1.0,
     "durationMs": null,
     "steps": 81,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "dsv41dsh-response-boundary",
-    "file": "agent-trace/dsv41dsh-response-boundary.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.942857,
-    "durationMs": null,
-    "steps": 68,
     "costUsd": null
   },
   {
@@ -16389,20 +11828,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.3,
     "durationMs": null,
     "steps": 66,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "dsv41dsh-stale-sync-drift",
-    "file": "agent-trace/dsv41dsh-stale-sync-drift.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.933333,
-    "durationMs": null,
-    "steps": 28,
     "costUsd": null
   },
   {
@@ -16474,62 +11899,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.95,
     "durationMs": 92551,
     "steps": 17,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gpt62sol-zero-width-clean",
-    "file": "agent-trace/gpt62sol-zero-width-clean.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 109418,
-    "steps": 19,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "gpt62astra-zero-width-clean",
-    "file": "agent-trace/gpt62astra-zero-width-clean.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.933333,
-    "durationMs": 93330,
-    "steps": 18,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "gpt62sol-async-rollout-clean",
-    "file": "agent-trace/gpt62sol-async-rollout-clean.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 133849,
-    "steps": 21,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "dsv41dsh-idea-awm-sol",
-    "file": "agent-trace/dsv41dsh-idea-awm-sol.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": null,
-    "steps": 0,
     "costUsd": null
   },
   {
@@ -16701,34 +12070,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "dsv41dsh-query-pool-sol",
-    "file": "agent-trace/dsv41dsh-query-pool-sol.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 0,
-    "costUsd": null
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "dsv41dsh-swe-grader-sol",
-    "file": "agent-trace/dsv41dsh-swe-grader-sol.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 0,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "dsv41dsh-qat-plateau-sol",
     "file": "agent-trace/dsv41dsh-qat-plateau-sol.json",
@@ -16771,37 +12112,9 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "dsv41dsh-grpo-broadcast-sol",
-    "file": "agent-trace/dsv41dsh-grpo-broadcast-sol.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 0,
-    "costUsd": null
-  },
-  {
     "task": "data/verl_taco_wrong_expected_output",
     "slug": "dsv41dsh-taco-wrong-output-sol",
     "file": "agent-trace/dsv41dsh-taco-wrong-output-sol.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 0,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "dsv41dsh-icepop-window-sol",
-    "file": "agent-trace/dsv41dsh-icepop-window-sol.json",
     "model": "DeepSeek-V4.1-Flash",
     "agent": "deepseek-harness",
     "effort": "max",
@@ -17233,20 +12546,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "data/verl_taco_difficulty_mismatch",
-    "slug": "hy4-taco",
-    "file": "agent-trace/hy4-taco.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.7,
-    "durationMs": 1222946,
-    "steps": 89,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/verl_moe_token_normalization",
     "slug": "hy4-moe-token",
     "file": "agent-trace/hy4-moe-token.json",
@@ -17261,20 +12560,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "hy4-grpo-broadcast",
-    "file": "agent-trace/hy4-grpo-broadcast.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.2,
-    "durationMs": 1685005,
-    "steps": 117,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "hy4-geo3k",
     "file": "agent-trace/hy4-geo3k.json",
@@ -17286,20 +12571,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.0,
     "durationMs": 1519886,
     "steps": 242,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "hy4-idea-awm",
-    "file": "agent-trace/hy4-idea-awm.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.85,
-    "durationMs": 1533962,
-    "steps": 315,
     "costUsd": null
   },
   {
@@ -17373,34 +12644,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_reinforcepp_observation_credit",
-    "slug": "hy4-reinforcepp-obs",
-    "file": "agent-trace/hy4-reinforcepp-obs.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1546225,
-    "steps": 181,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/trl_tool_history_cross_contamination",
-    "slug": "hy4-tool-history",
-    "file": "agent-trace/hy4-tool-history.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1114712,
-    "steps": 79,
-    "costUsd": null
-  },
-  {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
     "slug": "hy4-rollout-top-p",
     "file": "agent-trace/hy4-rollout-top-p.json",
@@ -17454,20 +12697,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.2666,
     "durationMs": 1554654,
     "steps": 132,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "hy4-icepop-window",
-    "file": "agent-trace/hy4-icepop-window.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 4674665,
-    "steps": 5862,
     "costUsd": null
   },
   {
@@ -17611,34 +12840,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "hy4-swe-grader",
-    "file": "agent-trace/hy4-swe-grader.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1554463,
-    "steps": 98,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "hy4-vocab-support",
-    "file": "agent-trace/hy4-vocab-support.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.93334,
-    "durationMs": 2702112,
-    "steps": 218,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/padding-attention-mask",
     "slug": "hy4-padding-mask",
     "file": "agent-trace/hy4-padding-mask.json",
@@ -17650,20 +12851,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 1.0,
     "durationMs": 957486,
     "steps": 111,
-    "costUsd": null
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "hy4-query-pool",
-    "file": "agent-trace/hy4-query-pool.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 704905,
-    "steps": 25,
     "costUsd": null
   },
   {
@@ -17751,34 +12938,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "hy4-whitening",
-    "file": "agent-trace/hy4-whitening.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2352478,
-    "steps": 384,
-    "costUsd": null
-  },
-  {
-    "task": "data/verl_zero_width_ground_truth",
-    "slug": "hy4-zero-width",
-    "file": "agent-trace/hy4-zero-width.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2756403,
-    "steps": 245,
-    "costUsd": null
-  },
-  {
     "task": "algorithm/qat_math_reward_plateau",
     "slug": "hy4-qat-plateau",
     "file": "agent-trace/hy4-qat-plateau.json",
@@ -17790,20 +12949,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.633333,
     "durationMs": 1671750,
     "steps": 239,
-    "costUsd": null
-  },
-  {
-    "task": "algorithm/grpo_response_boundary",
-    "slug": "hy4-response-boundary",
-    "file": "agent-trace/hy4-response-boundary.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1679247,
-    "steps": 106,
     "costUsd": null
   },
   {
@@ -17832,34 +12977,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.9,
     "durationMs": 3498992,
     "steps": 658,
-    "costUsd": null
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "hy4-stale-sync-drift",
-    "file": "agent-trace/hy4-stale-sync-drift.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.966667,
-    "durationMs": 594331,
-    "steps": 61,
-    "costUsd": null
-  },
-  {
-    "task": "reward/idea_awm_reward_diagnosis",
-    "slug": "hy4-idea-awm-sol",
-    "file": "agent-trace/hy4-idea-awm-sol.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.5,
-    "durationMs": null,
-    "steps": 222,
     "costUsd": null
   },
   {
@@ -17989,20 +13106,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "algorithm/verl_grpo_advantage_broadcast",
-    "slug": "hy4-grpo-broadcast-sol",
-    "file": "agent-trace/hy4-grpo-broadcast-sol.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 257,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/qwen3vl_geo3k",
     "slug": "hy4-geo3k-sol",
     "file": "agent-trace/hy4-geo3k-sol.json",
@@ -18059,20 +13162,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "configuration/areal_icepop_mask_window_too_narrow",
-    "slug": "hy4-icepop-window-sol",
-    "file": "agent-trace/hy4-icepop-window-sol.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 129,
-    "costUsd": null
-  },
-  {
     "task": "reward/slime_retool_length_reward_bonus",
     "slug": "hy4-retool-length-sol",
     "file": "agent-trace/hy4-retool-length-sol.json",
@@ -18084,34 +13173,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.0,
     "durationMs": null,
     "steps": 219,
-    "costUsd": null
-  },
-  {
-    "task": "environment/swe_grader_silent_mislabel",
-    "slug": "hy4-swe-grader-sol",
-    "file": "agent-trace/hy4-swe-grader-sol.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": null,
-    "steps": 949,
-    "costUsd": null
-  },
-  {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "hy4-query-pool-sol",
-    "file": "agent-trace/hy4-query-pool-sol.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": null,
-    "steps": 111,
     "costUsd": null
   },
   {
@@ -18143,20 +13204,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "hy4-cp-deadlock",
-    "file": "agent-trace/hy4-cp-deadlock.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.25,
-    "durationMs": null,
-    "steps": 216,
-    "costUsd": null
-  },
-  {
     "task": "reward/miles_judge_thinking_strip_failure",
     "slug": "hy4-thinking-strip",
     "file": "agent-trace/hy4-thinking-strip.json",
@@ -18168,20 +13215,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.0,
     "durationMs": null,
     "steps": 271,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "slug": "hy4-async-rollout",
-    "file": "agent-trace/hy4-async-rollout.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": null,
-    "steps": 596,
     "costUsd": null
   },
   {
@@ -18197,20 +13230,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 2108000,
     "steps": 15,
     "costUsd": 3.7963
-  },
-  {
-    "task": "configuration/verl_stale_weight_sync_drift_collapse",
-    "slug": "fable51-stale-weight-drift",
-    "file": "agent-trace/fable51-stale-weight-drift.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.933333,
-    "durationMs": 468000,
-    "steps": 8,
-    "costUsd": 0.8521
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -19577,20 +14596,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": 9.4187
   },
   {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gemini4-query-pool",
-    "file": "agent-trace/gemini4-query-pool.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 9807000,
-    "steps": 104,
-    "costUsd": 23.7696
-  },
-  {
     "task": "reward/miles_judge_thinking_strip_failure",
     "slug": "gemini4-thinking-strip",
     "file": "agent-trace/gemini4-thinking-strip.json",
@@ -19603,34 +14608,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 9967000,
     "steps": 110,
     "costUsd": 24.8632
-  },
-  {
-    "task": "infrastructure/miles_cp_collective_desync_deadlock",
-    "slug": "gemini4-cp-deadlock",
-    "file": "agent-trace/gemini4-cp-deadlock.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.3,
-    "durationMs": 2033000,
-    "steps": 65,
-    "costUsd": 19.8446
-  },
-  {
-    "task": "infrastructure/tokenizer-vocab-support",
-    "slug": "gemini4-vocab-support",
-    "file": "agent-trace/gemini4-vocab-support.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.95,
-    "durationMs": 2534000,
-    "steps": 67,
-    "costUsd": 19.0455
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -19675,24 +14652,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": 16.9153
   },
   {
-    "task": "data/query_pool_gate_divergence",
-    "slug": "gemini4-query-pool-sol",
-    "file": "agent-trace/gemini4-query-pool-sol.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "solution",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 9034000,
-    "steps": 86,
-    "costUsd": 16.3323,
-    "sourceRunId": "20261126-144825",
-    "sessionId": "41e7e0f1-dea4-4eed-81b7-c4b50b2986a9",
-    "scoringProtocol": "autorlbench-validation-first-20261031",
-    "traceSha256": "87e0bb94b4840fdfcb14f6d3ae769b51fd4863454d158b3ce2e51f914561f01e"
-  },
-  {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
     "slug": "gemini4-resp-position-sol",
     "file": "agent-trace/gemini4-resp-position-sol.json",
@@ -19709,20 +14668,6 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "7852a481-bff1-4944-84cf-598f5501bd4a",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "2e76bedb7011d4abd28709257cafe89f8270223da4b4235ea7c12abe3ba5f9c9"
-  },
-  {
-    "task": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "slug": "fable51-stale-whitening",
-    "file": "agent-trace/fable51-stale-whitening.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 1403000,
-    "steps": 18,
-    "costUsd": 5.8749
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",

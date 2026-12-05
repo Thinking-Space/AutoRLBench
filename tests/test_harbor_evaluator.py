@@ -319,8 +319,7 @@ class HarborTaskMaterializerTests(FixtureTestCase):
         self.assertIn("timeout_sec = 1800", self.toml(self.materialize()))
 
     def test_isolated_grading_budgets_cover_all_fresh_passes(self):
-        for name, seconds in (("qwen3vl_geo3k", 9000), ("swe_grader_silent_mislabel", 6600),
-                              ("query_pool_gate_divergence", 6600)):
+        for name, seconds in (("qwen3vl_geo3k", 9000),):
             with self.subTest(task=name):
                 self.package = load_task_package(create_task(self.root, name))
                 self.assertIn(f"timeout_sec = {seconds}", self.toml(self.materialize()))

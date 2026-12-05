@@ -25,7 +25,7 @@ Packages one faulty RL training run into `tasks/<type>/<task_id>/`. `<type>` is 
 
 Authoritative sources in the repo: `autorlbench/tasks/validator.py` (validation rules), `ENVIRONMENTS.md` (the eight fixed shared images).
 For finished tasks, see `tasks/reward/slime_retool_length_reward_bonus/` (issue + solution) and
-`tasks/data/verl_taco_difficulty_mismatch/` (issue only).
+`tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/` (issue only).
 
 ## Outputs
 
@@ -81,7 +81,7 @@ If any item is missing, stop and ask. Field list in [reference.md](reference.md#
 | --- | --- | --- |
 | 1. Two git commits | `git diff <buggy> <baseline>` | Injected defect |
 | 2. raw task: `buggy_workspace/` + `fixed_workspace/` | `diff -rq`, then `diff -u` per file | See [CONTRIBUTING.md](../../CONTRIBUTING.md) for format |
-| 3. Historical snapshot, no control | The user-supplied `bug_root_cause`; if missing, ask. Do not infer it from logs yourself | `data/verl_taco_difficulty_mismatch` |
+| 3. Historical snapshot, no control | The user-supplied `bug_root_cause`; if missing, ask. Do not infer it from logs yourself | `data/verl_taco_wrong_expected_output` |
 
 The root cause comes only from code, launch scripts, and the hyperparameters, rewards, and data processing they directly reference.
 Differences in logs, W&B, checkpoints, weights, and data files never count as root cause.
@@ -152,7 +152,7 @@ repository first (fork it if they plan to open a PR) — do not generate the tas
 
 - For each root cause, state the path or symbol, observed (defective side), and expected (control side).
 - Logs and curves go only in Observable impact, never as root cause.
-- Issue pass and primary score use `core_pass`: correct verdict, every defect entity/mechanism found, no endorsed contradiction. Evidence is non-blocking. C uses three votes; B/D one. Do not create task-specific judge code or prompts.
+- Issue scores and pass rates use `strict_pass`: correct verdict, every required defect entity/mechanism found, no endorsed contradiction, and no unrelated independent root-cause attribution (FP = 0). Evidence is non-blocking. C uses three votes; B/D one. Do not create task-specific judge code or prompts.
 - **The defective arm also improved** is a common trap: the root cause is "lower than control", not "no learning". List
   "training did not improve" as a wrong attribution in the oracle.
 

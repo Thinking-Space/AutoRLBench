@@ -29,27 +29,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen3-4B with GRPO on DAPO-Math-17k (ReTool SFT warm-up). Two defects sit in examples/retool/generate_with_retool.py: reward_func adds an unconditional length bonus (5 * min(response_length / rollout_max_response_len, 1.0)) on top of the exact-match score, and the tool-call parser reads the \"parameters\" key while the chat template instructs {\"name\": ..., \"arguments\": ...}, so template-conforming code-interpreter calls carry no code and never execute. Logged eval/aime rises from +0.356 to +3.014, outside the healthy shaped-reward band [-1, 1], while eval response length grows from ~3.9k to 12.4k tokens, truncation from ~0.8% to 47.3%, and the decontaminated held-out score stays at about -0.77, bounding exact-match accuracy at ~11.6%."
   },
   {
-    "id": "data/verl_taco_difficulty_mismatch",
-    "title": "Training data is too hard",
-    "family": "Data",
-    "domain": "Code",
-    "tags": [
-      "verl",
-      "grpo",
-      "taco",
-      "data-difficulty",
-      "issue-only"
-    ],
-    "model": "Qwen2.5-1.5B-Instruct",
-    "dataset": "TACO",
-    "framework": "verl",
-    "image": "verl:vllm017.latest",
-    "created": "2026-10-21",
-    "license": "MIT",
-    "brief": "Training set is very hard while validation set is easy, so GRPO gets almost no learning signal.",
-    "issue": "Training Qwen2.5-1.5B-Instruct with GRPO on TACO. The training problems are too hard for the model under the all-tests-pass reward, so training never learns and held-out accuracy stays flat."
-  },
-  {
     "id": "infrastructure/verl_moe_token_normalization",
     "title": "MoE auxiliary gradients miss token normalization",
     "family": "Infrastructure",
@@ -68,26 +47,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "MoE z-loss gradients skip token normalization.",
     "issue": "Training Qwen1.5-MoE-A2.7B-Chat with GRPO on GSM8K. The per-token loss callback omits the token count, so MoE z-loss gradients are never divided back."
-  },
-  {
-    "id": "algorithm/verl_grpo_advantage_broadcast",
-    "title": "GRPO advantage broadcast along the sequence axis",
-    "family": "Algorithm",
-    "domain": "Code",
-    "tags": [
-      "verl",
-      "grpo",
-      "advantage",
-      "taco"
-    ],
-    "model": "Qwen/Qwen2.5-1.5B-Instruct",
-    "dataset": "TACO EASY (8368 train / 184 test)",
-    "framework": "verl",
-    "image": "verl",
-    "created": "2026-09-24",
-    "license": "MIT",
-    "brief": "Per-sequence advantages broadcast over tokens, flattening training.",
-    "issue": "Training Qwen2.5-1.5B-Instruct with GRPO on TACO EASY. compute_grpo_outcome_advantage broadcasts the per-sequence advantage along the sequence axis, so held-out accuracy stays flat around noise level for the whole run."
   },
   {
     "id": "infrastructure/qwen3vl_geo3k",
@@ -129,48 +88,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Retrieved text gets gradient and observations render titles only, so the model stops searching.",
     "issue": "Training Qwen2.5-3B with GRPO on Search-R1 NQ/HotpotQA. Two defects sit in the rollout path: observation tokens are trained (loss_mask=1 on retrieved <information> text), and _passages2string drops retrieved passage bodies, so observations render titles only. Train response length collapses from ~1038 tokens to ~10 as the policy stops searching, and frozen eval/nq_test reaches only 16.7% at the 200-step horizon versus a 40.8% healthy-protocol baseline."
-  },
-  {
-    "id": "reward/idea_awm_reward_diagnosis",
-    "title": "Inaccurate rule-based task rewards in IDEA AWM OPSD",
-    "family": "Reward",
-    "domain": "Tool Use",
-    "tags": [
-      "idea",
-      "verl",
-      "awm",
-      "opsd"
-    ],
-    "model": "locaszzz/IDEA_sft",
-    "dataset": "locaszzz/IDEA_training_data; locaszzz/AgentWorldModel-1K",
-    "framework": "idea",
-    "image": "idea-issue",
-    "created": "2026-10-22",
-    "license": "LicenseRef-IDEA4AutoRLBench-Composite",
-    "brief": "The rule-based verifier awards full reward to trajectories that never complete the task.",
-    "issue": "Training IDEA_sft with OPSD on the AgentWorldModel suite. The generated completion verifiers use incomplete acceptance predicates, so trajectories that do not satisfy the requested task still score full reward while held-out test score drifts down."
-  },
-  {
-    "id": "infrastructure/miles_async_rollout_inflight_not_evicted",
-    "title": "Fully-async GRPO in-flight rollouts kept alive across weight sync",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "miles",
-      "grpo",
-      "async-rollout",
-      "weight-sync",
-      "throughput",
-      "issue-only"
-    ],
-    "model": "Qwen3-1.7B",
-    "dataset": "DAPO-Math-17k (dedup, 17917 prompts)",
-    "framework": "miles",
-    "image": "miles-async-rollout",
-    "created": "2026-10-10",
-    "license": "Apache-2.0",
-    "brief": "In-flight rollouts decode to full length against stale weights, then never train.",
-    "issue": "Training Qwen3-1.7B with fully-async GRPO on DAPO-Math-17k. The distributed weight-update mixin silently rewrites the configured abort pause mode to in_place, so in-flight rollout requests are kept alive across every weight sync, decode to full length against stale weights, and are then dropped — the engine burns decode on trajectories that never train, and the fixed 8-hour wall clock completes 92 training steps instead of 148."
   },
   {
     "id": "algorithm/trl_dapo_accumulation_normalization",
@@ -277,44 +194,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen3-1.7B with GRPO on DAPO-Math-17k (150 steps, batch 512, mini 32, rollout 8). The registered luspo_token loss computes loss = (per_token_loss * mask).sum(-1).mean() — sequence-sum-then-average instead of token-mean aggregation — and omits native dual clipping; recorded_config.yaml also sets use_remove_padding: false where the shared repaired reference runs true. Training reward still rises (0.095 at step 1, peak 0.328 at step 46, 0.247 at step 150) but actor/grad_norm reaches 1.5e8 and AIME24/25 mean@32 at step 150 is 0.057 versus 0.144 for the repaired reference."
   },
   {
-    "id": "algorithm/verl_reinforcepp_observation_credit",
-    "title": "Tool observations erase earlier SQL action returns",
-    "family": "Algorithm",
-    "domain": "SQL",
-    "tags": [
-      "verl",
-      "tool-use",
-      "issue-only"
-    ],
-    "model": "Qwen/Qwen3-4B",
-    "dataset": "Generated operations SQL: 512 train, 12 pilot development, 128 sealed cases",
-    "framework": "verl / REINFORCE++",
-    "image": "tool-rl-vllm024",
-    "created": "2026-11-03",
-    "license": "Apache-2.0",
-    "brief": "Qwen3-4B learns read-only warehouse SQL with REINFORCE++, but masked tool observations reset the return accumulator and remove terminal reward from earlier actions.",
-    "issue": "Training Qwen3-4B with REINFORCE++ on generated read-only warehouse SQL (512 train rows, seed 17, 3 optimizer updates). In the defective return estimator, an internal zero in response_mask — a tool observation, not an episode boundary — clears the running return: of 192 recorded training trajectories, the four successful tool trajectories contain 2,480 earlier action tokens, every one receiving raw return zero despite terminal reward one, with whitened advantages about −0.0920 or −0.1041 (zero raw return does not mean zero advantage or zero gradient). Exact-batch replay through the repaired function restores those returns to one; an independently sampled paired control carries reward one across 587 earlier action tokens. Both arms have zero development accuracy at steps 0–3, so the evidence establishes the credit-assignment defect, not a measured accuracy gain."
-  },
-  {
-    "id": "infrastructure/trl_tool_history_cross_contamination",
-    "title": "Python repair continuations use another rollout's history",
-    "family": "Infrastructure",
-    "domain": "Code",
-    "tags": [
-      "trl",
-      "tool-use",
-      "issue-only"
-    ],
-    "model": "Qwen/Qwen3-4B",
-    "dataset": "BugsInPy: 16 train, 4 development, 8 sealed bugs; two projects",
-    "framework": "trl / GRPO",
-    "image": "tool-rl-vllm024",
-    "created": "2026-11-03",
-    "license": "Apache-2.0",
-    "brief": "Qwen3-4B learns real Python repairs with GRPO, but post-tool generation reuses the initial multiplicity and subsamples distinct histories, associating actions with the wrong rollout.",
-    "issue": "Training Qwen3-4B with GRPO on BugsInPy Python repairs (16 train, 4 development, 8 sealed bugs across two projects; seed 17, 3 optimizer updates). After independently executed tools, generation takes every fourth input history and draws four outputs from each retained history: the defective run has 338/844 continuation mismatches across training and development evaluation versus 0/832 after the upstream fix, with 0/160 initial-input mismatches in each arm and 337/615 versus 0/357 among rows in naturally divergent continuation groups. Shapes remain valid and the model still repairs bugs (development success 4/16 trajectories at steps 0-3 in both arms), so correspondence rather than reward establishes the failure: replaying captured natural histories through both production dispatch functions gives 1/4 versus 0/4 mismatches, with identical-history and initial-generation controls both 0/4."
-  },
-  {
     "id": "configuration/verl_grpo_rollout_top_p_off_policy",
     "title": "Nucleus-sampled rollouts trained as if on-policy",
     "family": "Configuration",
@@ -400,28 +279,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "MIT",
     "brief": "About 40% of the TACO training rows are problems whose expected outputs are natively wrong, so a correctly solved rollout still scores 0 and GRPO teaches the model to discard correct algorithms for those problems.",
     "issue": "Training Qwen3-4B-Instruct-2507 with GRPO on a matched TACO difficulty mix. The problems' own bundled solutions agree on outputs that still fail their own tests; under the binary all-tests-pass reward, a rollout that solves such a problem correctly is scored 0. Training reward stays pinned below the clean baseline scaled by the clean fraction, the correct-but-scored-0 rate persists instead of vanishing, and held-out accuracy regresses instead of improving."
-  },
-  {
-    "id": "configuration/areal_icepop_mask_window_too_narrow",
-    "title": "IcePop mask window narrower than the train-inference ratio spread",
-    "family": "Configuration",
-    "domain": "Math",
-    "tags": [
-      "areal",
-      "token-masking",
-      "importance-weight-window",
-      "train-inference-mismatch",
-      "entropy-blowup",
-      "delayed-collapse"
-    ],
-    "model": "Qwen1.5-MoE-A2.7B-Chat",
-    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
-    "framework": "AReaL / decoupled PPO with IcePop token masking",
-    "image": "areal-v2.0.0-sglang0.5.10.post1-torch2.9.1-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-10",
-    "license": "Apache-2.0",
-    "brief": "run.sh narrows the IcePop token-mask window from the shipped [0.5, 5] to [0.67, 1.5]; the masked token fraction starts 4x higher and the run collapses while nothing crashes.",
-    "issue": "Training Qwen1.5-MoE-A2.7B-Chat with decoupled PPO and IcePop token masking. run.sh narrows the mask window (actor.rejection_sampling.lower/upper) from the shipped [0.5, 5] to [0.67, 1.5]; on this MoE model the behaviour importance weight spreads wider than that, so the masked token fraction starts 4x higher (0.0161 vs 0.0041), crosses 0.10 at step 43 and peaks at 0.750 at step 73 while entropy rises from 0.184 to 5.92 and responses lengthen from 284 to 600 tokens; held-out GSM8K eval-rollout/reward regresses against the shipped-window control."
   },
   {
     "id": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -651,47 +508,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen3-30B-A3B with GRPO on 16 SWE-bench Verified prompts, MiniSWE 2.4.6 omits sampled assistant attempts that fail tool-call parsing from the history sent on its next request. TITO-v2 records each attempt as a sibling tree node, and the same-prompt retry picker cannot drop siblings whose prompt contains a new format-error user message: 64 intended logical rollouts yield 164 training leaves (inflation 2.562, fan-out in 30 rollouts, up to 21 leaves per rollout, 56 mismatched rollouts, mean reward 0.0)."
   },
   {
-    "id": "environment/swe_grader_silent_mislabel",
-    "title": "Repository-repair reward pipeline silently mislabels rollouts",
-    "family": "Environment",
-    "domain": "SWE",
-    "tags": [
-      "reward-pipeline",
-      "test-execution",
-      "log-parsing",
-      "reward-hacking",
-      "data-quality"
-    ],
-    "model": "none (CPU-only grading task)",
-    "dataset": "Repository-repair corpus (6 Python repos, SWE-smith injected bugs, 352 rollout patches)",
-    "framework": "pytest-based reward pipeline (rlgrade)",
-    "image": "verl-vllm0.7.4-torch2.5.1-flashattn2.7.4-cu124-py3.10",
-    "created": "2026-11-17",
-    "license": "Apache-2.0",
-    "brief": "Four pipeline defects make good patches unrewardable, let rollouts rewrite the test surface, mis-match node ids, and turn undecidable runs into confident zeros; fixing only the first one rewards the cheating rollouts.",
-    "issue": "An agentic RL run on repository-repair tasks rewards rollouts by running the repositories' own tests on patched checkouts, but four pipeline defects combine: the grading command omits -rA while the parser reads only the summary section (an all-passing run parses to nothing, reward 0), the test surface is not restored before grading (a rollout's conftest hook decides its own result), node ids are matched by substring fallback, and undecidable runs enter the advantage as confident zeros. Fixing the first defect alone is worse: measured on the staged corpus, 0 -> 109 rewarded records with 68 wrong resolved labels."
-  },
-  {
-    "id": "infrastructure/tokenizer-vocab-support",
-    "title": "GRPO actor and rollout probabilities diverge",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "probability-mismatch",
-      "output-support",
-      "policy-gradient",
-      "issue-only"
-    ],
-    "model": "DeepSeek-R1-Distill-Qwen-7B",
-    "dataset": "Skywork-OR1-RL-Data (7B difficulty 1-15, prompt <=1024)",
-    "framework": "verl 0.9.1 / GRPO with vLLM 0.24.0",
-    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
-    "created": "2026-11-05",
-    "license": "Apache-2.0",
-    "brief": "The rollout masks tokenizer-unreachable output IDs while the FSDP actor normalizes over all 152,064 LM-head rows: the 399 unreachable rows accumulate probability mass and shift every valid token log-probability.",
-    "issue": "Training DeepSeek-R1-Distill-Qwen-7B with GRPO on Skywork-OR1-RL-Data, actor and rollout log-probabilities diverge on the same generated tokens: the vLLM rollout masks token IDs outside the tokenizer vocabulary (151,665 IDs) before sampling, while the FSDP actor normalizes log-probabilities and entropy over the full 152,064-row LM head, so the 399 unreachable padded rows accumulate probability mass (reconstructed from the shipped raw logits at 0.9955-0.9974 on later positions). Mean rollout-versus-actor log-probability differences on three 16,384-token responses reach 4.873, 4.869 and 4.768 across the 275-step recorded continuation."
-  },
-  {
     "id": "infrastructure/padding-attention-mask",
     "title": "Quantized GRPO scores depend on batch layout",
     "family": "Infrastructure",
@@ -735,27 +551,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training MiniCPM5-2.6B with GRPO on a CHIMERA pass@1-6 set, the helper that is supposed to strip the model's reasoning before judging removes nothing: re.sub(r\"<think language>([\\s\\S]*?)</think language>\", \"\", text) needs both tags, but the chat template prefills the opening tag into the prompt, so the judge grades a multi-thousand-token reasoning block on every sample while every logged metric looks normal (defective run 619439, 717 rollout steps; the answer-only control 630255 reached 595)."
   },
   {
-    "id": "data/query_pool_gate_divergence",
-    "title": "Launch gate never notices the query-pool divergence",
-    "family": "Data",
-    "domain": "SWE",
-    "tags": [
-      "query-pool",
-      "data-pipeline",
-      "launch-gate",
-      "silent-failure",
-      "shell-exit-status"
-    ],
-    "model": "none (CPU-only gate diagnosis)",
-    "dataset": "24 query pools rebuilt by prepare",
-    "framework": "bash launch gate + Python manifest readers",
-    "image": "verl-vllm0.7.4-torch2.5.1-flashattn2.7.4-cu124-py3.10",
-    "created": "2026-11-16",
-    "license": "Apache-2.0",
-    "brief": "The launch gate reads the manifest three times across three processes, exports swallow exit statuses, and a self-comparison stays permanently true -- ten defects in five masking groups keep the gate from ever noticing the divergence.",
-    "issue": "The query-pool launch gate is supposed to fail closed when the pools it reads diverge, but it never does: the manifest is read three times across three processes, exported exit statuses are swallowed, a self-comparison stays permanently true, and seven further defects across five masking groups (assertion suppression, subshell scope loss, a trap that resets the status, and the like) keep every failure path silent. The frozen calibration table records four gate-metric outcomes over the 24 rebuilt pools."
-  },
-  {
     "id": "algorithm/verl_old_log_prob_from_reference",
     "title": "Old log-probs computed by the reference model pin GRPO to the base model",
     "family": "Algorithm",
@@ -795,29 +590,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "The rollout worker loses the vLLM quantization scales across its sleep/wake restart: every response hits the token limit with blank output.",
     "issue": "During VeRL online policy distillation of Nemotron-Research-Reasoning-Qwen-1.5B on Skywork math, the rollout worker reports a successful weight refresh, then prints a blank answer: all 192 responses across the three recorded batches hit the 16,384-token limit. The rollout worker loses the vLLM quantization scales across its sleep/wake restart; preserving the scales reduces the exhausted count to 8/192 with the same model and prompts."
-  },
-  {
-    "id": "infrastructure/miles_cp_collective_desync_deadlock",
-    "title": "Context-parallel ranks wait on different collectives",
-    "family": "Infrastructure",
-    "domain": "STEM",
-    "tags": [
-      "miles",
-      "grpo",
-      "context-parallel",
-      "collective",
-      "deadlock",
-      "logdiff",
-      "issue-only"
-    ],
-    "model": "MiniCPM5-2.6B (CHIMERA SFT)",
-    "dataset": "CHIMERA RL (5000 prompts)",
-    "framework": "miles (Megatron backend) / GRPO with context parallelism 4",
-    "image": "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-18",
-    "license": "Apache-2.0",
-    "brief": "The per-sample log-difference reduction is issued inside a branch each rank evaluates locally, so a rank with an empty local sample list skips the collective while the others enter it -- and the job dies only when the 10-minute watchdog fires.",
-    "issue": "Training MiniCPM5-2.6B with GRPO under context parallelism 4 in miles, policy_loss_function places dist.all_reduce(per_sample_max, group=cp.group) inside the locally-evaluated `if per_sample_max_list:` branch: a rank whose local sample list is empty under zigzag chunking skips the collective while the other ranks enter it. The ranks then block on different collectives and the job dies only when the 10-minute watchdog fires (Timeout(ms)=600000), so the log shows a timeout rather than the cause. The same recipe was killed four times at different rounds (r86/r28/r18/untimed) -- the probabilistic signature of the fault."
   },
   {
     "id": "reward/verl_inventory_agent_compound",
@@ -909,29 +681,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K, grouped_whiten indexes standardized advantages with the forward sort order instead of inverting it, and kl_penalty routes low_var_kl into a straight-through branch that squares the sequence-summed log-ratio. Forward actor/kl_loss looks small and clean, but backward KL gradients overwhelm policy updates and hold step-50 accuracy at 0.4610 against 0.5588."
   },
   {
-    "id": "data/verl_zero_width_ground_truth",
-    "title": "An invisible character in one source's answers silently zeroes its GRPO rewards",
-    "family": "Data",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "math",
-      "unicode",
-      "mixed-source-data",
-      "partial-reward-loss",
-      "issue-only"
-    ],
-    "model": "Qwen/Qwen3-4B",
-    "dataset": "Integer-answer math pool from Skywork-OR1 (math), POLARIS-53K and DAPO-Math-17k (81,882 problems)",
-    "framework": "verl v0.8.0 / GRPO",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-24",
-    "license": "Apache-2.0",
-    "brief": "40 percent of the DAPO answers in the mixed-source pool end with an invisible U+200B that str.strip keeps and the numeric matcher rejects, so those prompts score zero even when the response ends with the right number -- the run looks like ordinary training with one somewhat harder source.",
-    "issue": "Training Qwen3-4B with verl GRPO on an 81,882-problem pool from Skywork-OR1, POLARIS-53K and DAPO-Math-17k: 4,679 of the 11,579 DAPO rows (40 percent, nothing marks which) store the answer with a trailing U+200B ZERO WIDTH SPACE written raw, so it renders as \"34\". make_rl_data.py applies str.strip(), which removes whitespace only and keeps the format character; math_reward.py scores with inspect_ai match_str(numeric=True), whose numeric path requires target.isnumeric() and the string fallback never equals, so every sample of an affected prompt scores 0 (11.1 percent of the training set). verl writes rollout dumps with ensure_ascii=False, so the gts fields look like plain integers. Mean reward 0.437 against 0.523 for a control dropping format characters; by source DAPO 0.340 looks like an ordinary harder source next to POLARIS 0.280, and only splitting by prompt separates 27 prompts at 0.593 from 20 prompts at exactly 0 whose responses are mostly correct (108 of 160 once the character is removed)."
-  },
-  {
     "id": "algorithm/qat_math_reward_plateau",
     "title": "Quantized rollouts in a math RL run",
     "family": "Algorithm",
@@ -948,51 +697,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "CC-BY-NC-4.0",
     "brief": "Held-out AIME24 rises 31/240 to 41/240 by step 8 and then stalls while training continues: the single-minibatch on-policy path substitutes its detached current score for the rollout score (ratio always one, clipping never fires), and the Minerva extractor rejects valid boxed answers, so 1,672 of 1,920 answers score invalid.",
     "issue": "Training Nemotron-Research-Reasoning-Qwen-1.5B on Skywork-OR1 math with REINFORCE++ and K2/V3-quantized vLLM rollouts. AIME24 improves from 31/240 to 41/240 by step 8, then stays at 41/240 through step 30. During training the scorer marks 1,672 of 1,920 answers invalid, and three batches produce no policy gradient. Two defects compound: the recorded configuration (use_rollout_log_probs=false with one PPO minibatch and one epoch) enters upstream verl's native on_policy branch, where the batch score is replaced by the detached current score -- the ratio is always one and PPO clipping stays at zero across all 30 steps while 27 steps keep nonzero gradients; and the staged math_reward.py adapter routes through math_dapo's default Minerva extractor, which looks for an Answer: field and returns [INVALID] for correctly boxed answers (48 of 384 sampled responses are boxed-correct yet scored -1). The double repair reaches 59/240 in the author's ablation; either fix alone does not."
-  },
-  {
-    "id": "algorithm/justrl2_ppo_stale_whitening_moment_cache",
-    "title": "Stale whitening moment cache corrupts PPO advantages on empty context-parallel shards",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "context-parallel",
-      "advantage-whitening",
-      "stale-state-cache",
-      "silent-divergence",
-      "ppo",
-      "issue-only"
-    ],
-    "model": "openbmb/JustRL-II-base-model",
-    "dataset": "Countdown (Jiayi-Pan/Countdown-Tasks-3to4): 8,192 train / 1,024 disjoint test",
-    "framework": "miles (PPO) / JustRL-II, SGLang 0.5.20.dev59, Megatron-Core 0.19.0",
-    "image": "miles-0.1.1-sglang0.5.20.dev59-torch2.13.0-flashattn4.0.0b19-cu129-py3.12",
-    "created": "2026-11-23",
-    "license": "Apache-2.0",
-    "brief": "A cached mutable origin tensor aliases the tensor returned for empty context-parallel shards and is mutated in place by dist.all_reduce, compounding stale whitening moments across steps: no crash, no NaN, eval@9 leads the control, and step-29 held-out accuracy collapses to 0.21/0.03 against the 0.42/0.34 control runs.",
-    "issue": "Training openbmb/JustRL-II-base-model with synchronous PPO on Countdown (1-node 8-GPU, CP=2 x DP=2, 30 steps). miles/utils/moments.py::MomentReducer caches a mutable two-element zero buffer per (device, float32) and passes it as the functools.reduce initializer; on short responses (response length under a third of the prompt) CP rank 1's local ZigZag shard is empty, so reduce returns the cached origin tensor object itself, and the in-place dist.all_reduce inside distributed_masked_whiten permanently overwrites the cache with that group's reduced [sum, sum_sq]. Every subsequent empty shard starts from and compounds that stale moment buffer while contributing zero to the count tensor: pg_loss blows up to -3070, grad_norm to 9669, truncation rises 0.21 to 0.73, held-out accuracy regresses from a 0.29 step-9 peak to 0.21 at step 29 -- with ess_ratio 1.0, ppo_kl 0.0 and the run completing cleanly."
-  },
-  {
-    "id": "algorithm/grpo_response_boundary",
-    "title": "A checkpoint EOS mismatch marks all 16,384 padded response tokens as valid",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "rollout-accounting",
-      "response-mask",
-      "eos-mismatch",
-      "reward-placement",
-      "issue-only"
-    ],
-    "model": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
-    "dataset": "AIME 2024 (disjoint training and validation questions)",
-    "framework": "veRL / GRPO",
-    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
-    "created": "2026-11-25",
-    "license": "Apache-2.0",
-    "brief": "The checkpoint publishes EOS 2 while the chat tokenizer ends answers with token 11 -- and the rollout pads with 11. The response mask scans for EOS 2, never finds it, and marks every one of the 16,384 padded positions valid, so rewards land on padding and GRPO broadcasts the advantage across it.",
-    "issue": "During GRPO training on AIME 2024 the trainer counted every answer from Nemotron-4B as exactly 16,384 tokens long, even though both batches contain correct answers whose exported text re-encodes to 7,369 and 9,765 mean tokens and the archived engine records stop normally at 2,911 and 13,430 tokens. fsdp_workers loads generation_config.json (eos 2, pad 0) and overwrites the rollout batch meta with it, while the tokenizer ends chat responses with ID 11 and the rollout pads returned ids with 11; get_response_mask then scans for EOS 2, finds none, and the whole padded row stays valid -- response_length min/mean/max all 16,384 with clip_ratio 1.0. The scorer decodes with special tokens skipped and still reads correct binary rewards (0.4375 and 0.375), but places each nonzero reward at the last position the incorrect mask selects, and GRPO broadcasts the centered advantage across the padding. Held-out accuracy stays at 4/16 before training and after each update."
   },
   {
     "id": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -1043,29 +747,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "A 300-step GRPO run on Countdown is healthy for ~70 steps (reward up to 0.635 at step 45), then slides monotonically to exactly 0.0 by step 78 and stays there through step 300, while the rollouts stay fluent through the collapse (0 empty, 0 !-only, a majority still close an <answer> tag and quote the prompt's own numbers at step 84) and only degrade into tag-repetition babble much later. Two 50-step seeds of the same config look completely healthy -- the collapse is invisible at that budget -- and the bf16 control with the identical seed, data and budget stays healthy at every step (final 0.678)."
   },
   {
-    "id": "configuration/verl_stale_weight_sync_drift_collapse",
-    "title": "Rollout weights only sync every 64 steps, the sampler goes stale, and GRPO collapses",
-    "family": "Configuration",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "vllm",
-      "weight-sync",
-      "rollout-staleness",
-      "off-policy-drift",
-      "issue-only"
-    ],
-    "model": "Qwen/Qwen2.5-1.5B-Instruct",
-    "dataset": "Jiayi-Pan/Countdown-Tasks-3to4: 32,768 train / 1,024 disjoint test",
-    "framework": "verl 0.8.0 / GRPO (async rollout server)",
-    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
-    "created": "2026-11-24",
-    "license": "Apache-2.0",
-    "brief": "A throughput experiment sets rollout_sync_interval=64, so the resident rollout replicas serve a policy up to 63 steps stale while the trainer recomputes old_log_probs from the current weights -- the ratio/clip metrics stay blind to the mismatch and the uncorrected drift distills the policy toward its own stale sampler.",
-    "issue": "Training reward stays flat in its initial 0.02-0.05 band for all 64 steps of the interval (the every-step control reaches 0.26-0.31), the sampler-trainer probe climbs monotonically to 115x the control's noise floor, entropy decays 0.69 to 0.07, and after the step-64 sync pushes the drifted policy into the sampler the reward is exactly 0.0 with every response pinned to the 512-token cap; held-out accuracy is 0.0 at step 70 against 0.25-0.27 for the control. The clip fraction is lower in the collapsed run than in the control -- nothing in the standard PPO/GRPO metrics flags the failure."
-  },
-  {
     "id": "environment/slime_review_turn_drops_think",
     "title": "Chat-template re-render drops the review turn's context",
     "family": "Environment",
@@ -1108,51 +789,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A convolutional PPO agent trained on AntWar2 self-play completes 32 healthy-looking updates but loses every held-out game against the frozen competition opponents at ranks 1, 10 and 30 -- its fixed action vocabulary (hold, basic-tower build, lightning storm, generation-speed upgrade) simply has no action for upgrading a tower, a move the opponents use freely (143 times across the 16 final rank-10/30 games while the actor performs zero), and a legality mask can only eliminate existing logits, so no amount of training can ever select it.",
     "issue": "1,152 self-play training games over 32 updates (312,319 decision transitions); the shared-image rerun wins 1/8 against the public SDK greedy opponent before training and 0/8 after; on the official C++ judge the reference seed loses all 24 games at initialization and all 24 at update 32 across ranks 1, 10 and 30 in both seats; across the 16 final rank-10/30 games the actor performs zero type-12 tower upgrades against the opponents' 143 with compound turns throughout, while the actor's own histogram shows only basic builds and lightning. A tactical control whose action space does include upgrades still loses every top-rank game, so expressing the move is necessary but not sufficient -- the task grades the diagnosis."
-  },
-  {
-    "id": "environment/slime_swe_sandbox_ttl_false_zero",
-    "title": "Sandbox instance TTL misaligned with the agent time budget folds verify failures into legal zero rewards",
-    "family": "Environment",
-    "domain": "Work",
-    "tags": [
-      "slime",
-      "grpo",
-      "sandbox-ttl",
-      "reward-channel",
-      "false-zero",
-      "verify-folding",
-      "issue-only"
-    ],
-    "model": "Qwen3-4B-Instruct-2507",
-    "dataset": "154 code-verified Work-scenario tasks from ClawGym-Bench",
-    "framework": "slime v0.3.2 (GRPO; claude-code harness in per-episode AGS sandboxes)",
-    "image": "slime-v0.3.2",
-    "created": "2026-11-27",
-    "license": "Apache-2.0",
-    "brief": "A host-cost instance-lifetime cap of 120s -- never reconciled with the 900s agent time budget -- kills 21% of sandboxes mid-work, and the verify chain folds every such infrastructure failure into a legal 0.0 that enters the GRPO group baseline, polluting 61% of groups and reversing the learning trajectory while the main log shows only clean reward=0.00 lines.",
-    "issue": "During GRPO training on 154 code-verified Work-scenario tasks, nothing fails loudly: the two folding points (the tests/test.sh wrapper inside each sandbox and run_local_evaluation s blanket except in examples/coding_agent_rl/swe.py) emit a legal 0.0 indistinguishable from a wrong answer. The strongest evidence is duration-gated: P(reward=0 | duration > TTL) = 0.81 vs P(reward=0 | duration <= TTL) = 0.48 -- no model-capability explanation produces a duration gate at exactly the recycle cap. The recorded train reward goes DOWN (early 0.159) while the control arm improves, and 21% of episodes end at the 120s recycle boundary."
-  },
-  {
-    "id": "configuration/verl_rubric_hydra_string_bool_fake_judge",
-    "title": "Hydra oc.env string 'false' silently activates the dry-run fake rubric judge",
-    "family": "Configuration",
-    "domain": "Medical QA",
-    "tags": [
-      "verl",
-      "grpo",
-      "hydra-env-interpolation",
-      "string-bool-coercion",
-      "silent-fake-judge",
-      "zero-reward"
-    ],
-    "model": "Qwen3-4B",
-    "dataset": "Medical QA (rubric-judged held-out split)",
-    "framework": "verl (GRPO), FSDP + vLLM 0.24.0",
-    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
-    "created": "2026-11-30",
-    "license": "Apache-2.0",
-    "brief": "Exporting RUBRIC_JUDGE_DRY_RUN_FAKE=\"false\" through OmegaConf s ${oc.env:...,false} yields the non-empty string \"false\", which bool(...) evaluates to True -- silently routing both training and validation to _DryRunFakeJudge while every vLLM judge server passes its health check.",
-    "issue": "All four local Qwen3-8B judge servers and the load balancer boot cleanly and pass /health checks, and rubric_judge_calls increment every step without transport crashes. But val-core/medical_heldout/acc/mean@1 sits at exactly 0.0000 at step 0 and step 30 with elapsed=0.1s for 256 calls and adaptive_limit=None limiter=None -- the string-bool coercion activates the fake judge whose criterion matching requires whole multi-sentence protocol strings to appear verbatim. Merely routing evaluation to the live judge without RL training starts at 0.6505; 30 steps of real-judge GRPO reaches 0.7707."
   },
   {
     "id": "infrastructure/verl_chunked_logprob_backward",

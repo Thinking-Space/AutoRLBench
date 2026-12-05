@@ -54,12 +54,16 @@ class IssueEvaluationTests(unittest.TestCase):
         self.argv = ["--ground-truth",str(self.gt),"--answer",str(self.answer),"--result",str(self.result),"--judge-model","fake"]
         self.calls = []
         self.vote = 0
+        self.extra_hypothesis = True
 
     def http(self, request, **kwargs):
         body = json.loads(request.data);prompt=body["messages"][-1]["content"]
         self.calls.append(body)
         if '"entities"' in prompt:
-            return Response({"entities":[dict(mention="loss_function",label="MATCH",gt_entity_id="E1",evidence_quote=self.text),dict(mention="other hypothesis",label="FALSE_POSITIVE",gt_entity_id=None,evidence_quote=self.text),dict(mention="other hypothesis",label="FALSE_POSITIVE",gt_entity_id=None,evidence_quote=self.text)]})
+            entities = [dict(mention="loss_function",label="MATCH",gt_entity_id="E1",evidence_quote=self.text)]
+            if self.extra_hypothesis:
+                entities += [dict(mention="other hypothesis",label="FALSE_POSITIVE",gt_entity_id=None,evidence_quote=self.text) for _ in range(2)]
+            return Response({"entities":entities})
         if "<CHECKPOINTS>" in prompt:
             return Response({"checks":[dict(check_id="EV1",verdict="NO",evidence_quote="",reasoning="No observation.")]})
         self.vote += 1
@@ -69,10 +73,11 @@ class IssueEvaluationTests(unittest.TestCase):
         with patch.dict(os.environ,{"OPENAI_API_KEY":"test-key","OPENAI_BASE_URL":"https://example.test/v1"}), patch.object(engine.urllib.request,"urlopen",side_effect=http or self.http), patch.object(engine.time,"sleep"):
             return main(self.argv)
 
-    def test_majority_core_pass_survives_no_evidence_and_extra_hypothesis(self):
+    def test_extra_hypothesis_fails_primary_issue_score_despite_core_pass(self):
         self.assertEqual(self.run_eval(),0)
         result=json.loads(self.result.read_text());m=result["metrics"]
-        self.assertTrue(result["passed"]);self.assertEqual(result["score"],1)
+        self.assertFalse(result["passed"]);self.assertEqual(result["score"],0)
+        self.assertEqual(m["score_metric"], "strict_pass")
         self.assertEqual((m["core_pass"],m["strict_pass"],m["fp"],m["evidence_score"]),(1,0,1,0))
         self.assertEqual(m["tiered_score"],0.35)
         detail=json.loads((self.root/"issue-details.json").read_text())
@@ -84,6 +89,15 @@ class IssueEvaluationTests(unittest.TestCase):
         self.assertFalse(any("test-key" in p.read_text() for p in cached))
         self.assertEqual(self.run_eval(lambda *a,**k:self.fail("cache miss")),0)
         self.assertEqual(json.loads(self.result.read_text())["metrics"]["api_calls"],0)
+
+    def test_strict_pass_does_not_require_evidence_credit(self):
+        self.extra_hypothesis = False
+        self.assertEqual(self.run_eval(), 0)
+        result = json.loads(self.result.read_text())
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["score"], 1)
+        self.assertEqual(result["metrics"]["evidence_score"], 0)
+        self.assertEqual(result["metrics"]["strict_pass"], 1)
 
     def test_api_failure_is_unavailable_and_clears_stale_success(self):
         self.assertEqual(self.run_eval(),0)
@@ -164,12 +178,12 @@ class IssueEvaluationTests(unittest.TestCase):
 
     def test_all_tasks_have_matching_gt_and_no_legacy_judge(self):
         tasks=sorted(ROOT.glob("tasks/*/*/evaluations/issue"))
-        self.assertEqual(len(tasks),55)
+        self.assertEqual(len(tasks),40)
         scripts=set()
         for task in tasks:
             spec=json.loads((task/"ground_truth.json").read_text())
             validate_ground_truth(spec,task.parent.parent.name)
-            expected=ROOT/"reeval_issue_v2/gt_specs"/(spec["task_id"]+".json")
+            expected=ROOT/"outputs/reeval_issue_v2/gt_specs"/(spec["task_id"]+".json")
             if expected.exists():self.assertEqual((task/"ground_truth.json").read_bytes(),expected.read_bytes())
             self.assertTrue((task/"oracle.md").is_file())
             self.assertFalse((task/"verifier/judge.py").exists())
@@ -178,7 +192,7 @@ class IssueEvaluationTests(unittest.TestCase):
         self.assertEqual(len(scripts),1)
 
     def test_frozen_results_recompute_identically(self):
-        frozen=ROOT/"reeval_issue_v2/final_run_20261205/results_votes3.json"
+        frozen=ROOT/"outputs/reeval_issue_v2/final_run_20261205/results_votes3.json"
         if not frozen.exists():self.skipTest("offline audit data not present")
         initial=hashlib.sha256(frozen.read_bytes()).hexdigest()
         for row in json.loads(frozen.read_text())["rows"]:

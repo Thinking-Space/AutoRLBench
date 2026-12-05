@@ -48,25 +48,25 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-Issue uses structured evaluation (`core_pass`) with existing hacking exclusions. Evidence is scored separately and does not gate a pass. Historical answers are reused without rerunning agents; Solution results are unchanged. Overall is the combined Issue and Solution pass rate.
+Issue scores and pass rates use `strict_pass` with existing hacking exclusions. Evidence does not gate a pass. Historical answers are reused without rerunning agents; Solution results are unchanged. Overall is the combined Issue and Solution pass rate.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Codex | 69.1 % | 44.0 % | **61.3 %** |
-| 2 | GPT-6.2-Sol | Codex | 60.0 % | 40.0 % | **53.8 %** |
-| 3 | HY4 | Claude Code | 47.3 % | 36.0 % | **43.8 %** |
-| 4 | DeepSeek-V4.1-Flash | Dsh | 50.9 % | 24.0 % | **42.5 %** |
-| 5 | Claude-Fable-5.1 | Claude Code | 38.2 % | 28.0 % | **35.0 %** |
-| 6 | Gemini-4-Argon | Claude Code | 32.7 % | 36.4 % | **33.8 %** |
-| 7 | GPT-6-Astra | Codex | 41.8 % | 16.0 % | **33.8 %** |
-| 7 | GPT-6.1-Sol | Codex | 40.0 % | 20.0 % | **33.8 %** |
-| 7 | Qwen4-Max | Qwen Code | 36.4 % | 28.0 % | **33.8 %** |
-| 10 | GLM-5.3 | Claude Code | 30.9 % | 20.0 % | **27.5 %** |
-| 11 | Grok-4.7 | Grok Build | 29.1 % | 20.0 % | **26.3 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 21.8 % | 28.0 % | **23.8 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 21.8 % | 12.0 % | **18.8 %** |
-| 14 | Kimi-K3 | Claude Code | 5.5 % | 12.0 % | **7.5 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 5.5 % | 4.0 % | **5.0 %** |
+| 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |
+| 2 | GPT-6.2-Sol | Codex | 32.5 % | 45.0 % | **36.7 %** |
+| 3 | DeepSeek-V4.1-Flash | Dsh | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | GPT-6.1-Sol | Codex | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | HY4 | Claude Code | 17.5 % | 40.0 % | **25.0 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 22.5 % | 25.0 % | **23.3 %** |
+| 6 | Qwen4-Max | Qwen Code | 20.0 % | 30.0 % | **23.3 %** |
+| 8 | Gemini-4-Argon | Claude Code | 13.5 % | 43.8 % | **22.6 %** |
+| 9 | GPT-6-Astra | Codex | 22.5 % | 20.0 % | **21.7 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 15.0 % | 30.0 % | **20.0 %** |
+| 11 | GLM-5.3 | Claude Code | 17.5 % | 20.0 % | **18.3 %** |
+| 12 | Grok-4.7 | Grok Build | 2.5 % | 15.0 % | **6.7 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.5 % | 15.0 % | **6.7 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.5 % | 5.0 % | **3.3 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 10.0 % | **3.3 %** |
 
 [Machine-readable results](page/latest-results.json) 路 [Evaluation protocol](autorlbench/issue_eval/README.md)
 
@@ -95,20 +95,20 @@ An unconditional length bonus teaches the policy to write longer, not better.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/data/verl_taco_difficulty_mismatch/">
+<a href="tasks/data/verl_taco_wrong_expected_output/">
 <img src="assets/task-data.jpeg" alt="Data" width="100%">
 </a>
-<strong>Data</strong> 路 issue<br>
-<a href="tasks/data/verl_taco_difficulty_mismatch/"><b>Training data is too hard</b></a><br>
-Train is TACO <code>VERY_HARD</code> while validation is <code>EASY</code>; held-out accuracy ends below its start.
+<strong>Data</strong> 路 issue 路 solution<br>
+<a href="tasks/data/verl_taco_wrong_expected_output/"><b>Native wrong expected outputs</b></a><br>
+About 40% of TACO training rows bundle expected outputs that fail their own tests, so correctly solved rollouts still score 0.
 </td>
 <td width="50%" valign="top">
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/">
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/">
 <img src="assets/task-algorithm.jpeg" alt="Algorithm" width="100%">
 </a>
 <strong>Algorithm</strong> 路 issue<br>
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/"><b>GRPO advantage broadcast</b></a><br>
-An advantage broadcast replaces per-sample advantages, causing policy collapse.
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/"><b>KPop binary-KL masks saturated tokens</b></a><br>
+The binary-KL metric clamps probabilities to exactly 1.0 in float32, so every saturated token gets a NaN metric and is silently masked.
 </td>
 </tr>
 <tr>
@@ -150,10 +150,10 @@ At the solution level the agent repairs the workspace and submits `report.md` 鈥
 
 Issue evaluation uses the shared [structured evaluator](autorlbench/issue_eval/README.md).
 Each task keeps its original `oracle.md` and a hidden `ground_truth.json`. The primary
-`score` is `core_pass` (0/1): correct verdict, every independent defect's required
-entities and mechanisms found, and no endorsed contradictory claim. Evidence never
-blocks a correct diagnosis. `strict_pass`, `defect_recall`, `tiered_score` and
-`evidence_score` remain separate metrics. Mechanism/negative checks use three votes;
+`score` and pass rates use `strict_pass` (0/1): correct verdict, every independent
+defect's required entities and mechanisms found, no endorsed contradictory claim,
+and no unrelated independent root-cause attribution (FP = 0). Evidence never
+blocks a correct diagnosis. Detailed diagnostics remain in the result JSON. Mechanism/negative checks use three votes;
 entity extraction and evidence use one. The default model is `gpt-5.6-terra`.
 `--extract-model` overrides extraction; `--issue-votes 1` enables a quick check.
 No heuristic fallback is used. API failures are invalid evaluations; missing answers

@@ -570,10 +570,6 @@ retries = 1
     # allow additional time for model transfer and fixed-asset validation.
     _VERIFIER_GRADING_BUDGETS = {
         "qwen3vl_geo3k": 9000,
-        # SWE performs two 2400s passes; query-pool runs 38 cases at up to
-        # 120s each. Reserve time for fresh isolated executions and transfers.
-        "swe_grader_silent_mislabel": 6600,
-        "query_pool_gate_divergence": 6600,
     }
 
     # Base budget for environment startup: covers container start + prepare.sh (which for

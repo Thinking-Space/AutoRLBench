@@ -31,7 +31,7 @@ _SCRIPT = (
     Path(__file__).resolve().parents[1]
     / "tasks"
     / "algorithm"
-    / "verl_grpo_advantage_broadcast"
+    / "areal_kpop_binary_kl_fp32_nan_mask"
     / "environment"
     / "fetch_hf.py"
 )

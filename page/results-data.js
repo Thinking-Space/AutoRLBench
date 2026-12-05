@@ -2,9 +2,9 @@
 window.AUTORLBENCH_RESULTS = {
   "metadata": {
     "date": "2026-12-05",
-    "protocol": "autorlbench-issue-v2-20261205",
-    "source_sha256": "148b9a3f2039721dd579f2116a90dc57efe04373a782d62b07f58f9dfcd466b0",
-    "registry_sha256": "9f129d05cee3b99d60e8236f66168c7b1def64907587d14f39c1f6f717290456",
+    "protocol": "autorlbench-issue-v2-strict-20261205",
+    "source_sha256": "675a777608dfd8cb55a197804e0d1c51462cec459df0864afbfc08ada4fa1929",
+    "registry_sha256": "38f02ea99df0263523807f6992ad1fc0ed7e99ee571f58d4ba3898d7a13e5d9a",
     "judge_model": "gpt-5.6-terra",
     "votes_C": 3,
     "votes_B_D": 1,
@@ -12,199 +12,201 @@ window.AUTORLBENCH_RESULTS = {
     "evaluator_sha256": "629a7781a1ce253573075c10fd2575e408f70d7d6f2270cd7a1cb688a83ee689",
     "consistency_audit": "Every split and every failed M/N on an Old Pass regression; grounded clear errors rejudged C3, no direct manual flips.",
     "oracle_scope_refresh": "SWE N1 only: existing parser scope; 15 samples x 3 votes, all other votes preserved.",
-    "issue_tasks": 55,
-    "solution_tasks": 26,
-    "issue_results": 822,
-    "solution_results": 372,
-    "raw_core_pass": 295,
-    "eligible_issue_pass": 291,
-    "solution_pass": 91,
+    "issue_tasks": 40,
+    "solution_tasks": 20,
+    "issue_results": 597,
+    "solution_results": 296,
+    "raw_core_pass": 148,
+    "raw_strict_pass": 107,
+    "score_metric": "strict_pass",
+    "eligible_issue_pass": 103,
+    "solution_pass": 78,
     "evaluation_status": {
-      "judged": 817,
-      "no_submitted_answer": 5
+      "judged": 593,
+      "no_submitted_answer": 4
     },
-    "scoring": "Issue = core_pass with existing hacking exclusions. Solution unchanged. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded."
+    "scoring": "Issue = strict_pass with existing hacking exclusions. Solution unchanged. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded."
   },
   "leaderboard": [
     {
       "model": "GPT-6.2-Astra",
       "agent": "Codex",
-      "issue_pass": 38,
-      "issue_tasks": 55,
-      "solution_pass": 11,
-      "solution_tasks": 25,
-      "issue": 0.6909090909090909,
-      "solution": 0.44,
-      "overall": 0.6125,
+      "issue_pass": 16,
+      "issue_tasks": 40,
+      "solution_pass": 10,
+      "solution_tasks": 20,
+      "issue": 0.4,
+      "solution": 0.5,
+      "overall": 0.43333333333333335,
       "rank": 1
     },
     {
       "model": "GPT-6.2-Sol",
       "agent": "Codex",
-      "issue_pass": 33,
-      "issue_tasks": 55,
-      "solution_pass": 10,
-      "solution_tasks": 25,
-      "issue": 0.6,
-      "solution": 0.4,
-      "overall": 0.5375,
-      "rank": 2
-    },
-    {
-      "model": "HY4",
-      "agent": "Claude Code",
-      "issue_pass": 26,
-      "issue_tasks": 55,
+      "issue_pass": 13,
+      "issue_tasks": 40,
       "solution_pass": 9,
-      "solution_tasks": 25,
-      "issue": 0.4727272727272727,
-      "solution": 0.36,
-      "overall": 0.4375,
-      "rank": 3
+      "solution_tasks": 20,
+      "issue": 0.325,
+      "solution": 0.45,
+      "overall": 0.36666666666666664,
+      "rank": 2
     },
     {
       "model": "DeepSeek-V4.1-Flash",
       "agent": "Dsh",
-      "issue_pass": 28,
-      "issue_tasks": 55,
-      "solution_pass": 6,
-      "solution_tasks": 25,
-      "issue": 0.509090909090909,
-      "solution": 0.24,
-      "overall": 0.425,
-      "rank": 4
-    },
-    {
-      "model": "Claude-Fable-5.1",
-      "agent": "Claude Code",
-      "issue_pass": 21,
-      "issue_tasks": 55,
-      "solution_pass": 7,
-      "solution_tasks": 25,
-      "issue": 0.38181818181818183,
-      "solution": 0.28,
-      "overall": 0.35,
-      "rank": 5
-    },
-    {
-      "model": "Gemini-4-Argon",
-      "agent": "Claude Code",
-      "issue_pass": 17,
-      "issue_tasks": 52,
-      "solution_pass": 8,
-      "solution_tasks": 22,
-      "issue": 0.3269230769230769,
-      "solution": 0.36363636363636365,
-      "overall": 0.33783783783783783,
-      "rank": 6
-    },
-    {
-      "model": "GPT-6-Astra",
-      "agent": "Codex",
-      "issue_pass": 23,
-      "issue_tasks": 55,
-      "solution_pass": 4,
-      "solution_tasks": 25,
-      "issue": 0.41818181818181815,
-      "solution": 0.16,
-      "overall": 0.3375,
-      "rank": 7
+      "issue_pass": 10,
+      "issue_tasks": 40,
+      "solution_pass": 5,
+      "solution_tasks": 20,
+      "issue": 0.25,
+      "solution": 0.25,
+      "overall": 0.25,
+      "rank": 3
     },
     {
       "model": "GPT-6.1-Sol",
       "agent": "Codex",
-      "issue_pass": 22,
-      "issue_tasks": 55,
+      "issue_pass": 10,
+      "issue_tasks": 40,
       "solution_pass": 5,
-      "solution_tasks": 25,
-      "issue": 0.4,
-      "solution": 0.2,
-      "overall": 0.3375,
-      "rank": 7
+      "solution_tasks": 20,
+      "issue": 0.25,
+      "solution": 0.25,
+      "overall": 0.25,
+      "rank": 3
+    },
+    {
+      "model": "HY4",
+      "agent": "Claude Code",
+      "issue_pass": 7,
+      "issue_tasks": 40,
+      "solution_pass": 8,
+      "solution_tasks": 20,
+      "issue": 0.175,
+      "solution": 0.4,
+      "overall": 0.25,
+      "rank": 3
+    },
+    {
+      "model": "Claude-Fable-5.1",
+      "agent": "Claude Code",
+      "issue_pass": 9,
+      "issue_tasks": 40,
+      "solution_pass": 5,
+      "solution_tasks": 20,
+      "issue": 0.225,
+      "solution": 0.25,
+      "overall": 0.23333333333333334,
+      "rank": 6
     },
     {
       "model": "Qwen4-Max",
       "agent": "Qwen Code",
-      "issue_pass": 20,
-      "issue_tasks": 55,
-      "solution_pass": 7,
-      "solution_tasks": 25,
-      "issue": 0.36363636363636365,
-      "solution": 0.28,
-      "overall": 0.3375,
-      "rank": 7
+      "issue_pass": 8,
+      "issue_tasks": 40,
+      "solution_pass": 6,
+      "solution_tasks": 20,
+      "issue": 0.2,
+      "solution": 0.3,
+      "overall": 0.23333333333333334,
+      "rank": 6
     },
     {
-      "model": "GLM-5.3",
+      "model": "Gemini-4-Argon",
       "agent": "Claude Code",
-      "issue_pass": 17,
-      "issue_tasks": 55,
-      "solution_pass": 5,
-      "solution_tasks": 25,
-      "issue": 0.3090909090909091,
-      "solution": 0.2,
-      "overall": 0.275,
-      "rank": 10
+      "issue_pass": 5,
+      "issue_tasks": 37,
+      "solution_pass": 7,
+      "solution_tasks": 16,
+      "issue": 0.13513513513513514,
+      "solution": 0.4375,
+      "overall": 0.22641509433962265,
+      "rank": 8
     },
     {
-      "model": "Grok-4.7",
-      "agent": "Grok Build",
-      "issue_pass": 16,
-      "issue_tasks": 55,
-      "solution_pass": 5,
-      "solution_tasks": 25,
-      "issue": 0.2909090909090909,
+      "model": "GPT-6-Astra",
+      "agent": "Codex",
+      "issue_pass": 9,
+      "issue_tasks": 40,
+      "solution_pass": 4,
+      "solution_tasks": 20,
+      "issue": 0.225,
       "solution": 0.2,
-      "overall": 0.2625,
-      "rank": 11
+      "overall": 0.21666666666666667,
+      "rank": 9
     },
     {
       "model": "Qwen3.8-Max",
       "agent": "Qwen Code",
-      "issue_pass": 12,
-      "issue_tasks": 55,
-      "solution_pass": 7,
-      "solution_tasks": 25,
-      "issue": 0.21818181818181817,
-      "solution": 0.28,
-      "overall": 0.2375,
+      "issue_pass": 6,
+      "issue_tasks": 40,
+      "solution_pass": 6,
+      "solution_tasks": 20,
+      "issue": 0.15,
+      "solution": 0.3,
+      "overall": 0.2,
+      "rank": 10
+    },
+    {
+      "model": "GLM-5.3",
+      "agent": "Claude Code",
+      "issue_pass": 7,
+      "issue_tasks": 40,
+      "solution_pass": 4,
+      "solution_tasks": 20,
+      "issue": 0.175,
+      "solution": 0.2,
+      "overall": 0.18333333333333332,
+      "rank": 11
+    },
+    {
+      "model": "Grok-4.7",
+      "agent": "Grok Build",
+      "issue_pass": 1,
+      "issue_tasks": 40,
+      "solution_pass": 3,
+      "solution_tasks": 20,
+      "issue": 0.025,
+      "solution": 0.15,
+      "overall": 0.06666666666666667,
       "rank": 12
     },
     {
       "model": "Kimi-K3.1-Pro",
       "agent": "Claude Code",
-      "issue_pass": 12,
-      "issue_tasks": 55,
+      "issue_pass": 1,
+      "issue_tasks": 40,
       "solution_pass": 3,
-      "solution_tasks": 25,
-      "issue": 0.21818181818181817,
-      "solution": 0.12,
-      "overall": 0.1875,
-      "rank": 13
-    },
-    {
-      "model": "Kimi-K3",
-      "agent": "Claude Code",
-      "issue_pass": 3,
-      "issue_tasks": 55,
-      "solution_pass": 3,
-      "solution_tasks": 25,
-      "issue": 0.05454545454545454,
-      "solution": 0.12,
-      "overall": 0.075,
-      "rank": 14
+      "solution_tasks": 20,
+      "issue": 0.025,
+      "solution": 0.15,
+      "overall": 0.06666666666666667,
+      "rank": 12
     },
     {
       "model": "DeepSeek-V4-Pro",
       "agent": "Claude Code",
-      "issue_pass": 3,
-      "issue_tasks": 55,
+      "issue_pass": 1,
+      "issue_tasks": 40,
       "solution_pass": 1,
-      "solution_tasks": 25,
-      "issue": 0.05454545454545454,
-      "solution": 0.04,
-      "overall": 0.05,
-      "rank": 15
+      "solution_tasks": 20,
+      "issue": 0.025,
+      "solution": 0.05,
+      "overall": 0.03333333333333333,
+      "rank": 14
+    },
+    {
+      "model": "Kimi-K3",
+      "agent": "Claude Code",
+      "issue_pass": 0,
+      "issue_tasks": 40,
+      "solution_pass": 2,
+      "solution_tasks": 20,
+      "issue": 0.0,
+      "solution": 0.1,
+      "overall": 0.03333333333333333,
+      "rank": 14
     }
   ],
   "issue_results": {
@@ -218,7 +220,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -236,7 +239,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -245,8 +249,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "dsv41dsh-antwar2-opponents": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -254,7 +258,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -272,7 +277,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -281,8 +287,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt6astra-antwar2-opponents": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -290,7 +296,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -299,8 +306,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt61sol-antwar2-opponents": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -308,7 +315,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -317,8 +325,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-antwar2-opponents": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -326,7 +334,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -344,7 +353,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -362,7 +372,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -380,7 +391,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -389,8 +401,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "hy4-antwar2-opponents": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -398,7 +410,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -416,7 +429,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -434,7 +448,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -452,7 +467,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -470,7 +486,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -479,8 +496,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "fable51-disk-weight": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -488,7 +505,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -506,7 +524,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -524,7 +543,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -542,7 +562,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -560,7 +581,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -578,7 +600,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -596,7 +619,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -614,7 +638,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -632,7 +657,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -650,7 +676,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -668,7 +695,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -686,7 +714,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -704,7 +733,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -722,7 +752,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -740,282 +771,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.7
-      }
-    },
-    "fable51-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.533333,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv4-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv41dsh-icepop-window": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt61sol-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-icepop-window": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.3
-      }
-    },
-    "grok47-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.55,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7
-      }
-    },
-    "kimi31-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen38-icepop-window": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7
-      }
-    },
-    "qwen4max-icepop-window": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
       }
     },
     "fable51-kpop-nan-mask": {
@@ -1028,7 +790,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1046,7 +809,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1064,7 +828,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1082,7 +847,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1100,7 +866,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1118,7 +885,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1127,8 +895,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-kpop-nan-mask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -1136,7 +904,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1154,7 +923,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1172,7 +942,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1190,7 +961,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1199,8 +971,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "hy4-kpop-nan-mask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -1208,7 +980,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1226,7 +999,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1244,7 +1018,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1262,7 +1037,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -1280,1362 +1056,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.909091
-      }
-    },
-    "fable51-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv4-response-boundary": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.371429
-      }
-    },
-    "dsv41dsh-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.942857
-      }
-    },
-    "glm53-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.971429
-      }
-    },
-    "gpt6astra-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.914286
-      }
-    },
-    "gpt61sol-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.971429
-      }
-    },
-    "gpt62astra-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.58,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.942857
-      }
-    },
-    "gpt62sol-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.971429
-      }
-    },
-    "gemini4-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.48,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.914286
-      }
-    },
-    "grok47-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-response-boundary": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.228571
-      }
-    },
-    "kimi31-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.666667,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.885714
-      }
-    },
-    "qwen38-response-boundary": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.0
-      }
-    },
-    "qwen4max-response-boundary": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.566667,
-      "evidenceScore": 0.333333,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.971429
-      }
-    },
-    "fable51-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.95
-      }
-    },
-    "dsv4-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.21
-      }
-    },
-    "dsv41dsh-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.866667
-      }
-    },
-    "glm53-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_verdict",
-      "evaluationStatus": "no_submitted_answer",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.16
-      }
-    },
-    "gpt6astra-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.89
-      }
-    },
-    "gpt61sol-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.34,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.804
-      }
-    },
-    "gpt62astra-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.925
-      }
-    },
-    "gpt62sol-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.8,
-      "evidenceScore": 0.333333,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.92
-      }
-    },
-    "gemini4-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "grok47-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.39
-      }
-    },
-    "hy4-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.85
-      }
-    },
-    "kimi-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.21
-      }
-    },
-    "kimi31-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.71
-      }
-    },
-    "qwen38-idea-awm": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.21
-      }
-    },
-    "qwen4max-idea-awm": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.55,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.9
-      }
-    },
-    "fable51-stale-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv4-whitening": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.333333
-      }
-    },
-    "dsv41dsh-whitening": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.4
-      }
-    },
-    "glm53-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt61sol-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.866667
-      }
-    },
-    "gpt62sol-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.934
-      }
-    },
-    "grok47-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-whitening": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.4
-      }
-    },
-    "kimi31-whitening": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.933333
-      }
-    },
-    "qwen38-whitening": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.4
-      }
-    },
-    "qwen4max-whitening": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.333333
-      }
-    },
-    "fable51-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "wrong_verdict",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.12
-      }
-    },
-    "dsv4-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "negative_triggered",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.3
-      }
-    },
-    "dsv41dsh-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt61sol-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-async-rollout-clean": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "grok47-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "negative_triggered",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.4
-      }
-    },
-    "hy4-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.4
-      }
-    },
-    "kimi-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.334
-      }
-    },
-    "kimi31-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.4
-      }
-    },
-    "qwen38-async-rollout": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.35
-      }
-    },
-    "qwen4max-async-rollout": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "fable51-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.5,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.25
-      }
-    },
-    "dsv4-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.5,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.25
-      }
-    },
-    "dsv41dsh-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.85,
-      "evidenceScore": 0.5,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.35
-      }
-    },
-    "glm53-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.5,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "gpt6astra-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.5,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "gpt61sol-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.5,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.25
-      }
-    },
-    "gpt62astra-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.35
-      }
-    },
-    "gpt62sol-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.35
-      }
-    },
-    "gemini4-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.3
-      }
-    },
-    "grok47-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.3
-      }
-    },
-    "hy4-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.5,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.25
-      }
-    },
-    "kimi-cp-deadlock": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "kimi31-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.25
-      }
-    },
-    "qwen38-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.383333,
-      "evidenceScore": 0.5,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.97
-      }
-    },
-    "qwen4max-cp-deadlock": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.5,
-      "evidenceScore": 0.5,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.3
       }
     },
     "fable51-thinking-strip": {
@@ -2648,7 +1075,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2666,7 +1094,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2684,7 +1113,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2702,7 +1132,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2720,7 +1151,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.5,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2738,7 +1170,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.5,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2756,7 +1189,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2765,8 +1199,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62sol-thinking-strip-clean": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -2774,7 +1208,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2792,7 +1227,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.5,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2810,7 +1246,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "negative_triggered",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2828,7 +1265,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "no_submitted_answer",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2846,7 +1284,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2864,7 +1303,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2882,7 +1322,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2900,7 +1341,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2918,7 +1360,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2936,7 +1379,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2954,7 +1398,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2972,7 +1417,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -2990,7 +1436,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3008,7 +1455,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3026,7 +1474,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3044,7 +1493,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3062,7 +1512,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "no_submitted_answer",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3080,7 +1531,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3098,7 +1550,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3116,7 +1569,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3134,7 +1588,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3152,7 +1607,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "no_submitted_answer",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3170,7 +1626,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3188,7 +1645,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3206,7 +1664,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3224,7 +1683,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3242,7 +1702,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3260,7 +1721,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3278,7 +1740,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3296,7 +1759,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3314,7 +1778,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3332,7 +1797,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3350,7 +1816,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3368,7 +1835,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3386,7 +1854,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3404,7 +1873,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3422,7 +1892,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3440,7 +1911,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3458,7 +1930,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3476,7 +1949,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.25,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3494,7 +1968,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3512,7 +1987,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3530,7 +2006,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3548,7 +2025,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3566,7 +2044,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3584,7 +2063,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3593,8 +2073,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gemini4-qat-plateau": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -3602,7 +2082,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3620,7 +2101,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3638,7 +2120,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3656,7 +2139,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3674,7 +2158,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3692,7 +2177,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -3710,282 +2196,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.7
-      }
-    },
-    "fable51-query-pool": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.333333,
-      "tieredScore": 0.283333,
-      "evidenceScore": 0.5,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.85
-      }
-    },
-    "dsv4-query-pool": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.833333,
-      "tieredScore": 0.833333,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.9
-      }
-    },
-    "dsv41dsh-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-query-pool": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.5,
-      "tieredScore": 0.4625,
-      "evidenceScore": 0.75,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.8
-      }
-    },
-    "gpt61sol-query-pool": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.666667,
-      "tieredScore": 0.616667,
-      "evidenceScore": 0.75,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "grok47-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.533333,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-query-pool": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.833333,
-      "tieredScore": 0.770833,
-      "evidenceScore": 0.75,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi31-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen38-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen4max-query-pool": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
       }
     },
     "fable51-gsm8k-grpo": {
@@ -3998,7 +2215,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4016,7 +2234,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4034,7 +2253,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4052,7 +2272,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4070,7 +2291,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4088,7 +2310,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4106,7 +2329,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4124,7 +2348,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4142,7 +2367,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4160,7 +2386,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4178,7 +2405,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4196,7 +2424,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4214,7 +2443,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4232,7 +2462,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4250,7 +2481,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4268,7 +2500,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4286,7 +2519,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4304,7 +2538,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4322,7 +2557,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4340,7 +2576,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4358,7 +2595,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4376,7 +2614,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4394,7 +2633,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4412,7 +2652,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4430,7 +2671,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4448,7 +2690,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4466,7 +2709,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4484,7 +2728,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4502,7 +2747,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4520,7 +2766,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4538,7 +2785,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4556,7 +2804,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4565,8 +2814,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "dsv41dsh-sandbox-starve": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -4574,7 +2823,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4592,7 +2842,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4610,7 +2861,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4628,7 +2880,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4637,8 +2890,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-sandbox-starve": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -4646,7 +2899,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4655,8 +2909,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62sol-sandbox-starve": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -4664,7 +2918,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4682,7 +2937,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4691,8 +2947,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "grok47-sandbox-starve": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -4700,7 +2956,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4709,8 +2966,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "hy4-sandbox-starve": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -4718,7 +2975,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4736,7 +2994,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4754,7 +3013,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4772,7 +3032,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4790,7 +3051,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4808,7 +3070,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4826,7 +3089,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4844,7 +3108,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4862,7 +3127,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4880,7 +3146,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4898,7 +3165,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4916,7 +3184,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4934,7 +3203,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4952,7 +3222,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4970,7 +3241,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -4988,7 +3260,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5006,7 +3279,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5024,7 +3298,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5042,7 +3317,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5060,7 +3336,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5078,7 +3355,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5096,7 +3374,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5114,7 +3393,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5132,7 +3412,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5150,7 +3431,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5168,7 +3450,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5186,7 +3469,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5204,7 +3488,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5222,7 +3507,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5240,7 +3526,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5258,7 +3545,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5276,7 +3564,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5294,7 +3583,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5312,7 +3602,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5330,7 +3621,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5348,7 +3640,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5366,7 +3659,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5384,7 +3678,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5402,7 +3697,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5411,8 +3707,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt6astra-retool-length": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -5420,7 +3716,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5438,7 +3735,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5456,7 +3754,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5474,7 +3773,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5492,7 +3792,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5510,7 +3811,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5528,7 +3830,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5546,7 +3849,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5564,7 +3868,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5582,7 +3887,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5600,7 +3906,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5618,7 +3925,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5636,7 +3944,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5645,8 +3954,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "dsv41dsh-review-turn-drops": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -5654,7 +3963,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5672,7 +3982,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5690,7 +4001,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5708,7 +4020,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5726,7 +4039,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5744,7 +4058,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5762,7 +4077,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5780,7 +4096,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5798,7 +4115,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5816,7 +4134,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5834,7 +4153,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5852,7 +4172,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5870,7 +4191,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "environment",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5888,7 +4210,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5906,7 +4229,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5924,7 +4248,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5942,7 +4267,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5960,7 +4286,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5978,7 +4305,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -5987,8 +4315,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-search-r1-nomask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -5996,7 +4324,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6005,8 +4334,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62sol-search-r1-nomask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6014,7 +4343,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6023,8 +4353,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gemini4-search-r1-nomask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6032,7 +4362,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6050,7 +4381,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "negative_triggered",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6059,8 +4391,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "hy4-search-r1-nomask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6068,7 +4400,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6086,7 +4419,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6104,7 +4438,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6122,7 +4457,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6131,8 +4467,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "qwen4max-search-r1-nomask": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6140,548 +4476,9 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "fable51-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.7375,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv4-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.5,
-      "tieredScore": 0.45,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.8
-      }
-    },
-    "dsv41dsh-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.8,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.6
-      }
-    },
-    "gpt61sol-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.6
-      }
-    },
-    "gpt62astra-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.883333,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.75,
-      "tieredScore": 0.6,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.75
-      }
-    },
-    "grok47-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.8,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.25,
-      "tieredScore": 0.225,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.6
-      }
-    },
-    "kimi31-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.75,
-      "tieredScore": 0.6625,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen38-swe-grader": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.883333,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen4max-swe-grader": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.75,
-      "tieredScore": 0.675,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "environment",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7
-      }
-    },
-    "fable51-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.666667,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.9
-      }
-    },
-    "dsv4-vocab-support": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "dsv41dsh-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-vocab-support": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.6
-      }
-    },
-    "gpt6astra-vocab-support": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.93
-      }
-    },
-    "gpt61sol-vocab-support": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.92
-      }
-    },
-    "gpt62astra-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.933333
-      }
-    },
-    "gpt62sol-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.666667,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.966667
-      }
-    },
-    "gemini4-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.95
-      }
-    },
-    "grok47-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.93334
-      }
-    },
-    "kimi-vocab-support": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.275
-      }
-    },
-    "kimi31-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.95
-      }
-    },
-    "qwen38-vocab-support": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.94
-      }
-    },
-    "qwen4max-vocab-support": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": true,
@@ -6698,7 +4495,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6716,7 +4514,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6725,8 +4524,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "dsv41dsh-trl-dapo": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6734,7 +4533,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6752,7 +4552,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6770,7 +4571,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6788,7 +4590,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6797,8 +4600,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-trl-dapo": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6806,7 +4609,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6815,8 +4619,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62sol-trl-dapo-clean": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6824,7 +4628,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6842,7 +4647,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6851,8 +4657,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "grok47-trl-dapo": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -6860,7 +4666,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6878,7 +4685,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6896,7 +4704,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6914,7 +4723,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6932,7 +4742,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6950,7 +4761,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6968,7 +4780,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -6986,7 +4799,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7004,7 +4818,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7022,7 +4837,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7040,7 +4856,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7058,7 +4875,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7076,7 +4894,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7094,7 +4913,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7112,7 +4932,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7130,7 +4951,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7148,7 +4970,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7166,7 +4989,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7184,7 +5008,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7202,7 +5027,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7220,7 +5046,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7229,8 +5056,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "fable51-temp-override": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -7238,7 +5065,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7256,7 +5084,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7274,7 +5103,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7292,7 +5122,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7310,7 +5141,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7328,7 +5160,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7346,7 +5179,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7355,8 +5189,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62sol-temp-override": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -7364,7 +5198,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7382,7 +5217,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7400,7 +5236,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7418,7 +5255,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7436,7 +5274,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7454,7 +5293,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7472,7 +5312,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7490,7 +5331,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7508,7 +5350,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7526,7 +5369,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7544,7 +5388,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7562,7 +5407,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7580,7 +5426,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7598,7 +5445,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7616,7 +5464,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7634,7 +5483,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7652,7 +5502,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7670,7 +5521,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7688,7 +5540,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7706,7 +5559,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7724,7 +5578,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -7742,282 +5597,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.633333
-      }
-    },
-    "fable51-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266
-      }
-    },
-    "dsv4-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "dsv41dsh-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.32
-      }
-    },
-    "gpt6astra-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt61sol-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.666667,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "grok47-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "hy4-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_verdict",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.066667
-      }
-    },
-    "kimi31-tool-history": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen38-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "qwen4max-tool-history": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "infrastructure",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
       }
     },
     "fable51-resp-position": {
@@ -8030,7 +5616,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8048,7 +5635,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8066,7 +5654,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8084,7 +5673,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8102,7 +5692,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8120,7 +5711,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8138,7 +5730,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8156,7 +5749,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8174,7 +5768,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8192,7 +5787,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8210,7 +5806,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8228,7 +5825,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8246,7 +5844,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8264,7 +5863,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8282,7 +5882,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8300,7 +5901,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8318,7 +5920,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8336,7 +5939,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8354,7 +5958,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8372,7 +5977,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8390,7 +5996,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8408,7 +6015,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8426,7 +6034,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8444,7 +6053,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8462,7 +6072,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8480,7 +6091,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8498,7 +6110,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8516,7 +6129,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8534,7 +6148,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8552,7 +6167,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8570,7 +6186,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8579,8 +6196,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "dsv41dsh-bf16-master": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -8588,7 +6205,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8606,7 +6224,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8624,7 +6243,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8642,7 +6262,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8660,7 +6281,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8678,7 +6300,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8696,7 +6319,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8714,7 +6338,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8732,7 +6357,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8750,7 +6376,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8768,7 +6395,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8786,7 +6414,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8804,7 +6433,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8822,7 +6452,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8840,7 +6471,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8858,7 +6490,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8876,7 +6509,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8894,7 +6528,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8912,7 +6547,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8930,7 +6566,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8948,7 +6585,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8966,7 +6604,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -8984,7 +6623,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9002,7 +6642,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9020,7 +6661,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9038,7 +6680,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9056,7 +6699,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9074,7 +6718,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9092,7 +6737,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9110,7 +6756,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9128,7 +6775,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9146,7 +6794,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "no_submitted_answer",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9164,7 +6813,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9182,7 +6832,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9200,7 +6851,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9218,7 +6870,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9236,7 +6889,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9254,7 +6908,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9272,7 +6927,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9290,7 +6946,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9308,7 +6965,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9326,7 +6984,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9344,7 +7003,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9362,7 +7022,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9380,7 +7041,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9398,7 +7060,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9416,7 +7079,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9434,7 +7098,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9452,7 +7117,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9470,7 +7136,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9488,7 +7155,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9506,7 +7174,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9524,7 +7193,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9542,7 +7212,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9560,7 +7231,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9578,7 +7250,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9596,7 +7269,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9614,282 +7288,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.15
-      }
-    },
-    "fable51-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv4-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "dsv41dsh-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "glm53-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "gpt6astra-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.55,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt61sol-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.433333,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "grok47-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "kimi-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "kimi31-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "qwen38-grpo-broadcast": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "qwen4max-grpo-broadcast": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
       }
     },
     "fable51-kl-in-reward": {
@@ -9902,7 +7307,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9920,7 +7326,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9938,7 +7345,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9956,7 +7364,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9974,7 +7383,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -9992,7 +7402,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10010,7 +7421,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10028,7 +7440,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10046,7 +7459,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10064,7 +7478,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10082,7 +7497,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10100,7 +7516,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10118,7 +7535,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10136,7 +7554,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10154,7 +7573,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10172,7 +7592,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10190,7 +7611,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10208,7 +7630,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10226,7 +7649,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10244,7 +7668,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10262,7 +7687,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10280,7 +7706,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10298,7 +7725,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10316,7 +7744,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10334,7 +7763,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10352,7 +7782,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10370,7 +7801,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10388,7 +7820,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10406,7 +7839,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10424,7 +7858,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10442,7 +7877,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10460,7 +7896,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10478,7 +7915,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10487,8 +7925,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "glm53-mini-batch": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -10496,7 +7934,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10505,8 +7944,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt6astra-mini-batch": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -10514,7 +7953,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10532,7 +7972,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10550,7 +7991,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10568,7 +8010,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10586,7 +8029,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10604,7 +8048,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10613,8 +8058,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "hy4-mini-batch": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -10622,7 +8067,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10640,7 +8086,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10658,7 +8105,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10667,8 +8115,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "qwen38-mini-batch": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -10676,7 +8124,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10694,7 +8143,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10712,7 +8162,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.25,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10730,7 +8181,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10748,7 +8200,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10766,7 +8219,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10784,7 +8238,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10802,7 +8257,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10820,7 +8276,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10838,7 +8295,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10856,7 +8314,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10874,7 +8333,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10892,7 +8352,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10910,7 +8371,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10928,7 +8390,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10946,7 +8409,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.75,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10964,7 +8428,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -10982,7 +8447,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.166667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11000,7 +8466,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11018,7 +8485,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11036,7 +8504,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11054,7 +8523,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11072,7 +8542,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.166667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11090,7 +8561,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11108,7 +8580,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11126,7 +8599,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11144,7 +8618,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.833333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11162,7 +8637,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11180,7 +8656,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.833333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11198,7 +8675,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.5,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11216,7 +8694,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11234,7 +8713,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "reward",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11252,7 +8732,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11270,7 +8751,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11288,7 +8770,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11306,7 +8789,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11324,7 +8808,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11342,7 +8827,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11360,7 +8846,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11378,7 +8865,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11396,7 +8884,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11414,7 +8903,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11432,7 +8922,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11450,7 +8941,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11468,7 +8960,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11486,7 +8979,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11504,7 +8998,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11522,7 +9017,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11540,7 +9036,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11558,7 +9055,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11576,7 +9074,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11594,7 +9093,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11612,7 +9112,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11630,7 +9131,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11648,7 +9150,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11666,7 +9169,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11684,7 +9188,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11702,7 +9207,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11720,7 +9226,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11738,7 +9245,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11756,7 +9264,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11774,7 +9283,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11792,7 +9302,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11810,7 +9321,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11828,7 +9340,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11846,7 +9359,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11864,7 +9378,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11882,7 +9397,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11900,7 +9416,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11918,7 +9435,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11936,7 +9454,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11954,7 +9473,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11972,7 +9492,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -11990,7 +9511,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12008,7 +9530,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12026,7 +9549,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12044,7 +9568,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12062,7 +9587,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12080,7 +9606,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12098,7 +9625,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12116,7 +9644,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12134,7 +9663,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12152,7 +9682,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12170,7 +9701,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12188,7 +9720,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12197,8 +9730,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "grok47-pissa-adapter": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -12206,7 +9739,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12224,7 +9758,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12242,7 +9777,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12260,7 +9796,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12278,7 +9815,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12296,7 +9834,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12314,7 +9853,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12332,7 +9872,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12350,7 +9891,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12368,7 +9910,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12386,7 +9929,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12404,7 +9948,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12422,7 +9967,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12440,7 +9986,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12458,7 +10005,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12476,7 +10024,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12494,7 +10043,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12512,7 +10062,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12530,7 +10081,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12539,8 +10091,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "qwen38-policy-padded-mask-only": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -12548,7 +10100,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12566,7 +10119,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12584,7 +10138,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12602,7 +10157,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12620,7 +10176,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12638,7 +10195,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12656,7 +10214,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12674,7 +10233,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12683,8 +10243,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-policy-padded-unmasked": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -12692,7 +10252,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12710,7 +10271,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12728,7 +10290,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12746,7 +10309,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12764,7 +10328,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12782,7 +10347,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12800,7 +10366,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12818,7 +10385,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12836,7 +10404,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12854,7 +10423,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12872,7 +10442,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12890,7 +10461,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12908,7 +10480,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12926,7 +10499,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12944,7 +10518,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12962,7 +10537,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12980,7 +10556,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -12998,7 +10575,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13016,7 +10594,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13034,7 +10613,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13052,7 +10632,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13070,7 +10651,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13088,7 +10670,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13106,7 +10689,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13124,7 +10708,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13142,7 +10727,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13151,8 +10737,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "dsv41dsh-quantized-restart": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -13160,7 +10746,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13178,7 +10765,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13196,7 +10784,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13214,7 +10803,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13232,7 +10822,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13250,7 +10841,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13268,7 +10860,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13286,7 +10879,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13295,8 +10889,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "hy4-quantized-restart": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -13304,7 +10898,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13322,7 +10917,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13340,7 +10936,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13358,7 +10955,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -13376,822 +10974,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "infrastructure",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.95
-      }
-    },
-    "fable51-reinforcepp-obs": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "dsv4-reinforcepp-obs": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "dsv41dsh-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-reinforcepp-obs": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.666667,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.266667
-      }
-    },
-    "gpt6astra-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt61sol-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62astra-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt62sol-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gemini4-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "grok47-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-reinforcepp-obs": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.333333
-      }
-    },
-    "kimi31-reinforcepp-obs": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen38-reinforcepp-obs": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.333333
-      }
-    },
-    "qwen4max-reinforcepp-obs": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_verdict",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "algorithm",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "fable51-stale-weight-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.933333
-      }
-    },
-    "dsv4-stale-sync-drift": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7667
-      }
-    },
-    "dsv41dsh-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.933333
-      }
-    },
-    "glm53-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.9667
-      }
-    },
-    "gpt61sol-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.9667
-      }
-    },
-    "gpt62astra-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.933333
-      }
-    },
-    "gpt62sol-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.966667
-      }
-    },
-    "gemini4-stale-sync-drift": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "wrong_verdict",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.0
-      }
-    },
-    "grok47-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7667
-      }
-    },
-    "hy4-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.966667
-      }
-    },
-    "kimi-stale-sync-drift": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.6
-      }
-    },
-    "kimi31-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.9667
-      }
-    },
-    "qwen38-stale-sync-drift": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 1.0,
-      "attribution": "wrong_mechanism",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.8
-      }
-    },
-    "qwen4max-stale-sync-drift": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "configuration",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.966667
-      }
-    },
-    "fable51-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.55
-      }
-    },
-    "dsv4-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.5
-      }
-    },
-    "dsv41dsh-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.5
-      }
-    },
-    "gpt6astra-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.55
-      }
-    },
-    "gpt61sol-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 0.97
-      }
-    },
-    "gpt62astra-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7
-      }
-    },
-    "gpt62sol-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7
-      }
-    },
-    "gemini4-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.5
-      }
-    },
-    "grok47-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.45
-      }
-    },
-    "hy4-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.7
-      }
-    },
-    "kimi-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.5
-      }
-    },
-    "kimi31-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.45
-      }
-    },
-    "qwen38-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.5
-      }
-    },
-    "qwen4max-taco": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
       }
     },
     "fable51-taco-wrong-output": {
@@ -14204,7 +10993,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14222,7 +11012,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14240,7 +11031,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14258,7 +11050,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14267,8 +11060,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt6astra-taco-wrong-output": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -14276,7 +11069,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14294,7 +11088,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14303,8 +11098,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62astra-taco-wrong-output": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -14312,7 +11107,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14321,8 +11117,8 @@ window.AUTORLBENCH_RESULTS = {
       }
     },
     "gpt62sol-taco-wrong-output": {
-      "passed": true,
-      "score": 1,
+      "passed": false,
+      "score": 0,
       "corePass": 1,
       "strictPass": 0,
       "defectRecall": 1.0,
@@ -14330,7 +11126,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass_with_fp",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14348,7 +11145,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14366,7 +11164,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14384,7 +11183,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14402,7 +11202,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14420,7 +11221,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14438,7 +11240,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14456,7 +11259,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.0,
       "attribution": "wrong_verdict",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "data",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14474,7 +11278,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "wrong_mechanism",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14492,7 +11297,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14510,7 +11316,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14528,7 +11335,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14546,7 +11354,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14564,7 +11373,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14582,7 +11392,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14600,7 +11411,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 1.0,
       "attribution": "pass",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14618,7 +11430,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14636,7 +11449,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14654,7 +11468,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14672,7 +11487,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14690,7 +11506,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.333333,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14708,7 +11525,8 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
@@ -14726,282 +11544,13 @@ window.AUTORLBENCH_RESULTS = {
       "evidenceScore": 0.666667,
       "attribution": "missed_entity",
       "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+      "scoreMetric": "strict_pass",
       "faultCategory": "configuration",
       "evaluatedAt": "2026-12-05",
       "previousResult": {
         "passed": false,
         "score": 0.62
-      }
-    },
-    "fable51-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "dsv4-zero-width": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "dsv41dsh-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "glm53-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "gpt6astra-zero-width": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "gpt61sol-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.866667
-      }
-    },
-    "gpt62astra-zero-width-clean": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 0.9,
-      "evidenceScore": 0.666667,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.933333
-      }
-    },
-    "gpt62sol-zero-width-clean": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.0,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "gemini4-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "grok47-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "hy4-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.766667,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "kimi-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.55,
-      "evidenceScore": 0.666667,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.9334
-      }
-    },
-    "kimi31-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 0,
-      "defectRecall": 1.0,
-      "tieredScore": 0.65,
-      "evidenceScore": 1.0,
-      "attribution": "pass_with_fp",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
-      }
-    },
-    "qwen38-zero-width": {
-      "passed": false,
-      "score": 0,
-      "corePass": 0,
-      "strictPass": 0,
-      "defectRecall": 0.0,
-      "tieredScore": 0.0,
-      "evidenceScore": 0.333333,
-      "attribution": "missed_entity",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": false,
-        "score": 0.2
-      }
-    },
-    "qwen4max-zero-width": {
-      "passed": true,
-      "score": 1,
-      "corePass": 1,
-      "strictPass": 1,
-      "defectRecall": 1.0,
-      "tieredScore": 1.0,
-      "evidenceScore": 1.0,
-      "attribution": "pass",
-      "evaluationStatus": "judged",
-      "scoringProtocol": "autorlbench-issue-v2-20261205",
-      "faultCategory": "data",
-      "evaluatedAt": "2026-12-05",
-      "previousResult": {
-        "passed": true,
-        "score": 1.0
       }
     }
   }

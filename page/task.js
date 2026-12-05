@@ -69,10 +69,6 @@
             file: 'reward-slime_retool_length_reward_bonus',
             alt: 'Logged eval score per checkpoint, including the length bonus'
         },
-        'data/verl_taco_difficulty_mismatch': {
-            file: 'data-verl_taco_difficulty_mismatch',
-            alt: 'Training reward per step'
-        },
         'environment/search_r1_zero_query_embedding': {
             file: 'environment-search_r1_zero_query_embedding',
             alt: 'Held-out exact match over training'
@@ -81,10 +77,6 @@
             file: 'infrastructure-verl_moe_token_normalization',
             alt: 'Held-out accuracy per checkpoint, defective and repaired'
         },
-        'algorithm/verl_grpo_advantage_broadcast': {
-            file: 'algorithm-verl_grpo_advantage_broadcast',
-            alt: 'Held-out TACO accuracy per checkpoint for the issue run'
-        },
         'infrastructure/qwen3vl_geo3k': {
             file: 'infrastructure-qwen3vl_geo3k',
             alt: 'Held-out geometry3k accuracy, recorded run vs control'
@@ -92,10 +84,6 @@
         'reward/slime_search_r1_nomask': {
             file: 'reward-slime_search_r1_nomask',
             alt: 'Held-out NQ test accuracy as response length collapses'
-        },
-        'reward/idea_awm_reward_diagnosis': {
-            file: 'reward-idea_awm_reward_diagnosis',
-            alt: 'Training score rising while held-out test score drifts down'
         },
         'infrastructure/verl_checkpoint_host_memory_oom': {
             file: 'infrastructure-verl_checkpoint_host_memory_oom',

@@ -52,7 +52,7 @@ start. Its jobs, in rough order of frequency:
 1. **Fetch assets** — models and datasets via the task-local fetcher (`fetch_hf.py`), pinning
 
    repo, revision, and sha256. Example:
-            [verl_taco_difficulty_mismatch](tasks/data/verl_taco_difficulty_mismatch/environment/prepare.sh).
+            [areal_kpop_binary_kl_fp32_nan_mask](tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/environment/prepare.sh).
 2. **Verify staged evidence** — some tasks diagnose a frozen snapshot and only check the files
 
    are present and non-empty. Minimal example:
