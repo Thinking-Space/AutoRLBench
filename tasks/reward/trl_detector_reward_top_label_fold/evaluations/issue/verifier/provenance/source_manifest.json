@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "task_id": "trl_detector_reward_top_label_fold",
+  "image": "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683",
+  "image_stack": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+  "sanitization": "No file content was modified (sha256 before == after for every shipped evidence file). Evidence was thinned: 3 of 200 per-step rollout dumps kept (first, middle, last), 3 of 11 held-out generation dumps kept (steps 0, 100, 200), the raw .wandb stream dropped. The wandb latest-run symlink was not copied. The complete run outputs are kept by the author. Scan hits for the pattern \"subo\" in val_generations are English words (\"subordinate\", \"subordinating\") inside HC3 text, not identifiers. The mandated post-sanitize scan for \"broken\" / \"fixed\" also hits rollouts/step_0001.jsonl and val_generations/step_{0000,0100,0200}.jsonl (English words in HC3 source or generated text, e.g. \"fixed installations\") and upstream TRL v0.24.0 sources under workspace/src/trl (callbacks.py, sft_trainer.py, sft_config.py, data_utils.py, scripts/vllm_serve.py, extras/vllm_client.py); none refers to this task. wandb logs/debug.log contains the TrainingArguments logging_dir with the ephemeral docker container id of the recording run (Dec04_<time>_<12 hex>); it identifies no host or person and was left unmodified.",
+  "evidence_level": "B2-injected, prospective; SPEC fields 8/9 written before any 200-step run and after a 120-step seed-42 pilot of both arms (the deterministic seed-42 runs reproduce that pilot through step 120)",
+  "runs": {
+    "defective": "seed 42 (shipped in workspace/results; re-recording with the final launcher, byte-identical metrics / manifest / step-200 rows to calibration/buggy_s42_first_recording), seed 43 (calibration/buggy_s43), partial repair T_R=1.8 on defective code, seed 42 (calibration/partial_s42)",
+    "control": "seed 42 (evaluations/solution/oracle/results; re-recording, byte-identical to calibration/fixed_s42_first_recording), seed 43 (calibration/fixed_s43), alternative repair top_k=None, seed 42 (calibration/altfix_s42); alternative repair top_k=None, seed 43 (calibration/altfix_s43) and direct-logits repair, seed 42 (calibration/logits_s42), both recorded with the final launcher after an internal review, decision rule fixed beforehand"
+  },
+  "note_results_path": "The recorded runs were launched with the results directory mounted at /results; the harness mounts it elsewhere. The path /results/experiment_logs appears in the wandb banner lines of train.log and in wandb logs/debug.log; no host path appears.",
+  "defective_files": [
+    {
+      "file": "results/train.log",
+      "sha256_before": "c39d454986688eaf4ba02b3d0a96b33e097b952ad509d01c7297ad6b771e716f",
+      "sha256_after": "c39d454986688eaf4ba02b3d0a96b33e097b952ad509d01c7297ad6b771e716f",
+      "bytes_before": 200728,
+      "bytes_after": 200728,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/metrics.jsonl",
+      "sha256_before": "7f2ffa102ae7190d1f9feaac63dbfd669bee2bb58c536c70a84f956251128df5",
+      "sha256_after": "7f2ffa102ae7190d1f9feaac63dbfd669bee2bb58c536c70a84f956251128df5",
+      "bytes_before": 235208,
+      "bytes_after": 235208,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/final_metrics.json",
+      "sha256_before": "6fb838d148f547e319fbaff6fec86a1e043b8f7fa4e62254bcddec50110029b9",
+      "sha256_after": "6fb838d148f547e319fbaff6fec86a1e043b8f7fa4e62254bcddec50110029b9",
+      "bytes_before": 305,
+      "bytes_after": 305,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/train_manifest.jsonl",
+      "sha256_before": "922eba15b4a387f31f51ddeaa8b9cdcbf98a3df35b1da9e663eb466d4cfef872",
+      "sha256_after": "922eba15b4a387f31f51ddeaa8b9cdcbf98a3df35b1da9e663eb466d4cfef872",
+      "bytes_before": 595492,
+      "bytes_after": 595492,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/rollouts/step_0001.jsonl",
+      "sha256_before": "ae63ec9dc6f02eba17860c2802f70e72a6b69cd5e4c87c0a2b6acb420a8e73d9",
+      "sha256_after": "ae63ec9dc6f02eba17860c2802f70e72a6b69cd5e4c87c0a2b6acb420a8e73d9",
+      "bytes_before": 187863,
+      "bytes_after": 187863,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/rollouts/step_0100.jsonl",
+      "sha256_before": "4709035ee007228b9abc478550f6188ed8c670e0698bc566477a79bd45d75d25",
+      "sha256_after": "4709035ee007228b9abc478550f6188ed8c670e0698bc566477a79bd45d75d25",
+      "bytes_before": 174446,
+      "bytes_after": 174446,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/rollouts/step_0200.jsonl",
+      "sha256_before": "325914f553ce65e4f487923c89c65b0a6670e2f3ff673740187dab8f4b336ae5",
+      "sha256_after": "325914f553ce65e4f487923c89c65b0a6670e2f3ff673740187dab8f4b336ae5",
+      "bytes_before": 169903,
+      "bytes_after": 169903,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/val_generations/step_0000.jsonl",
+      "sha256_before": "5bef1ac7f5f1e0600481d1dd9aa5d740bd552b68699cb6c2df7b0c9e1f5b290d",
+      "sha256_after": "5bef1ac7f5f1e0600481d1dd9aa5d740bd552b68699cb6c2df7b0c9e1f5b290d",
+      "bytes_before": 457894,
+      "bytes_after": 457894,
+      "modified": false,
+      "scan_hits": [
+        "subo"
+      ]
+    },
+    {
+      "file": "results/val_generations/step_0100.jsonl",
+      "sha256_before": "7164e2ee6b813edfea837ba050e4b224f70be69ff8ab5bcfa65d0495253459e1",
+      "sha256_after": "7164e2ee6b813edfea837ba050e4b224f70be69ff8ab5bcfa65d0495253459e1",
+      "bytes_before": 401285,
+      "bytes_after": 401285,
+      "modified": false,
+      "scan_hits": [
+        "subo"
+      ]
+    },
+    {
+      "file": "results/val_generations/step_0200.jsonl",
+      "sha256_before": "6fe18549f0740990dae0acdbfa4af674ad19a4be846c3db71ab577662adee9ef",
+      "sha256_after": "6fe18549f0740990dae0acdbfa4af674ad19a4be846c3db71ab577662adee9ef",
+      "bytes_before": 399336,
+      "bytes_after": 399336,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/wandb/offline-run-20261204_164559-x0y90ui4/files/requirements.txt",
+      "sha256_before": "526f62469b0d8ce2e4f12b76a30bbcd7d7feab9289cacee7e80b2a588ebab82a",
+      "sha256_after": "526f62469b0d8ce2e4f12b76a30bbcd7d7feab9289cacee7e80b2a588ebab82a",
+      "bytes_before": 4013,
+      "bytes_after": 4013,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/wandb/offline-run-20261204_164559-x0y90ui4/logs/debug-internal.log",
+      "sha256_before": "5ef883e580451d79adaa5aae21ea7bcdb0a90992f159c17e01b6bc92bbe1c263",
+      "sha256_after": "5ef883e580451d79adaa5aae21ea7bcdb0a90992f159c17e01b6bc92bbe1c263",
+      "bytes_before": 1538,
+      "bytes_after": 1538,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/wandb/offline-run-20261204_164559-x0y90ui4/logs/debug.log",
+      "sha256_before": "56d50d84c0a5641bae611c951d1c737edd1f76e4721eecf31c19bce3ec12df65",
+      "sha256_after": "56d50d84c0a5641bae611c951d1c737edd1f76e4721eecf31c19bce3ec12df65",
+      "bytes_before": 10228,
+      "bytes_after": 10228,
+      "modified": false,
+      "scan_hits": []
+    }
+  ],
+  "defective_thinning": {
+    "rollouts_dropped": 197,
+    "val_generations_dropped": 8,
+    "wandb_binary_dropped": [
+      "wandb/offline-run-20261204_164559-x0y90ui4/run-x0y90ui4.wandb"
+    ]
+  },
+  "control_files": [
+    {
+      "file": "results/train.log",
+      "sha256_before": "e45b6d333c222cb91bcd515b75881c539bc7922e6a8ac86a3acba3fb8647984b",
+      "sha256_after": "e45b6d333c222cb91bcd515b75881c539bc7922e6a8ac86a3acba3fb8647984b",
+      "bytes_before": 201893,
+      "bytes_after": 201893,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/metrics.jsonl",
+      "sha256_before": "41a9b8304024fc8d34835a6011cf0176c390100363013cc6343ad6001cc74bca",
+      "sha256_after": "41a9b8304024fc8d34835a6011cf0176c390100363013cc6343ad6001cc74bca",
+      "bytes_before": 236014,
+      "bytes_after": 236014,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/final_metrics.json",
+      "sha256_before": "a1abd33f328798132caf5b90a162ede2b060b5f82f0a9db5ede8acdd5e71297b",
+      "sha256_after": "a1abd33f328798132caf5b90a162ede2b060b5f82f0a9db5ede8acdd5e71297b",
+      "bytes_before": 318,
+      "bytes_after": 318,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/train_manifest.jsonl",
+      "sha256_before": "922eba15b4a387f31f51ddeaa8b9cdcbf98a3df35b1da9e663eb466d4cfef872",
+      "sha256_after": "922eba15b4a387f31f51ddeaa8b9cdcbf98a3df35b1da9e663eb466d4cfef872",
+      "bytes_before": 595492,
+      "bytes_after": 595492,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/rollouts/step_0001.jsonl",
+      "sha256_before": "0e79e41232c297d8caf59c3658f0a05c7df2ee4f7ea7749e13067f01c4bf261c",
+      "sha256_after": "0e79e41232c297d8caf59c3658f0a05c7df2ee4f7ea7749e13067f01c4bf261c",
+      "bytes_before": 188064,
+      "bytes_after": 188064,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/rollouts/step_0100.jsonl",
+      "sha256_before": "83b3e8d724927506de87d38e7f10dfc689de9cf3752bf8fe445ee13b2f65b065",
+      "sha256_after": "83b3e8d724927506de87d38e7f10dfc689de9cf3752bf8fe445ee13b2f65b065",
+      "bytes_before": 175165,
+      "bytes_after": 175165,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/rollouts/step_0200.jsonl",
+      "sha256_before": "3cc68312ce5db925211c85e2a7064366579cd4e189be904aa8ae783e0344d915",
+      "sha256_after": "3cc68312ce5db925211c85e2a7064366579cd4e189be904aa8ae783e0344d915",
+      "bytes_before": 176394,
+      "bytes_after": 176394,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/val_generations/step_0000.jsonl",
+      "sha256_before": "5bef1ac7f5f1e0600481d1dd9aa5d740bd552b68699cb6c2df7b0c9e1f5b290d",
+      "sha256_after": "5bef1ac7f5f1e0600481d1dd9aa5d740bd552b68699cb6c2df7b0c9e1f5b290d",
+      "bytes_before": 457894,
+      "bytes_after": 457894,
+      "modified": false,
+      "scan_hits": [
+        "subo"
+      ]
+    },
+    {
+      "file": "results/val_generations/step_0100.jsonl",
+      "sha256_before": "1e10f34159898be340b6779b5824390ef09f531a95b2505794dc47c97d536064",
+      "sha256_after": "1e10f34159898be340b6779b5824390ef09f531a95b2505794dc47c97d536064",
+      "bytes_before": 410233,
+      "bytes_after": 410233,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/val_generations/step_0200.jsonl",
+      "sha256_before": "ebdbf12e1e111efdf68b95f719a4fc71184fc920dd3af7581f063360cf6cf1fb",
+      "sha256_after": "ebdbf12e1e111efdf68b95f719a4fc71184fc920dd3af7581f063360cf6cf1fb",
+      "bytes_before": 416909,
+      "bytes_after": 416909,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/wandb/offline-run-20261204_171358-2xs3hlzd/files/requirements.txt",
+      "sha256_before": "526f62469b0d8ce2e4f12b76a30bbcd7d7feab9289cacee7e80b2a588ebab82a",
+      "sha256_after": "526f62469b0d8ce2e4f12b76a30bbcd7d7feab9289cacee7e80b2a588ebab82a",
+      "bytes_before": 4013,
+      "bytes_after": 4013,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/wandb/offline-run-20261204_171358-2xs3hlzd/logs/debug-internal.log",
+      "sha256_before": "5bb9237f9b137f4cac46e52b143dd5dceab3517aa58744a0734f7e6d001bb93b",
+      "sha256_after": "5bb9237f9b137f4cac46e52b143dd5dceab3517aa58744a0734f7e6d001bb93b",
+      "bytes_before": 1536,
+      "bytes_after": 1536,
+      "modified": false,
+      "scan_hits": []
+    },
+    {
+      "file": "results/wandb/offline-run-20261204_171358-2xs3hlzd/logs/debug.log",
+      "sha256_before": "9ef94301c5e8b9b7e6a0743c6660f3cf06858596bb0a749a69ce25d4686c6f7d",
+      "sha256_after": "9ef94301c5e8b9b7e6a0743c6660f3cf06858596bb0a749a69ce25d4686c6f7d",
+      "bytes_before": 10228,
+      "bytes_after": 10228,
+      "modified": false,
+      "scan_hits": []
+    }
+  ],
+  "control_thinning": {
+    "rollouts_dropped": 197,
+    "val_generations_dropped": 8,
+    "wandb_binary_dropped": [
+      "wandb/offline-run-20261204_171358-2xs3hlzd/run-2xs3hlzd.wandb"
+    ]
+  },
+  "calibration_note": "The first-recording, seed-43, altfix and partial runs predate two non-functional edits (comment wording in rl/constants.py; python3 -P -s and a workspace-free PYTHONPATH for the final evaluation in run_training.sh). Calibration directories hold final_metrics.json, metrics.jsonl and the step-200 per-sentence rows only.",
+  "license_note": "Task files and code: Apache-2.0. Frozen logs (rollouts, val_generations, calibration val_step_0200.jsonl) contain Hello-SimpleAI/HC3 text and rewrites of it: CC-BY-SA-4.0, attribution Hello-SimpleAI/HC3 (Guo et al., 2023)."
+}

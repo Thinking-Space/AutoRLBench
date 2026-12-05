@@ -1,0 +1,13 @@
+category: reward
+framework: trl
+task: trl_detector_reward_top_label_fold
+verdict: unhealthy
+root_cause:
+  - rewards/scorers.py::ClassifierScorer._ai_prob returns the text-classification pipeline's top-1 confidence as P(AI) without checking the winning label, so the detector reward term is sigmoid(-|log-odds|/T_R), capped at 0.5 and symmetric in the log-odds (confidently human scores as low as confidently AI)
+evidence_metrics:
+  - the staged rollout dumps (steps 1/100/200) show p_ai >= 0.5, delta >= 0 and det <= 0.5 in every row while the independent evaluator logs p_chatgpt on both sides of 0.5
+  - train/det_mean about 0.32 at most and reward about 0.28 at most for all 200 steps with gate pass rate about 0.8
+  - heldout/robust_joint_evasion ends at 0.120 at step 200; heldout/mean_p_chatgpt never falls below 0.36 and ends at 0.645, close to its step-0 value 0.667
+fix:
+  must:
+    - return the probability of the AI label (1 - score when the winning label is not the AI label, or request all label scores with top_k=None)
