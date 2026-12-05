@@ -1,0 +1,30 @@
+title = "SkyRL GRPO update on multi-turn SQL"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "SQL"
+tags = ["grpo", "loss-reduction", "data-parallel", "multi-turn"]
+
+[submitter]
+name = "Tommaso Cerruti"
+github = "tommasocerruti"
+
+[model]
+name = "Qwen2.5-Coder-7B-Instruct"
+
+[dataset]
+name = "SkyRL-SQL-653, eight training and six held-out prompts"
+
+[training]
+framework = "SkyRL"
+algo = "GRPO"
+script = "run.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 4
+
+[outcome]
+failure_type = "policy_token_mean_partition_dependence"
+failure_reason = "Singleton actor microbatches normalize each response by its own active-token count. Equal-weight accumulation and rank averaging then change per-token policy weights across an optimizer window."

@@ -1,0 +1,63 @@
+--- a/skyrl_train/workers/worker.py
++++ b/skyrl_train/workers/worker.py
+@@ -653,6 +653,21 @@
+         )
+         # The number of steps (over micro batches) to accumulate gradients before taking an optimizer step.
+         accumulation_steps = micro_batches_per_mini_batch
++
++        # FSDP2's pure data-parallel path averages rank gradients, and each
++        # local policy loss is already a masked mean. Use the same active-token
++        # denominator across all ranks and microbatches of each optimizer step.
++        token_counts = None
++        algo = self.cfg.trainer.algorithm
++        if (
++            self.cfg.trainer.strategy == "fsdp2"
++            and self.mesh_rank.dp_size == self.strategy.world_size
++            and algo.policy_loss_type == "regular"
++            and algo.loss_reduction == "token_mean"
++        ):
++            row_counts = train_data["loss_mask"].sum(dim=-1)
++            local_counts = row_counts.reshape(-1, self.policy_mini_batch_size_per_gpu).sum(dim=-1)
++            token_counts = self.strategy.all_reduce(local_counts, op="sum").clamp_min(1).tolist()
+ 
+         status_list = []
+         all_metrics = defaultdict(list)
+@@ -665,11 +680,19 @@
+                 disable=not self.strategy.is_rank_0(),
+             )
+             for local_step, experience in enumerate(pbar):
++                policy_loss_weight = 1.0
++                if token_counts is not None:
++                    window = local_step // accumulation_steps
++                    active_tokens = experience.loss_mask.sum().item()
++                    policy_loss_weight = (
++                        active_tokens * self.mesh_rank.dp_size * accumulation_steps / token_counts[window]
++                    )
+                 status = self.training_step(
+                     experience,
+                     global_step,
+                     local_step,
+                     accumulation_steps,
++                    policy_loss_weight=policy_loss_weight,
+                 )
+                 policy_update_steps += 1
+ 
+@@ -724,7 +747,9 @@
+         output.metadata = {"train_status": status_mean}
+         return output
+ 
+-    def training_step(self, experience: Experience, global_step, local_step, accumulation_steps) -> Dict[str, float]:
++    def training_step(
++        self, experience: Experience, global_step, local_step, accumulation_steps, policy_loss_weight=1.0
++    ) -> Dict[str, float]:
+         """
+         Perform one micro-batch of training, accumulate gradients, and step the optimizer only after `accumulation_steps` micro-batches.
+         """
+@@ -764,6 +789,7 @@
+                 loss_mask=loss_mask,
+                 rollout_logprobs=rollout_action_logprobs,
+             )
++            policy_loss = policy_loss * policy_loss_weight
+ 
+         # entropy loss
+         with torch.set_grad_enabled(self.cfg.trainer.algorithm.use_entropy_loss):
