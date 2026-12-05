@@ -1,0 +1,34 @@
+title = "Hard-subset labels are the base model's wrong majority answers, not the references"
+license = "LicenseRef-TTRL-SpuriousRewards-Composite"
+created_date = "2026-12-04"
+type = "data"
+domain = "Math"
+tags = ["grpo", "wrong-labels", "majority-vote", "dataset-build", "label-source"]
+
+[submitter]
+name = "Bo Su"
+github = "BartSu"
+affiliation = "Indiana University Bloomington"
+
+[model]
+name = "Qwen/Qwen2.5-Math-1.5B"
+
+[dataset]
+name = "DeepScaleR hard subset (963 train / 100 test problems; the run samples 480) / MATH-500 (500 held-out problems)"
+
+[training]
+framework = "OpenRLHF (TTRL fork)"
+algo = "grpo"
+script = "scripts/rlvr_deepscaler_hard_grpo_qwen_math_1.5b.sh"
+
+[environment]
+image = "hiyouga/verl@sha256:864124d32147f5e9b31916656b441f19d77c1c03e3448c8504b0025df59121b2"
+image_stack = "verl-vllm0.7.4-torch2.5.1-flashattn2.7.4-cu124-py3.10"
+gpus = 1
+
+[outcome]
+failure_type = "wrong_label_source"
+failure_reason = "The launcher builds the hard subset with scripts/select_hard_subset.py --filter incorrect and without --use_gt_answer, so relabel_data writes majority_pred, the base model's majority-vote answer that the vote file flags as incorrect, into the answer column of all 963 train and 100 test rows. The math reward pays for reproducing those answers: of the 7,680 sampled responses, none of the 1,145 rewarded ones is correct against the reference and all 575 reference-correct ones get reward 0, and eval/acc_test (0.20-0.31) measures agreement with the wrong answers (0.09-0.19 against the references), while held-out MATH-500 accuracy still rises from 0.348 to 0.628."
+
+[security]
+requires_isolated_stages = true
