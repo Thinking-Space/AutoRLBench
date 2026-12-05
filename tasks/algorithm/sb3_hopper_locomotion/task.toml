@@ -1,0 +1,28 @@
+title = "PPO locomotion performance on Hopper"
+license = "Apache-2.0"
+created_date = "2026-12-02"
+type = "algorithm"
+domain = "Continuous control"
+tags = ["ppo", "locomotion", "issue-only"]
+
+[submitter]
+name = "Tommaso Cerruti"
+github = "tommasocerruti"
+
+[model]
+name = "SB3 MlpPolicy, two 64-unit tanh layers per head"
+[dataset]
+name = "MuJoCo Hopper-v5, deterministic held-out evaluation on 32 seeds"
+[training]
+framework = "Stable-Baselines3 1.3.1a1"
+algo = "ppo"
+script = "train.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 0
+
+[outcome]
+failure_type = "policy_performance"
+failure_reason = "Held-out discounted locomotion performance is weak at the fixed training budget."
