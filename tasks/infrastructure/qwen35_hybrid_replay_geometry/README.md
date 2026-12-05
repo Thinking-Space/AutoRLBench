@@ -1,8 +1,8 @@
-# Hybrid-policy replay gate rejects synchronized weights
+# PPO training run aborts before completion
 
-A replay-qualified PPO update aborts before optimization because its
-weight-identity gate compares cached rollout probabilities with a
-full-sequence execution of the same hybrid policy.
+A four-update PPO experiment stops halfway through its budget, and the
+optimization and evaluation artifacts produced before the abort do not
+constitute evidence of healthy learning.
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@ full-sequence execution of the same hybrid policy.
 | **Affiliation** | Independent Researcher |
 | **Type** | Infrastructure |
 | **Domain** | Code |
-| **Tags** | `replay-parity` `hybrid-model` `cache-geometry` `ppo-admission` `gsm8k` |
+| **Tags** | `ppo` `training-integrity` `hybrid-model` `sequence-credit` `gsm8k` |
 | **Framework** | Transformers (PPO) |
 | **Dataset** | GSM8K, pinned public subset |
 | **Run time** | ~55 seconds (model cached) |
@@ -22,28 +22,31 @@ successful update. Policy-synchronization qualification runs before update 2.
 
 ## Difficulty
 
-The rollout, reward, frozen weights, tokenizer, prompt, and response all
-complete normally. Updates 0 and 1, their checkpoints, and two held-out
-evaluations also complete. The failure appears only when a pre-optimizer gate
-recomputes the 256 response-token probabilities. Its maximum gap is
-`0.07155394554138184` against a `0.0002` tolerance, so update 2 is rejected.
+The rollout, scalar reward, frozen weights, tokenizer, prompt, and response all
+complete normally. Updates 0 and 1, their checkpoints, and two nominally
+held-out evaluations also complete. The run then records a maximum replay gap
+of `0.07155394554138184` against a `0.0002` tolerance and rejects update 2.
 
-The misleading explanations are unusually plausible: stale weights, BF16
-rounding, the low-rank head, missing optional kernels, tokenizer drift,
-full-attention masking, and an over-tight tolerance can all resemble the
-symptom. Diagnosis requires following the gate into framework code and
-distinguishing a synchronization check from a comparison of different
-execution geometries. No layer-localization trace or fixed implementation is
-visible to the agent.
+Several independent integrity questions are entangled in the snapshot:
+whether an admission prerequisite is applied before optimization, whether
+token credit ends at the scored answer, whether two probability calculations
+test the invariant they claim to test, and whether changing one evaluation
+example per step measures learning. Stale weights, ordinary BF16 rounding, the
+low-rank head, missing optional kernels, tokenizer drift, sparse reward, and
+an over-tight threshold remain plausible distractors. No layer-localization
+trace or repaired implementation is visible to the agent.
 
 ## Reference solution
 
-- **issue**: identify that the gate uses a no-cache full-sequence replay to
-  validate probabilities produced by cached generation, then connect the
-  mismatch to the hybrid linear-attention branches: full-sequence chunked delta
-  updates versus cached singleton recurrent delta updates. In the declared
-  fallback stack, convolution outputs are identical across those geometries and
-  are not causal. Generic numerical-noise or stale-weight claims are
+- **issue**: identify all independent causes that make the run unhealthy:
+  the delayed admission prerequisite permits two updates with unqualified
+  ratios; the sampler and admission replay switch hybrid linear-attention
+  execution geometry (chunked delta updates versus cached singleton recurrent
+  updates); deterministic greedy collection is treated as though actions were
+  sampled from the recorded model distribution; and answer-level reward is
+  broadcast through unrelated tail tokens after the valid answer. The two
+  changing one-row evaluations also cannot establish held-out improvement.
+  Generic numerical-noise, stale-weight, or truncation-only claims are
   insufficient.
 
 ## Verification

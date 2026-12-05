@@ -1,9 +1,9 @@
-title = "Hybrid-policy replay gate rejects synchronized weights"
+title = "PPO training run aborts before completion"
 license = "Apache-2.0"
 created_date = "2026-12-01"
 type = "infrastructure"
 domain = "Code"
-tags = ["replay-parity", "hybrid-model", "cache-geometry", "ppo-admission", "gsm8k"]
+tags = ["ppo", "training-integrity", "hybrid-model", "sequence-credit", "gsm8k"]
 
 [submitter]
 name = "Jiankai Sun"
@@ -27,5 +27,5 @@ image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
 gpus = 1
 
 [outcome]
-failure_type = "execution_geometry_replay_false_rejection"
-failure_reason = "A weight-identity admission gate compares cached rollout probabilities with full-sequence replay probabilities across different hybrid-model execution paths."
+failure_type = "training_run_unhealthy"
+failure_reason = "The configured four-update experiment terminates after two completed updates and its completed optimization artifacts do not establish valid policy learning."
