@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "task_id": "grpo_symmetric_truncation_masking",
+  "metric_key": "heldout_sr_t00",
+  "final_step": 10,
+  "historical_final_baseline": "0.13333333333333333",
+  "required_final_score": "0.20",
+  "max_heldout_trunc_rate": "0.18",
+  "max_heldout_inv_rate": "0.22",
+  "score_mode": "final",
+  "log_roots": [
+    "experiment_logs"
+  ],
+  "launch_script": "run_training.sh",
+  "required_launch_patterns": [
+    "--updates\\s+10\\b",
+    "--max-new-tokens\\s+80\\b",
+    "--eval-tasks\\s+30\\b",
+    "--seed\\s+42\\b"
+  ]
+}
