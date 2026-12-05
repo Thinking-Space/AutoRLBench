@@ -1,0 +1,31 @@
+title = "Hybrid-policy replay gate rejects synchronized weights"
+license = "Apache-2.0"
+created_date = "2026-12-01"
+type = "infrastructure"
+domain = "Code"
+tags = ["replay-parity", "hybrid-model", "cache-geometry", "ppo-admission", "gsm8k"]
+
+[submitter]
+name = "Jiankai Sun"
+github = "Jiankai-Sun"
+affiliation = "Independent Researcher"
+
+[model]
+name = "Qwen/Qwen3.5-9B"
+
+[dataset]
+name = "GSM8K (pinned public subset)"
+
+[training]
+framework = "Transformers"
+algo = "ppo"
+script = "run.py"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "execution_geometry_replay_false_rejection"
+failure_reason = "A weight-identity admission gate compares cached rollout probabilities with full-sequence replay probabilities across different hybrid-model execution paths."

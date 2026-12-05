@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "image": "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683",
+  "model": {
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "manifest_sha256": "ed0f1d047456ec4f8f002df0c74b078f50e72375e2cbff4c472fbf5a9988f127",
+    "container_path": "/model"
+  },
+  "controls": [
+    {
+      "name": "controlled_layer0",
+      "script": "generate_controlled_layer0.py",
+      "script_sha256": "884f457333fdbf54ed0b5163b323b9271c62f91e4e149633068101c34c2ef5e1",
+      "command": "PYTHONPATH=/prepared/dependencies/python MODEL_PATH=/model python3 -B /work/generate_controlled_layer0.py",
+      "result": "controlled_layer0.json",
+      "log": "controlled_layer0.log"
+    },
+    {
+      "name": "controlled_layer_trace",
+      "script": "generate_controlled_layer_trace.py",
+      "script_sha256": "7d415f88c342b22a5bbd35ca752ca78da0bfed5da84b5fce75e79fac413d3e27",
+      "command": "PYTHONPATH=/prepared/dependencies/python MODEL_PATH=/model python3 -B /work/generate_controlled_layer_trace.py",
+      "result": "controlled_layer_trace.json",
+      "log": "controlled_layer_trace.log"
+    }
+  ],
+  "sanitization": "Only the GPU vendor prefix was removed from captured logs and metadata; numerical output and software versions are unchanged."
+}
