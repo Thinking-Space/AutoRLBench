@@ -21,14 +21,19 @@ Across training and development evaluation, the defective run has 338/844 contin
 
 ## Reference solution
 
-- **issue**: identify incorrect continuation multiplicity and resulting prompt subsampling, distinguish initial shared prompts from later independent histories, and connect raw request tokens to the receiving trajectory. Low coding accuracy, stale weights, tool parsing, workspace races, and insufficient context alone are inadequate explanations. The reference repair requests one continuation per post-tool history while retaining four initial samples and server mode; see [repair.patch](reference/repair.patch).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When _generate_single_turn dispatches post-tool continuations, it retains self.num_generations as the requested multiplicity instead of requesting one continuation for each existing trajectory history. When VLLMGeneration.generate receives those post-tool rows, all_prompts[::num_generations] subsamples distinct histories and n=num_generations expands the retained prompts, causing returned continuations to be assigned to rows with different histories. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 The cases are original BugsInPy defects, with unchanged regression/non-regression tests from pinned reference revisions. All 28 defective cases fail and all 28 reference repairs pass on Linux. Related source files share a split. Eight sealed cases were admission-tested on CPU but never evaluated with the policy. Tool calls are capped at six; tests run on fresh copies with fixed commands, collection-count checks, and resource limits. This controlled tool interface is not an OS security sandbox. Public-case familiarity and the small development set limit conclusions.
 
 ## Verification
 
-- **issue**: the shared LLM judge compares `agent_answer.md` with the hidden oracle, weighting verdict/root cause/evidence 0.2/0.6/0.2. The canonical verifier requires verdict score 1.0 and both root-cause and evidence scores strictly greater than 0.8 to pass. No solution tier or performance threshold is claimed: both short arms remain at the repaired step-zero development score. The proposed three-seed, 60-update campaign was not run.
-
-CPU diagnostics execute the exact upstream functions; the real-server pilot and replay separately confirm the production defect. Raw W&B binaries are retained under [reference/raw_wandb](reference/raw_wandb); all per-step metrics and representative full rollouts remain in the historical workspace. GPU runs used the pinned Modal runtime. See [verification.md](reference/verification.md) for benchmark Dockerfile, preparation, and structural checks.
-
-One complete debugging-agent trial ran on November 4, 2026: Harbor Terminus-2 with GPT-5.4, graded by the canonical GPT-5.2 judge. **The evaluation completed; the agent failed with 24/100.** It correctly called the run unhealthy but blamed sparse rewards and weak updates, missing the wrong-history continuation bug. All 7,249 original non-model files remained unchanged. This diagnosis run used CPUs and took about six minutes after workspace preparation. See the [recorded answer, judge result, and run settings](reference/agent-evaluation-01/README.md).
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

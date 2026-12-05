@@ -82,12 +82,10 @@ After copying, `cmp` must match. Keep LF line endings.
 | Target | Source |
 | --- | --- |
 | `evaluations/issue/instruction.md` | `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/instruction.md` |
-| `evaluations/issue/verifier/judge_prompt.md` | `verifier/judge_prompt.md` in the same directory |
-| `evaluations/issue/verifier/judge.py` | `verifier/judge.py` in the same directory |
 | `evaluations/issue/verifier/test.sh` | `verifier/test.sh` in the same directory |
 | `evaluations/solution/verifier/test.sh` | `tasks/reward/slime_retool_length_reward_bonus/evaluations/solution/verifier/test.sh` |
 
-These five files in `environment/search_r1_zero_query_embedding` and `infrastructure/verl_moe_token_normalization` are byte-identical to it.
+Issue tasks use one shared runtime under `autorlbench/issue_eval/`. Create a task-specific `ground_truth.json`; never copy another task’s GT unchanged. See [GT authoring rules](../../autorlbench/issue_eval/README.md#authoring-ground-truth).
 
 When needed, copy `environment/docker-compose.yaml` verbatim from `tasks/reward/slime_retool_length_reward_bonus/environment/docker-compose.yaml`.
 
@@ -124,12 +122,12 @@ Expected verdict: **unhealthy**.
 With more than one Root cause, add at the end of that section:
 
 ```text
-Listed causes are all essential. Identifying only part of them must receive partial root_cause_score.
+Listed causes are all essential. Identifying only part of them must receive partial defect_recall and tiered_score.
 ```
 
 ## issue/verifier/README.md
 
-A fixed description of how this tier is graded, written after `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/README.md`: the judge reads `$AUTORLBENCH_RESULTS/agent_answer.md` and compares it with the hidden `oracle.md`, weights 0.2 / 0.6 / 0.2, pass mark 0.8, requires `AUTORLBENCH_JUDGE_MODEL`, `OPENAI_BASE_URL`, `OPENAI_API_KEY`, writes the result to `$AUTORLBENCH_RESULTS/result.json`, and writes the raw judge response plus the request that produced it to `$AUTORLBENCH_RESULTS/judge-raw.json`.
+Copy the shared-engine description from `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/README.md`. The engine reads the hidden `ground_truth.json`; `oracle.md` stays as human reference. Primary `score = core_pass`, evidence never gates a pass, and partial/strict metrics remain separate. C uses 3 votes and B/D 1. Results include `result.json`, `issue-details.json` and `issue-cache/`; API errors are unavailable, not heuristic scores.
 
 ## issue/verifier/gold.yaml (optional)
 

@@ -23,8 +23,17 @@ On the shared image, all 192 responses across three batches hit the token limit.
 
 ## Reference solution
 
-- **issue**: The faulty run loses its frozen quantization scales when the rollout worker releases its weight storage. The next refresh repacks the weights with invalid scales. The earlier run keeps the weight storage in place, so the scales survive.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the active rollout bridge releases weights with vLLM sleep level 2, the release discards weight storage and preserves named buffers instead of preserving the frozen NVFP4 parameters input_global_scale, weight_global_scale, alpha, and input_global_scale_inv. When inference resumes after that level-2 release, the NVFP4 synchronization repacks actor matrices using the damaged weight_global_scale and writes packed weights and block scales without reconstructing the four frozen calibration parameters required by the forward path. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: The harness grades `agent_answer.md` against the hidden oracle. The task focuses on diagnosing the generation failure from the recorded runs. The training script reproduces the original three steps on the declared shared image.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

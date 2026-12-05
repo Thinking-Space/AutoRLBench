@@ -19,7 +19,7 @@ cd "$(dirname "$0")/../../.."
 
 agent="${1:?agent, e.g. claude-code}"
 model="${2:?model id}"
-judge="${3:-${AUTORLBENCH_JUDGE_MODEL:-}}"
+judge="${3:-${AUTORLBENCH_JUDGE_MODEL:-gpt-5.6-terra}}"
 [ -n "$judge" ] || { echo "pass a judge model (arg 3) or set AUTORLBENCH_JUDGE_MODEL" >&2; exit 2; }
 shift 2
 [ $# -gt 0 ] && [ "${1:-}" != "$judge" ] || shift $(( $# > 0 ? 1 : 0 ))
@@ -47,7 +47,7 @@ for t in "${tasks[@]}"; do
   echo "=============== issue $(basename "$t") [$agent/$model] $(date '+%F %T') ==============="
   python3 -m autorlbench harbor-evaluate "$t" \
     --evaluation-level issue \
-    --judge-model "$judge" \
+    --judge-model "$judge" --issue-votes "${AUTORLBENCH_ISSUE_VOTES:-3}" \
     --output-root "$OUT" \
     --agent "$agent" --model "$model" \
     --agent-kwarg reasoning_effort=max

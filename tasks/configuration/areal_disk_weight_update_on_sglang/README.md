@@ -48,16 +48,17 @@ The obvious diagnosis is "the shared filesystem is too slow", and the launcher f
 
 ## Reference solution
 
-- **issue**: name `actor.weight_update_mode: disk`, inherited from `gsm8k_icepop.yaml`, as the root cause: a vLLM workaround applied to an SGLang run. Tie it to `timeperf/update_weights` (median 144.4 s, against a 20.3 s `train_step`) and to the run missing its 87-step budget within 4 hours. Blaming storage speed, which leads to the `/dev/shm` remedy, earns partial credit at most. Learning or stability failures, compute, generation or GPU count fail.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the SGLang recipe loads examples/math/gsm8k_icepop.yaml and run.sh does not override actor.weight_update_mode, the actor uses disk weight updates for every PPO step. With disk weight updates enabled, every PPO update serializes and reloads the actor weights through disk, making update_weights the dominant step cost and preventing completion within the fixed wall-clock budget. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires ≥ 0.8.
-
-Issue-only: the failure is wall-clock throughput. A rerun grader would measure time on the evaluator's hardware and filesystem, which the recorded margins cannot calibrate.
-
-Recorded runs, all on 8 × A100 with seed 1 and the same recipe:
-
-- disk weight sync, shipped in `workspace/`;
-- disk weight sync with the update files redirected to `/dev/shm`, stopped manually after 7 steps;
-- xccl with 3600 s request timeouts, the control.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

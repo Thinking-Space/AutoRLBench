@@ -31,8 +31,17 @@ Issue-only: several equally valid repairs (auto KV, disabling the sleep, re-init
 
 ## Reference solution
 
-- **issue**: name the fp8 rollout KV cache together with the mechanism in this stack: verl's level-2 vLLM sleep + weight reload loses vLLM 0.11's `_k_scale` / `_v_scale` (they become 0), so attention over the fp8 cache is degenerate and decoding emits `!` to the cap. Naming fp8 with only a generic precision/calibration explanation is partial. Attributions to the model not stopping, the length cap, sampling settings, reward or data, corrupted weight sync, entropy blow-up, or "training did not improve" do not pass.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When run_grpo.sh uses its default KV_DTYPE setting, the rollout engine is configured with kv_cache_dtype=fp8. When verl's hybrid rollout performs level-2 sleep followed by wake-up weight reload with vLLM 0.11, the fp8 attention _k_scale and _v_scale GPU tensors are not restored and become 0.0. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. As implemented in the shared `judge.py`, passing requires a verdict score of 1.0 and root-cause and evidence scores above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

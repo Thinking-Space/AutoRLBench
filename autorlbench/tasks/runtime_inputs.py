@@ -13,7 +13,7 @@ PRIVATE_NAMES = frozenset({
     "source_manifest.json", "as_used_source_manifest.json", "source-receipts.json", "dirty_manifest.jsonl",
     "mix_spec.json", "verification.json", "privacy_exclusions.json",
     "qualification.json", "check_evidence.py",
-    "oracle.md", "gold.yaml", "repair.patch", "fix.diff", "judge_prompt.md",
+    "oracle.md", "ground_truth.json", "gold.yaml", "repair.patch", "fix.diff", "judge_prompt.md",
     "grader_spec.json", "recorded_analysis.json", "corrected_outputs.json",
     "test_manifest.jsonl", "contract_spec.json",
 })

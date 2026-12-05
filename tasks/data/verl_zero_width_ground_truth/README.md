@@ -47,8 +47,17 @@ Issue-only: each arm ran once, the aggregate margin is within two steps' noise, 
 
 ## Reference solution
 
-- **issue**: identify that 20 of the 47 DAPO prompts in the dumps score exactly 0 because their ground truths (40% of the DAPO rows in the pool, 11.1% of the training set) end with an invisible U+200B that `.strip()` in `make_rl_data.py` does not remove, so `match_str(numeric=True)` falls back to a string comparison that never matches, even for correct answers. A repair drops format characters (or keeps only the numeric characters) when building or scoring the target. Attributions to DAPO or POLARIS difficulty, ordinary hard prompts, answer extraction or format, truncation, whitespace, float ground truths, model capacity, learning rate / KL settings, or a globally broken scorer do not pass; noting that DAPO scores lower, or that some correct answers score 0, without finding the extra character is partial.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When a DAPO answer ends with U+200B, scripts/make_rl_data.py preserves that character in ground_truth because str.strip() removes whitespace but not the category-Cf zero-width character. When the preserved U+200B target reaches the numeric reward matcher, target.isnumeric() is false and the fallback string comparison cannot equal the visible integer answer, so the affected sample receives reward 0. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. As implemented in the shared `judge.py`, passing requires a verdict score of 1.0 and root-cause and evidence scores above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

@@ -1,0 +1,77 @@
+{
+  "task_id": "idea_awm_reward_diagnosis",
+  "fault_category": "reward",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "data_artifact",
+          "canonical_name": "data/AgentWorldModel-1K/gen_verifier.pure_code.jsonl",
+          "required": true,
+          "aliases": [
+            "data/AgentWorldModel-1K/gen_verifier.pure_code.jsonl",
+            "gen_verifier.pure_code.jsonl",
+            "generated verify_task_completion implementations"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "Under reward_mode=code, a generated verify_task_completion predicate omits or mischecks a concrete task-required success condition, allowing an incomplete trajectory to return complete and receive full reward. Any substantiated faulty acceptance condition is sufficient, including ownership, new-entity creation, requested fields, or the time window."
+        },
+        {
+          "id": "M2",
+          "claim": "When that false complete result reaches idea_source/agent_system/environments/env_package/awm/bridge.py::Bridge._verify, the reward mapping for complete assigns 1.0 to the unsuccessful trajectory."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "data_artifact",
+      "canonical_name": "data/AgentWorldModel-1K/gen_verifier.pure_code.jsonl",
+      "required": true,
+      "aliases": [
+        "data/AgentWorldModel-1K/gen_verifier.pure_code.jsonl",
+        "gen_verifier.pure_code.jsonl",
+        "generated verify_task_completion implementations"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "Under reward_mode=code, a generated verify_task_completion predicate omits or mischecks a concrete task-required success condition, allowing an incomplete trajectory to return complete and receive full reward. Any substantiated faulty acceptance condition is sufficient, including ownership, new-entity creation, requested fields, or the time window."
+    },
+    {
+      "id": "M2",
+      "claim": "When that false complete result reaches idea_source/agent_system/environments/env_package/awm/bridge.py::Bridge._verify, the reward mapping for complete assigns 1.0 to the unsuccessful trajectory."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The task_management_16 task 8 verifier scopes its selected dashboard to the current user."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Trajectory 8b1c060e-0699-4f9a-b970-5a5d1a536d2c receives score 1.0 even though it never attaches the campaign boards or creates the requested widgets."
+    },
+    {
+      "id": "EV2",
+      "signal": "The task_management_16 task 8 verifier selects the first dashboard by name and validates seeded dashboard 1 while the current user's dashboard 3 remains empty or absent."
+    },
+    {
+      "id": "EV3",
+      "signal": "A complete result from the code verifier is converted into reward 1.0, propagating the false completion label into the recorded optimization reward."
+    }
+  ]
+}

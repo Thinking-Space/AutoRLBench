@@ -1,0 +1,136 @@
+{
+  "task_id": "slime_judge_router_admission_starvation",
+  "fault_category": "reward",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "file",
+          "canonical_name": "workspace/src/gui_actor_rl/scripts/start_reward_services.sh",
+          "required": true,
+          "aliases": [
+            "workspace/src/gui_actor_rl/scripts/start_reward_services.sh",
+            "start_reward_services.sh"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When the Judge replica startup loop appends the store-action --worker-urls option once per replica, the router parser retains only the last occurrence, so only http://host_0:31102 is registered instead of both Judge worker URLs."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "workspace/src/gui_actor_rl/dapo.py::episode_rewards",
+          "required": true,
+          "aliases": [
+            "workspace/src/gui_actor_rl/dapo.py::episode_rewards",
+            "workspace/src/gui_actor_rl/dapo.py",
+            "episode_rewards",
+            "dapo.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "When Judge mode evaluates a trajectory, episode_rewards rejects it as inconsistent_reward whenever child.get_reward_value(args) is not exactly equal to child.metadata['gui_score'], even though the configured Judge reward and independent environment score are not required to match."
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "target_entities": [
+        {
+          "id": "E3",
+          "type": "file",
+          "canonical_name": "workspace/src/gui_actor_rl/generate_with_gui.py",
+          "required": true,
+          "aliases": [
+            "workspace/src/gui_actor_rl/generate_with_gui.py",
+            "generate_with_gui.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M3",
+          "claim": "In the reward-producing path, env_client.evaluate() first produces eval_score that finalization stores as sample.metadata['gui_score'], while the later _judge_reward(...) call independently assigns the Judge verdict to sample.reward['score'] without an alignment handoff between the two sources."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "file",
+      "canonical_name": "workspace/src/gui_actor_rl/scripts/start_reward_services.sh",
+      "required": true,
+      "aliases": [
+        "workspace/src/gui_actor_rl/scripts/start_reward_services.sh",
+        "start_reward_services.sh"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "workspace/src/gui_actor_rl/dapo.py::episode_rewards",
+      "required": true,
+      "aliases": [
+        "workspace/src/gui_actor_rl/dapo.py::episode_rewards",
+        "workspace/src/gui_actor_rl/dapo.py",
+        "episode_rewards",
+        "dapo.py"
+      ]
+    },
+    {
+      "id": "E3",
+      "type": "file",
+      "canonical_name": "workspace/src/gui_actor_rl/generate_with_gui.py",
+      "required": true,
+      "aliases": [
+        "workspace/src/gui_actor_rl/generate_with_gui.py",
+        "generate_with_gui.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When the Judge replica startup loop appends the store-action --worker-urls option once per replica, the router parser retains only the last occurrence, so only http://host_0:31102 is registered instead of both Judge worker URLs."
+    },
+    {
+      "id": "M2",
+      "claim": "When Judge mode evaluates a trajectory, episode_rewards rejects it as inconsistent_reward whenever child.get_reward_value(args) is not exactly equal to child.metadata['gui_score'], even though the configured Judge reward and independent environment score are not required to match."
+    },
+    {
+      "id": "M3",
+      "claim": "In the reward-producing path, env_client.evaluate() first produces eval_score that finalization stores as sample.metadata['gui_score'], while the later _judge_reward(...) call independently assigns the Judge verdict to sample.reward['score'] without an alignment handoff between the two sources."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The service logs advertise two Judge replicas, but judge-0.log has only its startup self-check, judge-1.log carries the workload, and judge-router.log registers exactly one worker URL, http://host_0:31102."
+    },
+    {
+      "id": "EV2",
+      "signal": "The rollout audit reports 96 submitted groups with 73 inconsistent_reward rejections, 13 invalid_episode rejections, 3 zero_or_low_std rejections, only 7 accepted groups against a target of 32, batch_ready_s equal to -1, and DAPO exhaustion after 96 candidates."
+    },
+    {
+      "id": "EV3",
+      "signal": "The runtime configuration selects the Judge reward source, while task history records separate environment scores, Judge statuses, and reward scores for completed or truncated trajectories whose Judge rewards differ from their environment scores."
+    }
+  ]
+}

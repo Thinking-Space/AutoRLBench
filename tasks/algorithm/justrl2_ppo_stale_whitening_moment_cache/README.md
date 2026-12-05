@@ -28,10 +28,19 @@ Training `openbmb/JustRL-II-base-model` with synchronous PPO on Countdown (`Jiay
 
 ## Reference solution
 
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
 Issue-only: the repair space admits several genuinely different-but-valid fix strategies (a fresh zero origin per `MomentReducer.__call__`, removing the per-group whitening call site, restructuring to a global whitening pass, ...), so the solution level is held out; the diagnosis is the gradeable part.
 
-- **issue**: verdict `unhealthy`; identify `miles/utils/moments.py::MomentReducer` caching a mutable zero origin tensor per `(device, torch.float32)` and returning it from `functools.reduce` on empty local ZigZag CP shards, where in-place `dist.all_reduce` in `distributed_masked_whiten` mutates and compounds stale moment statistics without raising NaNs or crashing; cite step-29 collapse (`0.2129` / `0.0342` vs `0.4170` / `0.3447`), `train/pg_loss` / `train/grad_norm` explosion (`-3070.99` / `9669.23`), and unchanged `ess_ratio = 1.0`, `ppo_kl = 0.0`, `critic-value_loss`. Reject attributions blaming collective desync, critic regression, hyperparameters (`lr=2e-6`, `gae_lambda_k=0.5`), SGLang weight sync, or Countdown reward parsing.
+- **issue**: Verdict `unhealthy`. When a local shard is empty and MomentReducer.__call__ has no blocks to reduce, it returns the cached mutable origin tensor instead of a fresh zero tensor. When distributed_masked_whiten performs in-place all_reduce on that returned tensor, the cached origin is overwritten with the reduced moment and subsequent empty shards reuse and compound stale nonzero moments, corrupting whitened advantages. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted `0.2 / 0.6 / 0.2`. Passing requires `verdict_score == 1.0`, `root_cause_score > 0.8`, and `evidence_score > 0.8` (a weighted score `>= 0.8` alone does not pass if either `root_cause_score <= 0.8` or `evidence_score <= 0.8`).
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

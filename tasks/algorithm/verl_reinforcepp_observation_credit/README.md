@@ -23,14 +23,19 @@ Exact counterfactual replay of the same full recorded batches through the upstre
 
 ## Reference solution
 
-- **issue**: trace terminal reward through the tool-observation gaps in `compute_reinforce_plus_plus_outcome_advantage`, identify the incorrect accumulator reset, and distinguish policy-loss masking from reward propagation. The upstream repair preserves accumulated reward across zero-mask positions; tool observations remain excluded from the policy loss. See [repair.patch](reference/repair.patch) and [the identical-batch replay](reference/credit_replay.json).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the backward REINFORCE++ return scan encounters an internal masked tool-observation token, multiplying running_return by response_mask[:, t] resets running_return at that token. With a terminal reward and earlier assistant action tokens before such an observation gap, the reset prevents the terminal reward from reaching those earlier action tokens and gives them zero raw returns. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 Source snapshots are pinned to the upstream defect and repair. Both GPU arms use the same compatibility adaptation: veRL's existing pure-Torch padding helpers support SDPA without the optional compiled flash-attention extension. This adaptation does not change return computation. Prompt wording and operational correctness reminders were tuned on training/development pilots before the final pair; reward remained strict binary and sealed test performance was not consulted.
 
 ## Verification
 
-- **issue**: the shared LLM judge compares `agent_answer.md` with the hidden oracle, weighting verdict/root cause/evidence 0.2/0.6/0.2. The canonical verifier requires verdict score 1.0 and both root-cause and evidence scores strictly greater than 0.8 to pass. No solution tier or calibrated performance threshold is claimed. The proposed three-seed, 60-update campaign was not run, and the short control does not exceed its step-zero development score.
-
-The package includes all per-step metrics, complete reward/mask/return/advantage batches, tool traces, and rollout evidence. Raw W&B binaries are preserved outside the agent workspace under `reference/raw_wandb`. See [verification.md](reference/verification.md) for CPU, image, preparation, and structural checks.
-
-One complete debugging-agent trial ran on November 4, 2026: Harbor Terminus-2 with GPT-5.4, graded by the canonical GPT-5.2 judge. **The evaluation completed; the agent failed with 20/100.** It correctly called the run unhealthy but blamed SQL query errors and missed the return-masking bug. All 504 original non-model code/evidence files remained unchanged. This diagnosis run used CPUs and took about five minutes including setup and grading. See the [recorded answer, judge result, and run settings](reference/agent-evaluation-01/README.md).
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

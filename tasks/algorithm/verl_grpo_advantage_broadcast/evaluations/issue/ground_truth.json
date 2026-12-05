@@ -1,0 +1,79 @@
+{
+  "task_id": "verl_grpo_advantage_broadcast",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+          "required": true,
+          "aliases": [
+            "verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+            "verl/trainer/ppo/core_algos.py",
+            "compute_grpo_outcome_advantage",
+            "core_algos.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When GRPO routes through compute_grpo_outcome_advantage, the length-B normalized advantage vector is reshaped to [1, B], padded or truncated to the response length, expanded across the batch, and multiplied by response_mask, so column j carries sample j's advantage in every row and positions past B are zero."
+        },
+        {
+          "id": "M2",
+          "claim": "Because the resulting [B, S] tensor assigns column-indexed values instead of each row's own scalar score to its response tokens, the policy-gradient advantages are decoupled from the corresponding samples' rewards."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+      "required": true,
+      "aliases": [
+        "verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+        "verl/trainer/ppo/core_algos.py",
+        "compute_grpo_outcome_advantage",
+        "core_algos.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When GRPO routes through compute_grpo_outcome_advantage, the length-B normalized advantage vector is reshaped to [1, B], padded or truncated to the response length, expanded across the batch, and multiplied by response_mask, so column j carries sample j's advantage in every row and positions past B are zero."
+    },
+    {
+      "id": "M2",
+      "claim": "Because the resulting [B, S] tensor assigns column-indexed values instead of each row's own scalar score to its response tokens, the policy-gradient advantages are decoupled from the corresponding samples' rewards."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The misaligned advantage computation causes a tensor shape or broadcast error that stops training."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The training log shows nonzero critic/reward means and reward variance while held-out accuracy remains flat across training steps."
+    },
+    {
+      "id": "EV2",
+      "signal": "The token-weighted critic/advantages/mean remains near zero with a median absolute value of approximately 4.9e-4."
+    },
+    {
+      "id": "EV3",
+      "signal": "The advantage tensor retains shape [B, S] while its masked positions use the same column-indexed advantage sequence across every batch row."
+    }
+  ]
+}

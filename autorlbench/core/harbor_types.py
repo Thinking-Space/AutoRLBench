@@ -74,6 +74,9 @@ class HarborEvaluationConfig:
 
     evaluation_level: str = "solution"
     judge_model: Optional[str] = None
+    extract_model: Optional[str] = None
+    issue_votes: int = 3
+    judge_timeout_s: int = 300
     agent_network: str = "no-network"
     verifier_network: str = "public"
     temp_dir: Optional[Path] = None
@@ -91,6 +94,10 @@ class HarborEvaluationConfig:
     invocation_argv: Sequence[str] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
+        if isinstance(self.issue_votes, bool) or not isinstance(self.issue_votes, int) or self.issue_votes < 1 or self.issue_votes % 2 == 0:
+            raise ValueError("issue_votes must be a positive odd integer")
+        if isinstance(self.judge_timeout_s, bool) or not isinstance(self.judge_timeout_s, int) or self.judge_timeout_s <= 0:
+            raise ValueError("judge_timeout_s must be a positive integer")
         if self.evaluation_level not in {"issue", "solution"}:
             raise ValueError("evaluation_level must be 'issue' or 'solution'")
         network_modes = {"no-network", "public", "allowlist"}

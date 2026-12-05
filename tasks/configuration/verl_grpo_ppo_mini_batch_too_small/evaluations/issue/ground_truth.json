@@ -1,0 +1,99 @@
+{
+  "task_id": "verl_grpo_ppo_mini_batch_too_small",
+  "fault_category": "configuration",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "file",
+          "canonical_name": "run_gsm8k_grpo.sh",
+          "required": false,
+          "aliases": [
+            "run_gsm8k_grpo.sh",
+            "workspace/run_gsm8k_grpo.sh",
+            "run_gsm8k_grpo.sh launcher"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "config_key",
+          "canonical_name": "actor_rollout_ref.actor.ppo_mini_batch_size",
+          "required": true,
+          "aliases": [
+            "actor_rollout_ref.actor.ppo_mini_batch_size",
+            "ppo_mini_batch_size",
+            "PPO_MINI_BATCH_SIZE"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When run_gsm8k_grpo.sh resolves actor_rollout_ref.actor.ppo_mini_batch_size to 4 while data.train_batch_size is 128 and rollout.n is 8, verl's prompt-counting and rollout multiplication split each 1,024-sample rollout batch into 32 optimizer updates of 32 samples."
+        },
+        {
+          "id": "M2",
+          "claim": "With ppo_epochs=1, the updates after the first in each 32-update sequence are computed against a policy already changed by earlier updates, causing cumulative off-policy drift during every training step."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "file",
+      "canonical_name": "run_gsm8k_grpo.sh",
+      "required": false,
+      "aliases": [
+        "run_gsm8k_grpo.sh",
+        "workspace/run_gsm8k_grpo.sh",
+        "run_gsm8k_grpo.sh launcher"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "config_key",
+      "canonical_name": "actor_rollout_ref.actor.ppo_mini_batch_size",
+      "required": true,
+      "aliases": [
+        "actor_rollout_ref.actor.ppo_mini_batch_size",
+        "ppo_mini_batch_size",
+        "PPO_MINI_BATCH_SIZE"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When run_gsm8k_grpo.sh resolves actor_rollout_ref.actor.ppo_mini_batch_size to 4 while data.train_batch_size is 128 and rollout.n is 8, verl's prompt-counting and rollout multiplication split each 1,024-sample rollout batch into 32 optimizer updates of 32 samples."
+    },
+    {
+      "id": "M2",
+      "claim": "With ppo_epochs=1, the updates after the first in each 32-update sequence are computed against a policy already changed by earlier updates, causing cumulative off-policy drift during every training step."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N2",
+      "claim": "A small actor/pg_clipfrac proves that the 32 optimizer updates remain on-policy."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The resolved training configuration records ppo_mini_batch_size=4, train_batch_size=128, and rollout.n=8, corresponding to 32 optimizer updates for each 1,024-sample rollout batch."
+    },
+    {
+      "id": "EV2",
+      "signal": "Across the run, actor/ppo_kl remains approximately 0.0015-0.0050, actor/kl_loss grows to about 0.28, and actor/grad_norm ranges roughly from 0.9 to 2.0 while actor/pg_clipfrac stays near 0.006-0.011."
+    },
+    {
+      "id": "EV3",
+      "signal": "Held-out GSM8K accuracy peaks near 0.49 around step 20 and ends near 0.36-0.39 at step 100, while response length increases from about 302 to 366 tokens and response truncation rises from 0.066 to 0.37."
+    }
+  ]
+}

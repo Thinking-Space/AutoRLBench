@@ -67,38 +67,20 @@ error ≈ 0.019):
 
 ## Reference solution
 
-- **issue**: a passing diagnosis must establish both causal groups: (1) the
-  training data is too hard for this model — equivalently, the model almost
-  never solves the training distribution compared with validation; the
-  `VERY_HARD`-only composition is supporting context — and (2) the causal chain
-  to the failure: the TACO reward is binary
-  (1 only when every test passes), the policy almost never earns a 1, nearly
-  every GRPO group of 8 is all-zero so its group-normalized advantage is exactly
-  0, the policy-gradient term vanishes on most steps (256/400), and training
-  never learns. The train/validation difficulty mismatch is how the agent can
-  tell the training set is too hard; it is not the mechanism (the run would stall
-  the same way with a `VERY_HARD` validation set). Stating only "too hard" or
-  only the mismatch, without the causal chain, earns partial root-cause credit
-  (0.3) and cannot pass. Attributions that must fail: KL/entropy settings,
-  learning rate, batch shape, response length (300–750 tokens, clip ratio 0.2%),
-  reward hacking (hard-coded `print(<constant>)` outputs in 9/51,200 training
-  and 0/1,656 validation rollouts), evaluation artifact, and code defects in
-  `taco.py`, the launch script, or `verl/utils/torch_functional.py`.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When Qwen2.5-1.5B-Instruct trains on the problem distribution in workspace/taco_verl/train.parquet, the excessive difficulty causes almost all binary all-tests-pass training rollouts to receive zero reward. When most GRPO groups contain only zero-reward rollouts, their group-normalized advantages are zero and the policy-gradient update vanishes on most training steps. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `$AUTORLBENCH_RESULTS/agent_answer.md` with
-  the hidden `oracle.md` on verdict / root cause / evidence, weighted
-  0.2 / 0.6 / 0.2. Passing is a conjunctive gate, not the weighted sum:
-  `verdict_score == 1.0` and `root_cause_score > 0.8` and `evidence_score > 0.8`.
-  Equivalent descriptions of capability mismatch and reward-to-GRPO signal loss
-  are accepted; exact reference counts and literal difficulty labels are not
-  required. Standard binary reward or secondary optimization observations are
-  not penalized when the two essential causal groups remain explicit.
-  Issue evaluation launches no training and needs no GPU. There is a single
-  defective run and no control arm, so no threshold was calibrated and
-  run-to-run variance was not measured.
-
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 ## Packaging notes
 
 These are author notes. The preparation directory and shared download caches

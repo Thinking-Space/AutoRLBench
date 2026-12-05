@@ -24,17 +24,17 @@ mechanism.
 
 ## Reference solution
 
-- **issue**: MiniSWE omits parse-failed assistant attempts from subsequent
-  request history. TITO records each attempt as a sibling node, and the
-  same-prompt retry picker cannot drop siblings whose prompt contains a new
-  format-error user message. The frozen run consequently yields 164 training
-  samples for 64 logical rollouts.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When _parse_actions(response) raises FormatError inside LitellmModel.query, the sampled assistant attempt is not appended to self.messages, so the next MiniSWE request omits that attempt from its history and includes only the correction user message. When TITO receives a retry whose history omits the failed assistant attempt, find_attach_point attaches it below the earlier parent and sibling_prompt_must_match=True does not classify it as the same-prompt retry because the format-error correction changes the sibling prompt, so the retry remains a training leaf. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: The judge checks that the report states an unhealthy verdict, the
-  MiniSWE format-error non-replay mechanism, TITO sibling attachment, picker
-  behavior, and the exact frozen metrics. It rejects parser, sandbox, task
-  selection, or model-capacity explanations as the primary root cause.
-  This is issue-only because the upstream MiniSWE repair would change
-  request-history semantics and no graded control rerun is available.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

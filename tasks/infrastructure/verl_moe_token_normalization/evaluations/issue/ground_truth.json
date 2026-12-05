@@ -1,0 +1,81 @@
+{
+  "task_id": "verl_moe_token_normalization",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py::MegatronEngineWithLMHead",
+          "required": true,
+          "aliases": [
+            "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py::MegatronEngineWithLMHead",
+            "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py",
+            "MegatronEngineWithLMHead",
+            "MegatronEngineWithLMHead loss postprocessing callback",
+            "transformer_impl.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When calculate_per_token_loss=True, the MegatronEngineWithLMHead loss postprocessing callback returns only loss and metrics, so MCore receives no token count and skips final token normalization for native auxiliary gradients."
+        },
+        {
+          "id": "M2",
+          "claim": "With a nonzero moe_z_loss_coeff, the router z-loss gradient is pre-scaled by the real routed-token count, including prompt tokens, and missing MCore token normalization leaves that auxiliary gradient over-scaled under CP2."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py::MegatronEngineWithLMHead",
+      "required": true,
+      "aliases": [
+        "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py::MegatronEngineWithLMHead",
+        "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py",
+        "MegatronEngineWithLMHead",
+        "MegatronEngineWithLMHead loss postprocessing callback",
+        "transformer_impl.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When calculate_per_token_loss=True, the MegatronEngineWithLMHead loss postprocessing callback returns only loss and metrics, so MCore receives no token count and skips final token normalization for native auxiliary gradients."
+    },
+    {
+      "id": "M2",
+      "claim": "With a nonzero moe_z_loss_coeff, the router z-loss gradient is pre-scaled by the real routed-token count, including prompt tokens, and missing MCore token normalization leaves that auxiliary gradient over-scaled under CP2."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The missing router prescaling backport is the cause of the gradient-scale failure."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The training log reports actor/grad_norm of about 223 at step 1 and about 144 at step 148 despite clip_grad=1.0."
+    },
+    {
+      "id": "EV2",
+      "signal": "The training log shows critic/rewards/mean declining from 0.25 at step 1 to 0 while response_length/mean rises from 233 to the 1024-token limit."
+    },
+    {
+      "id": "EV3",
+      "signal": "The held-out GSM8K accuracy metric is 0.0 at both steps 100 and 150."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "task_id": "verl_stale_weight_sync_drift_collapse",
+  "fault_category": "configuration",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "config_key",
+          "canonical_name": "trainer.rollout_sync_interval",
+          "required": true,
+          "aliases": [
+            "trainer.rollout_sync_interval",
+            "run_grpo.sh",
+            "rollout_sync_interval",
+            "verl/trainer/ppo/ray_trainer.py::compute_old_log_prob",
+            "checkpoint_manager.update_weights",
+            "actor_rollout_ref.rollout.free_cache_engine"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When trainer.rollout_sync_interval is greater than 1 and rollout replicas remain resident, rollout batches between weight synchronizations are sampled from an actor policy that is up to interval-minus-one optimization steps stale."
+        },
+        {
+          "id": "M2",
+          "claim": "When old_log_probs are recomputed from the current actor instead of the sampling policy, PPO/GRPO ratio and clip metrics do not measure the sampler-trainer mismatch, allowing off-policy drift toward the stale sampler to accumulate between synchronizations."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "config_key",
+      "canonical_name": "trainer.rollout_sync_interval",
+      "required": true,
+      "aliases": [
+        "trainer.rollout_sync_interval",
+        "run_grpo.sh",
+        "rollout_sync_interval",
+        "verl/trainer/ppo/ray_trainer.py::compute_old_log_prob",
+        "checkpoint_manager.update_weights",
+        "actor_rollout_ref.rollout.free_cache_engine"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When trainer.rollout_sync_interval is greater than 1 and rollout replicas remain resident, rollout batches between weight synchronizations are sampled from an actor policy that is up to interval-minus-one optimization steps stale."
+    },
+    {
+      "id": "M2",
+      "claim": "When old_log_probs are recomputed from the current actor instead of the sampling policy, PPO/GRPO ratio and clip metrics do not measure the sampler-trainer mismatch, allowing off-policy drift toward the stale sampler to accumulate between synchronizations."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The training log contains only the initial and step-64 weight-update completion events during the observed run."
+    },
+    {
+      "id": "EV2",
+      "signal": "The rollout-probability divergence rises from approximately 0.0046 at step 1 to 0.5312 at step 64 before resetting after synchronization."
+    },
+    {
+      "id": "EV3",
+      "signal": "Reward remains near 0.02-0.05 through step 64, then becomes exactly 0.0 while response lengths remain pinned near the 512-token cap from step 65."
+    }
+  ]
+}

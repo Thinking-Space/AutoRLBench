@@ -44,7 +44,8 @@ tasks/<type>/<task_id>/
     ├── issue/                    # diagnosis
     │   ├── instruction.md
     │   ├── oracle.md
-    │   └── verifier/{test.sh,judge.py,judge_prompt.md,provenance/,prepare/}
+    │   ├── ground_truth.json
+    │   └── verifier/{test.sh,README.md,provenance/,prepare/}
     └── solution/                 # optional: fix, then the harness reruns
         ├── instruction.md
         ├── oracle/
@@ -122,11 +123,11 @@ repository first (fork it if they plan to open a PR) — do not generate the tas
 1. **Identify the root cause.** Take the diff for the source form and filter out unrelated parts. If nothing substantive remains after filtering, stop.
 2. **Decide the tiers.** Apply [Does the task get a solution tier?](#does-the-task-get-a-solution-tier). The issue tier is
    always written; the solution tier only when the decision rule says so.
-3. **Copy the evaluation scaffolding.** Copy issue `instruction.md`, `judge.py`, `judge_prompt.md`, `test.sh`,
+3. **Copy the evaluation scaffolding.** Copy issue `instruction.md`, shared-engine `test.sh`, and verifier `README.md`,
    and — when there is a solution tier — solution `verifier/test.sh` verbatim from
    `tasks/reward/slime_retool_length_reward_bonus/`, then check them with `cmp`.
 4. **Write the oracle.** Use the diff from step 1 to write `evaluations/issue/oracle.md` and `solution/oracle/` (when there
-   is a solution tier). When there are multiple root causes, `oracle.md` must state that naming only some of them earns partial credit.
+   is a solution tier). Compile a task-specific `evaluations/issue/ground_truth.json` from the complete Oracle using the [structured GT rules](../../autorlbench/issue_eval/README.md#authoring-ground-truth). Keep independent defects separate, bind every mechanism exactly once, and review all aliases/claims against the Oracle. Partial defect credit is recorded separately from core pass.
 5. **Write the solution tier** (skip entirely when step 2 decided against it): `instruction.md`, `grader_spec.json`,
    `run_spec.json`, `grade_submission.py`. If the log format matches, reuse an existing `grade_submission.py` and change only the spec.
    `instruction.md` tells the agent to repair and submit `report.md` and **not** to launch training; `run_spec.json` is what the
@@ -151,7 +152,7 @@ repository first (fork it if they plan to open a PR) — do not generate the tas
 
 - For each root cause, state the path or symbol, observed (defective side), and expected (control side).
 - Logs and curves go only in Observable impact, never as root cause.
-- Judge weights are fixed at verdict / root cause / evidence = 0.2 / 0.6 / 0.2, pass mark 0.8.
+- Issue pass and primary score use `core_pass`: correct verdict, every defect entity/mechanism found, no endorsed contradiction. Evidence is non-blocking. C uses three votes; B/D one. Do not create task-specific judge code or prompts.
 - **The defective arm also improved** is a common trap: the root cause is "lower than control", not "no learning". List
   "training did not improve" as a wrong attribution in the oracle.
 

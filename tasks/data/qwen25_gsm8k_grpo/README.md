@@ -23,14 +23,17 @@ The agent receives only the defective side: complete scalar metrics, training du
 
 ## Reference solution
 
-- **issue**: identify the label-to-prompt concatenation in `verl/examples/data_preprocess/gsm8k.py::process_fn`, establish that it is the current row's gold answer, and connect it to actual answer adoption in the frozen rollout. The native scorer is correct. KL, entropy, format learning alone, or claiming that training never improved is insufficient.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When processing the training split, make_map_fn/process_fn selects approximately len(train_dataset)//5 rows for answer exposure. For each selected training row, process_fn appends that row's extracted solution to question before storing question as the policy-visible prompt, exposing the current row's ground-truth answer as an input shortcut. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: unchanged family LLM judge and instruction. Reported weights are verdict/root cause/evidence = 0.2/0.6/0.2; passing requires verdict = 1 and both other dimensions > 0.8. No new training or GPU is used.
-
-Assets are downloaded during prepare, not baked into Docker or shipped in GitHub/source archives. Public dataset: [LIF1014/qwen25-gsm8k-grpo](https://huggingface.co/datasets/LIF1014/qwen25-gsm8k-grpo), pinned at `1d60021828cd3d735056165ffcb587408caa16ac`. Prepare downloads it to `/workspace/data/snapshot`, materializes raw inputs at `/workspace/data/gsm8k`, and regenerates `/workspace/data/preprocessed/{train, test}.parquet`. Every runtime input is checked by SHA256. Model: official `Qwen/Qwen2.5-1.5B-Instruct` at `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`.
-
-The environment references the existing digest-pinned shared base image and creates a persistent dependency overlay during prepare. The previous package's fresh 3-step GPU smoke passed 12 parameter-changing updates with finite gradients and zero reward mismatches; that is historical runtime qualification. The remote pool has no Docker daemon and restricts registry prefixes, so no direct remote Docker build or Docker Hub pull is claimed. The HF data update requires no new GPU training.
-
-Updated HF prepare qualification: a fresh remote prepare anonymously downloaded the complete public dataset snapshot at the pinned commit,verified every asset SHA256,and regenerated rows identical to the recorded input snapshot. This verifies asset preparation without claiming a remote Docker build.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

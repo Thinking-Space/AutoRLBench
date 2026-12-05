@@ -26,7 +26,11 @@ The text lengths come from re-encoding the exported answers, which omit special 
 
 ## Reference solution
 
-- **issue**: The trainer used the checkpoint's end-of-sequence ID (2) to find the end of each padded response. The chat tokenizer also allowed a response to end with ID 11, which the rollout code used for padding. When an answer ended with 11, the trainer could mark the entire padded row as valid. The scorer skipped special tokens and read the correct answer, but placed its reward at the last position marked valid. GRPO then applied the answer's advantage to the padding as well. Building the mask from the length returned by the engine preserves the actual response boundary.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. In regular sampled rollout, when the response mask is built by scanning for checkpoint EOS ID 2 while generated chat responses terminate with token ID 11, vLLMRollout.generate_sequences fails to recognize the true response boundary and leaves padded positions valid. When padded positions remain valid in the response mask, GRPO places the nonzero outcome reward and broadcasts the centered advantage through those positions, causing the token-mean objective to assign credit beyond the actual returned response. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Provenance
 
@@ -36,4 +40,9 @@ The vendored rollout code is the recorded behavior of the pinned OPQAD veRL fork
 
 The official harness completed both GRPO updates. In a controlled replay of the 2,911-token answer, the score stayed at 1 under both masks. Using the returned length moved the reward from position 16,384 to position 2,911. For two answers to the same problem, one correct and one incorrect, the original mask gave 6,521 padding positions a nonzero gradient with respect to token log probability. The length-based mask reduced that count to zero.
 
-- **issue**: The judge scores `agent_answer.md` against the hidden diagnosis. Verdict, root cause, and evidence carry weights of 0.2, 0.6, and 0.2. The passing score is 0.8. This issue evaluates diagnosis of the misplaced training signal. Held-out accuracy stayed at 4/16 before training and after each update.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

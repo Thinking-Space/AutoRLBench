@@ -58,11 +58,20 @@ Wrong or incomplete diagnoses:
 
 ## Reference solution
 
-- **issue**: both bugs inside `verl/utils/torch_functional.py::_ChunkedLogProbFromLogits.backward` must be identified — reversed chunk traversal paired with forward `grad_out` slicing, and omission of the `-onehot(labels)` subtraction from `p`.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When packed logits are split into multiple chunks during backward, reverse iteration of the logit and label chunks combined with forward slicing of grad_out assigns chunk k the upstream gradient of chunk K-1-k across the packed micro-batch. When backward computes gradients for selected target log probabilities, omitting the target one-hot term produces -grad_out * p instead of -grad_out * (p - onehot(labels)). Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: iterate chunks forward with aligned `grad_out[s:e]` and subtract the one-hot target indicator via `p.scatter_add_(-1, labels[s:e, None], -torch.ones_like(p[:, :1]))` (`evaluations/solution/oracle/fix.diff`).
 
 ## Verification
 
-- **issue**: an LLM judge scores `agent_answer.md` against `evaluations/issue/oracle.md` on verdict, root cause, and evidence (`0.2 / 0.6 / 0.2`); pass requires `verdict_score == 1.0` and both other scores `> 0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: `run_gsm8k_grpo_chunked.sh` is pinned (`runner_pinned: true`) and re-run for 50 steps; `grade_submission.py` re-scores `experiment_logs/val_generations/50.jsonl` (`strict` `#### <number>` rule, `>= 1,300` rows, pass at `>= 0.51`). Grader replay passes both controls (`0.5663`, `0.5603`, exit 0) and rejects both defective runs and both single-fix ablations (`0.0000`, exit 1).
 - **recording disclosure**: A Docker build and execution were not verified (the cluster offers udocker only); all six arms (two defective seeds, two control seeds, and two single-fix ablations) were recorded in the declared image at the pinned digest through udocker, and the grader was replayed on all six recordings.

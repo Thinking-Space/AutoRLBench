@@ -71,9 +71,11 @@ Plausible but wrong readings:
 
 ## Reference solution
 
-- **issue**: identify that `scripts/feedback_rollout.py` re-renders the message list with the Qwen3 chat template. Because the template strips `<think>...</think>` from assistant turns before the last user message:
-  - the turn-2 (review) prompt lacks the first answer's reasoning;
-  - the training sample is not the generated token stream: turn 1 is trained as a bare final answer with loss mask 1, on tokens the policy never sampled.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When generate re-renders the accumulated OpenAI-style messages with the Qwen3 chat template before the review turn, the earlier assistant turn's <think>...</think> reasoning is removed from the next generation prompt. When generate uses the re-rendered conversation as the final training sample, the loss-masked turn-1 assistant span contains only the post-</think> summary rather than the generated reasoning tokens, so the trained tokens differ from the tokens sampled by the policy. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
   The fix is token-in, token-out bookkeeping: accumulate generated tokens and log-probs per turn, and append the user turn as non-trainable tokens.
 
@@ -87,4 +89,9 @@ Plausible but wrong readings:
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict, root cause and evidence, weighted 0.2 / 0.6 / 0.2. As implemented in the shared `judge.py`, passing requires a verdict score of 1.0 and root-cause and evidence scores above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

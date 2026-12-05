@@ -33,13 +33,21 @@ The tactical prior itself won 2/4 against rank 96 and 3/4 against rank 172. Thes
 
 ## Reference solution
 
-- **issue**. The baseline maps 724 logits to pass, basic construction, lightning and faster ant generation. A legal tower upgrade has no action index. Its legality mask and PPO updates cannot select that move. Across 48 final self-play games against ranks 10 and 30, the actor made zero tower upgrades and the opponents made 418. The tactical actor made 104 in the corresponding 48 games and also lost all 48. Action support explains the absent move. The results leave open how much stronger training could improve play against the champion.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the actor selects an action, FixedActionMapper provides no UPGRADE_TOWER logit, so the actor cannot select a tower-upgrade operation. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 This task grades diagnosis only. The controls do not establish a reproducible repair for the strong-opponent performance gap.
 
 ## Verification
 
-- **issue**. The upstream issue verifier scores the diagnosis against the oracle on verdict, root cause and evidence, weighted 0.2, 0.6 and 0.2. Passing requires verdict agreement together with root-cause and evidence scores each above 0.8; the weighted total alone is not a pass condition.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score
+  use `core_pass`; all required entities and mechanisms must pass, with no endorsed
+  contradictory claim. C uses three votes, B/D one. Evidence is non-blocking;
+  `strict_pass`, `defect_recall` and `tiered_score` remain separate diagnostics.
 
 Run these commands from the AutoRLBench root.
 

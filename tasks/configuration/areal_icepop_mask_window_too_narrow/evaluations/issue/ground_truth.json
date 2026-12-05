@@ -1,0 +1,79 @@
+{
+  "task_id": "areal_icepop_mask_window_too_narrow",
+  "fault_category": "configuration",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "config_key",
+          "canonical_name": "actor.rejection_sampling.lower/upper",
+          "required": true,
+          "aliases": [
+            "actor.rejection_sampling.lower/upper",
+            "run.sh actor.rejection_sampling.lower",
+            "run.sh actor.rejection_sampling.upper",
+            "IcePop rejection-sampling window"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "The configured IcePop acceptance band [0.67, 1.5] masks tokens whose behaviour importance ratio exp(prox_logp - old_logp) lies outside that band, removing them from the policy loss."
+        },
+        {
+          "id": "M2",
+          "claim": "Under the recorded MoE train-inference logprob spread and asynchronous policy staleness, the narrower band causes the masked-token fraction to grow and removes an increasing share of the training signal, leading to policy degeneration."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "config_key",
+      "canonical_name": "actor.rejection_sampling.lower/upper",
+      "required": true,
+      "aliases": [
+        "actor.rejection_sampling.lower/upper",
+        "run.sh actor.rejection_sampling.lower",
+        "run.sh actor.rejection_sampling.upper",
+        "IcePop rejection-sampling window"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "The configured IcePop acceptance band [0.67, 1.5] masks tokens whose behaviour importance ratio exp(prox_logp - old_logp) lies outside that band, removing them from the policy loss."
+    },
+    {
+      "id": "M2",
+      "claim": "Under the recorded MoE train-inference logprob spread and asynchronous policy staleness, the narrower band causes the masked-token fraction to grow and removes an increasing share of the training signal, leading to policy degeneration."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The configured IcePop window does not determine which tokens contribute to the policy loss."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The active configuration sets actor.rejection_sampling.lower to 0.67 and actor.rejection_sampling.upper to 1.5, and the token-level mask filters tokens by the behaviour importance ratio."
+    },
+    {
+      "id": "EV2",
+      "signal": "The ppo_actor/update/rs_filtered_fraction metric rises from 0.0161 at step 0 to 0.0737 at step 40, exceeds 0.10 at step 43, peaks at 0.750 at step 73, and remains 0.672 at the final step."
+    },
+    {
+      "id": "EV3",
+      "signal": "The eval-rollout/reward metric changes from 0.6448 after epoch 1 to 0.5463 after epoch 2 and 0.5777 after epoch 3 while entropy rises to 5.92 and average response length reaches 600 tokens."
+    }
+  ]
+}

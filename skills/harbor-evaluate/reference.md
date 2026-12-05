@@ -70,8 +70,8 @@ retains diagnostics and forces zero. An isolation, transfer or grading infrastru
 failure invalidates the trial instead of recording a capability failure.
 
 **Issue level does not re-run**: inside the verifier container only `test.sh` →
-`judge.py` runs, reading `agent_answer.md` against the hidden `oracle.md` via an LLM
-judge call.
+the shared structured evaluator runs against hidden `ground_truth.json`. The original
+`oracle.md` is preserved. C uses three votes and B/D one; no heuristic fallback is used.
 
 **Timeout budgets**: the verifier stage cap = `run_spec.timeout_s` + 30 minutes of
 grading headroom; the prepare stage is estimated from the upload size of `environment/`
@@ -90,8 +90,10 @@ harbor expands `${VAR}` templates from the process environment (including the re
 | Variable | Who reads it | Notes |
 | --- | --- | --- |
 | `OPENAI_BASE_URL` / `OPENAI_API_KEY` | issue judge | OpenAI-compatible gateway; put in `.env`, auto-loaded by harbor |
+| `AUTORLBENCH_GROUND_TRUTH` | Issue evaluator | hidden runtime JSON in /tests; never exposed to Agent |
+| `AUTORLBENCH_ISSUE_VOTES` | Issue evaluator | C votes, default 3; B/D remain 1 |
 | `AUTORLBENCH_JUDGE_MODEL` | issue judge | injected into the verifier stage by `--judge-model` |
-| `AUTORLBENCH_JUDGE_TIMEOUT_S` | issue judge | 60s default inside the container; the local re-judge (SKILL §2.4) for a slow judge is not bound by it |
+| `AUTORLBENCH_JUDGE_TIMEOUT_S` | issue judge | 300s default per API request inside the container; the local re-judge (SKILL §2.4) for a slow judge is not bound by it |
 | `<per-agent keys>` | the chosen agent | the agent CLI runs in-container; credentials injected by harbor (e.g. `ANTHROPIC_API_KEY`) |
 | `AUTORLBENCH_WORKSPACE` / `AUTORLBENCH_RESULTS` | both stages | always `/workspace` / `/logs/artifacts`; where the agent writes deliverables |
 
@@ -107,16 +109,17 @@ Key fields of `report.json` (and each trial's `report.json`):
 | --- | --- |
 | `passed` | grader verdict; **always false when infrastructure_errors is non-empty** — not a capability conclusion |
 | `score` | grader score; forced to 0.0 on infra errors |
-| `metrics.status` | issue-only: `"judged"` = valid; `"unavailable"` = the judge call failed (carries `error`), must be re-judged |
-| `metrics.verdict_score / root_cause_score / evidence_score / reason` | issue judge sub-scores and rationale |
+| `metrics.status` | issue-only: `"judged"` = valid; `"no_submitted_answer"` = valid zero; `"unavailable"` = the judge call failed (carries `error`), must be re-judged |
+| `metrics.core_pass / strict_pass / defect_recall / tiered_score / evidence_score / attribution` | structured Issue metrics; quotations and ballots in issue-details.json |
 | `metrics.failure` | solution-only: `"agent did not submit report.md"` / `"system rerun failed"` (capability-class true zeros) |
 | `metrics.infrastructure_errors` | non-empty = invalid run (harbor exit≠0 / trial exception / workspace collection failure) |
 | `metrics.harbor_rewards.reward` | harbor's native reward channel, same source as score |
 | `workspace_before_hash` / `workspace_after_hash` | pre/post tree digests, useful to tell whether the agent changed anything |
 
-Issue total = weighted sum with task-defined weights (e.g. 0.2v+0.6r+0.2e; **per-task —
-check the `WEIGHTS` header of that task's `evaluations/issue/verifier/judge.py`**); the
-pass rule is uniformly `verdict==1.0 AND root_cause>0.8 AND evidence>0.8`.
+Issue `score = core_pass` (0/1). Every required defect entity and core mechanism
+must pass, verdict must match and no negative may trigger. Evidence is non-blocking.
+`tiered_score` preserves partial defect credit separately. The default model is
+`gpt-5.6-terra`; `--issue-votes` controls C only, `--extract-model` controls B.
 
 `solution` grading protocol: `score_mode=final` (the declared step count's validation
 metric, no best-of-N; `missing finite <metric> at step N` = never reached the declared

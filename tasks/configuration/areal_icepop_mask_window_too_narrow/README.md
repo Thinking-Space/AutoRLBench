@@ -64,17 +64,17 @@ The control's resolved `config.yaml` differs from this run's only in `rejection_
 
 ## Reference solution
 
-- **issue**: locate the active ratio band/hard-mask operation and explain how rejected tokens remove or bias the training signal. Visible configuration/code plus a correctly directed rejection or downstream observation suffices. Exact steps, hidden healthy controls and proof of a unique initiating cause are not required; general drift without the masking mechanism is insufficient.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. The configured IcePop acceptance band [0.67, 1.5] masks tokens whose behaviour importance ratio exp(prox_logp - old_logp) lies outside that band, removing them from the policy loss. Under the recorded MoE train-inference logprob spread and asynchronous policy staleness, the narrower band causes the masked-token fraction to grow and removes an increasing share of the training signal, leading to policy degeneration. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires verdict_score == 1 and both root_cause_score and evidence_score > 0.8; the weighted sum alone is insufficient.
-
-Solution evaluation replays the fixed 87-step, three-epoch recipe and requires final held-out reward ≥ 0.645, complete logs, pinned source/data integrity, and verified removal or stabilization of the masking failure. Multiple repair routes are accepted; see the solution verifier README.
-
-Recorded runs:
-
-- Window [0.67, 1.5], three seeds on 8 × A100. Seed 2 is shipped in `workspace/`. Final `eval-rollout/reward` per seed: 0.380 (seed 1), 0.5777 (seed 2), 0.507 (seed 3).
-- Window [0.5, 5], two seeds with an identical resolved configuration. Final `eval-rollout/reward`: 0.653 (seed 2), 0.669 (seed 3).
-
-Seeds 1 and 3 of the narrow arm ran with SGLang memory caps that only affect scheduling (`mem_fraction_static=0.6`, plus `max_prefill_tokens=8192` for seed 1), after long degenerate prefills ran out of memory. Seed 2 ran with the defaults.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

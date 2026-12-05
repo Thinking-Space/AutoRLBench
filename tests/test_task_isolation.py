@@ -37,7 +37,7 @@ class PrivateTaskInputTests(unittest.TestCase):
 
     def test_known_author_metadata_is_rejected_even_in_non_strict_mode(self):
         for location in ("workspace/source_manifest.json", "environment/dirty_manifest.jsonl",
-                         "workspace/gold.yaml", "environment/repair.patch"):
+                         "workspace/gold.yaml", "environment/repair.patch", "workspace/ground_truth.json"):
             with self.subTest(location=location):
                 path = self.task / location
                 path.write_text("secret")

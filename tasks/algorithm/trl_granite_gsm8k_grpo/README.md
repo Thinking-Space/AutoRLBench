@@ -28,10 +28,19 @@ Training reward over the first and last five steps is 0.631 → 0.859 for the de
 
 ## Reference solution
 
-- **issue**: name the buffered micro-batch index in `_prepare_inputs` (optimizer step used instead of the micro-step counter, so one 4-rollout micro-batch is reused for all 16 accumulation steps) and connect it to the format-only held-out gain, the non-zero sign-flipping loss and the erratic gradient norms. A healthy verdict, hyperparameter explanations, reward or data issues and advantage misalignment are wrong. The repair is `self._step % self.args.steps_per_generation`.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. During gradient accumulation, GRPOTrainer._prepare_inputs indexes the buffered generation micro-batches with the optimizer-step counter, which remains constant across the accumulation micro-steps and therefore selects the same micro-batch repeatedly. Because the same 4-rollout micro-batch is used for all 16 accumulation micro-steps, only 4 of each generation batch's 64 scored rollouts contribute to the optimizer loss. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 Issue-only: the held-out gap is 3.0 points from one run per side, too thin for a calibrated repair threshold.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. In three fresh-context trials on the packaged workspace (Claude Opus, Sonnet and Haiku), one identified this root cause; the other two judged the run healthy.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

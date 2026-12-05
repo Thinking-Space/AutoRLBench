@@ -79,8 +79,9 @@ review report with a readiness verdict and actionable recommendations.
   `configuration`, `reward`, `data`, `environment`, `algorithm`, or
   `infrastructure`, and the task ID is stable, descriptive, and snake_case.
 - Required files exist: `README.md`, `task.toml`, `run_spec.json`, `workspace/`,
-  `evaluations/issue/{instruction.md,oracle.md,verifier/test.sh}`, and
+  `evaluations/issue/{instruction.md,oracle.md,ground_truth.json,verifier/test.sh}`, and
   `environment/prepare.sh`.
+- Review `ground_truth.json` against the complete Oracle: independent defects, minimal required entities and aliases, 1–2 core mechanisms per defect, directly contradictory false negatives, and observable evidence only. Every M check must bind to one defect; no task-specific judge files. Evidence and extra hypotheses must not become core vetoes.
 - `task.toml` and `README.md` agree on title, model, dataset, framework,
   algorithm, GPU count, run time, and failure description. `type` matches the
   category directory and the README `Type` row; `domain` matches the README
@@ -202,8 +203,9 @@ review report with a readiness verdict and actionable recommendations.
 
 - `evaluations/issue/verifier/test.sh` is safe to execute, exits with a meaningful
   status, and calls the documented judge or grading logic.
-- A judge prompt requires the verdict, root cause, and evidence; weighted totals
-  cannot let a wrong verdict pass.
+- The shared structured evaluator requires the correct verdict, all required
+  defect entities/mechanisms and no endorsed contradictory claim. Evidence is
+  non-blocking. Primary score is core_pass; partial/strict metrics are separate.
 - If a solution tier exists, its control comparison is clean: same data, seed,
   model, budget, environment, and everything except the claimed fix. Any other
   difference is a confounder and must be justified or removed.

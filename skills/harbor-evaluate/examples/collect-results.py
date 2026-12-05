@@ -9,7 +9,7 @@ default root is outputs/harbor-evaluate), keeps the newest run per
       [--output-root DIR] [--model MODEL] [--level issue|solution]
 
 Validity (a run is counted only when valid):
-  issue     -> metrics.status == "judged" and no infrastructure_errors
+  issue     -> metrics.status in {"judged", "no_submitted_answer"} and no infrastructure_errors
                (status "unavailable" means the judge call failed: re-run the
                judge locally or re-run the trial, do not count it as 0)
   solution  -> no infrastructure_errors (score 0 with metrics.failure such as
@@ -32,14 +32,14 @@ def trial_row(trial: dict) -> dict | None:
     level = trial.get("evaluation_level")
     infra = metrics.get("infrastructure_errors")
     if level == "issue":
-        valid = metrics.get("status") == "judged" and not infra
+        valid = metrics.get("status") in {"judged", "no_submitted_answer"} and not infra
     else:
         valid = not infra
 
     note = ""
     if infra:
         note = "infra: " + "; ".join(str(e) for e in infra)[:80]
-    elif level == "issue" and metrics.get("status") != "judged":
+    elif level == "issue" and metrics.get("status") not in {"judged", "no_submitted_answer"}:
         note = "judge {}: {}".format(metrics.get("status"), str(metrics.get("error", ""))[:80])
     elif metrics.get("failure"):
         note = str(metrics["failure"])
@@ -53,7 +53,7 @@ def trial_row(trial: dict) -> dict | None:
         "valid": valid,
         "note": note,
     }
-    for key in ("verdict_score", "root_cause_score", "evidence_score"):
+    for key in ("core_pass", "strict_pass", "defect_recall", "tiered_score", "evidence_score", "attribution"):
         if key in metrics:
             row[key] = metrics[key]
     return row
@@ -111,10 +111,10 @@ def main() -> int:
         print("no collected runs (check --model / --level filters)", file=sys.stderr)
         return 2
 
-    has_subscores = any("verdict_score" in r for r in rows)
+    has_subscores = any("core_pass" in r for r in rows)
     header = f"{'task':44s} {'lvl':8s} {'pass':4s} {'score':6s}"
     if has_subscores:
-        header += f" {'verdict':7s} {'rc':7s} {'ev':7s}"
+        header += f" {'strict':7s} {'defects':7s} {'tiered':7s} {'ev':7s}"
     print(header)
     print("-" * len(header))
     for row in sorted(rows, key=lambda r: (r["level"] or "", r["task"])):
@@ -124,8 +124,9 @@ def main() -> int:
         )
         if has_subscores:
             line += (
-                f" {fmt(row.get('verdict_score'))}"
-                f" {fmt(row.get('root_cause_score'))}"
+                f" {fmt(row.get('strict_pass'))}"
+                f" {fmt(row.get('defect_recall'))}"
+                f" {fmt(row.get('tiered_score'))}"
                 f" {fmt(row.get('evidence_score'))}"
             )
         if not row["valid"]:

@@ -89,22 +89,17 @@ rerun threshold.
 
 ## Reference solution
 
-- **issue**: a passing diagnosis must name this chain: `_compute_old_log_prob` takes the old
-  log-probs from the reference worker → the PPO ratio and clip are measured against the frozen base
-  model → updates that move a token more than 20% from the base model stop receiving gradient → the
-  policy stays near the base model and held-out accuracy plateaus at about 0.46. "Over-clipping",
-  "too slow" or "lr too low" without locating the reference call earns partial credit. The reference
-  fix is to call the actor (`evaluations/issue/reference/fix.diff`).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When _compute_old_log_prob runs with a reference worker available, it computes the batch old_log_probs and entropys from the frozen reference model rather than from the actor policy that generated the rollouts. Because the vanilla PPO objective uses those old log-probabilities with a 0.2 clip ratio, policy moves beyond 20% from the frozen reference in the direction favored by an advantage are clipped, keeping the policy near the base model and stalling GRPO improvement. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause /
-  evidence (0.2 / 0.6 / 0.2). Passing needs a verdict score of 1.0 and both other scores above 0.8.
-- The recorded comparison is in `evaluations/issue/reference/RESULTS.md`: two seeds per arm, one run
-  each, so the margins are not a variance estimate.
-
-All four runs used the declared image digest (`verlai/verl@sha256:4c43bbf1…`) on an
-A100-SXM4-80GB, with the workspace mounted at `/workspace`. They ran under Apptainer 1.4.0
-(`apptainer exec --nv`, SIF converted from the same digest), not Docker. `environment/prepare.sh`
-was run once in the same image; it fetched both pinned assets and their sha256 checks passed.
-Not verified: a Docker run, and the harness `rerun` command.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

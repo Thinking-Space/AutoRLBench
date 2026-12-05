@@ -67,14 +67,17 @@ didn't learn" is wrong: both arms learn per step; the defect costs throughput.
 
 ## Reference solution
 
-- **issue**: name the `abort -> in_place` override in `_pause_and_prepare_engines`
-  (in-flight requests not aborted/evicted at weight sync, `flush_cache` skipped)
-  as the root cause, connect it to the stale-recycling counters and the reduced
-  step throughput, and reject "collapsed / didn't learn" and "config says abort
-  so it's fine". Must not blame benign settings (`kl_loss_coef=0.00`,
-  `max_weight_staleness=0`, the 4-GPU split).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When pause_generation_mode is configured as abort, _pause_and_prepare_engines rewrites the pause mode to in_place before pausing rollout engines, so in-flight requests remain alive across the weight sync. Because the rewritten mode is in_place, _pause_and_prepare_engines skips cache flushing and allows interrupted requests to decode against old weights until completion, after which max-weight-staleness 0 discards their groups. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on
-  verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires verdict_score 1.0 with root_cause_score and evidence_score each above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

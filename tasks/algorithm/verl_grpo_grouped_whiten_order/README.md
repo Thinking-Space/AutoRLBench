@@ -62,10 +62,19 @@ Wrong or incomplete diagnoses:
 
 ## Reference solution
 
-- **issue**: both bugs are required — `verl/utils/torch_functional.py::grouped_whiten` indexing whitened advantages with the forward sort permutation `order`, and `verl/trainer/ppo/core_algos.py::kl_penalty` routing `low_var_kl` into a sequence-squared straight-through backward term while leaving forward `actor/kl_loss` untouched. Naming only one gets partial `root_cause_score`.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When repeated prompt identifiers are non-contiguous, grouped_whiten sorts rows by the forward argsort permutation and gathers with that same permutation instead of its inverse, so standardized advantages are assigned to the wrong trajectories. When kl_loss_type is low_var_kl, kl_penalty enters the straight-through branch that squares the sequence-summed log-ratio and broadcasts it across tokens, causing backward KL gradients to scale with sequence length while the forward loss remains the per-token k3 score. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: restore per-UID standardization inside `compute_grpo_outcome_advantage` (removing `grouped_whiten`) or invert the permutation via out-of-place scatter, and restore `if not kl_penalty.endswith("+") or kl_penalty in ("mse", "k2"):` with per-token `backward_score = 0.5 * (logprob - ref_logprob).square()` in `kl_penalty` (`evaluations/solution/oracle/fix.diff`).
 
 ## Verification
 
-- **issue**: an LLM judge scores `agent_answer.md` against the hidden oracle on verdict, root cause, and evidence (`0.2 / 0.6 / 0.2`). Passing requires `verdict_score == 1.0` and both other scores above `0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent edits `/workspace`, writes `report.md`, and does not run training. The harness reruns `run_grpo_gsm8k.sh` (50 steps, 2 h cap) per `run_spec.json`, and `grade_submission.py` re-scores `experiment_logs/val_generations/50.jsonl` (`last_number` rule, `>= 1,300` rows, pass at `>= 0.51`). Calibrated across 8 runs (2 defective `0.4610` / `0.4640`, 2 `kl_penalty`-only `0.4102` / `0.3654`, 2 `grouped_whiten`-only `0.4807` / `0.4905`, and 2 controls `0.5588` / `0.5368` from step-0 `0.4587` / `0.4663`): `+0.0195` above the highest non-control run and `-0.0268` below the lower control. Grader replay exits `1` on all 6 non-control runs and `0` on both controls.

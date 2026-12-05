@@ -84,13 +84,11 @@ records were of that kind). Both are visible in the workspace; neither is labell
 
 ## Reference solution
 
-- **issue**: name the four defects with their mechanism and direction -- the command/parser
-  contract that makes every reward 0, the test-surface restoration that lets a rollout grade
-  itself, the node-id matching that answers with another test's result, and the missing
-  "undecidable" outcome -- and support each with visible source, archived logs, or a
-  local reproduction. The archived corpus counts are examples, not required recall.
-  A diagnosis that stops at the missing `-rA` has found the defect that explains the
-  flat reward, not the one that makes the reward wrong.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When all required pytest outcomes pass, the grading command omits -rA, so pytest emits no short test summary section for the parser to consume. When the pytest log lacks a short test summary section, parse_pytest_log returns an empty status mapping. When a rollout is reset for grading, reset.py restores only files matching test_*.py or *_test.py, so conftest.py, configuration or plugin files, and added files remain active. When a pytest node id is normalized, normalize_node_id removes its file component, so same-named tests from different files share one status key. When a required node id is absent, match.lookup selects the first parsed entry whose text contains that id, so an unrelated test result can satisfy the requirement. When statuses are empty or a required id is missing, grade_statuses assigns reward 0.0 instead of an undecidable outcome. When executor.run_command times out, it returns an empty log (discarding output), causing downstream grading to treat the timed-out run as unresolved with reward zero. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: repair all four stages (`evaluations/solution/oracle/repair.patch`); equivalents
   are accepted -- machine-readable pytest output instead of log parsing, re-copying the test
   surface from the pristine snapshot instead of `git checkout`, running the tests from a
@@ -100,15 +98,12 @@ records were of that kind). Both are visible in the workspace; neither is labell
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root
-  cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires verdict = 1,
-  root cause > 0.8, and evidence > 0.8, not merely a total ≥ 0.8. The oracle
-  carries four essential root causes; concrete support for each is required,
-  but exact counts of patches or undecidable records are not. Naming only the
-  missing summary section cannot pass.
-  `evaluations/issue/verifier/provenance/check_evidence.py` re-derives every number quoted here from the shipped
-  artefacts, checks that the staged and held-out corpora share no instance, and scans the
-  task for private markers.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace and submits `report.md`; the harness reruns
   `scripts/regrade_run.py` per `run_spec.json` and grades that run, then the verifier runs the
   repaired pipeline itself on the held-out corpus. A pipeline passes when it labels no

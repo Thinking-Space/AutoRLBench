@@ -71,10 +71,19 @@ Wrong or incomplete diagnoses:
 
 ## Reference solution
 
-- **issue**: name both bugs — `verl/workers/config/optimizer.py::build_optimizer` overwriting `(device, dtype, ndim)` parameter groups down to 2 of 338 FSDP2 tensors, and `verl/workers/rollout/vllm_rollout/bucketed_weight_transfer.py::BucketedWeightReceiver.receive_weights` calling `on_bucket_received` outside the receive loop so only the last bucket reaches vLLM. Finding only one gets partial `root_cause_score`.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When FSDP2 trainable DTensor parameters share the same (device, dtype, ndim) key, build_optimizer overwrites the existing parameter-group entry instead of retaining all colliding parameters, so only one survivor per dimensionality reaches the optimizer. When receive_weights processes multiple transfer buckets, it invokes on_bucket_received only after the receive loop exits, so non-final buckets are acknowledged without being applied to the vLLM worker. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: pass `parameters` directly to `optimizer_cls(parameters, **optimizer_args)` in `build_optimizer`, and move `on_bucket_received(weights)` and `del weights, tensor` back inside the `while True:` loop before `self.socket.send(b"")` (`evaluations/solution/oracle/fix.diff`).
 
 ## Verification
 
-- **issue**: an LLM judge scores `agent_answer.md` against the hidden oracle on verdict, root cause, and evidence (`0.2 / 0.6 / 0.2`). Passing requires `verdict_score == 1.0` and both other scores above `0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent edits `/workspace`, writes `report.md`, and does not run training. The harness reruns `run_grpo_countdown.sh` (45 steps, 2 h cap) per `run_spec.json`, and `grade_submission.py` re-scores `experiment_logs/val_generations/45.jsonl` with an exact rational AST check (`>= 1,000` rows, pass at `>= 0.38`). Calibrated across 8 runs (2 defective `0.0410` / `0.0449`, 2 receiver-only `0.0459` / `0.0664`, 2 optimizer-only `0.1650` / `0.2695`, and 2 controls `0.4658` / `0.4883` from step-0 `0.0117` / `0.0107`): `+0.1105` above the highest non-control run and `-0.0858` below the lower control. Grader replay exits `1` on all 6 non-control runs and `0` on both controls.

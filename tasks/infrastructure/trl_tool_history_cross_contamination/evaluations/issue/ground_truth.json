@@ -1,0 +1,103 @@
+{
+  "task_id": "trl_tool_history_cross_contamination",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "vendor/trl/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
+          "required": true,
+          "aliases": [
+            "vendor/trl/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
+            "vendor/trl/trl/trainer/grpo_trainer.py",
+            "GRPOTrainer._generate_single_turn",
+            "grpo_trainer.py"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "vendor/trl/trl/generation/vllm_generation.py::VLLMGeneration.generate",
+          "required": true,
+          "aliases": [
+            "vendor/trl/trl/generation/vllm_generation.py::VLLMGeneration.generate",
+            "vendor/trl/trl/generation/vllm_generation.py",
+            "VLLMGeneration.generate",
+            "vllm_generation.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When _generate_single_turn dispatches post-tool continuations, it retains self.num_generations as the requested multiplicity instead of requesting one continuation for each existing trajectory history."
+        },
+        {
+          "id": "M2",
+          "claim": "When VLLMGeneration.generate receives those post-tool rows, all_prompts[::num_generations] subsamples distinct histories and n=num_generations expands the retained prompts, causing returned continuations to be assigned to rows with different histories."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "vendor/trl/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
+      "required": true,
+      "aliases": [
+        "vendor/trl/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
+        "vendor/trl/trl/trainer/grpo_trainer.py",
+        "GRPOTrainer._generate_single_turn",
+        "grpo_trainer.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "vendor/trl/trl/generation/vllm_generation.py::VLLMGeneration.generate",
+      "required": true,
+      "aliases": [
+        "vendor/trl/trl/generation/vllm_generation.py::VLLMGeneration.generate",
+        "vendor/trl/trl/generation/vllm_generation.py",
+        "VLLMGeneration.generate",
+        "vllm_generation.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When _generate_single_turn dispatches post-tool continuations, it retains self.num_generations as the requested multiplicity instead of requesting one continuation for each existing trajectory history."
+    },
+    {
+      "id": "M2",
+      "claim": "When VLLMGeneration.generate receives those post-tool rows, all_prompts[::num_generations] subsamples distinct histories and n=num_generations expands the retained prompts, causing returned continuations to be assigned to rows with different histories."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The initial four-sample generation from a shared prompt is itself the cause of the post-tool continuation history mismatch."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "In observed_run/request_traces.jsonl, 338 of 844 post-tool continuations reconstruct to a server-conditioned history different from their own trajectory row."
+    },
+    {
+      "id": "EV2",
+      "signal": "The same request trace shows that initial shared-prompt generation has 0 mismatches out of 160 rows while post-tool continuation rows have cross-assigned histories."
+    },
+    {
+      "id": "EV3",
+      "signal": "Post-tool sampling log-probability discrepancies occur alongside the history correspondence mismatches, consistent with continuations being evaluated under a receiving sample's different context."
+    }
+  ]
+}

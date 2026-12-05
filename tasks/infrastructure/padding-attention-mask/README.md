@@ -32,10 +32,17 @@ The repository also retains a historical 60-step run (step-60 padding-effect MAE
 
 ## Reference solution
 
-- **issue**: Identify the missing registration in `ALL_MASK_ATTENTION_FUNCTIONS`, trace the resulting `None` mask through the custom attention wrapper to SDPA, explain why aligned position IDs alone leave padding keys visible, and connect this scoring error to the policy-gradient computation. A well-supported diagnosis of the independent native-versus-HF prefill discrepancy can earn additional credit, while remaining distinct from the within-actor left-padding bug.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the TurboQuant adapter configures an unrecognized custom attention name without registering its Transformers mask builder, mask preprocessing returns no attention mask. When the custom attention wrapper forwards that missing mask to SDPA, real-token queries can attend to preceding left-padding keys, causing same-token left-padding layouts to produce different actor log-probabilities and policy gradients. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: An LLM judge compares `agent_answer.md` against the hidden oracle on verdict, root cause, and evidence (reporting weights 0.2 / 0.6 / 0.2). Passing requires a verdict score of 1.0 and both root-cause and evidence scores strictly above 0.8. Grading evaluates only the diagnosis and does not rerun training. The official CLI validator passes, all four evaluation scaffold files match the current template byte for byte, and warm-cache preparation ran completely in the declared fixed image—rebuilding 17,259 training questions and 30 evaluation questions with hashes matching the recorded reproduction inputs, alongside full checkpoints from both shared-image runs.
-
-Historical stdout exports retain all training, evaluation and runtime observations. Author acceptance labels, the complete author source-file inventory and source/sidecar hash pins are kept only in `evaluations/issue/verifier/provenance/history_logs/`. `history_log_redaction.json` records the original and exported SHA-256 values, and `source_manifest.json` records the updated export hashes.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

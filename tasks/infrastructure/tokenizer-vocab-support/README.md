@@ -23,8 +23,17 @@ A separate two-step qualification run on the shared image used 8 prompts × 8 re
 
 ## Reference solution
 
-- **issue**: identify the mismatch between the rollout's tokenizer-sized support mask and the actor's full-vocabulary log-probability and entropy normalization, and explain its algebraic effect on valid-token log-probabilities and policy gradients. Describe a repair that aligns the active support while preserving padded checkpoint and optimizer tensor shapes. Credit independently supported backend numerics or reward-worker findings separately.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the tokenizer exposes fewer reachable IDs than the language-model head has rows, the rollout sets logits for IDs at or above the tokenizer length to negative infinity before sampling and probability computation. When the actor evaluates sampled-token likelihoods and entropy, it normalizes over all language-model head rows instead of the tokenizer-reachable support, so unreachable-row probability mass shifts valid-token log-probabilities and contributes to optimization. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: the official LLM judge compares `agent_answer.md` against the hidden oracle across verdict, root cause, and evidence (weighted 0.2 / 0.6 / 0.2 for overall reporting). Passing requires a verdict score of 1.0 and both root-cause and evidence scores strictly above 0.8. This is an issue-only task without a calibrated solution accuracy threshold; the frozen logs and seven-position replay allow full verification without the private checkpoint.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

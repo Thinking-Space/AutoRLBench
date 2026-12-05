@@ -107,6 +107,8 @@ def create_task(root: Path, name: str = "harbor_fixture") -> Path:
         )
         if level == "issue":
             (evaluation / "oracle.md").write_text("answer\n", encoding="utf-8")
+            from test_issue_judge import make_spec
+            (evaluation / "ground_truth.json").write_text(json.dumps(make_spec(name)))
         else:
             (evaluation / "oracle").mkdir()
             (evaluation / "oracle" / "fix.diff").write_text("diff\n", encoding="utf-8")
@@ -166,12 +168,33 @@ class HarborTaskMaterializerTests(FixtureTestCase):
         task_dir = self.materialize("issue")
 
         self.assertTrue((task_dir / "tests" / "oracle.md").is_file())
+        self.assertTrue((task_dir / "tests" / "ground_truth.json").is_file())
+        self.assertTrue((task_dir / "tests" / "issue_eval" / "runner.py").is_file())
+        self.assertFalse((task_dir / "environment" / "ground_truth.json").exists())
         self.assertFalse((task_dir / "tests" / "oracle").exists())
         self.assertEqual(
             (task_dir / "instruction.md").read_text(encoding="utf-8"),
             "issue instruction\n",
         )
         self.assertIn('AUTORLBENCH_ORACLE = "/tests/oracle.md"', self.toml(task_dir))
+        self.assertIn('AUTORLBENCH_GROUND_TRUTH = "/tests/ground_truth.json"', self.toml(task_dir))
+        self.assertIn('AUTORLBENCH_ISSUE_CACHE = "/logs/verifier/issue-cache"', self.toml(task_dir))
+        self.assertIn('AUTORLBENCH_ISSUE_VOTES = "3"', self.toml(task_dir))
+        agent_config = self.toml(task_dir).split('[environment.env]', 1)[1].split('[verifier.env]', 1)[0]
+        self.assertNotIn('AUTORLBENCH_GROUND_TRUTH', agent_config)
+        self.assertNotIn('AUTORLBENCH_ISSUE_EVALUATOR', agent_config)
+
+    def test_structured_issue_model_and_vote_options_reach_only_verifier(self):
+        task_dir = self.materialize("issue", HarborEvaluationConfig(
+            evaluation_level="issue", judge_model="mechanism-model", extract_model="entity-model",
+            issue_votes=1, judge_timeout_s=45))
+        text = self.toml(task_dir)
+        for setting in ('AUTORLBENCH_JUDGE_MODEL = "mechanism-model"',
+                        'AUTORLBENCH_EXTRACT_MODEL = "entity-model"',
+                        'AUTORLBENCH_ISSUE_VOTES = "1"',
+                        'AUTORLBENCH_JUDGE_TIMEOUT_S = "45"'):
+            self.assertIn(setting, text.split('[verifier.env]', 1)[1])
+        self.assertIn('rm -rf -- /logs/verifier/issue-cache', (task_dir/'tests/test.sh').read_text())
 
     def test_task_uses_the_prebuilt_image_and_ships_no_dockerfile(self):
         task_dir = self.materialize()

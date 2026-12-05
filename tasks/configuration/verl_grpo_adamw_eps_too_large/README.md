@@ -60,20 +60,23 @@ data or the sampler (unchanged, the same as the control).
 
 ## Reference solution
 
-- **issue**: name the `eps=1e-3` override as the root cause, with the mechanism: eps is far above
-  `sqrt(v_hat)` at this gradient scale, so AdamW degenerates into small-step momentum SGD and the run
-  learns tens of steps late and ends below the control. "Learning is slow" or "the learning rate is
-  too low" without the epsilon earns partial credit. Healthy, sparse-reward, KL and capacity
-  explanations fail.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When run_gsm8k_grpo.sh sets ADAM_EPS=0.001, build_optimizer forwards eps=0.001 through actor_rollout_ref.actor.optim.override_optimizer_config to torch.optim.AdamW for the actor. When the actor's per-parameter gradient RMS is about 1e-5 to 5e-5, eps=0.001 dominates sqrt(v_hat), removing effective Adam normalization and making actor updates substantially smaller than the configured learning rate would otherwise produce, which delays learning. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: remove the override so AdamW uses its default eps 1e-8 (`fix.diff`). Any eps well
   below the per-parameter gradient scale is equivalent; raising the learning rate to compensate is
   a different optimizer and was not recorded.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on
-  verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. A run passes only if the verdict score
-  is 1.0 and the root-cause and evidence scores are both above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent submits `report.md` and does not train. The harness reruns the experiment
   per `run_spec.json` (`run_gsm8k_grpo.sh`, 100 steps, 3 h budget) and grades only that run. The
   grader re-scores `experiment_logs/val_generations/100.jsonl` with a fixed strict rule (last

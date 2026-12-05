@@ -40,8 +40,17 @@ Wrong or incomplete diagnoses:
 
 ## Reference solution
 
-- **issue**: name the deferred weight sync (`trainer.rollout_sync_interval=64`) together with the mechanism in this stack: the resident rollout replicas keep sampling from a stale policy, the trainer-recomputed `old_log_probs` hide the mismatch from the ratio/clip metrics, and the drift term in `E_q[R·s_p]` distills the policy toward its own stale sampler — no learning, entropy decay, and a total collapse once the first mid-run sync pushes the drifted policy into the sampler. Naming the knob without the staleness/drift mechanism gets partial `root_cause_score`. Attributions to broken sync transport, framework bugs, off-policy data (fixable by clipping), LR, or data/reward issues do not pass.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When trainer.rollout_sync_interval is greater than 1 and rollout replicas remain resident, rollout batches between weight synchronizations are sampled from an actor policy that is up to interval-minus-one optimization steps stale. When old_log_probs are recomputed from the current actor instead of the sampling policy, PPO/GRPO ratio and clip metrics do not measure the sampler-trainer mismatch, allowing off-policy drift toward the stale sampler to accumulate between synchronizations. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 ## Verification
 
-- **issue**: an LLM judge scores `agent_answer.md` against the hidden oracle on verdict, root cause, and evidence (`0.2 / 0.6 / 0.2`). Passing requires `verdict_score == 1.0` and both other scores above `0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

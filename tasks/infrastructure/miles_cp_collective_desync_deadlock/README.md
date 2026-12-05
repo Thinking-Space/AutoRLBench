@@ -55,12 +55,11 @@ path at all, and the frozen log shows the hang while the judge is healthy.
 
 ## Reference solution
 
-- **issue**: a passing diagnosis must name `policy_loss_function`, state that
-  the CP `all_reduce` is placed inside a locally-evaluated condition, and
-  explain that ranks therefore enter different collectives and desync. It must
-  reject "the job crashed", "judge rate limits", "a slow node", and "raise the
-  distributed timeout". Naming the mechanism without the local-condition detail
-  earns partial credit.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. policy_loss_function enters the context-parallel dist.all_reduce only when the rank-local per_sample_max_list is non-empty; an empty rank skips the collective while another rank enters it, so ranks wait on different collectives until timeout. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 **Tier decision: issue-only.** No solution tier is shipped: all four recorded
 arms died, so there is no control run whose metric a threshold could be
@@ -68,12 +67,9 @@ calibrated against.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle. The
-  canonical judge requires verdict = 1.0 and both root-cause and evidence scores
-  > 0.8; the reported score still uses the 0.2 / 0.6 / 0.2 weights.
-
-The frozen evidence is the recorded job's master log, sanitized: absolute paths
-and the judge credential/endpoint are replaced, no log line and no metric value
-was removed or altered. The package pins the shared `slime-v0.3.2` image for the
-issue container; the recorded evidence comes from the internal image, and no
-shared-image rerun exists.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

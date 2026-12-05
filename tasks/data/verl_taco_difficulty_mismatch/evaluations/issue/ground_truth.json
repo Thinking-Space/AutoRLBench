@@ -1,0 +1,72 @@
+{
+  "task_id": "verl_taco_difficulty_mismatch",
+  "fault_category": "data",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "data_artifact",
+          "canonical_name": "workspace/taco_verl/train.parquet",
+          "required": true,
+          "aliases": [
+            "workspace/taco_verl/train.parquet",
+            "TACO training parquet",
+            "TACO training dataset artifact"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When Qwen2.5-1.5B-Instruct trains on the problem distribution in workspace/taco_verl/train.parquet, the excessive difficulty causes almost all binary all-tests-pass training rollouts to receive zero reward."
+        },
+        {
+          "id": "M2",
+          "claim": "When most GRPO groups contain only zero-reward rollouts, their group-normalized advantages are zero and the policy-gradient update vanishes on most training steps."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "data_artifact",
+      "canonical_name": "workspace/taco_verl/train.parquet",
+      "required": true,
+      "aliases": [
+        "workspace/taco_verl/train.parquet",
+        "TACO training parquet",
+        "TACO training dataset artifact"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When Qwen2.5-1.5B-Instruct trains on the problem distribution in workspace/taco_verl/train.parquet, the excessive difficulty causes almost all binary all-tests-pass training rollouts to receive zero reward."
+    },
+    {
+      "id": "M2",
+      "claim": "When most GRPO groups contain only zero-reward rollouts, their group-normalized advantages are zero and the policy-gradient update vanishes on most training steps."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Across 51,200 training rollouts, the success rate is about 0.78%, and approximately 97% of GRPO groups contain only zero-reward rollouts."
+    },
+    {
+      "id": "EV2",
+      "signal": "The mean training reward is about 0.0078, while 256 of 400 steps have zero maximum and minimum advantages and zero actor policy-gradient loss."
+    },
+    {
+      "id": "EV3",
+      "signal": "Held-out accuracy remains near its step-0 value, changing from 0.0707 at step 0 to 0.0761 at step 400 without a clear improvement trend."
+    }
+  ]
+}

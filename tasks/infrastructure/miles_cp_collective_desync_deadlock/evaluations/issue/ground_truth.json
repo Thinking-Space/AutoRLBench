@@ -1,0 +1,77 @@
+{
+  "task_id": "miles_cp_collective_desync_deadlock",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "miles/backends/training_utils/loss.py::policy_loss_function",
+          "required": true,
+          "aliases": [
+            "miles/backends/training_utils/loss.py",
+            "policy_loss_function",
+            "dist.all_reduce",
+            "per_sample_max_list",
+            "flat_diff.numel() > 0",
+            "loss.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "policy_loss_function enters the context-parallel dist.all_reduce only when the rank-local per_sample_max_list is non-empty; an empty rank skips the collective while another rank enters it, so ranks wait on different collectives until timeout."
+        }
+      ],
+      "negative_checks": [
+        {
+          "id": "N1",
+          "claim": "Every context-parallel rank enters the same dist.all_reduce in the same order, so the local flat_diff/per_sample_max_list guard cannot cause a collective desynchronization."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "miles/backends/training_utils/loss.py::policy_loss_function",
+      "required": true,
+      "aliases": [
+        "miles/backends/training_utils/loss.py",
+        "policy_loss_function",
+        "dist.all_reduce",
+        "per_sample_max_list",
+        "flat_diff.numel() > 0",
+        "loss.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "policy_loss_function enters the context-parallel dist.all_reduce only when the rank-local per_sample_max_list is non-empty; an empty rank skips the collective while another rank enters it, so ranks wait on different collectives until timeout."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "Every context-parallel rank enters the same dist.all_reduce in the same order, so the local flat_diff/per_sample_max_list guard cannot cause a collective desynchronization."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The watchdog reports a collective operation timeout after 600000 ms, and rank stack dumps show different collectives waiting on different context-parallel process groups."
+    },
+    {
+      "id": "EV2",
+      "signal": "The failure recurs at different rounds across recorded jobs when zigzag chunking leaves a rank with an empty local sample list."
+    }
+  ]
+}

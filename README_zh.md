@@ -25,6 +25,8 @@
 
 ## Leaderboard
 
+下表为此前发布的旧版评测。新版结构化 Issue 结果记录在各次新运行中；本次迁移不改写历史成绩。
+
 AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评测 run（issue + solution）的合并通过率（通过数 / 总数），不是两档分数的平均。
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
@@ -126,7 +128,7 @@ per-token loss 回调缺少 token 计数，MoE z-loss 梯度从未被归一化�
 ```text
 prepare ──▶ agent ──▶ [rerun] ──▶ verifier
   │           │          │            │
-  │           │          │            └─ issue:    LLM judge 比对 agent_answer.md 与隐藏 oracle
+  │           │          │            └─ issue:    结构化 GT：verdict + 实体 + 原子机理（evidence 不阻断）
   │           │          │               solution: 按指标门槛判定重跑产出的日志
   │           │          └─ 仅 solution：harness 按任务的 run_spec.json，
   │           │             在 agent 修好的 workspace 上重跑实验
@@ -137,6 +139,22 @@ prepare ──▶ agent ──▶ [rerun] ──▶ verifier
 各阶段各自起容器，用的是同一个预构建镜像。oracle 与 verifier 只挂进 verifier 阶段。
 
 solution 层里 agent 只负责修 workspace 并提交 `report.md`，**不自己启动训练**。harness 会清掉任务声明的日志目录，在修好的 workspace 上重跑实验，只对这一遍的新日志判分。没交 `report.md` 就不重跑也不判分，直接记 0 分。
+
+Issue 已切换到共用的[结构化评测器](autorlbench/issue_eval/README.md)。每题保留原始
+`oracle.md`，新增隐藏的 `ground_truth.json`。主分数 `score = core_pass`（0/1）：
+verdict 正确、所有独立 defect 的必选实体和核心机理均通过、且未赞同直接矛盾的负向命题。
+Evidence 不参与通过门控；另存 `strict_pass`、`defect_recall`、`tiered_score` 和
+`evidence_score`。默认机理/负向检查 3 票，实体与证据各 1 票，模型为 `gpt-5.6-terra`。
+可通过 `--extract-model` 指定抽取模型，`--issue-votes 1` 快速调试。不允许启发式回退；
+API 失败标为无效评测，未提交回答计 0。GT 与引擎仅进入独立 verifier 容器。
+
+仅重评已有回答，不重跑 Agent：
+
+```bash
+python3 -m autorlbench.issue_eval \
+  --ground-truth tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/ground_truth.json \
+  --answer /path/to/agent_answer.md --result /path/to/review/result.json --votes 3
+```
 
 ## 目录
 
@@ -160,7 +178,7 @@ tasks/<type>/<task_id>/
 ├── workspace/              # agent 看到的那次运行：代码、配置、日志、指标
 ├── environment/prepare.sh  # 拉取钉死版本的模型与数据集（唯一联网阶段）
 └── evaluations/
-    ├── issue/              # instruction.md · oracle.md · verifier/
+    ├── issue/              # instruction.md · oracle.md · ground_truth.json · verifier/
     └── solution/           # instruction.md · oracle/ · verifier/（grader_spec.json）
 ```
 
@@ -185,7 +203,8 @@ python3 -m autorlbench validate tasks/reward/slime_retool_length_reward_bonus
 python3 -m autorlbench rerun tasks/reward/slime_retool_length_reward_bonus
 
 # 通过 Harbor 运行 agent（pip install harbor）
-python3 -m autorlbench harbor-evaluate tasks/reward --agent codex --model <model>
+python3 -m autorlbench harbor-evaluate tasks/reward --evaluation-level issue \
+  --judge-model gpt-5.6-terra --issue-votes 3 --agent codex --model <model>
 ```
 
 `rerun` 是面向任务提交者的环境检查：框架拉取 digest-pinned 共享镜像，拉起对应的 prepare 与 rerun 容器，先运行 `prepare.sh`，再按任务根目录 `run_spec.json` 声明的实验启动训练——不跑 agent、不跑 verifier、没有 report 门槛。每次运行记录在 `outputs/rerun/<task_id>/<时间戳>/` 下，布局与 `harbor-evaluate` 一致：可执行的 `command.sh`、可 `tail -f` 的实时 `prepare.log` 与 `rerun.log`、最终的 `report.json`、实验日志 `results/`，以及 workspace 拷贝。贡献审核只要求 `rerun.log` 中出现几个真实训练 step，足以证明镜像和 `prepare.sh` 能把实验启动起来；实验自身的退出码不用于判定，因为 buggy run 本来就预期失败。

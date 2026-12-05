@@ -1,0 +1,89 @@
+{
+  "task_id": "verl_pissa_vllm_adapter_request",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/workers/rollout/vllm_rollout/vllm_async_server.py::VLLMAsyncServer",
+          "required": true,
+          "aliases": [
+            "verl/workers/rollout/vllm_rollout/vllm_async_server.py::VLLMAsyncServer",
+            "verl/workers/rollout/vllm_rollout/vllm_async_server.py",
+            "VLLMAsyncServer",
+            "vllm_async_server.py",
+            "verl/workers/rollout/vllm_rollout/utils.py",
+            "VLLM_LORA_NAME",
+            "VLLM_LORA_INT_ID",
+            "engine.list_loras",
+            "lora_request"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When engine.list_loras() returns integer adapter IDs, the async vLLM request gate compares string VLLM_LORA_NAME against that set, making the membership test false and leaving lora_request as None for every rollout generation."
+        },
+        {
+          "id": "M2",
+          "claim": "When lora_request remains None while the actor evaluates with the loaded PiSSA adapter, rollout generations use a different policy from the actor."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/workers/rollout/vllm_rollout/vllm_async_server.py::VLLMAsyncServer",
+      "required": true,
+      "aliases": [
+        "verl/workers/rollout/vllm_rollout/vllm_async_server.py::VLLMAsyncServer",
+        "verl/workers/rollout/vllm_rollout/vllm_async_server.py",
+        "VLLMAsyncServer",
+        "vllm_async_server.py",
+        "verl/workers/rollout/vllm_rollout/utils.py",
+        "VLLM_LORA_NAME",
+        "VLLM_LORA_INT_ID",
+        "engine.list_loras",
+        "lora_request"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When engine.list_loras() returns integer adapter IDs, the async vLLM request gate compares string VLLM_LORA_NAME against that set, making the membership test false and leaving lora_request as None for every rollout generation."
+    },
+    {
+      "id": "M2",
+      "claim": "When lora_request remains None while the actor evaluates with the loaded PiSSA adapter, rollout generations use a different policy from the actor."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N2",
+      "claim": "A training crash causes the incomplete or degenerate rollout results."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The vLLM request path evaluates the adapter-membership condition as false even though the engine reports the registered adapter ID."
+    },
+    {
+      "id": "EV2",
+      "signal": "Actor-side adapter and reference consistency remains exact while actor-rollout agreement is approximately 0.105 with large divergence in MAE and log probabilities."
+    },
+    {
+      "id": "EV3",
+      "signal": "Rollout and validation generations become malformed or degenerate, with rewards, group advantages, actor loss, gradients, and held-out accuracy at or near zero."
+    }
+  ]
+}

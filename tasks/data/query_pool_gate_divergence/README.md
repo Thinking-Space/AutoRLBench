@@ -70,11 +70,11 @@ SWE-smith dataset, from which prepare rebuilds all 24 pools (`workspace/THIRD_PA
 
 ## Reference solution
 
-- **issue**: name the mechanism (one manifest, three readings, and a shell exit status that hides
-  the one that fails) *and* both directions it produces — legitimate pools refused, runs started
-  on something other than what was validated — with the case-level evidence above. A diagnosis
-  that stops at the visible rejections, or at the empty run-tag component alone, scores a
-  fraction of the root cause and falls below the pass mark.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the manifest lacks total_queries, the validator accepts it using a computed fallback while a later manifest read requires total_queries, so the gate validates a pool that the later read cannot successfully parse. When the command substitution used in an export fails, the export builtin returns success, preventing set -e from stopping the launch and allowing POOL_TOTAL to remain empty. When total_queries is non-integer, converting it with int accepts a fractional value by truncation instead of rejecting the manifest, while the original fractional value can still enter the run identity. When a source count is zero, the gate rejects the manifest even though zero-weight sources are valid outputs of the pool builder. When a registry row names a source absent from the current pool, the gate rejects it even though the registry is repo-wide rather than pool-scoped. When the case-declared composition or expected total differs from the pool manifest, the gate still launches because it validates only the manifest's internal consistency and does not compare against the intended experiment. When the rollout batch exceeds the pool size or the filtered rollout batch exceeds the sampling batch, the gate still launches without enforcing a compatible batch bound. When validate-only mode is used with an invalid launch batch configuration, the gate exits successfully before constructing the run identity and batch configuration, so the check does not certify that a real launch can run. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: make the validator the single parser and have it emit its already-checked values
   for the shell to read back with a bare assignment (so a failure aborts under `set -e`), refuse
   non-integer totals, accept zero-weight sources, scope the registry to the pool, assert the
@@ -85,11 +85,12 @@ SWE-smith dataset, from which prepare rebuilds all 24 pools (`workspace/THIRD_PA
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root
-  cause / evidence, weighted 0.2 / 0.6 / 0.2, pass at ≥ 0.8. The oracle carries six essential
-  root causes. `evaluations/issue/verifier/provenance/check_evidence.py` re-derives every number quoted here from the
-  shipped artefacts, checks that the two case lists share no case, and scans the task for private
-  markers.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the harness reruns `scripts/run_cases.py` per `run_spec.json` and grades that
   run, then the verifier runs the repaired launcher itself over a held-out case list. Each case's
   outcome is derived from the run's own record and the pool on disk, never from the gate's own

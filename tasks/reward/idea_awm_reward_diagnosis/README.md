@@ -34,12 +34,21 @@ a separate training failure.
 
 ## Reference solution
 
-- **issue**: identify inaccurate rule-based completion rewards, name the configuration/code path, and connect a concrete verifier defect to a rewarded but unsuccessful trajectory. Do not require a patch, an LLM replacement, or a new training run. Detailed reviewer evidence is in [verifier resources](evaluations/issue/verifier/resources/README.md).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. Under reward_mode=code, a generated verify_task_completion predicate omits or mischecks a concrete task-required success condition, allowing an incomplete trajectory to return complete and receive full reward. Any substantiated faulty acceptance condition is sufficient, including ownership, new-entity creation, requested fields, or the time window. When that false complete result reaches idea_source/agent_system/environments/env_package/awm/bridge.py::Bridge._verify, the reward mapping for complete assigns 1.0 to the unsuccessful trajectory. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 - **solution**: repair the defective completion-verifier rules in `data/AgentWorldModel-1K/gen_verifier.pure_code.jsonl` in place — the misjudging rules must reject the rewarded-but-unsucessful trajectories while still accepting correct completions of the same tasks, with every original entry kept intact. Reference repairs and validation evidence are in [oracle resources](evaluations/solution/oracle/README.md).
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires verdict = 1.0, root cause > 0.8, and evidence > 0.8, matching the current benchmark judge.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `core_pass`: correct verdict, all required defect entities and mechanisms,
+  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
+  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: a deterministic replay classifier — 14 held-out episodes (7 audited false positives that must be rejected, 7 synthesized correct completions that must be accepted) replayed through the repaired rule file; passing requires 14/14 with the entry set intact. Design in [verifier resources](evaluations/solution/verifier/README.md).
 
 Prepare downloads dataset inputs from `locaszzz/AgentWorldModel-1K` at commit

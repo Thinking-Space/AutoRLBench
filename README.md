@@ -47,6 +47,8 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
+The table below is the previously published legacy evaluation. Structured Issue v2 results are recorded separately in each new run; changing the evaluator does not rewrite historical results.
+
 AutoRLBench Leaderboard, issue + solution evaluation. Overall is the combined pass rate across all evaluated runs (issue + solution): passes over total runs, not an average of the two levels.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
@@ -133,7 +135,7 @@ The per-token loss callback omits the token count, so MoE z-loss gradients are n
 ```text
 prepare ──▶ agent ──▶ [rerun] ──▶ verifier
   │           │          │            │
-  │           │          │            └─ issue:    LLM judge on agent_answer.md vs. hidden oracle
+  │           │          │            └─ issue:    structured GT: verdict + entities + atomic mechanisms (evidence non-blocking)
   │           │          │               solution: a metric threshold on the rerun's logs
   │           │          └─ solution only: the harness re-runs the experiment on the agent's
   │           │             workspace, per the task's run_spec.json
@@ -144,6 +146,25 @@ prepare ──▶ agent ──▶ [rerun] ──▶ verifier
 Each stage runs in its own container from the same prebuilt image. Oracles and verifiers are mounted only into the verifier stage.
 
 At the solution level the agent repairs the workspace and submits `report.md` — it does **not** launch training itself. The harness clears the task's log roots, re-runs the experiment on the repaired workspace, and grades only that fresh run. No `report.md`, no rerun and no grading: the task scores 0.
+
+Issue evaluation uses the shared [structured evaluator](autorlbench/issue_eval/README.md).
+Each task keeps its original `oracle.md` and a hidden `ground_truth.json`. The primary
+`score` is `core_pass` (0/1): correct verdict, every independent defect's required
+entities and mechanisms found, and no endorsed contradictory claim. Evidence never
+blocks a correct diagnosis. `strict_pass`, `defect_recall`, `tiered_score` and
+`evidence_score` remain separate metrics. Mechanism/negative checks use three votes;
+entity extraction and evidence use one. The default model is `gpt-5.6-terra`.
+`--extract-model` overrides extraction; `--issue-votes 1` enables a quick check.
+No heuristic fallback is used. API failures are invalid evaluations; missing answers
+are capability zeros. Hidden GT and the evaluator are staged only into the verifier.
+
+Reevaluate a saved answer without running an Agent:
+
+```bash
+python3 -m autorlbench.issue_eval \
+  --ground-truth tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/ground_truth.json \
+  --answer /path/to/agent_answer.md --result /path/to/review/result.json --votes 3
+```
 
 ## Repository layout
 
@@ -167,7 +188,7 @@ tasks/<type>/<task_id>/
 ├── workspace/              # the run as the agent sees it: code, config, logs, metrics
 ├── environment/prepare.sh  # fetches pinned models and datasets (only stage with network)
 └── evaluations/
-    ├── issue/              # instruction.md · oracle.md · verifier/
+    ├── issue/              # instruction.md · oracle.md · ground_truth.json · verifier/
     └── solution/           # instruction.md · oracle/ · verifier/ (grader_spec.json)
 ```
 
@@ -192,7 +213,8 @@ python3 -m autorlbench validate tasks/reward/slime_retool_length_reward_bonus
 python3 -m autorlbench rerun tasks/reward/slime_retool_length_reward_bonus
 
 # Run an agent through Harbor (pip install harbor)
-python3 -m autorlbench harbor-evaluate tasks/reward --agent codex --model <model>
+python3 -m autorlbench harbor-evaluate tasks/reward --evaluation-level issue \
+  --judge-model gpt-5.6-terra --issue-votes 3 --agent codex --model <model>
 ```
 
 `harbor-evaluate` records each run under `outputs/harbor-evaluate/<task_id>/<agent>-<model>/<timestamp>/`: the command as an executable `command.sh`, the effective Harbor command, a live `prepare.log` and `harbor.log` (both `tail -f`-able while the run is going), and the final `report.json`. Only stage-start lines go to the terminal; everything else lands in those log files.

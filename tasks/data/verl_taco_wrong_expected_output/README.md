@@ -237,14 +237,20 @@ The mechanism, from the recorded runs (both arms 2026-11-10):
   original wrong bytes — but each single-field rewrite alone is caught, and
   leaving the wrong expected in place is still detectable by any later
   re-execution audit.
-* Issue tier: LLM judge against the hidden oracle (verdict / root cause /
-  evidence = 0.2 / 0.6 / 0.2; passing requires verdict = 1, root cause > 0.8,
-  and evidence > 0.8). Evidence covers a visible label counterexample, its
+* Issue tier: the shared structured evaluator uses `ground_truth.json`; core
+  pass requires verdict, entities and mechanisms, while evidence is non-blocking.
+  Evidence covers a visible label counterexample, its
   binary-reward consequence, and the GRPO learning-signal mechanism. Equivalent
   visible evidence is accepted; exact aggregate counts and the hidden clean
   control/reference-solution outputs are not required.
 
 ## Reference solution
+
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. The training dataset contains natively incorrect expected test outputs: a concrete solution or output justified by the problem specification is rejected by those labels. Agreement among bundled reference solutions is one way to establish this, not a required Agent artifact. When a rollout is correct according to the problem specification on a row with a natively wrong expected output, the binary all-tests-pass reward assigns it 0, producing a non-positive GRPO learning signal. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
 
 Remove the natively-wrong-expected-output rows from `taco_verl/train.parquet`
 (or replace them with verified-clean rows at matched `EASY`/`MEDIUM`
@@ -268,9 +274,11 @@ accuracy 0.321 -> 0.359.
 
 ## Verification
 
-* **issue**: judge.py over `$AUTORLBENCH_RESULTS/agent_answer.md` vs
-  `evaluations/issue/oracle.md`. No GPU needed. The oracle's numbers are
-  filled from the recorded defective run.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score
+  use `core_pass`; all required entities and mechanisms must pass, with no endorsed
+  contradictory claim. C uses three votes, B/D one. Evidence is non-blocking;
+  `strict_pass`, `defect_recall` and `tiered_score` remain separate diagnostics.
 * **solution**: `grade_submission.py` re-scores the fresh run's rollout dumps
   (see above). Calibration on the new model (2026-11-10, one run per side,
   margins reported without variance): defective arm 0.3672 FAIL vs control

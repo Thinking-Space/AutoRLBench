@@ -20,6 +20,10 @@ class EvaluationPaths:
     verifier_tests: Optional[Path]
     verifier_resources: Optional[Path]
 
+    @property
+    def ground_truth(self) -> Path:
+        return self.root / "ground_truth.json"
+
 
 @dataclass(frozen=True)
 class TaskPaths:
