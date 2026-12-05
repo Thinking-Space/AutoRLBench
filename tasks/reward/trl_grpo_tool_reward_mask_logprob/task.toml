@@ -1,0 +1,35 @@
+title = "First-turn accuracy reward, stop-token completion mask, and argmax log-prob gather stall a tool-using GRPO agent"
+license = "Apache-2.0"
+created_date = "2026-12-05"
+type = "reward"
+domain = "Tool Use"
+tags = ["trl", "grpo", "multi-turn-reward", "completion-mask", "log-probs", "tool-use", "silent-failure"]
+
+[submitter]
+name = "Lingfeng Jin"
+github = "LingFengJ"
+affiliation = "ETH Zurich"
+
+[model]
+name = "Qwen/Qwen2.5-1.5B-Instruct"
+
+[dataset]
+name = "University founding-year registry from Wikidata (CC0, 11,540 entries) with 2,000 train / 128 held-out lookup questions (seed 20261204)"
+
+[training]
+framework = "TRL"
+algo = "GRPO with LoRA (environment_factory tool calling)"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "accuracy_reward scores completion[0], the tool-call turn of every environment_factory rollout, so correct tool-assisted answers earn 0; GRPOTrainer._generate_single_turn masks completions only after the tokenizer EOS, so turns that stop at the project's </tool_call> stop keep their right padding in the conversation and the loss; and the float32 branch of selective_log_softmax overwrites the requested token ids with the argmax indices, so the policy loss uses the log-probability of the most likely token instead of the sampled one while ratios and every logged metric stay normal. Step-20 held-out accuracy stays at 0.1641 / 0.1406 (seeds 42 / 2) against 0.9688 / 0.9297 in the control, and repairing only the two TRL behaviors still ends at 0.4844 / 0.1797."
