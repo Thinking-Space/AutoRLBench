@@ -1,0 +1,97 @@
+{
+  "task_id": "verl_fused_roll_logprob_backward",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/utils/torch_functional.py::_FusedRollLogprob.forward",
+          "required": true,
+          "aliases": [
+            "verl/utils/torch_functional.py::_FusedRollLogprob.forward",
+            "verl/utils/torch_functional.py::_FusedRollLogprob",
+            "verl/utils/torch_functional.py",
+            "_FusedRollLogprob.forward",
+            "_FusedRollLogprob",
+            "torch_functional.py",
+            "ctx.save_for_backward(logits, input_ids)"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "forward rolls input_ids by -1 to build the labels it gathers but saves the unrolled input_ids with ctx.save_for_backward, so the tensor the backward unpacks as labels is off by one position."
+        },
+        {
+          "id": "M2",
+          "claim": "backward therefore scatters the +1 one-hot term of d(log p_y)/dz = onehot(y) - softmax(z) at the input token x_t instead of the target y_t = x_{t+1}, so policy credit flows toward reproducing the token already in context rather than the next token, while the -softmax(z) term stays correct."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/utils/torch_functional.py::_FusedRollLogprob.forward",
+      "required": true,
+      "aliases": [
+        "verl/utils/torch_functional.py::_FusedRollLogprob.forward",
+        "verl/utils/torch_functional.py::_FusedRollLogprob",
+        "verl/utils/torch_functional.py",
+        "_FusedRollLogprob.forward",
+        "_FusedRollLogprob",
+        "torch_functional.py",
+        "ctx.save_for_backward(logits, input_ids)"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "forward rolls input_ids by -1 to build the labels it gathers but saves the unrolled input_ids with ctx.save_for_backward, so the tensor the backward unpacks as labels is off by one position."
+    },
+    {
+      "id": "M2",
+      "claim": "backward therefore scatters the +1 one-hot term of d(log p_y)/dz = onehot(y) - softmax(z) at the input token x_t instead of the target y_t = x_{t+1}, so policy credit flows toward reproducing the token already in context rather than the next token, while the -softmax(z) term stays correct."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "forward saves the rolled labels, so the backward one-hot term lands on the target token y_t = x_{t+1}."
+    },
+    {
+      "id": "N2",
+      "claim": "The run's forward log probabilities are wrong, which is why the metrics look consistent."
+    },
+    {
+      "id": "N3",
+      "claim": "The zero held-out accuracy is an output-format or extraction mismatch rather than a gradient defect."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Held-out accuracy is 0.0000 at steps 0, 15, 30 and 45 on seeds 42 and 44, against 0.5709 and 0.5663 in controls recorded with the same kernel and the one-line fix applied."
+    },
+    {
+      "id": "EV2",
+      "signal": "Forward metrics stay consistent because old_log_prob takes the inplace_backward=True branch under torch.no_grad(): training/rollout_actor_probs_pearson_corr is 0.999509 at step 1 and still 0.9987 at step 7, rollout_probs_diff_mean stays at most 0.0044, actor/pg_clipfrac at most 7.56e-04 and actor/ppo_kl at most 1.44e-03."
+    },
+    {
+      "id": "EV3",
+      "signal": "Rewarded rollouts decline monotonically from the first update (14, 12, 6, 1, 0 of 1024 on seed 42) and actor/grad_norm is exactly 0.0 from step 5 to step 45, pinning the run at a zero-signal fixed point."
+    },
+    {
+      "id": "EV4",
+      "signal": "The defective and control trees differ in exactly one file and one line, ctx.save_for_backward(logits, input_ids) against ctx.save_for_backward(logits, labels)."
+    }
+  ]
+}

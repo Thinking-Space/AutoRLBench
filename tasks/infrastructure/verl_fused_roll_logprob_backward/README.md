@@ -124,7 +124,13 @@ Wrong or incomplete diagnoses — the first is what the earlier probe's three ag
 
 ## Verification
 
-- **issue**: an LLM judge scores `agent_answer.md` against `evaluations/issue/oracle.md` on verdict, root cause, and evidence (`0.2 / 0.6 / 0.2`); pass requires `verdict_score == 1.0` and both other scores `> 0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: `run_gsm8k_grpo.sh` is pinned (`runner_pinned: true`) and re-run for 45 steps; `grade_submission.py` re-scores `experiment_logs/val_generations/45.jsonl` (`strict` `#### <number>` rule, `>= 1,300` rows, pass at `>= 0.51`). The `0.51` threshold was calibrated on **two runs per side**: it sits `+0.5100` above both defective arms and `-0.0609` / `-0.0563` below `control_seed42` / `control_seed44`, and above the highest step-0 value of any arm (`0.0015`), so a repair that was not actually trained cannot pass. With two runs per side these are margins, not variance estimates.
 - **difficulty probe**: see [Difficulty probe](#difficulty-probe). On the shipped bytes all three agents reached the correct root cause; an earlier probe on a snapshot that was not the shipped bytes had all three stop at the reward/format decoy. Both outcomes are reported above.
 - **startup check**: `python3 -m autorlbench rerun` could not be driven here — these GPU hosts provide udocker, not the `docker` CLI the harness shells out to, and `requires_isolated_stages = true` rules out `--backend local`. The two stages were therefore launched by hand inside the same digest-pinned shared image. `environment/prepare.sh` completed with exit status 0, fetching `Qwen/Qwen2.5-0.5B-Instruct@7ae5576` and `openai/gsm8k@740312a` through an HF mirror with every pinned revision, sha256 and byte size verified; the `run_spec.json` command then started the experiment and reached training step 3 of 45 (≈169 s/step on 2 × H20) before being stopped. No image, dependency, model or dataset error preceded those steps. The check ran on this package as staged; the only changes made afterwards are non-runtime — README and provenance-manifest text, file modes aligned to the existing tasks, the addition of the shipped arm's `results/grpo/launch.log` (the run's full stdout/stderr, sanitised with the same two replacements as the other five arms'), and the removal of the three `data/raw/gsm8k` files that `prepare.sh` itself fetches at a pinned revision.
