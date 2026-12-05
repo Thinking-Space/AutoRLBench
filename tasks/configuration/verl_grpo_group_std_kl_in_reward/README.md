@@ -148,13 +148,14 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When algorithm.use_kl_in_reward is enabled, the KL term is subtracted from every response-token reward before GRPO outcome advantages are computed. When a prompt group has identical 0/1 outcomes and algorithm.norm_adv_by_std_in_grpo is enabled, the KL term is the only within-group reward variation and per-group standard-deviation normalization scales it to unit-scale advantages that favor samples closer to the initial model. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When algorithm.use_kl_in_reward is enabled, the KL term is subtracted from every response-token reward before GRPO outcome advantages are computed. When a prompt group has identical 0/1 outcomes and algorithm.norm_adv_by_std_in_grpo is enabled, the KL term is the only within-group reward variation and per-group standard-deviation normalization scales it to unit-scale advantages that favor samples closer to the initial model. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

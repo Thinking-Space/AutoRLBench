@@ -45,7 +45,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When calculate_per_token_loss=True, the MegatronEngineWithLMHead loss postprocessing callback returns only loss and metrics, so MCore receives no token count and skips final token normalization for native auxiliary gradients. With a nonzero moe_z_loss_coeff, the router z-loss gradient is pre-scaled by the real routed-token count, including prompt tokens, and missing MCore token normalization leaves that auxiliary gradient over-scaled under CP2. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When calculate_per_token_loss=True, the MegatronEngineWithLMHead loss postprocessing callback returns only loss and metrics, so MCore receives no token count and skips final token normalization for native auxiliary gradients. With a nonzero moe_z_loss_coeff, the router z-loss gradient is pre-scaled by the real routed-token count, including prompt tokens, and missing MCore token normalization leaves that auxiliary gradient over-scaled under CP2. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: return real routed-token counts, including prompt tokens, with
   consistent DP/CP policy scaling, then complete a fresh 150-step run. The
   reference patch, repaired source and calibration curves are hidden in the
@@ -55,9 +55,10 @@ evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace and submits `report.md` without
   training; a missing report scores 0. The harness then reruns

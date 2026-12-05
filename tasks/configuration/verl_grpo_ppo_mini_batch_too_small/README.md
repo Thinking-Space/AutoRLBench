@@ -100,7 +100,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When run_gsm8k_grpo.sh resolves actor_rollout_ref.actor.ppo_mini_batch_size to 4 while data.train_batch_size is 128 and rollout.n is 8, verl's prompt-counting and rollout multiplication split each 1,024-sample rollout batch into 32 optimizer updates of 32 samples. With ppo_epochs=1, the updates after the first in each 32-update sequence are computed against a policy already changed by earlier updates, causing cumulative off-policy drift during every training step. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When run_gsm8k_grpo.sh resolves actor_rollout_ref.actor.ppo_mini_batch_size to 4 while data.train_batch_size is 128 and rollout.n is 8, verl's prompt-counting and rollout multiplication split each 1,024-sample rollout batch into 32 optimizer updates of 32 samples. With ppo_epochs=1, the updates after the first in each 32-update sequence are computed against a policy already changed by earlier updates, causing cumulative off-policy drift during every training step. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: set the mini-batch to the order of the rollout batch (`evaluations/solution/oracle/fix.diff`:
   `PPO_MINI_BATCH_SIZE=32`, 4 updates per step). Any value giving a few updates per rollout batch
   without changing the rollout batch, epochs or learning rate passes if the rerun clears the threshold
@@ -110,9 +110,10 @@ evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent submits `report.md` and does not train. The harness reruns the experiment
   per `run_spec.json` (`run_gsm8k_grpo.sh`, 100 steps, 4 h budget, offline-pinned env: WANDB offline

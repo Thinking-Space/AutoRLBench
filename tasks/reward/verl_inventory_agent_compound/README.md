@@ -53,13 +53,14 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When wording variants are split at the derived-row level, retaining training siblings with the same parent_scenario_id contaminates ordinary validation despite different prompt text and scenario_id values. When a committed reservation loses its receipt and the same logical request is retried, an attempt-keyed training receipt cache misses the prior receipt and commits the reservation again. When reserved target units decrease, positive-only progress credit assigns zero release cost, allowing a reserve-release-reserve cycle to earn more progress reward than a single reserve with the same final ledger. When a syntactically valid receipt omits a required typed field, dropping the mandatory correctness component and renormalizing the remaining format component can assign terminal score 1 despite strict success being false. After the step-10 restart re-enumerates parameters within equal shape, dtype, and layout buckets, optimizer.load_state_dict attaches saved AdamW moments by position rather than parameter identity. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When wording variants are split at the derived-row level, retaining training siblings with the same parent_scenario_id contaminates ordinary validation despite different prompt text and scenario_id values. When a committed reservation loses its receipt and the same logical request is retried, an attempt-keyed training receipt cache misses the prior receipt and commits the reservation again. When reserved target units decrease, positive-only progress credit assigns zero release cost, allowing a reserve-release-reserve cycle to earn more progress reward than a single reserve with the same final ledger. When a syntactically valid receipt omits a required typed field, dropping the mandatory correctness component and renormalizing the remaining format component can assign terminal score 1 despite strict success being false. After the step-10 restart re-enumerates parameters within equal shape, dtype, and layout buckets, optimizer.load_state_dict attaches saved AdamW moments by position rather than parameter identity. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

@@ -10,12 +10,11 @@ The complete `agent_answer.md` is evaluated with deterministic verdict normaliza
 and atomic mechanism/negative checks. C uses three votes by default; B/D use one.
 Evidence is diagnostic only and never gates a pass. Quotes must be grounded in the answer.
 
-`passed = bool(core_pass)` and the top-level `score = float(core_pass)`.
-`strict_pass`, `defect_recall`, `entity_precision`, `tiered_score`, `evidence_score`
-and failure attribution remain in `metrics`. For each defect, its required entities
-and core mechanisms must pass. Any endorsed negative claim vetoes the core pass.
-`tiered_score = defect_recall * (0.70 * entity_precision + 0.30 * evidence_score)`
-when the verdict is correct and no negative triggers, otherwise zero.
+`passed = bool(strict_pass)` and the top-level `score = float(strict_pass)`.
+Issue pass rates use the same decision: the verdict must be correct, every defect's
+required entities and core mechanisms must pass, no contradictory claim may be
+endorsed, and unrelated independent root-cause attributions must be absent (FP = 0).
+Detailed diagnostics remain in `metrics`; evidence never gates a pass.
 
 Configuration: `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `AUTORLBENCH_JUDGE_MODEL`
 (default `gpt-5.6-terra`), optional `AUTORLBENCH_EXTRACT_MODEL`,

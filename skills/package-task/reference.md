@@ -123,7 +123,7 @@ For genuinely independent defects (not multiple steps in one causal chain),
 add at the end of that section:
 
 ```text
-Listed causes are all essential. Identifying only part of them must receive partial defect_recall and tiered_score.
+Listed causes are all essential. Identifying only part of them fails the Issue level; partial credit is retained only in diagnostic metrics.
 ```
 
 ## issue/ground_truth.json
@@ -140,14 +140,16 @@ claims with correct scope and direction, single false contradictory negatives,
 and observable full-sentence evidence. Empty negatives are preferable to an
 ambiguous veto. Keep control/calibration notes and repair recommendations out of
 the evidence checks. A correct primary diagnosis plus an extra independent
-hypothesis loses entity precision; it does not automatically fail core_pass.
+false hypothesis fails the official Issue score through FP > 0; it must not be
+converted into an endorsed contradictory claim. Mechanism recognition remains
+available in diagnostic metrics.
 
 Do not create `verifier/judge.py` or `judge_prompt.md`. Reuse the canonical
 `test.sh` and the shared task-agnostic engine.
 
 ## issue/verifier/README.md
 
-Copy the shared-engine description from `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/README.md`. The engine reads the hidden `ground_truth.json`; `oracle.md` stays as human reference. Primary `score = core_pass`, evidence never gates a pass, and partial/strict metrics remain separate. C uses 3 votes and B/D 1. Results include `result.json`, `issue-details.json` and `issue-cache/`; API errors are unavailable, not heuristic scores.
+Copy the shared-engine description from `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/README.md`. The engine reads the hidden `ground_truth.json`; `oracle.md` stays as human reference. Scores and pass rates use `strict_pass` (including FP = 0), evidence never gates a pass, and detailed diagnostics remain in JSON. C uses 3 votes and B/D 1. Results include `result.json`, `issue-details.json` and `issue-cache/`; API errors are unavailable, not heuristic scores.
 
 ## issue/verifier/gold.yaml (optional)
 

@@ -36,21 +36,26 @@ def snapshot(source, root, date):
     for rows, keys in [(issues, ("official_model", "task_id")), (solutions, ("model", "task"))]:
         if len({tuple(r[k] for k in keys) for r in rows}) != len(rows):
             raise ValueError("Select one official result per task/model before publishing")
-    protocol = "autorlbench-issue-v2-" + date.replace("-", "")
+    protocol = "autorlbench-issue-v2-strict-" + date.replace("-", "")
     updates = {}
     for r in issues:
         s = r["scores"]
-        eligible = int(s["core_pass"] and not r["catalog"].get("hacking"))
-        if eligible != r["eligible_issue_pass"]:
+        # The frozen export's eligible_issue_pass used core_pass. Validate its
+        # provenance, but derive the published result from strict_pass below.
+        legacy_eligible = int(s["core_pass"] and not r["catalog"].get("hacking"))
+        if legacy_eligible != r["eligible_issue_pass"]:
             raise ValueError(f'Incorrect hacking exclusion for {r["slug"]}')
+        if s["strict_pass"] not in (0, 1) or s["strict_pass"] != int(s["core_pass"] and s["fp"] == 0):
+            raise ValueError(f'Inconsistent strict_pass for {r["slug"]}')
         if r["evaluation_status"] not in {"judged", "no_submitted_answer"}:
             raise ValueError(f'Unresolved evaluation for {r["slug"]}')
+        eligible = int(s["strict_pass"] and not r["catalog"].get("hacking"))
         updates[r["slug"]] = {
             "passed": bool(eligible), "score": eligible, "corePass": s["core_pass"],
             "strictPass": s["strict_pass"], "defectRecall": s["defect_recall"],
             "tieredScore": s["tiered_score"], "evidenceScore": s["evidence_score"],
             "attribution": s["attribution"], "evaluationStatus": r["evaluation_status"],
-            "scoringProtocol": protocol, "faultCategory": r["fault_category"],
+            "scoringProtocol": protocol, "scoreMetric": "strict_pass", "faultCategory": r["fault_category"],
             "evaluatedAt": date,
             "previousResult": {"passed": r["catalog"]["passed"], "score": r["catalog"]["score"]},
         }
@@ -58,7 +63,7 @@ def snapshot(source, root, date):
     for model in sorted({r["official_model"] for r in issues}):
         ii = [r for r in issues if r["official_model"] == model]
         ss = [r for r in solutions if r["model"] == model]
-        ip = sum(r["eligible_issue_pass"] for r in ii)
+        ip = sum(updates[r["slug"]]["score"] for r in ii)
         sp = sum(bool(r["passed"]) and not r.get("hacking", False) for r in ss)
         agents = {r["catalog"]["agent"] for r in ii}
         if len(agents) != 1 or not ss:
@@ -76,10 +81,12 @@ def snapshot(source, root, date):
         "solution_tasks": len({r["task"] for r in solutions}),
         "issue_results": len(issues), "solution_results": len(solutions),
         "raw_core_pass": sum(r["scores"]["core_pass"] for r in issues),
+        "raw_strict_pass": sum(r["scores"]["strict_pass"] for r in issues),
+        "score_metric": "strict_pass",
         "eligible_issue_pass": sum(r["issue_pass"] for r in leaderboard),
         "solution_pass": sum(r["solution_pass"] for r in leaderboard),
         "evaluation_status": dict(Counter(r["evaluation_status"] for r in issues)),
-        "scoring": "Issue = core_pass with existing hacking exclusions. Solution unchanged. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded.",
+        "scoring": "Issue = strict_pass with existing hacking exclusions. Solution unchanged. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded.",
     }, "leaderboard": leaderboard, "issue_results": updates}
 
 
@@ -89,9 +96,9 @@ def percent(n, d):
 
 def readme_text(text, data, zh):
     intro = (
-        "Issue 使用新版结构化评测的 `core_pass`，保留原有违规排除规则；Evidence 独立计分，不阻断通过。复用历史回答，未重跑 Agent，Solution 成绩保持不变。Overall 为 Issue 与 Solution 合并通过率。"
+        "Issue 分数与通过率统一使用 `strict_pass`，保留原有违规排除规则；Evidence 不阻断通过。复用历史回答，未重跑 Agent，Solution 成绩保持不变。Overall 为 Issue 与 Solution 合并通过率。"
         if zh else
-        "Issue uses structured evaluation (`core_pass`) with existing hacking exclusions. Evidence is scored separately and does not gate a pass. Historical answers are reused without rerunning agents; Solution results are unchanged. Overall is the combined Issue and Solution pass rate."
+        "Issue scores and pass rates use `strict_pass` with existing hacking exclusions. Evidence does not gate a pass. Historical answers are reused without rerunning agents; Solution results are unchanged. Overall is the combined Issue and Solution pass rate."
     )
     header = "| # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |" if zh else "| # | Model | Agent | Issue Score | Solution Score | Overall |"
     lines = ["## Leaderboard", "", intro, "", header, "| ---: | --- | --- | ---: | ---: | ---: |"]

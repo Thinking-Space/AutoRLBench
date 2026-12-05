@@ -67,7 +67,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When actor_rollout_ref.rollout.top_p is below 1 during training, vLLM samples from a truncated nucleus while the FSDP actor recomputes old_log_probs from the full softmax. With the nucleus-truncated sampler and rollout correction disabled, negative-advantage updates lower sampled-token logits and shift probability mass into the unsampled tail, whose tokens are never sampled or negatively advantaged; full-distribution entropy grows and rollouts degenerate. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When actor_rollout_ref.rollout.top_p is below 1 during training, vLLM samples from a truncated nucleus while the FSDP actor recomputes old_log_probs from the full softmax. With the nucleus-truncated sampler and rollout correction disabled, negative-advantage updates lower sampled-token logits and shift probability mass into the unsampled tail, whose tokens are never sampled or negatively advantaged; full-distribution entropy grows and rollouts degenerate. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: sample training rollouts from the full distribution, `ROLLOUT_TOP_P=1.0`
   (`fix.diff`). Keeping `top_p<1` would need a correction for the truncated sampler; that variant is
   not recorded.
@@ -76,9 +76,10 @@ evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent submits `report.md` and does not train. The harness reruns the experiment
   per `run_spec.json` (`run_gsm8k_grpo.sh`, 100 steps, 3 h budget) and grades only that run. The

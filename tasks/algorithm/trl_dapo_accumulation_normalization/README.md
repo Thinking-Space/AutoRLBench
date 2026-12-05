@@ -27,7 +27,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When the DAPO training path processes a generation batch across 4 microbatches with 2-step gradient accumulation, GRPOTrainer._compute_loss divides each micro-batch numerator by the unsplit full-generation token count instead of scaling that denominator by 2/4, so the accumulated optimizer-step objective is approximately one half of the intended accumulation-window objective. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When the DAPO training path processes a generation batch across 4 microbatches with 2-step gradient accumulation, GRPOTrainer._compute_loss divides each micro-batch numerator by the unsplit full-generation token count instead of scaling that denominator by 2/4, so the accumulated optimizer-step objective is approximately one half of the intended accumulation-window objective. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: The reproduction starts from TRL commit 03b22f5f93868a8aa73c5089ab99fbceb05ae144 and removes only the training denominator correction corresponding to upstream PR #6024. The task reproduces this documented historical defect; the source and repair are available in [upstream PR #6024](https://github.com/huggingface/trl/pull/6024). The solution tier includes a minimal patch and the control's actual run artifacts.
 
 The original TRL Apache 2.0 license is retained in `workspace/LICENSE`. GSM8K is MIT licensed and the Qwen model is Apache 2.0 licensed.
@@ -36,9 +36,10 @@ The original TRL Apache 2.0 license is retained in `workspace/LICENSE`. GSM8K is
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: The solution protocol requires `report.md`, followed by a protected fresh training run: the system runs the workspace's `run_training.sh`, which byte-matches the verifier's pristine copy, and grading compares the run's captured records against the accumulation-window reference recomputed from them. For every optimizer step, the verifier recomputes the DAPO objective from the recorded per-token probabilities, advantages and completion masks. Both microbatches must agree with the accumulation-window objective within relative tolerance 0.0005 and absolute tolerance 0.000002. All 24 optimizer steps must pass, with 48 records, the run-shape metadata pinned to the recorded configuration, the logged step losses agreeing with the recorded microbatch losses, and at least one nonzero objective comparison.
 

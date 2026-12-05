@@ -29,16 +29,17 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When retrieved observation tokens are appended in generate, they receive loss_mask=1 and are therefore included in optimization despite being search-engine outputs. When _passages2string formats retrieved documents, it emits the document title without the passage body text, so each <information> observation omits the retrieved passage content. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When retrieved observation tokens are appended in generate, they receive loss_mask=1 and are therefore included in optimization despite being search-engine outputs. When _passages2string formats retrieved documents, it emits the document title without the passage body text, so each <information> observation omits the retrieved passage content. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: set the observation tokens out of the loss (`loss_mask += [0] * len(obs_tokens_ids)`) and include the passage body in the rendered observation (`Doc {idx+1}(Title: {title}) {text}`). Both are required: measured partial-repair states at the graded horizon reach only 0.154–0.224, below the pass bar.
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace; the system reruns `examples/search-r1/run_qwen2.5_3B.sh` at the fixed `--num-rollout 100` / `--eval-interval 10` budget (eval points 0, 9, …, 99); `score_mode` is `final` — `eval/nq_test` at the run's final eval point (step 99) must land in **[0.28, 1.0]**, pass is score 1. The 0.28 bar is the same one the healthy twin `slime_search_r1` uses, so the threshold is not a tell for which side of the pair a task is on. Calibration runs at the graded horizon: repaired 0.3733 (healthy control) and 0.3570 (a second repaired run, best over steps 0–99); the frozen dual-defect evidence 0.1533; partial-repair states 0.18533 (loss mask fixed, title-only left) and 0.15433 / 0.2237 (loss-mask-only states); untrained step 0 spans 0.033–0.048. Thinnest margin is 0.056 on the failing side; the passing side's closest run clears by 0.077. The rerun budget is deliberately shorter than the 200-step frozen run: every failing state except the fully dual-defect run is censored past step 99, so no threshold at step 199 can be shown to reject them — do not extend the graded horizon without first running the partial-repair states out to 200 steps.
 

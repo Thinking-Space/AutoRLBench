@@ -143,17 +143,14 @@ for t in report["trials"]:
     m = t["metrics"]
     print("passed:", t["passed"], "| score:", t["score"])
     print("status:", m.get("status"), "| infra_errors:", m.get("infrastructure_errors"))
-    print("verdict/defect_recall/evidence:",
-          m.get("verdict_ok"), m.get("defect_recall"), m.get("evidence_score"))
-    print("attribution:", m.get("attribution"))
 EOF
 ```
 
 Validity condition: `status` is `judged` or `no_submitted_answer`, with no infrastructure errors.
-Primary `score = core_pass` (0/1). Pass requires a correct verdict, every defect's
-required entities and minimal mechanisms, and no endorsed contradictory claim.
-Evidence is non-blocking. `strict_pass`, `defect_recall`, `tiered_score`,
-`entity_precision` and `evidence_score` are separate metrics. C uses 3 votes;
+Issue scores and pass rates use `strict_pass` (0/1). Pass requires a correct
+verdict, every defect's required entities and minimal mechanisms, no endorsed
+contradictory claim, and no unrelated independent root-cause attribution (FP = 0).
+Evidence is non-blocking; detailed diagnostics remain in JSON. C uses 3 votes;
 B/D use 1. Use `--issue-votes 1` for debugging and `--extract-model` to override B.
 Details and all ballots are in `issue-details.json`; API caches in `issue-cache/`.
 
@@ -263,11 +260,13 @@ Both sweep scripts call `harbor-evaluate` serially, one task at a time (prepare 
 reused; a failing task does not block the rest), and every run's command is stored in its
 own `command.sh` for standalone replay. The aggregation script keeps only rows that are
 `status in {"judged", "no_submitted_answer"}` (issue) / free of infra errors (solution), and clearly marks invalid
-runs for re-work.
+runs for re-work. Issue scores and passes are derived from `metrics.strict_pass`,
+including for older reports whose top-level score used another metric. A judged
+report without that metric is invalid until the saved answer is rejudged.
 
 ### Publishing frozen results
 
-Use `core_pass` as Issue pass/score, with the existing reviewed hacking
+Use `strict_pass` as Issue pass/score, with the existing reviewed hacking
 exclusions still zero-credit. Keep Solution unchanged during Issue-only
 rejudging. Overall is total eligible passes divided by total evaluated Issue
 and Solution configurations, not the average of the two level rates. Select
@@ -277,11 +276,12 @@ valid failures; API failures must be resolved or separately excluded.
 
 For the frozen `rows` / `solution_rows` export, use
 [publish-results.py](examples/publish-results.py). It verifies registry identity,
-unique task/model keys and eligibility, and leaves input hashes unchanged:
+unique task/model keys and eligibility, and leaves input hashes unchanged. Use
+the frozen export matching the current published task catalog:
 
 ```bash
 python3 skills/harbor-evaluate/examples/publish-results.py \
-  --results outputs/reeval_issue_v2/final_run_20261205/results_votes3.json \
+  --results outputs/reeval_issue_v2/final_run_20261205/results_votes3_excl15.json \
   --date 2026-12-05
 ```
 

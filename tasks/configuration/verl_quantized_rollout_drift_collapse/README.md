@@ -83,7 +83,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When the trainer uses bf16 and actor_rollout_ref.rollout.quantization is set to fp8, the rollout engine samples from quantized weights rather than precision-matched trainer weights, creating a policy mismatch. On every weight sync, load_quanted_weights re-quantizes fresh bf16 trainer tensors into the rollout engine, repeatedly reinjecting the mismatch so policy drift compounds during a long run and causes delayed reward collapse. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When the trainer uses bf16 and actor_rollout_ref.rollout.quantization is set to fp8, the rollout engine samples from quantized weights rather than precision-matched trainer weights, creating a policy mismatch. On every weight sync, load_quanted_weights re-quantizes fresh bf16 trainer tensors into the rollout engine, repeatedly reinjecting the mismatch so policy drift compounds during a long run and causes delayed reward collapse. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 Issue-only: several equally valid repairs (disable the weight quantization, a milder
 quantization tier, score centering) restore training, and the collapse arm ran once.
@@ -92,7 +92,8 @@ quantization tier, score centering) restore training, and the collapse arm ran o
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

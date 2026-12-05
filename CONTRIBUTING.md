@@ -139,4 +139,5 @@ Every Issue task must include `evaluations/issue/ground_truth.json`, reviewed ag
 its preserved `oracle.md`. All tasks use the shared evaluator; do not add per-task
 judge code or prompts. See [the scoring and GT authoring contract](autorlbench/issue_eval/README.md).
 Evidence is non-blocking, independent defects receive partial diagnostic credit,
-and the primary Issue score is `core_pass`.
+and Issue scores and pass rates use `strict_pass`, requiring no unrelated
+independent root-cause attribution (FP = 0).

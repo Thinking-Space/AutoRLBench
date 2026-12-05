@@ -35,7 +35,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When engine.list_loras() returns integer adapter IDs, the async vLLM request gate compares string VLLM_LORA_NAME against that set, making the membership test false and leaving lora_request as None for every rollout generation. When lora_request remains None while the actor evaluates with the loaded PiSSA adapter, rollout generations use a different policy from the actor. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When engine.list_loras() returns integer adapter IDs, the async vLLM request gate compares string VLLM_LORA_NAME against that set, making the membership test false and leaving lora_request as None for every rollout generation. When lora_request remains None while the actor evaluates with the loaded PiSSA adapter, rollout generations use a different policy from the actor. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: the one-line integer-ID repair, so the adapter is attached to
   rollout requests; the step-4 `val-health/actor_rollout_policy_agreement`
   rises from `0.10476375009925555` to `0.8907221660212565`.
@@ -44,9 +44,10 @@ evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the solution harness runs `bash run_experiment.sh` and grades
   only fresh files under `$AUTORLBENCH_RESULTS/experiment_logs`. Step 4 must

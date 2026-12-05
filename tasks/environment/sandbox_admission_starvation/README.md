@@ -55,7 +55,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. With many trajectories in flight, a small setup semaphore holds each admission slot across remote sandbox provisioning operations, leaving other trajectories queued before normal rollout generation. Setup traffic and already-running trajectories share the same small process-wide HTTP connection pool, so connection contention independently limits transport capacity and delays rollout or tool requests. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. With many trajectories in flight, a small setup semaphore holds each admission slot across remote sandbox provisioning operations, leaving other trajectories queued before normal rollout generation. Setup traffic and already-running trajectories share the same small process-wide HTTP connection pool, so connection contention independently limits transport capacity and delays rollout or tool requests. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: lift the unlogged connection-pool limit, and with it the admission gate — the minimal form is
   `SANDBOX_MAX_CONNECTIONS` / `SANDBOX_MAX_KEEPALIVE_CONNECTIONS` and `MAX_CONCURRENT_SANDBOX_SETUP` in the launcher's
   environment (`evaluations/solution/oracle/repair.patch`); sizing the pool in code and narrowing the semaphore's scope
@@ -65,9 +65,10 @@ evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace and submits `report.md` without training; the harness reruns the
   launcher per `run_spec.json` and grades only that run. The metric is the summed wall-clock time of the first two

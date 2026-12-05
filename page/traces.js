@@ -72,7 +72,7 @@
         }
         const score = fmtScore(run.score);
         const title = run.scoringProtocol?.startsWith('autorlbench-issue-v2')
-            ? `Issue v2 core_pass: ${run.corePass}; defect recall: ${run.defectRecall}; evidence: ${run.evidenceScore}; legacy score: ${run.previousResult.score}`
+            ? `Issue score (strict_pass): ${run.score}; legacy score: ${run.previousResult.score}`
             : score != null ? `judge score ${score}` : (run.passed ? 'passed' : 'failed');
         const mark = run.passed ? '✅' : '❌';
         return `<span class="traces-result" title="${escHtml(title)}">${mark}</span>`;

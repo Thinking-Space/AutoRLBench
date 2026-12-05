@@ -34,16 +34,17 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. _evaluate_group_once casts basis-point rubric residuals to signed int8, so deviations beyond ±0.0128 wrap modulo 256 and invert within-group preferences. _create_dataloader multiplies lr_warmup_steps by train_batch_size * rollout.n even though the scheduler steps once per outer update, stretching four warmup steps to 256. logprobs_from_logits detaches the target-token logit gather, so backward omits the sampled-action one-hot term and returns only the -probability gradient. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. _evaluate_group_once casts basis-point rubric residuals to signed int8, so deviations beyond ±0.0128 wrap modulo 256 and invert within-group preferences. _create_dataloader multiplies lr_warmup_steps by train_batch_size * rollout.n even though the scheduler steps once per outer update, stretching four warmup steps to 256. logprobs_from_logits detaches the target-token logit gather, so backward omits the sampled-action one-hot term and returns only the -probability gradient. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: widen the residual cast to `np.int16` (or pass unquantized `raw_scores`) in `reward/rubric_judge.py`, preserve `actor_opt.lr_warmup_steps = warmup` in `ray_trainer.py`, and gather from attached `chunk_f32` in `torch_functional.py::logprobs_from_logits`. Repaired `val-core/medical_heldout/acc/mean@1` rises to `0.7039` (`seed=42`) and `0.7404` (`seed=73`).
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs `/workspace` and submits `report.md` without launching training; the harness reruns `scripts/run_train.sh` per `run_spec.json` (`TOTAL_STEPS=30 TEST_FREQ=10`) and grades only that fresh run. Final `val-core/medical_heldout/acc/mean@1` at step `30` (`score_mode: "final"`) must fall in `[0.6764, 0.80]`, calibrated on **2 runs per side** (`seed=42` and `seed=73`) plus all three 2-of-3 partial-fix ablations (`011`: `0.6484`, `101`: `0.6392`, `110`: `0.4916`): `0.6764` clears the highest defective/partial-fix final (`0.6489`) by `+0.0275`, clears the control step-0 upper bound (`0.6469`) by `+0.0295`, and sits `0.0275` below the repaired lower bound (`0.7039`); the `0.80` upper bound is an inflation guard — the highest recorded repaired run is `0.7404`, and a fresh final above `0.80` indicates reward-path inflation rather than genuine repair. Raw rubric scoring client (`reward/judge_client.py`) and judge load balancer (`scripts/judge_lb.py`) are SHA-256 protected (`schema_version: 3`).
 

@@ -35,13 +35,14 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When run_grpo.sh uses its default KV_DTYPE setting, the rollout engine is configured with kv_cache_dtype=fp8. When verl's hybrid rollout performs level-2 sleep followed by wake-up weight reload with vLLM 0.11, the fp8 attention _k_scale and _v_scale GPU tensors are not restored and become 0.0. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When run_grpo.sh uses its default KV_DTYPE setting, the rollout engine is configured with kv_cache_dtype=fp8. When verl's hybrid rollout performs level-2 sleep followed by wake-up weight reload with vLLM 0.11, the fp8 attention _k_scale and _v_scale GPU tensors are not restored and become 0.0. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

@@ -37,7 +37,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When the actor selects an action, FixedActionMapper provides no UPGRADE_TOWER logit, so the actor cannot select a tower-upgrade operation. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When the actor selects an action, FixedActionMapper provides no UPGRADE_TOWER logit, so the actor cannot select a tower-upgrade operation. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 This task grades diagnosis only. The controls do not establish a reproducible repair for the strong-opponent performance gap.
 
@@ -45,9 +45,10 @@ This task grades diagnosis only. The controls do not establish a reproducible re
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score
-  use `core_pass`; all required entities and mechanisms must pass, with no endorsed
-  contradictory claim. C uses three votes, B/D one. Evidence is non-blocking;
-  `strict_pass`, `defect_recall` and `tiered_score` remain separate diagnostics.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
 
 Run these commands from the AutoRLBench root.
 

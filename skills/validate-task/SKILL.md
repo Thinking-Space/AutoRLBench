@@ -88,8 +88,9 @@ review report with a readiness verdict and actionable recommendations.
   polarity, unsafe aliases, hidden-control leakage and evidence fragments.
   Prioritize multi-defect tasks, entity-NA tasks, defects with more than two M
   checks, entities with fewer than two aliases or short generic tokens, and
-  compound/long negatives. No task-specific judge files. Evidence and extra
-  hypotheses must not become core vetoes.
+  compound/long negatives. No task-specific judge files. Evidence is non-blocking.
+  Extra independent false hypotheses count as FP and fail the official Issue
+  score; they must not be relabeled as endorsed contradictory claims.
 - `task.toml` and `README.md` agree on title, model, dataset, framework,
   algorithm, GPU count, run time, and failure description. `type` matches the
   category directory and the README `Type` row; `domain` matches the README
@@ -214,8 +215,9 @@ review report with a readiness verdict and actionable recommendations.
   `ground_truth.json` files with `load_ground_truth` before any LLM evaluation;
   schema validation supplements the per-task Oracle comparison.
 - The shared structured evaluator requires the correct verdict, all required
-  defect entities/mechanisms and no endorsed contradictory claim. Evidence is
-  non-blocking. Primary score is core_pass; partial/strict metrics are separate.
+  defect entities/mechanisms, no endorsed contradictory claim and FP = 0. Evidence
+  is non-blocking. Issue scores and pass rates use strict_pass; detailed
+  diagnostics remain in JSON.
 - C uses three votes by default; B/D use one. Core credit requires an affirmative
   diagnosis with correct direction, roles, trigger and scope. Silence and an
   explicitly denied defect earn no credit. Audit quotes must come from the

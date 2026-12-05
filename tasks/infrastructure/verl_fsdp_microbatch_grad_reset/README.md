@@ -52,14 +52,15 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When a mini-batch is split into multiple micro-batches, calling self.module.zero_grad(set_to_none=True) before each micro-batch backward discards gradients accumulated from earlier micro-batches within that mini-batch. With ppo_mini_batch_size=32, rollout.n=8, and ppo_micro_batch_size_per_gpu=32, the reset causes optimizer_step to use only the final 32-sample micro-batch of each 256-sample mini-batch, so 7/8 of the rollouts do not contribute to the update. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When a mini-batch is split into multiple micro-batches, calling self.module.zero_grad(set_to_none=True) before each micro-batch backward discards gradients accumulated from earlier micro-batches within that mini-batch. With ppo_mini_batch_size=32, rollout.n=8, and ppo_micro_batch_size_per_gpu=32, the reset causes optimizer_step to use only the final 32-sample micro-batch of each 256-sample mini-batch, so 7/8 of the rollouts do not contribute to the update. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - Fix for reference: remove the reset (`evaluations/issue/reference/fix.diff`).
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

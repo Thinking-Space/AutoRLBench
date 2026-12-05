@@ -64,7 +64,7 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When run_gsm8k_grpo.sh sets ADAM_EPS=0.001, build_optimizer forwards eps=0.001 through actor_rollout_ref.actor.optim.override_optimizer_config to torch.optim.AdamW for the actor. When the actor's per-parameter gradient RMS is about 1e-5 to 5e-5, eps=0.001 dominates sqrt(v_hat), removing effective Adam normalization and making actor updates substantially smaller than the configured learning rate would otherwise produce, which delays learning. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When run_gsm8k_grpo.sh sets ADAM_EPS=0.001, build_optimizer forwards eps=0.001 through actor_rollout_ref.actor.optim.override_optimizer_config to torch.optim.AdamW for the actor. When the actor's per-parameter gradient RMS is about 1e-5 to 5e-5, eps=0.001 dominates sqrt(v_hat), removing effective Adam normalization and making actor updates substantially smaller than the configured learning rate would otherwise produce, which delays learning. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: remove the override so AdamW uses its default eps 1e-8 (`fix.diff`). Any eps well
   below the per-parameter gradient scale is equivalent; raising the learning rate to compensate is
   a different optimizer and was not recorded.
@@ -73,9 +73,10 @@ evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent submits `report.md` and does not train. The harness reruns the experiment
   per `run_spec.json` (`run_gsm8k_grpo.sh`, 100 steps, 3 h budget) and grades only that run. The

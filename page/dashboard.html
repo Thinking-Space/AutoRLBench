@@ -3878,7 +3878,7 @@
 </script>
 <script src="task-data.js"></script>
 <script src="trace-data.js"></script>
-<script src="results-data.js?v=20261205-1"></script>
+<script src="results-data.js?v=20261205-strict"></script>
 <script>
 'use strict';
 const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -3896,18 +3896,6 @@ const solutionTrainingReview = {
   'reward/slime_search_r1_nomask': {
     status: '已有结果复核无需重跑训练',
     reason: '复核已有提交时，可用保存的训练结果和该提交的最终代码检查正文传递、观察 token 的最终 mask 与二值 EM。Astra、Gemini、Qwen、Grok 的旧 EM 仍有效，可保留通过；Kimi31、Sol 的功能或奖励语义检查已失败，可直接撤销原通过。若要验证新修复并获得新的纯 EM，或补齐 Flash 缺失的训练结果，仍需重跑训练。'
-  },
-  'reward/idea_awm_reward_diagnosis': {
-    status: '无需重跑训练',
-    reason: '只加载修复后的规则文件，并在 14 个隐藏 episode 上做确定性回放；没有模型权重或训练指标。'
-  },
-  'data/query_pool_gate_divergence': {
-    status: '无需重跑训练',
-    reason: '只用 CPU 重放 16 个公开和 22 个隐藏 launch case；consumer 是 stub，不产生训练权重。'
-  },
-  'environment/swe_grader_silent_mislabel': {
-    status: '无需重跑训练',
-    reason: '运行修复后的 regrade pipeline 和隐藏代码测试集；任务模型为 none、GPU 为 0，不训练模型。'
   }
 };
 const terms = {high:'高',medium:'中',low:'低',medium_high:'中高','medium-high':'中高','low-medium':'中低',low_medium:'中低',medium_low:'中低','medium-low':'中低',hard:'难',extreme:'极难','hard-extreme':'难至极难',hard_extreme:'难至极难','very-hard':'很难','very-high':'极高',very_high:'极高'};
@@ -4023,7 +4011,7 @@ function section(id,n,title,content,hint='') {return `<section class="analysis-s
 function fmtDuration(ms) {if(!Number.isFinite(ms))return '—';const m=Math.round(ms/60000);return m>=60?`${Math.floor(m/60)} 小时 ${m%60} 分`:`${m} 分钟`;}
 function auditNote(r) {
   if (r.scoringProtocol?.startsWith('autorlbench-issue-v2')) {
-    return `<details class="small" style="margin-top:8px"><summary>Issue v2 结果与历史判词</summary><p>core_pass ${r.corePass} · defect recall ${score(r.defectRecall)} · evidence ${score(r.evidenceScore)}（非阻断） · ${esc(r.attribution)}</p><p class="muted small">旧版：${r.previousResult.passed?'通过':'未通过'} · ${score(r.previousResult.score)}</p>${r.auditReason?prose(r.auditReason):''}</details>`;
+    return `<details class="small" style="margin-top:8px"><summary>Issue v2 结果与历史判词</summary><p>Issue 分数（strict_pass）：${score(r.score)}</p><p class="muted small">旧版：${r.previousResult.passed?'通过':'未通过'} · ${score(r.previousResult.score)}</p>${r.auditReason?prose(r.auditReason):''}</details>`;
   }
   if (!r.auditReason) return '';
   const old = r.previousJudgment;
@@ -4033,7 +4021,7 @@ function auditNote(r) {
 function runTable(runs, caption, includeLevel=false) {
   if(!runs.length)return '<p class="muted small">没有对应的已发布轨迹。</p>';
   const sorted=[...runs].sort((a,b)=>Number(isHighFail(b))-Number(isHighFail(a))||String(a.model||a.slug).localeCompare(String(b.model||b.slug)));
-  return `<div class="table-scroll"><table><caption class="sr-only">${esc(caption)}</caption><thead><tr><th>模型 / agent</th>${includeLevel?'<th>轮次</th>':''}<th>发布结果</th><th>总分</th><th>缺陷召回 / evidence</th><th>执行情况</th><th>完整轨迹</th></tr></thead><tbody>${sorted.map(r=>`<tr class="${isHighFail(r)?'highlight':''}"><td><div class="model-name">${esc(r.model||'模型未记录')}</div><div class="trace-agent">${esc(r.agent||'—')}${r.effort?` · ${esc(r.effort)}`:''}</div></td>${includeLevel?`<td>${r.level==='solution'?'Solution':'Issue'}</td>`:''}<td>${resultBadge(r)}<div class="trace-notes">${isHighFail(r)?'<span class="warning-text">高分失败</span>':''}${r.rejudgmentSource?'<span>已发布重判</span>':''}</div></td><td class="numeric">${score(r.score)}</td><td class="numeric">${score(r.defectRecall)} / ${score(r.evidenceScore)}</td><td class="numeric">${Number.isFinite(r.steps)?`${r.steps} 步`:'—'}<div class="muted small">${fmtDuration(r.durationMs)}</div>${Number.isFinite(r.costUsd)?`<div class="muted small">$${r.costUsd.toFixed(2)}</div>`:''}</td><td class="trace-cell">${traceLink(r)}${auditNote(r)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-scroll"><table><caption class="sr-only">${esc(caption)}</caption><thead><tr><th>模型 / agent</th>${includeLevel?'<th>轮次</th>':''}<th>发布结果</th><th>总分</th><th>执行情况</th><th>完整轨迹</th></tr></thead><tbody>${sorted.map(r=>`<tr class="${isHighFail(r)?'highlight':''}"><td><div class="model-name">${esc(r.model||'模型未记录')}</div><div class="trace-agent">${esc(r.agent||'—')}${r.effort?` · ${esc(r.effort)}`:''}</div></td>${includeLevel?`<td>${r.level==='solution'?'Solution':'Issue'}</td>`:''}<td>${resultBadge(r)}<div class="trace-notes">${isHighFail(r)?'<span class="warning-text">高分失败</span>':''}${r.rejudgmentSource?'<span>已发布重判</span>':''}</div></td><td class="numeric">${score(r.score)}</td><td class="numeric">${Number.isFinite(r.steps)?`${r.steps} 步`:'—'}<div class="muted small">${fmtDuration(r.durationMs)}</div>${Number.isFinite(r.costUsd)?`<div class="muted small">$${r.costUsd.toFixed(2)}</div>`:''}</td><td class="trace-cell">${traceLink(r)}${auditNote(r)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function pairedTable(x) {
   const s=stats.get(x.id);
@@ -4073,7 +4061,7 @@ function renderDetail(x,xs) {
     ${section('patterns','04','执行轨迹与方法一致性',`<div class="analysis-grid">${panel('不同 agent 的共同模式与分歧',x.traceConsistency)}${panel('轨迹依据与具体判断',x.trajectoryReview)}</div>`)}
     ${section('zero','05','零通过与可完成性',`<div class="panel"><h3>${noIssuePass?'当前 Issue 零通过':'Issue 已有通过轨迹'} · ${s.i.pass}/${s.i.total}</h3><p class="muted small">${noIssuePass?`当前 ${s.i.total} 条 Issue 中，${s.issue.filter(r=>r.score===0).length} 条总分为 0，${s.issue.filter(r=>Number.isFinite(r.score)&&r.score>0).length} 条得到非零分。`:'结合各分数段和成功轨迹，区分根因漏诊与判分门槛。'}${s.sol.total?` Solution 为 ${s.sol.pass}/${s.sol.total} 通过。`:''}</p>${scoreDistribution(s.issue)}${prose(x.zeroTaskAudit)}</div>`)}
     ${section('repair','06','处理建议与后续评测',`<div class="analysis-grid"><div class="panel"><h3>任务处置</h3><div class="tags" style="margin-bottom:12px">${badge(labels[x.class],x.class)}${x.repairStatus?badge(x.repairStatus):''}</div>${prose(x.reason)}</div><div class="panel"><h3>具体修复记录 / 待办</h3>${prose(x.repairAction||'当前审计没有列出具体修复项。')}<p class="muted small" style="margin-top:12px">重跑标记：${x.rerun?'已标记需重跑评测':'未标记需重跑'}${x.rejudgedAt?`<br>已记录重判时间：${esc(x.rejudgedAt)}`:''}</p>${x.rejudgmentSourceAvailable?`<div class="source-links">${externalLink(x.rejudgmentSource,'逐条重判结果 ↗','button')}</div>`:''}</div></div>`)}
-    ${section('traces','07',registryAvailable?'全部已发布轨迹':'当前可用代表轨迹',`<div class="panel"><p class="muted small">${registryAvailable?`完整索引包含 ${s.issue.length} 条 Issue、${s.solution.length} 条 Solution。`:'完整索引不可用，仅列出原审计保存的代表记录。'} 点击轨迹 ID 查看执行过程。Issue 展示新版缺陷召回 / evidence；原判词可在详情展开。缺失处用 — 表示。</p><div class="subheading"><h3>Issue · 诊断轨迹</h3><span class="muted small">${s.issue.length} 条</span></div>${runTable(s.issue,'全部 Issue 轨迹')}<div class="subheading"><h3>Solution · 修复轨迹</h3><span class="muted small">${s.solution.length} 条</span></div>${runTable(s.solution,'全部 Solution 轨迹')}<p class="muted small" style="margin-top:13px">通过状态以发布索引为准；未判定、缺失分数和无效修复分别标示。步骤、时长和成本沿用轨迹索引。</p></div>`,`${s.issue.length+s.solution.length} 条可查看记录`)}
+    ${section('traces','07',registryAvailable?'全部已发布轨迹':'当前可用代表轨迹',`<div class="panel"><p class="muted small">${registryAvailable?`完整索引包含 ${s.issue.length} 条 Issue、${s.solution.length} 条 Solution。`:'完整索引不可用，仅列出原审计保存的代表记录。'} 点击轨迹 ID 查看执行过程。Issue 分数与通过率使用 strict_pass；原判词可在详情展开。缺失处用 — 表示。</p><div class="subheading"><h3>Issue · 诊断轨迹</h3><span class="muted small">${s.issue.length} 条</span></div>${runTable(s.issue,'全部 Issue 轨迹')}<div class="subheading"><h3>Solution · 修复轨迹</h3><span class="muted small">${s.solution.length} 条</span></div>${runTable(s.solution,'全部 Solution 轨迹')}<p class="muted small" style="margin-top:13px">通过状态以发布索引为准；未判定、缺失分数和无效修复分别标示。步骤、时长和成本沿用轨迹索引。</p></div>`,`${s.issue.length+s.solution.length} 条可查看记录`)}
     <details class="guide panel"><summary>查看审核口径与全局统计</summary><div class="guide-content"><p>以任务设置合理、错误与关键证据可见为保留标准。允许多个真实错误和不同但有证据支持的诊断；不按通过率或修复行数决定任务价值。已定位问题的答案不应被无关统计、隐藏对照或指定措辞卡住。</p><p>核心保留 ${DATA.filter(y=>y.class==='core').length} 个；修复后保留 ${DATA.filter(y=>y.class==='fix').length} 个；建议移出 ${DATA.filter(y=>y.class==='remove').length} 个。${DATA.filter(y=>stats.get(y.id).i.total&&stats.get(y.id).i.pass===0).length} 个任务 Issue 零通过；${DATA.filter(y=>stats.get(y.id).pairCount>0).length} 个任务存在同模型的 Issue 未过 / Solution 通过。</p><p>总分 &gt;0.8 采用严格大于；均分仅计算数值分数。分类数量涵盖全部审计任务，左侧筛选只影响当前列表。</p></div></details>
     <footer class="source-footer"><span>审计日期 ${esc(x.reviewedAt||x.dataUpdatedAt||'未记录')} · 统计来自 page/results-data.js（Issue v2）+ page/trace-data.js（Solution / 轨迹）</span><button type="button" class="text-button" data-action="copy-link">复制当前任务链接</button><span class="status-message" id="copy-status" role="status"></span></footer>`;
 }

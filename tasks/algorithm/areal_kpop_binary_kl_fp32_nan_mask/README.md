@@ -60,13 +60,14 @@ The diagnosis below explains the fault. The current required entities and minima
 mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
 evidence detail and repair suggestions do not add pass conditions.
 
-- **issue**: Verdict `unhealthy`. When binary KL is computed in float32 with eps=1e-8, the upper clamp value 1.0-eps rounds to exactly 1.0, so a sampled probability of exactly 1.0 produces a non-finite binary-KL term. When the binary-KL result is NaN or infinity, the KPop bounds check metric <= upper evaluates false and masks the corresponding saturated token from the policy loss. Independent defects are scored separately in `defect_recall`; evidence does not gate `core_pass`.
+- **issue**: Verdict `unhealthy`. When binary KL is computed in float32 with eps=1e-8, the upper clamp value 1.0-eps rounds to exactly 1.0, so a sampled probability of exactly 1.0 produces a non-finite binary-KL term. When the binary-KL result is NaN or infinity, the KPop bounds check metric <= upper evaluates false and masks the corresponding saturated token from the policy loss. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
 - **issue**: the shared structured evaluator reads `agent_answer.md` against
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
-  use `core_pass`: correct verdict, all required defect entities and mechanisms,
-  and no endorsed contradictory claim. C uses 3 votes; B/D use 1. Evidence is
-  non-blocking; `strict_pass`, `defect_recall` and `tiered_score` remain diagnostic.
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
