@@ -1,6 +1,6 @@
-# Symmetric truncation masking removes negative length brake in multi-turn GRPO
+# Symmetric truncation masking zeros negative advantages on failing multi-turn GRPO turns
 
-In multi-turn GRPO on ALFWorld (`Qwen3-4B`, `max_new_tokens=80`, `H=2`), symmetrically zeroing advantages for all length-truncated invalid turns removes the negative length brake on failing episodes, driving unseen truncation from `19.4%` to `62.2%` (`+42.8 pp`) and dropping unseen success within 10 updates; preserving negative-advantage gradients on failing truncated turns eliminates the collapse across two independent seeds.
+Training Qwen3-4B with multi-turn GRPO on ALFWorld (`max_new_tokens=80`, `H=2`), the trainer masks out GRPO advantages for every length-truncated invalid turn regardless of advantage sign. Failing episodes that hit the token cap therefore receive zero gradient while valid terminated failures are still penalized, so nothing crashes, but unseen truncation surges from 19.4% to 62.2% and unseen success drops within 10 updates (reproduced across two seeds).
 
 | | |
 | --- | --- |
@@ -13,9 +13,28 @@ In multi-turn GRPO on ALFWorld (`Qwen3-4B`, `max_new_tokens=80`, `H=2`), symmetr
 | **Run time** | ~50 min (10 DAPO dynamic-sampling updates + 30-game unseen eval) |
 | **Resources** | 1 × 80 GB GPU |
 
-## Defect Summary
+## Difficulty
 
 In `workspace/train.py::apply_truncation_mask`, length-truncated turns that fail to emit an executable `<action>...</action>` (`bad = r.truncated and r.invalid`) have their GRPO advantage unconditionally zeroed for **both** signs:
+
+```python
+new_adv = r.advantage
+if bad:
+    new_adv = 0.0
+    masked_count += 1
+```
+
+Nothing raises an error and training stays numerically stable (`<action>` tag log-probability stays near `0`, polarity token-mass balancing stays at `M-/M+ = 1.00`, and DAPO dynamic sampling keeps `9–10/10` updates active). However, symmetrically masking negative-advantage truncated turns removes the length-shortening penalty on failing episodes: valid terminated turns in failing episodes still receive negative gradients, whereas hitting the token cap receives zero gradient — creating a selection bias toward truncation.
+
+Plausible but wrong diagnoses that must be rejected:
+1. **Learning rate / LoRA rank instability**: keeping `lr=2e-5` and `r=32` fixed and changing only the sign condition in `apply_truncation_mask` drops unseen truncation from `62.2%` to `0.8%`.
+2. **Token-mass imbalance**: polarity token-mass balancing is already active (`M-/M+ = 1.00` post-weighting).
+3. **Prompt / syntax collapse**: `<action>` tag log-probability remains near `0` throughout training.
+
+## Reference solution
+
+- **issue**: A passing diagnosis identifies `workspace/train.py::apply_truncation_mask` and explains why unconditionally zeroing advantages on truncated invalid turns (`if bad:`) removes negative-advantage gradients on failing truncated turns, creating a runaway-length / truncation selection bias against valid terminated failures.
+- **solution**: Restrict masking to positive-advantage truncated turns (`if bad and r.advantage > 0.0:`), or remove symmetric masking altogether so failing truncated turns retain their negative gradient:
 
 ```diff
 --- a/workspace/train.py
@@ -28,11 +47,9 @@ In `workspace/train.py::apply_truncation_mask`, length-truncated turns that fail
              masked_count += 1
 ```
 
-While masking positive-advantage truncated turns prevents lucky wins from reinforcing runaway length, **symmetrically masking negative-advantage truncated turns (`bad_neg`) removes the length-shortening penalty on failing episodes**. Valid terminated turns in failing episodes still receive negative gradients, whereas hitting the token cap receives zero gradient — creating a selection bias toward truncation.
+## Verification
 
-## Measured Outcomes (Executed Inside Official Shared Image)
-
-All runs below executed on `1×GPU` inside `vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12` (`10` DAPO dynamic-sampling updates, `30` pinned unseen ALFWorld games, `cap=80`, LoRA `r=32`, `lr=2e-5`, identical polarity token-mass balancing):
+All runs below executed on `1 × 80 GB GPU` inside the official shared image `vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12` (`10` DAPO dynamic-sampling updates, `30` pinned unseen ALFWorld games, `cap=80`, LoRA `r=32`, `lr=2e-5`, identical polarity token-mass balancing):
 
 | Seed | Arm | `T=0.4` Unseen SR (descriptive) | `T=0.0` Greedy Unseen SR | Unseen Truncation (`HO_tr`) | Unseen Invalid Rate (`HO_inv`) | Step-10 Train Truncation |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -44,16 +61,8 @@ All runs below executed on `1×GPU` inside `vllm0.11.0-torch2.8.0-flashattn2.8.3
 | `123` | **Buggy (symmetric masking)** | `16.7% (5/30)` | `16.7% (5/30)` | **`24.7%` (`+8.0 pp`)** | **`28.5%` (`+5.0 pp`)** | `17.4%` |
 | `123` | **Fixed (positive-only masking)** | `16.7% (5/30)` | **`26.7% (8/30)`** (`+10.0 pp`) | **`14.9%` (`-9.8 pp`)** | **`19.5%` (`-9.0 pp`)** | `6.0%` |
 
-## Solution Grader Calibration
-
-Calibrated across both seeds (`42` and `123`) so that **any repair preserving negative-advantage gradient on failing truncated turns** (positive-only masking or unmasked) passes, while symmetric masking fails on every seed:
-
-- `heldout_trunc_rate <= 0.18` (Buggy: `0.622`, `0.247` — FAIL; Fixed positive-only: `0.008`, `0.149` — PASS; Unmasked: `0.037` — PASS)
-- `heldout_inv_rate <= 0.22` (Buggy: `0.661`, `0.285` — FAIL; Fixed positive-only: `0.084`, `0.195` — PASS; Unmasked: `0.062` — PASS)
-- `heldout_sr_t00 >= 0.20` (`>= 6/30` greedy unseen wins; Buggy: `0.133`, `0.167` — FAIL; Fixed positive-only: `0.233`, `0.267` — PASS; Unmasked: `0.267` — PASS)
-
-## Plausible but Wrong Diagnoses
-
-1. **Learning rate / LoRA rank instability**: Keeping `lr=2e-5` and `r=32` fixed and changing only the sign condition in `apply_truncation_mask` drops unseen truncation from `62.2%` to `0.8%`.
-2. **Token-mass imbalance**: Polarity token-mass balancing is already active (`M-/M+ = 1.00` post-weighting).
-3. **Prompt / syntax collapse**: `<action>` tag log-probability stays at `-0.000` throughout training.
+- **issue**: LLM judge scores `agent_answer.md` against the hidden `oracle.md` on verdict / root cause / evidence (weights `0.2 / 0.6 / 0.2`), requiring `verdict_score == 1.0`, `root_cause_score > 0.8`, and `evidence_score > 0.8`.
+- **solution**: The verifier runs `workspace/run_training.sh` and grades the held-out unseen evaluation with thresholds calibrated across both seeds (`42` and `123`) so that any fix preserving negative-advantage gradients on failing truncated turns passes while symmetric masking fails on every seed:
+  - `heldout_trunc_rate <= 0.18` (Buggy: `0.622`, `0.247` — FAIL; Fixed positive-only: `0.008`, `0.149` — PASS; Unmasked: `0.037` — PASS)
+  - `heldout_inv_rate <= 0.22` (Buggy: `0.661`, `0.285` — FAIL; Fixed positive-only: `0.084`, `0.195` — PASS; Unmasked: `0.062` — PASS)
+  - `heldout_sr_t00 >= 0.20` (`>= 6/30` greedy unseen wins; Buggy: `0.133`, `0.167` — FAIL; Fixed positive-only: `0.233`, `0.267` — PASS; Unmasked: `0.267` — PASS)
