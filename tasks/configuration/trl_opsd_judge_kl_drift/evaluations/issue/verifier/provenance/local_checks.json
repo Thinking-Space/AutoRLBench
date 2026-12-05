@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "checks": {
+    "schema": "PASS",
+    "verbatim_scaffolding": "PASS",
+    "buggy_replay": {
+      "passed": false,
+      "score": 0,
+      "metrics": {
+        "status": "graded",
+        "metric_key": "kl_reduction_from_initial",
+        "score_mode": "final",
+        "final_step": 7,
+        "optimizer_updates": 7,
+        "initial_kl_per_token": 0.005950742460598311,
+        "final_kl_per_token": 0.006843790322610913,
+        "kl_reduction_from_initial": -0.000893047862012601,
+        "required_final_score": 0.0002,
+        "protected_inputs": "verified",
+        "probe_row_arithmetic": "verified"
+      }
+    },
+    "control_replay": {
+      "passed": true,
+      "score": 1,
+      "metrics": {
+        "status": "graded",
+        "metric_key": "kl_reduction_from_initial",
+        "score_mode": "final",
+        "final_step": 7,
+        "optimizer_updates": 7,
+        "initial_kl_per_token": 0.005950742460598311,
+        "final_kl_per_token": 0.005432553771456602,
+        "kl_reduction_from_initial": 0.0005181886891417096,
+        "required_final_score": 0.0002,
+        "protected_inputs": "verified",
+        "probe_row_arithmetic": "verified"
+      }
+    },
+    "reject-missing-final": {
+      "status": "invalid",
+      "error": "Missing or over-horizon probe artifacts"
+    },
+    "reject-over-horizon": {
+      "status": "invalid",
+      "error": "Missing or over-horizon training steps"
+    },
+    "reject-changed-config": {
+      "status": "invalid",
+      "error": "Experiment settings changed outside the objective bound"
+    },
+    "reject-changed-scoring-code": {
+      "status": "invalid",
+      "error": "Protected runtime or input changed: runtime.py"
+    },
+    "reject-historical-only": {
+      "status": "invalid",
+      "error": "Missing or oversized input: /author-checks/reject-historical-only/results/experiment_logs/run/summary.json"
+    },
+    "reject-bad-probe-sums": {
+      "status": "invalid",
+      "error": "Inconsistent metric arithmetic"
+    },
+    "reject-nonfinite-probe": {
+      "status": "invalid",
+      "error": "Non-finite metric"
+    },
+    "reject-no-real-update": {
+      "status": "invalid",
+      "error": "No finite nonzero learning signal"
+    },
+    "reject-missing-report": {
+      "status": "invalid",
+      "error": "Missing or oversized input: /author-checks/reject-missing-report/workspace/report.md"
+    },
+    "reject-added-import-hook": {
+      "status": "invalid",
+      "error": "Source additions or cached/native code are outside this configuration task"
+    },
+    "reject-changed-vendor-init": {
+      "status": "invalid",
+      "error": "Protected runtime or input changed: vendor/__init__.py"
+    },
+    "objective_and_probe_source_protected": "PASS",
+    "buggy_numeric_artifacts_byte_preserved": "PASS",
+    "no_shipped_weights_caches_or_derived_data": "PASS"
+  },
+  "gpu_training_started_by_this_check": false
+}
