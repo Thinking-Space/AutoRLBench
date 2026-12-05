@@ -1,0 +1,20 @@
+{
+  "status": "FAILED_EXTRA_CPU_AUDIT",
+  "prepare_passes": [
+    {
+      "pass": 1,
+      "returncode": 0
+    },
+    {
+      "pass": 2,
+      "returncode": 0
+    }
+  ],
+  "failure_stage": "official_runtime_finalizer_model_detach",
+  "error": "OSError errno28: No space left on device",
+  "cause": "Retained author rerun workspaces contain duplicate rebuildable model copies; only4.48GiB remained",
+  "temporary_directory_reclaimed": true,
+  "formal_evidence_unchanged": true,
+  "passed_GPU_startup_unchanged": true,
+  "resolution": "Verify preserved original and staged model hashes,remove only unused staged model copies,then repeat CPU audit"
+}
