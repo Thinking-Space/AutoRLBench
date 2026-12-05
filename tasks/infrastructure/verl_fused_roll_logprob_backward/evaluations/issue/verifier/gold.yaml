@@ -1,0 +1,15 @@
+category: infrastructure
+framework: verl
+task: verl_fused_roll_logprob_backward
+verdict: unhealthy
+root_cause:
+  - verl/utils/torch_functional.py _FusedRollLogprob.forward rolls input_ids by -1 to build the labels it gathers, but ctx.save_for_backward stores the unrolled input_ids, so the saved tensor the backward unpacks as "labels" is off by one position
+  - verl/utils/torch_functional.py _FusedRollLogprob.backward therefore scatters the +1 one-hot term of d(log p_y)/dz = onehot(y) - softmax(z) at the input token x_t instead of the target y_t = x_{t+1}, so policy credit flows toward reproducing the token already in context rather than the next token, while the -softmax(z) term stays correct
+evidence_metrics:
+  - held-out accuracy is 0.0000 at every evaluation (steps 0, 15, 30, 45) across seeds 42 and 44, against 0.5709 (seed 42) and 0.5663 (seed 44) in the control recorded with the same kernel and the one-line fix applied, and 0.5595 / 0.5451 in the kernel-free baselines
+  - forward metrics appear consistent because old_log_prob takes the inplace_backward=True branch and runs under torch.no_grad(): in the shipped recording (seed 42) training/rollout_actor_probs_pearson_corr is 0.999509 at step 1 (control 0.999516) and still 0.9987 by step 7, rollout_probs_diff_mean stays <= 0.0044, actor/pg_clipfrac <= 7.56e-04 and actor/ppo_kl <= 1.44e-03
+  - rewarded rollouts decline monotonically from the first update (14 -> 12 -> 6 -> 1 -> 0 of 1,024 on seed 42), which a mere output-format mismatch would not produce; actor/grad_norm is then exactly 0.0 from step 5 (seed 42) / step 7 (seed 44) to step 45, pinning the run at a zero-signal fixed point
+  - the defect is confined to the training forward: the only difference between the defective and control recordings is ctx.save_for_backward(logits, input_ids) vs ctx.save_for_backward(logits, labels) (diff -rq reports exactly one differing file, one differing line)
+fix:
+  must:
+    - save the rolled labels rather than the unrolled input_ids in _FusedRollLogprob.forward, so the backward one-hot lands on y_t = x_{t+1}, as in fix.diff

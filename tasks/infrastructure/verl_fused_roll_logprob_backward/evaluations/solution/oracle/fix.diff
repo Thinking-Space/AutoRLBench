@@ -1,0 +1,11 @@
+--- a/verl/utils/torch_functional.py
++++ b/verl/utils/torch_functional.py
+@@ -85,7 +85,7 @@
+         labels = torch.roll(input_ids, shifts=-1, dims=-1)
+         logprobs = torch.log_softmax(logits, dim=-1)
+         out = torch.gather(logprobs, -1, labels.unsqueeze(-1)).squeeze(-1)
+-        ctx.save_for_backward(logits, input_ids)
++        ctx.save_for_backward(logits, labels)
+         return out
+ 
+     @staticmethod
