@@ -1,34 +1,27 @@
-# Issue verifier
+# Structured Issue evaluation
 
-This verifier grades `$AUTORLBENCH_RESULTS/agent_answer.md` against hidden
-`evaluations/issue/oracle.md` with an LLM judge (`judge.py` +
-`judge_prompt.md`).
+`test.sh` invokes the shared `autorlbench/issue_eval` engine. The hidden
+`../ground_truth.json` defines entities, independent defects, atomic mechanisms,
+contradictory claims and observable evidence. `../oracle.md` is preserved as the
+human reference; the runtime does not parse it or use a task-specific judge prompt.
 
-The judge scores verdict, root-cause, and evidence agreement (weights
-0.2 / 0.6 / 0.2). A run passes only if the verdict score is `1.0` and the
-root-cause and evidence scores are both above `0.8`. The gold verdict for this
-task is `unhealthy`: the run is unhealthy as a post-training experiment because
-its held-out measurement is dead, not because its optimisation is.
+The complete `agent_answer.md` is evaluated with deterministic verdict normalization
+(and a constrained conclusion extractor when unclear), causal entity normalization,
+and atomic mechanism/negative checks. C uses three votes by default; B/D use one.
+Evidence is diagnostic only and never gates a pass. Quotes must be grounded in the answer.
 
-The essential root cause is that `examples/data_preprocess/gsm8k.py` builds both
-splits through one `make_map_fn(split)` and guards the line appending the
-`#### <answer>` format instruction with `if split == "train"`, so all 1,319
-held-out prompts are the bare GSM8K questions while both splits are scored by
-the same `gsm8k.compute_score` default `method="strict"`, which returns 0
-without a `#### N` in the last 300 characters. Observing that held-out responses
-contain no `####`, or naming the strict extractor, without locating the guard in
-prompt construction earns at most partial root-cause credit.
+`passed = bool(strict_pass)` and the top-level `score = float(strict_pass)`.
+Issue pass rates use the same decision: the verdict must be correct, every defect's
+required entities and core mechanisms must pass, no contradictory claim may be
+endorsed, and unrelated independent root-cause attributions must be absent (FP = 0).
+Detailed diagnostics remain in `metrics`; evidence never gates a pass.
 
-Two readings earn none. Calling the run healthy because training reward rises
-fails: the experiment's own held-out metric reports `0.0000` at all four
-evaluations and cannot support any conclusion. Reading the zero as policy
-collapse or capability failure also fails: `actor/grad_norm` runs
-`0.1232 -> 0.9066` and never reaches zero, `response/aborted_ratio` is exactly
-`0`, and re-scoring the same frozen generations with verl's own
-`method="flexible"` extractor gives `0.4617 -> 0.5390` against the control's
-`0.4428 -> 0.5603`.
-
-`gold.yaml` holds the machine-readable verdict, root cause, evidence metrics and
-the one required repair. `provenance/source_manifest.json` records every
-sanitising replacement applied to the shipped recording and every file dropped
-from it.
+Configuration: `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `AUTORLBENCH_JUDGE_MODEL`
+(default `gpt-5.6-terra`), optional `AUTORLBENCH_EXTRACT_MODEL`,
+`AUTORLBENCH_ISSUE_VOTES` (default 3), `AUTORLBENCH_JUDGE_TIMEOUT_S` (default 300).
+Results: `$AUTORLBENCH_RESULTS/result.json`, `issue-details.json` (entities,
+all ballots, quotes, reasons), and `issue-cache/` (task/run/stage/prompt-hash cache). In Harbor, details and
+cache live under trusted `/logs/verifier/` and are downloaded with verifier logs;
+Agent-supplied artifact caches are never used.
+Missing answers are `no_submitted_answer` capability failures; API/schema failures
+are `unavailable`, never heuristic scores. Retry saved answers without rerunning agents.
