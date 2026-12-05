@@ -1,0 +1,36 @@
+title = "Scrambled vLLM top-k IDs, rolled packed inputs, and shallow-copied FSDP parameters stall science OPSD"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "Science"
+tags = ["opsd", "topk-id-sort-mismatch", "packed-input-shift", "optimizer-parameter-copy", "multi-subsystem-compound"]
+
+[submitter]
+name = "Junwei He"
+github = "jweihe"
+affiliation = "ModelBest"
+
+[model]
+name = "Qwen/Qwen3-4B (student) + Qwen/Qwen3-8B (teacher & rubric judge)"
+
+[dataset]
+name = "RaR-Science Rubric Reasoning (4,096 train / 128 held-out)"
+
+[training]
+framework = "verl"
+algo = "opsd"
+script = "scripts/run_train.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 4
+prepare = "environment/prepare.sh"
+
+[environment.env]
+WANDB_MODE = "offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "Three independent implementation bugs across rollout extraction, packed FSDP model inputs, and optimizer parameter binding prevent cross-model science OPSD from learning despite clean completion and a small batching-induced held-out drift (0.7358 -> 0.7688 on seed 42; 0.7390 -> 0.7631 on seed 73): (1) verl/verl/workers/rollout/vllm_rollout/utils.py::extract_prompt_logprobs appends sorted(prompt_ids) alongside rank-ordered prompt_logprobs, assigning the teacher's rank-1 probability to the smallest numeric token ID; (2) verl/verl/workers/engine/fsdp/transformer_impl.py::FSDPEngineWithLMHead.prepare_model_inputs feeds left-rolled input_ids_rmpad_rolled into model_inputs under use_remove_padding=True so each response position already sees the token it is meant to predict; and (3) verl/verl/workers/config/optimizer.py::build_optimizer applies [copy(group) for group in parameters] to bare FSDP Parameter objects, creating new leaf wrappers with grad=None so AdamW skips every parameter update while pre-clip grad_norm (0.6437 JSD) appears active. Repairing only 2 of 3 causes crashes or stalls held-out performance (C_011 best 0.7265, final 0.0073; C_101 best 0.7528, final 0.1671; C_110 best 0.7725, final 0.7467), whereas repairing all 3 drops JSD (0.0535 -> 0.0329) and lifts best val-core/science_heldout/acc/mean@1 to 0.8123 (seed 42) and 0.7919 (seed 73)."
