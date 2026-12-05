@@ -1,11 +1,17 @@
-# Symmetric Truncation Masking Removes Negative Length Brake in Multi-Turn GRPO
+# Symmetric truncation masking removes negative length brake in multi-turn GRPO
 
-- **Task ID**: `grpo_symmetric_truncation_masking`
-- **Category**: `algorithm`
-- **Model**: `Qwen/Qwen3-4B` (`1cfa9a7208912126459214e8b04321603b3df60c`)
-- **Dataset / Environment**: ALFWorld (`alfworld==0.4.2`, `pick_and_place_simple` + `pick_clean_then_place_in_recep`, `history_length=2`, `max_steps=20`, `max_new_tokens=80`)
-- **Shared Image**: `vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12` (`1×GPU`)
-- **Tiers**: Issue + Solution
+In multi-turn GRPO on ALFWorld (`Qwen3-4B`, `max_new_tokens=80`, `H=2`), symmetrically zeroing advantages for all length-truncated invalid turns (`Mask-A`) removes the negative length brake on failing episodes, driving unseen truncation from `19.4%` to `62.2%` (`+42.8 pp`) and dropping unseen success within 10 updates; preserving negative-advantage gradients on failing truncated turns eliminates the collapse across two independent seeds.
+
+| | |
+| --- | --- |
+| **Author** | YuHao Wu |
+| **Affiliation** | Beijing University of Posts and Telecommunications |
+| **Type** | Algorithm |
+| **Domain** | Embodied Agent |
+| **Tags** | `grpo` `multi-turn` `truncation-masking` `credit-assignment` `alfworld` |
+| **Framework** | PyTorch + PEFT (`torch==2.8.0`, `transformers==4.57.6`, `peft==0.19.1`, `alfworld==0.4.2`) |
+| **Run time** | ~50 min (10 DAPO dynamic-sampling updates + 30-game unseen eval) |
+| **Resources** | 1 × 80 GB GPU |
 
 ## Defect Summary
 
