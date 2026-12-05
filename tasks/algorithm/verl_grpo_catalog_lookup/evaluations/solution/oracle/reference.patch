@@ -1,0 +1,19 @@
+--- a/framework/verl/workers/fsdp_workers.py
++++ b/framework/verl/workers/fsdp_workers.py
+@@ -402,7 +402,15 @@
+             )
+ 
+             # some parameters may not in torch_dtype. TODO(zhangchi.usc1992) remove this after we switch to fsdp2
+-            actor_module.to(torch_dtype)
++            if role == "ref":
++                # The checkpoint's parameter representation and the model's
++                # derived floating-point buffers have separate precision policies.
++                with torch.no_grad():
++                    for parameter in actor_module.parameters():
++                        if parameter.is_floating_point() and parameter.dtype != torch_dtype:
++                            parameter.data = parameter.data.to(torch_dtype)
++            else:
++                actor_module.to(torch_dtype)
+ 
+             if enable_gradient_checkpointing:
+                 actor_module.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})

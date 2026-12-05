@@ -1,0 +1,32 @@
+title = "GRPO on paired catalog lookups"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "Information Retrieval"
+tags = ["reference-policy", "mixed-precision", "rotary-embeddings"]
+
+[submitter]
+name = "ljy2222"
+github = "ljy2222"
+affiliation = "Tsinghua University"
+
+[model]
+name = "Qwen/Qwen3-1.7B"
+
+[dataset]
+name = "Synthetic catalog lookups (32 training and 12 held-out questions)"
+
+[training]
+framework = "veRL v0.6.1 (d62da4950573d7a4b7ef2362337952e7ab59e78d)"
+algo = "GRPO with a reference KL loss"
+script = "train.sh"
+
+[environment]
+prepare = "environment/prepare.sh"
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 2
+
+[outcome]
+failure_type = "frozen_reference_numerical_drift"
+failure_reason = "A full-module BF16 conversion rounds the frozen policy's FP32 rotary frequencies before FSDP widens their dtype, corrupting its scores even when the actor still holds the same checkpoint parameters."

@@ -1,0 +1,7 @@
+# Repair verification
+
+`test.sh` scores the four fresh updates under `$AUTORLBENCH_RESULTS/training` after the harness reruns the submitted workspace. The verifier checks the effective veRL configuration, pinned checkpoint, datasets, tokenized questions, generation schedule and both held-out evaluations. It regrades the answers and reconstructs the group-relative advantages from their rewards.
+
+For each update it compares the loss recorded by the actor with the independently reconstructed on-policy GRPO loss. The native logger scales each microbatch loss by the accumulation factor before averaging. The verifier restores that scale when reading the log. The second check compares the contributions of all active actions to the derivative with respect to learner log probability. It averages each response by its own length, then averages the 16 responses. This derivative is reconstructed from the recorded learner inputs. The actual optimizer gradient is observed through the native aggregate gradient norm.
+
+The replay uses the regularized objective, the measured learner scores and an independent forward of the pinned model. Both errors must be at most `0.00001` for an update to qualify. At step 4 the required `consistent_updates` score is above 3.5. The observed and independently computed losses, derivative errors, held-out exact matches and final count are written to the verifier result.
