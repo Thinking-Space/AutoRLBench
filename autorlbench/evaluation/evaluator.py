@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shlex
 import shutil
+import stat
 import tempfile
 import uuid
 from dataclasses import dataclass, replace
@@ -32,6 +34,31 @@ from ..runtimes import (
 from ..utils.filesystem import copy_tree, ensure_dir, tree_digest, write_text
 from .run_log import RunLog
 from .run_spec import load_run_spec
+
+
+def _clear_log_root(results: Path, relative: str) -> None:
+    """Remove a prior log root without following links outside results."""
+    parts = Path(relative).parts
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    parent = os.open(results, flags)
+    try:
+        for part in parts[:-1]:
+            try:
+                child = os.open(part, flags, dir_fd=parent)
+            except FileNotFoundError:
+                return
+            os.close(parent)
+            parent = child
+        try:
+            info = os.stat(parts[-1], dir_fd=parent, follow_symlinks=False)
+        except FileNotFoundError:
+            return
+        if stat.S_ISDIR(info.st_mode):
+            shutil.rmtree(parts[-1], dir_fd=parent)
+        else:
+            os.unlink(parts[-1], dir_fd=parent)
+    finally:
+        os.close(parent)
 
 
 def validate_staging_parent(parent: Path, task_ids) -> Path:
@@ -452,7 +479,7 @@ class TaskEvaluator:
         # Grading only ever sees this pass: clear the log roots the spec declares first. Old logs an
         # agent left behind by training against the protocol do not count.
         for log_root in spec.log_roots:
-            shutil.rmtree(run.results / log_root, ignore_errors=True)
+            _clear_log_root(run.results, log_root)
         timeout_s = spec.timeout_s if spec.timeout_s is not None else config.timeout_s
         # References like $AUTORLBENCH_RESULTS in spec.env have to become this backend's real paths
         # (/results under docker, a host directory under local). standard_env only reads the request's
