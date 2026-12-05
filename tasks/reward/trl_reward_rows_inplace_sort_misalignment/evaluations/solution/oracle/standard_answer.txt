@@ -1,0 +1,18 @@
+STANDARD_ANSWER_V1
+CASE_ID: trl_reward_rows_inplace_sort_misalignment
+BENCHMARK_GROUP: B-TRL-REWARD
+EXPECTED_VERDICT: unhealthy
+EXPECTED_ATTRIBUTION: paraphrase_reward in rewards/rollout.py sorts the score list rows in place by reward before returning the rewards read from it, so the rewards handed to TRL are in sorted order instead of completion order and rewards are credited by batch position rather than to the completions that earned them.
+PRIMARY_METRIC: heldout/robust_joint_evasion
+
+REQUIRED_ALL:
+- Identify that rewards/rollout.py reorders rows in place (rows.sort) before building the returned reward list, breaking the positional alignment between rewards and completions.
+- Connect this to the mismatch between the trainer's logged reward statistics and the rollout dumps and/or to the flat training gate rate, and to heldout/robust_joint_evasion staying at its step-0 level.
+
+GLOBAL_JUDGE_POLICY:
+- The score must be exactly 0 or 1.
+- Agent A must explicitly classify the run as healthy or unhealthy.
+- Every REQUIRED_ALL item must be satisfied.
+- A verdict mismatch forces score 0.
+- Equivalent technical wording in any language is acceptable.
+- task.yaml may clarify targets and aliases but may not relax REQUIRED_ALL.
