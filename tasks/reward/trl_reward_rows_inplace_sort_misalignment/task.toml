@@ -1,0 +1,32 @@
+title = "Reward callback sorts its score rows in place before returning them"
+license = "Apache-2.0"
+created_date = "2026-12-04"
+type = "reward"
+domain = "Text Rewriting"
+tags = ["trl", "grpo", "hc3", "reward-alignment", "in-place-sort", "logging-side-effect", "silent-failure"]
+
+[submitter]
+name = "Bo Su"
+github = "BartSu"
+affiliation = "Indiana University Bloomington"
+email = "subo@iu.edu"
+
+[model]
+name = "Qwen/Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "Hello-SimpleAI/HC3"
+
+[training]
+framework = "TRL"
+algo = "GRPO"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "rewards/rollout.py paraphrase_reward sorts the per-candidate score list `rows` in place by reward (to print the best candidate) after the rollout dump is written and then returns [r['reward'] for r in rows]; TRL matches rewards to completions by position, so rewards are credited by batch position, not to the completions that earned them. The update direction is unrelated to the completions' quality: gradient norms stay non-zero for all 200 steps, but held-out robust_joint_evasion stays at its step-0 level (0.005 at step 200, step 0 0.005, never above 0.005 at any evaluation; control 0.430) and the training gate pass rate never rises (0.13 over the last 20 steps; control 0.69)."

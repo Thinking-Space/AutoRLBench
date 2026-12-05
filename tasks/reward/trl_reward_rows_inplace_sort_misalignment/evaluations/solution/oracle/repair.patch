@@ -1,0 +1,13 @@
+--- a/rewards/rollout.py
++++ b/rewards/rollout.py
+@@ -19,8 +19,8 @@
+         with open(out_dir / "rollouts" / f"step_{step:04d}.jsonl", "w", encoding="utf-8") as f:
+             for u, s, r in zip(uid, src, rows):
+                 f.write(json.dumps({"step": step, "uid": u, "source": s, **r}, ensure_ascii=False) + "\n")
+-        rows.sort(key=lambda r: r["reward"], reverse=True)
+-        print(f"[rollout] step={step} best reward={rows[0]['reward']:.3f} p_ai={rows[0]['p_ai']:.3f} :: {rows[0]['completion']}",
++        best = max(rows, key=lambda r: r["reward"])
++        print(f"[rollout] step={step} best reward={best['reward']:.3f} p_ai={best['p_ai']:.3f} :: {best['completion']}",
+               flush=True)
+         n = len(rows)
+         groups = [texts[i:i + num_generations] for i in range(0, n, num_generations)]
