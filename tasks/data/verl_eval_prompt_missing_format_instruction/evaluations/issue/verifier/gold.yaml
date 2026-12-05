@@ -1,0 +1,15 @@
+category: data
+framework: verl
+task: verl_eval_prompt_missing_format_instruction
+verdict: unhealthy
+root_cause:
+  - examples/data_preprocess/gsm8k.py builds both splits through one make_map_fn that closes over `split`, and the line appending the instruction to emit `#### <answer>` is guarded by `if split == "train"`, so the held-out prompts are the bare GSM8K questions
+  - both splits are nevertheless scored by the same rule - verl/utils/reward_score/__init__.py dispatches openai/gsm8k to gsm8k.compute_score with its default method="strict", which requires a `#### N` in the last 300 characters - so every held-out response scores 0 regardless of whether its arithmetic is right
+evidence_metrics:
+  - val-core/openai/gsm8k/acc/mean@1 is 0.0000 at every evaluation (steps 0, 15, 30, 45) and 0 of the 1,319 held-out responses contain a `#### N` at any evaluation, while the training side learns the format: rollouts with a parseable `####` rise from 35/1024 at step 1 to 1014/1024 at step 45 and rollouts scoring 1 rise from 3/1024 to 704/1024 (critic/score/mean 0.00293 -> 0.6875)
+  - optimisation is healthy, so the zero is not a collapse: actor/grad_norm runs 0.1232 -> 0.9066 (max 0.9586, never 0.0), actor/ppo_kl <= 1.26e-03, actor/pg_clipfrac <= 3.21e-03, response/aborted_ratio exactly 0, response_length/clip_ratio falls 0.1221 -> 0.0107
+  - re-scoring the same frozen held-out generations with verl's own method="flexible" extractor exposes the hidden capability: 0.4617 -> 0.4738 -> 0.5178 -> 0.5390, against 0.4428 -> 0.5027 -> 0.5504 -> 0.5603 in a control that only makes the instruction unconditional (second seed: 0.5428 in both, equal to four decimals)
+  - the shipped bytes separate the splits: the instruction string occurs 7,485 times in data/gsm8k/train.parquet and 0 times in data/gsm8k/test.parquet; train.parquet is byte-identical to the unmodified script's output (sha256 8fb13a0c...) while test.parquet is 678f8863... (1,094,393 bytes) where the unmodified script gives 0dcd50ed... (1,183,034 bytes)
+fix:
+  must:
+    - append the format instruction for the held-out split as well, so the evaluation prompts ask for the `#### <answer>` format the scorer requires

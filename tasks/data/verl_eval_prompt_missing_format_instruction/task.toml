@@ -1,0 +1,40 @@
+title = "The held-out split is built without the format instruction the reward requires"
+license = "Apache-2.0"
+created_date = "2026-12-05"
+type = "data"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "train-eval-mismatch", "prompt-construction", "evaluation-blind", "issue-only"]
+
+[submitter]
+name = "Maoqi Liu"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_gsm8k_grpo.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 2
+
+# Two-GPU task: FSDP actor is sharded over both GPUs and vLLM rollout runs
+# tensor-parallel over the same two devices (recorded on 2 x NVIDIA H20).
+[environment.env]
+WANDB_MODE = "offline"
+WANDB_API_KEY = "autorlbench-offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "evaluation_blind_to_learning"
+failure_reason = "examples/data_preprocess/gsm8k.py builds both splits through one make_map_fn that closes over `split`, and the line that appends the instruction telling the model to emit `#### <answer>` is guarded by `if split == \"train\"`. The shipped data/gsm8k/train.parquet therefore carries that instruction (the string occurs 7,485 times in its bytes) while data/gsm8k/test.parquet never does (zero occurrences), yet both splits are scored by the same strict GSM8K rule, which returns 0 unless a `#### N` is present in the last 300 characters. Training works: rollouts carrying a parseable `####` rise from 35/1024 at step 1 to 1014/1024 at step 45 and critic/score/mean rises 0.00293 -> 0.6875, with actor/grad_norm healthy throughout (0.1232 -> 0.9066, max 0.9586, never zero), actor/ppo_kl <= 1.26e-03, actor/pg_clipfrac <= 3.21e-03, response/aborted_ratio exactly 0 and response_length/clip_ratio falling 0.1221 -> 0.0107. But the held-out prompts never ask for `####`, so the policy answers them in its native format and not one of the 1,319 responses contains a `#### N` at any of the four evaluations; val-core/openai/gsm8k/acc/mean@1 is 0.0000 at steps 0, 15, 30 and 45. Re-scoring the same frozen generations with verl's own flexible extractor shows the capability the metric cannot see: 0.4617 -> 0.4738 -> 0.5178 -> 0.5390, against 0.4428 -> 0.5027 -> 0.5504 -> 0.5603 in a control that differs only in making the instruction unconditional. The reported zero is a measurement failure, not a training failure."
+
+[security]
+requires_isolated_stages = true
