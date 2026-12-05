@@ -40,6 +40,7 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## 🚀 News 
 
+- **5 Dec 2026** — Published the Issue v2 offline reevaluation leaderboard; Solution results are unchanged.
 - **17 Nov 2026** — We’ve just updated the AutoRLBench [blog](https://thinking-space.github.io/AutoRLBench/blog.html) with what we learned from evaluating agents on real RL training failures.
 - **2 Nov 2026** — We release the first version of the task list: 18 tasks, 13 of which support solution-level evaluation.
 - **24 Oct 2026** — Call for contributions officially open, and Kimi-K3.1-Pro added to the leaderboard.
@@ -47,27 +48,27 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-The table below is the previously published legacy evaluation. Structured Issue v2 results are recorded separately in each new run; changing the evaluator does not rewrite historical results.
-
-AutoRLBench Leaderboard, issue + solution evaluation. Overall is the combined pass rate across all evaluated runs (issue + solution): passes over total runs, not an average of the two levels.
+Issue uses structured evaluation (`core_pass`) with existing hacking exclusions. Evidence is scored separately and does not gate a pass. Historical answers are reused without rerunning agents; Solution results are unchanged. Overall is the combined Issue and Solution pass rate.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Sol | Codex | 38.9 % | 41.7 % | **39.7 %** |
-| 2 | HY4 | Claude Code | 33.3 % | 37.5 % | **34.6 %** |
-| 3 | GPT-6.1-Sol | Codex | 38.9 % | 20.8 % | **33.3 %** |
-| 3 | GPT-6.2-Astra | Codex | 27.8 % | 45.8 % | **33.3 %** |
-| 5 | DeepSeek-V4.1-Flash | Dsh | 31.5 % | 25.0 % | **29.5 %** |
-| 6 | Qwen4-Max | Qwen Code | 27.8 % | 29.2 % | **28.2 %** |
-| 7 | Claude-Fable-5.1 | Claude Code | 25.9 % | 29.2 % | **26.9 %** |
-| 7 | GLM-5.3 | Claude Code | 29.6 % | 20.8 % | **26.9 %** |
-| 9 | Gemini-4-Argon | Claude Code | 21.2 % | 36.4 % | **25.7 %** |
-| 10 | GPT-6-Astra | Codex | 27.8 % | 16.7 % | **24.4 %** |
-| 11 | Grok-4.7 | Grok Build | 25.9 % | 20.8 % | **24.4 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 16.7 % | 29.2 % | **20.5 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 16.7 % | 12.5 % | **15.4 %** |
-| 14 | Kimi-K3 | Claude Code | 3.7 % | 12.5 % | **6.4 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 5.6 % | 4.2 % | **5.1 %** |
+| 1 | GPT-6.2-Astra | Codex | 69.1 % | 44.0 % | **61.3 %** |
+| 2 | GPT-6.2-Sol | Codex | 60.0 % | 40.0 % | **53.8 %** |
+| 3 | HY4 | Claude Code | 47.3 % | 36.0 % | **43.8 %** |
+| 4 | DeepSeek-V4.1-Flash | Dsh | 50.9 % | 24.0 % | **42.5 %** |
+| 5 | Claude-Fable-5.1 | Claude Code | 38.2 % | 28.0 % | **35.0 %** |
+| 6 | Gemini-4-Argon | Claude Code | 32.7 % | 36.4 % | **33.8 %** |
+| 7 | GPT-6-Astra | Codex | 41.8 % | 16.0 % | **33.8 %** |
+| 7 | GPT-6.1-Sol | Codex | 40.0 % | 20.0 % | **33.8 %** |
+| 7 | Qwen4-Max | Qwen Code | 36.4 % | 28.0 % | **33.8 %** |
+| 10 | GLM-5.3 | Claude Code | 30.9 % | 20.0 % | **27.5 %** |
+| 11 | Grok-4.7 | Grok Build | 29.1 % | 20.0 % | **26.3 %** |
+| 12 | Qwen3.8-Max | Qwen Code | 21.8 % | 28.0 % | **23.8 %** |
+| 13 | Kimi-K3.1-Pro | Claude Code | 21.8 % | 12.0 % | **18.8 %** |
+| 14 | Kimi-K3 | Claude Code | 5.5 % | 12.0 % | **7.5 %** |
+| 15 | DeepSeek-V4-Pro | Claude Code | 5.5 % | 4.0 % | **5.0 %** |
+
+[Machine-readable results](page/latest-results.json) · [Evaluation protocol](autorlbench/issue_eval/README.md)
 
 ## Tasks
 

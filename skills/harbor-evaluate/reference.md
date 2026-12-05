@@ -29,6 +29,8 @@ the root; `<agent>-<model>` is parsed from the forwarded `--agent/--model`, defa
         ├── autorlbench-harbor-command.json
         ├── trial.log                         # trial summary log
         ├── verifier/autorlbench-result.json  # the verifier's raw grading (issue judge / solution grader)
+        ├── verifier/issue-details.json       # structured checks, grounded quotes and C ballots
+        ├── verifier/issue-cache/             # task/run/stage/prompt-hash API cache
         ├── verifier/autorlbench-run.log       # (solution) the training log of the system re-run
         ├── artifacts/workspace/               # complete final workspace, including runtime assets
         ├── artifacts/autorlbench/prepared/    # complete prepared inputs for the separate verifier
@@ -93,7 +95,8 @@ harbor expands `${VAR}` templates from the process environment (including the re
 | `AUTORLBENCH_GROUND_TRUTH` | Issue evaluator | hidden runtime JSON in /tests; never exposed to Agent |
 | `AUTORLBENCH_ISSUE_VOTES` | Issue evaluator | C votes, default 3; B/D remain 1 |
 | `AUTORLBENCH_JUDGE_MODEL` | issue judge | injected into the verifier stage by `--judge-model` |
-| `AUTORLBENCH_JUDGE_TIMEOUT_S` | issue judge | 300s default per API request inside the container; the local re-judge (SKILL §2.4) for a slow judge is not bound by it |
+| `AUTORLBENCH_EXTRACT_MODEL` | entity extraction | set by `--extract-model`; defaults to the judge model |
+| `AUTORLBENCH_JUDGE_TIMEOUT_S` | issue judge | 300s default per API request; local rejudging uses `--timeout`, Harbor uses `--judge-timeout` |
 | `<per-agent keys>` | the chosen agent | the agent CLI runs in-container; credentials injected by harbor (e.g. `ANTHROPIC_API_KEY`) |
 | `AUTORLBENCH_WORKSPACE` / `AUTORLBENCH_RESULTS` | both stages | always `/workspace` / `/logs/artifacts`; where the agent writes deliverables |
 

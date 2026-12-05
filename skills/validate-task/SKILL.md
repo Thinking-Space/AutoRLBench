@@ -81,7 +81,15 @@ review report with a readiness verdict and actionable recommendations.
 - Required files exist: `README.md`, `task.toml`, `run_spec.json`, `workspace/`,
   `evaluations/issue/{instruction.md,oracle.md,ground_truth.json,verifier/test.sh}`, and
   `environment/prepare.sh`.
-- Review `ground_truth.json` against the complete Oracle: independent defects, minimal required entities and aliases, 1–2 core mechanisms per defect, directly contradictory false negatives, and observable evidence only. Every M check must bind to one defect; no task-specific judge files. Evidence and extra hypotheses must not become core vetoes.
+- Review `ground_truth.json` against the complete Oracle and task TOML using the
+  [GT authoring contract](../../autorlbench/issue_eval/README.md#authoring-ground-truth).
+  Every M check must bind to exactly one defect and match its top-level object;
+  entities must bind to the correct independent defect. Inspect false-claim
+  polarity, unsafe aliases, hidden-control leakage and evidence fragments.
+  Prioritize multi-defect tasks, entity-NA tasks, defects with more than two M
+  checks, entities with fewer than two aliases or short generic tokens, and
+  compound/long negatives. No task-specific judge files. Evidence and extra
+  hypotheses must not become core vetoes.
 - `task.toml` and `README.md` agree on title, model, dataset, framework,
   algorithm, GPU count, run time, and failure description. `type` matches the
   category directory and the README `Type` row; `domain` matches the README
@@ -202,10 +210,18 @@ review report with a readiness verdict and actionable recommendations.
 ### 6. Verifier and scoring
 
 - `evaluations/issue/verifier/test.sh` is safe to execute, exits with a meaningful
-  status, and calls the documented judge or grading logic.
+  status, and calls the shared `autorlbench.issue_eval` runner. Validate all
+  `ground_truth.json` files with `load_ground_truth` before any LLM evaluation;
+  schema validation supplements the per-task Oracle comparison.
 - The shared structured evaluator requires the correct verdict, all required
   defect entities/mechanisms and no endorsed contradictory claim. Evidence is
   non-blocking. Primary score is core_pass; partial/strict metrics are separate.
+- C uses three votes by default; B/D use one. Core credit requires an affirmative
+  diagnosis with correct direction, roles, trigger and scope. Silence and an
+  explicitly denied defect earn no credit. Audit quotes must come from the
+  answer, including NO ballots. API/schema failures are unavailable; missing
+  submissions are valid zeros. Preserve original answers and cached judgments
+  during offline review; do not rerun agents just to retry the evaluator.
 - If a solution tier exists, its control comparison is clean: same data, seed,
   model, budget, environment, and everything except the claimed fix. Any other
   difference is a confounder and must be justified or removed.

@@ -44,11 +44,11 @@
        directory instead. */
     const PROBE_FILES = {
         'environment': ['prepare.sh', 'docker-compose.yaml', 'data_manifest.json', 'source_manifest.json', 'build_index.py'],
-        'evaluations/issue/verifier': ['README.md', 'judge_prompt.md', 'judge.py', 'test.sh', 'gold.yaml'],
+        'evaluations/issue/verifier': ['README.md', 'test.sh'],
         'evaluations/solution/verifier': ['README.md', 'gold.yaml', 'test.sh', 'resources/README.md', 'resources/grader_spec.json', 'resources/run_spec.json', 'tests/grade_submission.py']
     };
 
-    const FILE_RANK = ['README.md', 'instruction.md', 'judge_prompt.md', 'judge.py', 'prepare.sh', 'docker-compose.yaml', 'test.sh', 'gold.yaml'];
+    const FILE_RANK = ['README.md', 'instruction.md', 'ground_truth.json', 'oracle.md', 'prepare.sh', 'docker-compose.yaml', 'test.sh', 'gold.yaml'];
 
     const TABS = [
         { key: 'instruction', label: 'Instruction' },
@@ -428,6 +428,13 @@
         try {
             const files = await listDir(dir);
             entry.entries = files.map(f => ({ path: f.path, label: f.label, text: null }));
+            if (key === 'issue-verifier') {
+                entry.entries.push(
+                    { path: `${taskDir}/evaluations/issue/ground_truth.json`, label: 'ground_truth.json', text: null },
+                    { path: `${taskDir}/evaluations/issue/oracle.md`, label: 'oracle.md', text: null },
+                    { path: 'autorlbench/issue_eval/README.md', label: 'Shared Issue v2 evaluator', text: null }
+                );
+            }
             if (!entry.entries.length) entry.missing = true;
         } catch (err) {
             entry.error = true;

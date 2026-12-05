@@ -10,8 +10,8 @@ default root is outputs/harbor-evaluate), keeps the newest run per
 
 Validity (a run is counted only when valid):
   issue     -> metrics.status in {"judged", "no_submitted_answer"} and no infrastructure_errors
-               (status "unavailable" means the judge call failed: re-run the
-               judge locally or re-run the trial, do not count it as 0)
+               (status "unavailable" means evaluation failed: rejudge the saved
+               answer locally, do not rerun the agent or count it as 0)
   solution  -> no infrastructure_errors (score 0 with metrics.failure such as
                "agent did not submit report.md" or "system rerun failed" is a
                real zero, not an invalid run)

@@ -119,11 +119,31 @@ Expected verdict: **unhealthy**.
 - <which log observations are symptoms>
 ```
 
-With more than one Root cause, add at the end of that section:
+For genuinely independent defects (not multiple steps in one causal chain),
+add at the end of that section:
 
 ```text
 Listed causes are all essential. Identifying only part of them must receive partial defect_recall and tiered_score.
 ```
+
+## issue/ground_truth.json
+
+Follow the [GT authoring contract](../../autorlbench/issue_eval/README.md#authoring-ground-truth).
+Store `task_id`, `fault_category`, `expected_verdict`, `entity_eval_applicable`,
+`target_entities`, `root_cause_checks`, `defects`, `negative_checks` and
+`evidence_checkpoints`. Each defect embeds its own entity and mechanism objects,
+identical to their top-level definitions. Every M ID belongs to exactly one
+defect; evidence and negative IDs are separate from M IDs.
+
+Review for minimal required entities and qualified aliases, affirmative causal
+claims with correct scope and direction, single false contradictory negatives,
+and observable full-sentence evidence. Empty negatives are preferable to an
+ambiguous veto. Keep control/calibration notes and repair recommendations out of
+the evidence checks. A correct primary diagnosis plus an extra independent
+hypothesis loses entity precision; it does not automatically fail core_pass.
+
+Do not create `verifier/judge.py` or `judge_prompt.md`. Reuse the canonical
+`test.sh` and the shared task-agnostic engine.
 
 ## issue/verifier/README.md
 
