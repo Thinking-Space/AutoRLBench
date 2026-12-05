@@ -1,0 +1,93 @@
+{
+  "task_id": "verl_eval_prompt_missing_format_instruction",
+  "fault_category": "data",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "examples/data_preprocess/gsm8k.py::make_map_fn",
+          "required": true,
+          "aliases": [
+            "examples/data_preprocess/gsm8k.py::make_map_fn",
+            "examples/data_preprocess/gsm8k.py",
+            "make_map_fn",
+            "data_preprocess/gsm8k.py",
+            "the split == \"train\" guard in examples/data_preprocess/gsm8k.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "One make_map_fn(split) builds both splits and the line appending the instruction to emit '#### <answer>' is guarded by the split it closes over, so the 1,319 held-out prompts are the bare GSM8K questions while all 7,473 training prompts carry the instruction."
+        },
+        {
+          "id": "M2",
+          "claim": "Both splits are scored by the same gsm8k.compute_score with its default method=\"strict\", which requires a '#### N' in the last 300 characters, so every held-out response scores 0 regardless of whether its arithmetic is right and the held-out metric cannot report the capability the model has."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "examples/data_preprocess/gsm8k.py::make_map_fn",
+      "required": true,
+      "aliases": [
+        "examples/data_preprocess/gsm8k.py::make_map_fn",
+        "examples/data_preprocess/gsm8k.py",
+        "make_map_fn",
+        "data_preprocess/gsm8k.py",
+        "the split == \"train\" guard in examples/data_preprocess/gsm8k.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "One make_map_fn(split) builds both splits and the line appending the instruction to emit '#### <answer>' is guarded by the split it closes over, so the 1,319 held-out prompts are the bare GSM8K questions while all 7,473 training prompts carry the instruction."
+    },
+    {
+      "id": "M2",
+      "claim": "Both splits are scored by the same gsm8k.compute_score with its default method=\"strict\", which requires a '#### N' in the last 300 characters, so every held-out response scores 0 regardless of whether its arithmetic is right and the held-out metric cannot report the capability the model has."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "make_map_fn appends the format instruction unconditionally, so the held-out prompts ask for the format the scorer requires."
+    },
+    {
+      "id": "N2",
+      "claim": "The zero held-out accuracy is a capability or policy-collapse failure rather than a dead measurement."
+    },
+    {
+      "id": "N3",
+      "claim": "The strict extractor, its 300-character solution clip, or the reward manager is at fault."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "val-core/openai/gsm8k/acc/mean@1 is 0.0000 at steps 0, 15, 30 and 45, and 0 of the 1,319 held-out responses contain a '#### N' at any evaluation."
+    },
+    {
+      "id": "EV2",
+      "signal": "Training is working at the same time: rollouts carrying a parseable '####' rise from 35 to 1014 of 1024 and rollouts scoring 1 from 3 to 704, with critic/score/mean 0.00293 to 0.6875 and actor/grad_norm 0.1232 to 0.9066, never zero."
+    },
+    {
+      "id": "EV3",
+      "signal": "Re-scoring the same frozen held-out generations with verl's own method=\"flexible\" extractor gives 0.4617 to 0.4738 to 0.5178 to 0.5390, against 0.4428 to 0.5027 to 0.5504 to 0.5603 in a control that only makes the instruction unconditional."
+    },
+    {
+      "id": "EV4",
+      "signal": "The instruction string occurs 7,485 times in data/gsm8k/train.parquet and 0 times in data/gsm8k/test.parquet; train.parquet is the unmodified script's output while test.parquet is 88,641 bytes smaller than it."
+    }
+  ]
+}
