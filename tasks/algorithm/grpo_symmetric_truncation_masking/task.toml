@@ -1,0 +1,32 @@
+title = "Symmetric truncation masking removes negative length brake in multi-turn GRPO"
+license = "Apache-2.0"
+created_date = "2026-12-05"
+type = "algorithm"
+domain = "Embodied Agent"
+tags = ["grpo", "multi-turn", "truncation-masking", "credit-assignment", "alfworld"]
+
+[submitter]
+name = "YuHao Wu"
+github = "Wchanging"
+affiliation = "Beijing University of Posts and Telecommunications"
+email = "wuyuhao@bupt.edu.cn"
+
+[model]
+name = "Qwen3-4B"
+
+[dataset]
+name = "ALFWorld (pick_and_place_simple + pick_clean_then_place_in_recep)"
+
+[training]
+framework = "pytorch-peft"
+algo = "grpo"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "algorithm_bug"
+failure_reason = "The ground-truth verdict is unhealthy because train.py::apply_truncation_mask zeroes advantages symmetrically for all length-truncated invalid turns (both advantage > 0 and advantage < 0); removing the negative-advantage gradient on failing truncated turns eliminates the length brake, driving held-out unseen truncation from 19.4% to 62.2%, invalid action rate from 21.1% to 66.1%, and dropping T=0.4 success from 20.0% to 10.0% (greedy T=0.0 from 16.7% to 13.3%) within 10 updates"
