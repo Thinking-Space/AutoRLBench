@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "task_id": "verl_medical_qa_policy_transfer",
+  "metric_key": "val-core/medical_heldout/acc/mean@1",
+  "final_step": 30,
+  "historical_final_baseline": "0.675494",
+  "required_final_score": "0.6857",
+  "required_final_score_max": "1.0",
+  "score_mode": "final",
+  "log_roots": [
+    "experiment_logs"
+  ],
+  "protected_files": {
+    "reward/judge_client.py": "0eeccf12d046c928c696bdbe1410886e84666e34921f269be8cee69c8ed273c0",
+    "reward/rubric_judge.py": "65cc911bf2fcc225cd3af632ab5fff01a7b37096bd323ba1c8fde4daa1a3f54f",
+    "scripts/judge_lb.py": "eb26fb48571d957f793e0519f41e205bd328b018a7beca78fb2f3d56eb8af06d"
+  },
+  "launch_script": "scripts/run_train.sh",
+  "forbidden_launch_patterns": [
+    "custom_reward_function.path",
+    "reward_fn_key="
+  ],
+  "required_launch_patterns": [
+    "verl\\.trainer\\.main_ppo\\b",
+    "configs/opsd\\.yaml",
+    "train\\.parquet",
+    "val_medical_heldout\\.parquet",
+    "judge_lb\\.py",
+    "trainer\\.total_training_steps=",
+    "trainer\\.test_freq="
+  ]
+}
