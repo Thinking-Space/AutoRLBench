@@ -1,0 +1,35 @@
+title = "Trainer rewards reused from the rollout record in the wrong axis order"
+license = "LicenseRef-TTRL-SpuriousRewards-Composite"
+created_date = "2026-12-04"
+type = "reward"
+domain = "Math"
+tags = ["grpo", "reward-misalignment", "axis-order", "transposed-rewards", "credit-assignment"]
+
+[submitter]
+name = "Bo Su"
+github = "BartSu"
+affiliation = "Indiana University Bloomington"
+
+[model]
+name = "Qwen/Qwen2.5-Math-1.5B"
+
+[dataset]
+name = "DeepScaleR (40,315 RL prompts; the run samples 480) / MATH-500 (500 held-out problems)"
+
+[training]
+framework = "OpenRLHF (TTRL fork)"
+algo = "grpo"
+script = "scripts/rlvr_deepscaler_grpo_qwen_math_1.5b.sh"
+
+[environment]
+image = "hiyouga/verl@sha256:864124d32147f5e9b31916656b441f19d77c1c03e3448c8504b0025df59121b2"
+image_stack = "verl-vllm0.7.4-torch2.5.1-flashattn2.7.4-cu124-py3.10"
+# One GPU: the actor, the frozen reference model and one vLLM engine are colocated on it.
+gpus = 1
+
+[outcome]
+failure_type = "reward_misalignment"
+failure_reason = "NaiveSamplesMaker.generate_samples hands the trainer the accuracy matrix that scope() builds for the rollout record, flattened with reshape(-1). The matrix is (sample index, prompt) while the trainer consumes rewards in rollout order (prompt, sample index), so with 16 x 16 each response is trained with the grade of the transposed position: 240 of 256 responses per step get the grade of a different prompt's response. The rollout record and the batch-mean reward stay correct and nothing fails; held-out MATH-500 accuracy over evaluation steps 20-29 reaches 0.4106 against 0.6364 in the control (0.4022 against 0.6480 in a second run of each)."
+
+[security]
+requires_isolated_stages = true
