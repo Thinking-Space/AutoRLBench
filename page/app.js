@@ -197,7 +197,7 @@ function renderLeaderboard() {
                 <td class="lb-cell-agent"><span class="lb-agent-name">${result.agent}</span></td>
                 <td class="lb-cell-effort"><span class="lb-max-tag">MAX</span></td>
                 <td class="lb-cell-score"><span class="lb-score-value">${result.issue.toFixed(1)} %</span></td>
-                <td class="lb-cell-score"><span class="lb-score-value">${result.solution.toFixed(1)} %</span></td>
+                <td class="lb-cell-score"><span class="lb-score-value">${result.solution_tasks ? result.solution.toFixed(1) + ' %' : '—'}</span></td>
                 <td class="lb-cell-score"><span class="lb-score-value is-avg">${result.overall.toFixed(1)} %</span></td>
             </tr>
         `}).join('');

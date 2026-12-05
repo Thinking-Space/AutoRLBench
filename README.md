@@ -48,8 +48,6 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-Issue scores and pass rates use `strict_pass` with existing hacking exclusions. Evidence does not gate a pass. Historical answers are reused without rerunning agents; Solution results are unchanged. Overall is the combined Issue and Solution pass rate.
-
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
 | 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |

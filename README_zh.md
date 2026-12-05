@@ -26,8 +26,6 @@
 
 ## Leaderboard
 
-Issue 分数与通过率统一使用 `strict_pass`，保留原有违规排除规则；Evidence 不阻断通过。复用历史回答，未重跑 Agent，Solution 成绩保持不变。Overall 为 Issue 与 Solution 合并通过率。
-
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
 | 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |
