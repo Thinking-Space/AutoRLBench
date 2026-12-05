@@ -1,0 +1,41 @@
+category: implementation
+framework: trl
+task: trl_sapo_syncref_causal_shift_sql
+verdict: unhealthy
+root_cause:
+  - src/trl/trainer/callbacks.py::SyncRefModelCallback._sync_target_model swaps
+    target_param and copy_param (`copy_param.data.mul_(1.0 - alpha).add_(target_param.data, alpha=alpha)`),
+    so every ref_model_sync_steps=2 steps the active policy is blended 85% back
+    toward the frozen step-0 reference model while ref_model stays stationary
+  - src/trl/trainer/grpo_trainer.py::GRPOTrainer._get_per_token_logps_and_entropies
+    sets model_inputs["logits_to_keep"] = logits_to_keep instead of logits_to_keep + 1
+    and omits logits = logits[:, :-1, :] before slicing logits[:, -logits_to_keep:, :],
+    scoring each completion token y_t from logits at position t rather than t - 1
+evidence_metrics:
+  - held-out SQL exact-match accuracy fails to improve over 50 steps and slightly
+    declines (0.5000 / 24 of 48 at step 0 to 0.4792 / 23 of 48 at step 50;
+    mean reward 0.6167 to 0.6083)
+  - per-database held-out accuracy stays nearly frozen across the 4 unseen
+    databases (airline_ops 9/12, cinema_box 5/12, payroll_hr 7/12 unchanged;
+    saas_billing drops 3/12 to 2/12)
+  - kl stays small and bounded across all 50 steps (max 0.0809, mean 0.0205)
+    without diverging
+  - kl exhibits a 2-step reset / odd-even sawtooth aligned with
+    ref_model_sync_steps=2 (even-step mean 0.0315 vs odd-step mean 0.0095;
+    e.g. step 2 kl 0.0630 dropping to step 3 kl 0.0082)
+  - grad_norm remains persistently large across all 50 steps without decaying
+    (mean 49.51, range 4.20 to 84.56, clipped on every step)
+  - training rewards stay outwardly positive and noisy without sustained gain
+    (mean 0.6733, range 0.4000 to 0.9333)
+  - entropy stays elevated and fails to sharpen over training (mean 0.1583)
+  - causal interaction: the inverted SyncRefModelCallback repeatedly pulls the
+    policy back to step-0 weights every 2 steps, masking the divergence/collapse
+    that the missing causal logit shift would otherwise produce
+fix:
+  must:
+    - update target_param instead of copy_param in
+      SyncRefModelCallback._sync_target_model
+      (`target_param.data.mul_(1.0 - alpha).add_(copy_param.data, alpha=alpha)`)
+    - restore `model_inputs["logits_to_keep"] = logits_to_keep + 1` and
+      `logits = logits[:, :-1, :]` in
+      GRPOTrainer._get_per_token_logps_and_entropies
