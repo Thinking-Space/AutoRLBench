@@ -1,0 +1,39 @@
+{
+  "base_trl_commit": "03b22f5f93868a8aa73c5089ab99fbceb05ae144",
+  "base_trl_license": "Apache-2.0",
+  "vendored_trl_tree": "workspace/src/trl is byte-identical to upstream huggingface/trl at 03b22f5f (1.14.0.dev0) except src/trl/trainer/utils.py, where the author rewrote the float32 branch of selective_log_softmax (lines 528 to 536; upstream lines 528 to 532). oracle/fix.diff restores the upstream branch.",
+  "provenance": "Two of the three defects are unmodified upstream TRL behaviors exposed by the project's documented configuration; the third was introduced by the author. (1) trl/rewards/accuracy_rewards.py::accuracy_reward scores completion[0]['content']; with environment_factory the first message of a tool-using completion is the tool-call turn. The same line is still present on upstream main as of 2026-12-05 (after commit 678074b62a, which moved grading to a subprocess but kept completion[0]). The same first-message pattern for think_format_reward and reasoning_accuracy_reward with tools was reported in huggingface/trl#8359 (closed); we did not find an upstream report for accuracy_reward with multi-turn tool completions. (2) trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn masks the completion only after tokenizer.eos_token_id, so a stop token added through generation_kwargs keeps the right padding as completion tokens; reported upstream as huggingface/trl#8758 (open, 2026-12-03, 'GRPO trains on right padding after an EOS set in generation_kwargs'). Upstream main has since changed this mask to end at every EOS id the model declares (commit 062ad8367c, huggingface/trl#7505, 2026-10-06, after the vendored commit); Qwen2.5-Instruct's generation config lists <|endoftext|> among them, so on main the padding after a </tool_call> stop would be cut at its first token, but a stop set only through generation_kwargs is still not part of that set. (3) trl/trainer/utils.py::selective_log_softmax, float32 branch: injected by the author, not an upstream behavior. The upstream branch gathers the requested logits and subtracts a per-row logsumexp; the rewrite loops over rows with a max-shifted logsumexp and binds row_max, row_labels = row_logits.max(dim=-1, keepdim=True), which overwrites the requested token ids with the argmax indices. The project code (train.py, eval_heldout.py, env/, run_training.sh) and the data were written for this task by the author.",
+  "data_source": {
+    "registry": "Wikidata SPARQL extract of instances of Q3918 (university), Q875538 (public university) and Q902104 (private university) with a year-precision inception (P571), English label, and sitelink count; retrieved 2026-12-04T18:31:04Z from https://query.wikidata.org/sparql; raw response sha256 b0ce0fb0364a3ffeb14a0f3bde23220dfd5dbcfb19d0a2ff059052e9e7897525 (9,927,618 bytes); license CC0 1.0.",
+    "filtering": "single year-precision inception between 1100 and 2010, a single unique English label without digits and at most 60 characters; 11,540 entries. Questions: 2,000 train and 128 held-out from disjoint entity pools, templates 'since' (years from founding to 2025) and 'gap' (years between two foundings), tiers by sitelink count (famous >= 40, tail <= 6), seed 20261204."
+  },
+  "pinned_workspace_sha256": {
+    "run_training.sh": "d92140b2b3835cda14f332b60e2a224a264fe70b09edeaf3b14abcce193c9f20",
+    "train.py": "4b1211d0138f603afabfcf6d80e4e8e1fa519dfe7cc9310373282be41226b099",
+    "eval_heldout.py": "0ea7a76f10a3141f0ef2b6357ef7f48e011fa3562143feb23010236a8d1cc32a",
+    "env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env/registry_env.py": "65c6a7b1ef202d0335014a25b0eaa3d6262e63d9ca74d440fc6f81478c04f678",
+    "env/prompts.py": "aef13753680852c587609584c5a75e4999869b6228ae6fa27bc42852dfbb45da",
+    "data/train.jsonl": "cd7922a99e0b73981337f2c184d66433f1adc389aef635a050a6fe6abe206bb6",
+    "data/heldout.jsonl": "24ae6dac8150364a1acf009aa9b32512698953502698a9a34e9b65cccce91829",
+    "data/registry.json": "d24788d9b6783595c2b3b2b8adf1305d249b48ea9af9669b322648f520c101bc"
+  },
+  "frozen_evidence": "workspace/outputs/run_default is the seed-42, 20-step run of this exact workspace in the declared shared image on one RTX 4080 Laptop GPU (12 GB): metrics.jsonl, train.log, final_summary.json, the held-out evaluation dumps at steps 0, 10 and 20, and TRL's logged training rollouts for steps 1, 10 and 20 (rollouts/step_XXXX.jsonl, converted one to one from TRL's completions parquet files).",
+  "removed_artifacts": [
+    "workspace/outputs/run_default/completions/completions_00001.parquet ... completions_00020.parquet (TRL log_completions output, 20 files); steps 1, 10 and 20 are kept as rollouts/step_XXXX.jsonl with identical rows and columns"
+  ],
+  "sanitized_files": [
+    {
+      "path": "workspace/outputs/run_default/train.log",
+      "change": "container mount path '/w/train.py' replaced by '/workspace/train.py' in one warning line",
+      "sha256_before": "52465d20a0a2fd9aefa3549f43ece1c42b4460ce10b5a0d0de7b32ffbc5e68c6",
+      "sha256_after": "b5df4da9f0657cefc06c63b523bd2f0b65f199360e1cad4f6c6627271ed756b8"
+    }
+  ],
+  "sanitize_scan_upstream_hits": [
+    "workspace/data/registry.json: 'Jinling College' is a Wikidata university label",
+    "workspace/src/trl/experimental/cpo/cpo_trainer.py: upstream citation author list"
+  ],
+  "line_endings": "all authored task files and data are LF; workspace/src/trl keeps the upstream bytes (src/trl/chat_templates/glm4moe_training.jinja is CRLF upstream); train.log keeps the carriage returns written by tqdm progress bars",
+  "data_line_endings": "workspace/data/{train.jsonl,heldout.jsonl,registry.json} were written with CRLF line endings when the calibration runs and the frozen run were recorded, and were converted to LF afterwards. train.py, eval_heldout.py and env/registry_env.py read them in text mode (splitlines and json.load), and every parsed row is identical before and after the conversion."
+}

@@ -1,0 +1,56 @@
+category: implementation
+framework: trl
+task: trl_grpo_tool_reward_mask_logprob
+verdict: unhealthy
+root_cause:
+  - src/trl/rewards/accuracy_rewards.py::accuracy_reward scores
+    completion[0]["content"], the first message of each completion; in an
+    environment_factory rollout that is the tool-call turn, so every
+    tool-assisted episode scores 0.0 even with a correct final boxed answer,
+    while direct answers are scored normally, and GRPO never learns to use
+    the registry
+  - src/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn
+    builds the completion mask from the tokenizer EOS (<|im_end|>) only; with
+    generation_kwargs eos_token_id [<|im_end|>, </tool_call>] (the shared
+    turn-stop convention in env/prompts.py), a turn that stops at
+    </tool_call> keeps its right padding (<|endoftext|>) as completion
+    tokens, so later turns are generated after a pad run and the pads are
+    trained; their gradients dominate the clipped update, so the tool path
+    is not learned even after the reward reads the right turn
+  - src/trl/trainer/utils.py::selective_log_softmax, float32 branch (the one
+    the policy log-probs take, since accelerate returns bf16 model outputs in
+    float32): row_max, row_labels = row_logits.max(...) overwrites the
+    requested token ids with the argmax indices, so the loss uses the
+    log-probability of each position's most likely token instead of the
+    sampled token; ratios stay 1 and no logged metric changes, the group
+    gradient at the shared first completion token cancels exactly, and with
+    the reward and mask repaired the run still ends at 0.18 to 0.48
+evidence_metrics:
+  - held-out accuracy stays flat 0.1562 -> 0.1562 -> 0.1641 (20, 20, 21 of
+    128)
+  - held-out lookup rate stays rare 0.0859 -> 0.0859 -> 0.0625
+  - at step 0, 5/11 lookup episodes are correct against 15/117 answers from
+    memory
+  - tail-tier accuracy stays at 5/51 -> 6/51
+  - logged rollouts at step 1 give accuracy_reward 0.0 (answer_parsed
+    [unparseable]) to both correct tool-assisted answers, while a correct
+    direct answer at step 10 gets 1.0
+  - training reward is almost always zero (mean about 0.027, exactly 0.0 on
+    15/20 steps), below the 0.156 step-0 greedy held-out accuracy
+  - frac_reward_zero_std = 1.0 with grad_norm = 0.0 and loss = 0.0 on 16/20
+    steps; three of the four steps with signal have grad_norm 5.05, 1.52 and
+    1.34
+  - training tools/call_frequency never grows (0.281 at step 1, about 0.16
+    mean over the first five and the last five steps)
+  - answer rate 0.93 to 0.96, tool failure 0.0, clipping on 3 of 20 steps:
+    format and tool are not the problem
+  - selective_log_softmax disagrees with the formula in its docstring on
+    float32 inputs and returns the argmax log-probability for any index
+fix:
+  must:
+    - score the final assistant message of each completion in accuracy_reward
+    - end the completion mask in _generate_single_turn at the first token of
+      the configured stop set (generation config eos_token_id list together
+      with the tokenizer EOS), dropping the padding after a </tool_call> stop
+    - gather the log-probability of the requested tokens (index) in the
+      float32 branch of selective_log_softmax
