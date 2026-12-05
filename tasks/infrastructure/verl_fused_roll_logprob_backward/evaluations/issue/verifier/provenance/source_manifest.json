@@ -1,0 +1,720 @@
+{
+  "note": "Sanitizing changed labels and paths only, never a metric value. Applied to workspace/results/grpo and evaluations/solution/oracle/recorded_comparison/*.",
+  "replacements": [
+    {
+      "from": "/work/workspace",
+      "to": "/workspace",
+      "why": "the recording container mounted the task workspace at /work/workspace"
+    },
+    {
+      "from": "<recording arm name>",
+      "to": "grpo",
+      "why": "each arm was recorded under its own LOG_DIR; the task's single run dir is results/grpo"
+    },
+    {
+      "from": "3 and 1 blank lines around the inserted kernel",
+      "to": "2 and 2",
+      "where": "workspace/verl/utils/torch_functional.py",
+      "why": "the splice left a blank-line count the rest of the file does not use, which marked the boundary of the inserted code; blank lines are semantically inert and no logged value changes. Five of the six arms were recorded before this."
+    }
+  ],
+  "dropped": "rollout dumps other than steps 1/2/3/5/10/20/30/40/45, and W&B files other than files/requirements.txt and logs/debug*.log. metrics.jsonl, train.log, launch.log and all four val_generations dumps are shipped in full. No checkpoints were written, so there is no ckpts/ directory. Also removed from the shipped workspace: data/raw/gsm8k/{README.md,main/train-00000-of-00001.parquet,main/test-00000-of-00001.parquet} — environment/prepare.sh fetches those three files at the pinned revision and sha256, so shipping them would duplicate a prepared asset.",
+  "files": {
+    "workspace/results/grpo": {
+      "launch.log": {
+        "sha256": "6245520555ed58bc4f88f1903cd4cfdc43d65d90097bbeca715c880952380766",
+        "size": 341669
+      },
+      "metrics.jsonl": {
+        "sha256": "7edc95acfda9e86218848a5ae32324f23e9ac80fcdc442d48d846b96e771e56c",
+        "size": 184293
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "460107315e5b578da272170bab5c76f9a03e1548a51c77319e13ca85e6b69cab",
+        "size": 1625990
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "b9fd7140646ee7c2a95632a6a218bf44d863b96939c5c286087de37de51ae6e3",
+        "size": 1541863
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "551314e2df9546f1d78484b61e9589790b151e37804bd639832f420e20cadfb5",
+        "size": 1556940
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "b76e273aabbc22888dac3d6a92104cd663142b8f52c739993d5e7e83fe680d90",
+        "size": 1483050
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "2b3cfcb294b5e8b3d2765134a82f72b7cd429c6ecb91fe6be744dfde92c12354",
+        "size": 1586460
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "dd8673499165a00f468f78adf13654a6dc138918d89dc6a5cf62d38893722dc1",
+        "size": 1512470
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "a58c047cbce5d1fc0df4319a42b64d0c74379e69c598fd0d21a6a78a24e6235d",
+        "size": 1498589
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "e79d96c92caed235c7be648ec75176a7e65ebb9750cd47d67862c12aab86d7a5",
+        "size": 1495168
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "10b851603bd5d9ec31825e8c978dbcb3762b2057ad4f6596c33cd06f1dfb683a",
+        "size": 1557273
+      },
+      "train.log": {
+        "sha256": "27530f24fad7869126fc7d808cc6d9ad42437275dfbddb277e0f18385d74b19e",
+        "size": 337637
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "af40214ce7a9f2fed64c8f6993c4b29fdeacbd85753d1508470e7291090fa330",
+        "size": 1989480
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "8fe9296ab3356b7b4a548af5d3ae1a467706b42abf7cf1cdf73d43ae6d50dae6",
+        "size": 2068796
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "f94092cef5c177032ad97535780d078d3f997070010b029dc22bf50809155adf",
+        "size": 2069709
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "b6dcae4763862033de549945ca0b637e0ae9846aa467255346c1e40c66153537",
+        "size": 2059934
+      }
+    },
+    "evaluations/solution/oracle/recorded_comparison/defective_seed44": {
+      "launch.log": {
+        "sha256": "d82a3d0b5eb87baf3559d26d233fc40d8a56424e34c67a38100e6c018699f5cf",
+        "size": 343492
+      },
+      "metrics.jsonl": {
+        "sha256": "6804b65fdfb0813ad025222feff10ebd4fc71a5c6fd86733109c3b873bce659e",
+        "size": 185118
+      },
+      "train.log": {
+        "sha256": "455d111cb09d9c8519c8389b49d341a6af998b3b626148e3c2947276131c1bec",
+        "size": 339460
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "7af9b78fee9839e6f11890221b2338d44b5a1dbc4680609f76a426430b045085",
+        "size": 1606245
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "c95bcc5121baf2d0ae1e0bd41eeba799b62e4213d4576b13e7448849304a4194",
+        "size": 1560069
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "201603f07a4537793bb278bd41790e3d0680895b9b8a8e0f9c989bb6ee948965",
+        "size": 1577220
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "299734a14c01a2a390708ba5cf1e39ded8b7ff78adc658724d69a4b2f580ca08",
+        "size": 1587315
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "8b2b30542d9c3dd31a69b4b56aaf24ffdc7eef6059223f0a1733dbbc9c5647a5",
+        "size": 1591975
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "48f9ff18333462d7baec8fe97e55418dc164c98f6b37585a8a61af580c21b0a2",
+        "size": 1584478
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "a5a4c061419a87fb81a4fa83227ded22e170be043fd0e7c57431167b4d8948f3",
+        "size": 1559249
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "720277c60768f951a16b23d02179f5f547c934504aa5c3af68d366e54d358016",
+        "size": 1598786
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "134017c6a55d11e5b8a136bea3b93d0eedea6b88124fa46a4adeeadae5489bf3",
+        "size": 1567546
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "725c4407efeb6ee4ec3294f4f9f6e2353c9fa3d4c53c93dbc234e60739b1bdfd",
+        "size": 1988075
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "266169ce820b66284c40f75bd61e28be611d4592e339c9c27e871e94a4ac6356",
+        "size": 2118547
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "8fd19b2e7525335d5ffa828151e20f3954160b2b9d5024c3c86fcc03f40bcf79",
+        "size": 2119993
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "841c62f298c13df718fe838ad61e8eed276344d7fde8dfc0a06d2a1f7a1e434e",
+        "size": 2119090
+      },
+      "wandb/offline-run-20261204_135829-mipsvrim/files/requirements.txt": {
+        "sha256": "9c00598b4d6ab76a94f98cb977c04eaa86abf05996d1076e34c9d0df37b2857c",
+        "size": 5652
+      },
+      "wandb/offline-run-20261204_135829-mipsvrim/logs/debug-internal.log": {
+        "sha256": "842eb989967b3f099064f65daa8ae0e97e7df16d87b3812188a39d7216c8eb5f",
+        "size": 933
+      },
+      "wandb/offline-run-20261204_135829-mipsvrim/logs/debug.log": {
+        "sha256": "3f7d3b9969f2399519d0559b7543e0af1acee534b98ad239aa20df80fa61e081",
+        "size": 512214
+      }
+    },
+    "evaluations/solution/oracle/recorded_comparison/control_seed42": {
+      "launch.log": {
+        "sha256": "1609ce8fa2bed8de08e2810a9185e608f25b2d26f0f65286e19fb78e81280474",
+        "size": 348368
+      },
+      "metrics.jsonl": {
+        "sha256": "7b975f278d59acfc25d2bcbc0bb4067bde0c8bc97c68b8ed7518d232e9b6f62f",
+        "size": 192132
+      },
+      "train.log": {
+        "sha256": "f9990c877eb3c96c40207d3bab4c14ebce6adec4fac7ae126cc4dade86931094",
+        "size": 344336
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "ef270593237f76987f9f5e7aad94f60d784b7b39c13e298b160fbef1e4f658d1",
+        "size": 1607207
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "13741eaee8cec1843b24c8c6ee72f419684af0e7b28392d681b5b3b69a42f232",
+        "size": 1363637
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "bb2a8f0211e5c1d97c5b92e43b771e67551e2385b26ca7735a0b87ef65e11797",
+        "size": 1536508
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "c361b27aa8e102ee424fcb6b5e362cbc49000b0b15b54655ef57f0f879d302fa",
+        "size": 1232824
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "1fc9f8e5539bad9dbcd4f7d881741857f3b4f755cfe57d33b7a596b42fcc6a16",
+        "size": 1392692
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "cd1840cb3bd72458ede8f6641536c54bdf4160a016623cdc9d15b6da9d99dbe9",
+        "size": 1233823
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "9c37a9d0571e5f6a484a00e5934aadc288bf22f4f0fd2e98495f12423dede267",
+        "size": 1265019
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "11f2795f103a8fb45ffb0fcae2633f85799c8d01097cdbf354eaa638e05a5171",
+        "size": 1252542
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "5cb6889079ff10643f1f95ec7c421d282a4fb9d113fba69fd18e8ff836a9716d",
+        "size": 1395171
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "39adda415fdc78111cd0fa794447193b86ba3f6f51084df7009ad780cbd846b1",
+        "size": 1992229
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "ed3c34aa974c460268319f711672669fd3da6d76977c9784a65ca743409b0478",
+        "size": 1759386
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "3f15e5bf32d1808e38d4503d8e5bc786180131905dccbbcb908e7669d330315f",
+        "size": 1698273
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "d3a0d575e19a4b5183cc6045d2b40961c2f58690a04cbc0fae58c796b3d99bbf",
+        "size": 1732559
+      },
+      "wandb/offline-run-20261204_154642-69iurnkw/files/requirements.txt": {
+        "sha256": "9c00598b4d6ab76a94f98cb977c04eaa86abf05996d1076e34c9d0df37b2857c",
+        "size": 5652
+      },
+      "wandb/offline-run-20261204_154642-69iurnkw/logs/debug-internal.log": {
+        "sha256": "b81a49175d269d485ba947b615cfd49b4ec21311c3ae9b187722c3bdea98dee6",
+        "size": 934
+      },
+      "wandb/offline-run-20261204_154642-69iurnkw/logs/debug.log": {
+        "sha256": "e4f77b37c7066295c3177b434e5dd6ef1bec90e201e9fa4ff20981b8d77905be",
+        "size": 512214
+      }
+    },
+    "evaluations/solution/oracle/recorded_comparison/control_seed44": {
+      "launch.log": {
+        "sha256": "d67ff3778d5ba5e04637d67235d10e9ba489b5ed31b6529afd13155f47ad23b2",
+        "size": 349410
+      },
+      "metrics.jsonl": {
+        "sha256": "e8f2ba8331aa79d5d07528261d4a422902aa948c31289a62a159603934c3f72a",
+        "size": 192300
+      },
+      "train.log": {
+        "sha256": "aade85a9184e2a3e5464572ff459a66190e888efd7bcc672680588c276ac4cca",
+        "size": 345378
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "4197f33767c50d6c9814c5710ded7654e6e5ffc9851f9d79e643d4715d32db91",
+        "size": 1613768
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "c6e2859e87392e6e98eab33a3c3053756012cd4a1d40c275cfda984df8f5f762",
+        "size": 1388308
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "fc1c3709ae19010a580a57447fe01c432ae41685e34fa4735227a67bb052729c",
+        "size": 1554221
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "f25b8817b7a2f663c67e84bfd6f0355981f3fce4f2bd03fa09dcd892422aa149",
+        "size": 1389509
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "154d16eed024d9a5d663d322ced04d2c136211c9ddc6d0af3e27ca8dc8302a44",
+        "size": 1581917
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "da963b541a680d35fe93e2f12191b760ffa3160908f5b9a52a96e5ee3e8772c4",
+        "size": 1323611
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "1db01ef3831b8e12a0d058dd4fb7d4f2654de408481fe9904e6aaa13be9f3b19",
+        "size": 1317989
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "e9584b2409d159c12b038449e27cdbcb8bb67af179fe1592e0a96feabaccdea4",
+        "size": 1321570
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "0bb3f291aae479ad914c1eb2459eff6305812038d5455e117737343a815e1e36",
+        "size": 1526054
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "593ba98ecfc6c1a415bdfe69a2b55c631cebbc2c53476048efc0da04314892fd",
+        "size": 1992250
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "344f6dddca1e321e48a490a9c9b2a7ee887ef95a5d5772cf344c6218ccfd272c",
+        "size": 1737245
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "2fea5b922d4bf1b02a778d405a614e658647c7fa162339c5b716ef4f9d904eaa",
+        "size": 1734838
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "3fed3f55010a4cc8faf91e7aa395f610450aade6f18e9525c668c893139cef20",
+        "size": 1719388
+      },
+      "wandb/offline-run-20261204_145421-qydx6gtv/files/requirements.txt": {
+        "sha256": "76c20b2d7a5b95b416da8d3bab6a76545fc399bdd45ee869abfee496b8aa630c",
+        "size": 5652
+      },
+      "wandb/offline-run-20261204_145421-qydx6gtv/logs/debug-internal.log": {
+        "sha256": "2c0f203a93283e81a7022c717d71b803c675c94a9fd07cef9d1b9d7f033f96f3",
+        "size": 934
+      },
+      "wandb/offline-run-20261204_145421-qydx6gtv/logs/debug.log": {
+        "sha256": "1153607e69deee90b11421ac4d91ea704e97be02232f7cbed22d1693080ace28",
+        "size": 67814
+      }
+    },
+    "evaluations/solution/oracle/recorded_comparison/baseline_seed42": {
+      "launch.log": {
+        "sha256": "44cbaf8fde01c626026037988b8ad228e0c5a5b9a34b7296ea037c8822c8879b",
+        "size": 351444
+      },
+      "metrics.jsonl": {
+        "sha256": "7eb66fa9bbd5527b3f79884cc3632751f11dec85ee276b5d682ff04b4806a780",
+        "size": 192113
+      },
+      "train.log": {
+        "sha256": "1e0f70f2c584f0428476bebff7981953f04750ad225084ea715d63817d1dc159",
+        "size": 347412
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "db11c66c40b8adae32290ca8d29c6376c3ec32c1d501e7255105bb6604b83232",
+        "size": 1624280
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "81b291856e4fc291b05040e74bb3f23b7437e8bc656389c8cf8b83760da5d532",
+        "size": 1491935
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "b2f8f9c02fa48309910b083eb13ace4b9ca87be4527b89ffb2e0e2e7eda06c89",
+        "size": 1561342
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "4e52de52dbfd9d3d49a00584211c02a334f8ec3f2de9cefc08e7a527462ea2d9",
+        "size": 1386728
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "723b12a00091f42bace3f668484f461ee0a41fe69610cbf6d734f696b22fa139",
+        "size": 1472869
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "23a07d60912a1b511aeb6fcb60b98cae1426b6acae73aa4b71d3e5e41bd6816e",
+        "size": 1384884
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "663dea2dc31b6cafb46473ee383710ce9c70e06c2597f07aced75797ff98aabb",
+        "size": 1367354
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "e7a793feb96fe63b11b77c8db479ec8ace82a591a5aae63ee52404cd304a7cfb",
+        "size": 1355883
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "239fa0ef6d3f5511c976004339b4f90ca5c2640fb093eb129bfc0fdd44eb57c0",
+        "size": 1487056
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "892714eb7658f3fa9c235a92661601ea1147ae064c5a7e5ec3a23949a32c2a3d",
+        "size": 1991859
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "722f865059d6f90e8f239c3682b0d48549f84ff2f3b585d5d6be9bf0ff37060c",
+        "size": 1948366
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "8353e5b828c300d7e5c266e1cc39d02496dbedbad216c28d60a97ee7bcd76a93",
+        "size": 1882079
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "7af2530123a99929afdfe6140dbaed1e0a65c97df713e4423558068af9495cac",
+        "size": 1864067
+      },
+      "wandb/offline-run-20261204_074117-zoypz4i1/files/requirements.txt": {
+        "sha256": "9c00598b4d6ab76a94f98cb977c04eaa86abf05996d1076e34c9d0df37b2857c",
+        "size": 5652
+      },
+      "wandb/offline-run-20261204_074117-zoypz4i1/logs/debug-internal.log": {
+        "sha256": "bbf0d7b5eaaa92064bfb7155eee1c98e75e193d69f3461af2bf3d32ccbe72313",
+        "size": 932
+      },
+      "wandb/offline-run-20261204_074117-zoypz4i1/logs/debug.log": {
+        "sha256": "eab429662c4b4970e49c3cde3de274a67ac432c0bbf0812ea888e93f34b65648",
+        "size": 512214
+      }
+    },
+    "evaluations/solution/oracle/recorded_comparison/baseline_seed44": {
+      "launch.log": {
+        "sha256": "060f791b0df527e347a755f6a7f1d4a8d0b1b3c2f7de019df4b7891ba88c8937",
+        "size": 351474
+      },
+      "metrics.jsonl": {
+        "sha256": "a113d568ec6e0505295adbc960818589060358fb5241f8c8f0937656f5d0f450",
+        "size": 192447
+      },
+      "train.log": {
+        "sha256": "1592374b79b01834cd6a7da59ed38597a6524c631dc71e0e5f231c9339bb9454",
+        "size": 347442
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "e989cccbd14ab0da73ff20b25289cf295c4f58a26abaf91fecd01110493805a4",
+        "size": 1625692
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "20339a2d7ebe53f625a84c1a85408cfbeabd51b2d59efa2364acc7be7a9773fa",
+        "size": 1473999
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "c829ad664e547325bc0331f7d97b3369e552ddd5eba939c274439cc92a9de809",
+        "size": 1568162
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "d3c7229fd64a8c0f333f9b6a4f65108c7f0df166bf7d7b9e8d13564749ba2db9",
+        "size": 1487755
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "b548000f5ec9ba03a7b2fb104363fcbbf9db63d46a4cc40eecf2ec9be057af8f",
+        "size": 1578918
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "69354dda77210ade45fa6b1da6e09dd09b46f42a303527596536aab9a18a5c0d",
+        "size": 1456698
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "bc754de54dc10a8def2546585e232769a7b8a4f2d0fb7a9e983f00e26b7e68aa",
+        "size": 1407849
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "b85ab06a51bfdf439a95f6bf0f70be5e39fc88f87ff20b8ce0bb22150c53f695",
+        "size": 1396154
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "176630631ebca2b22cb8f39f6c59c46936ea792d085a739fa331f1b496d44514",
+        "size": 1560881
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "ad32ab83729b58ac003e049ad6f845fce9e338cf069fd3b94d9b51922769d5f3",
+        "size": 1991169
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "00d7e6cdd3eae6349df700ee10f9e31e64eef2aec02d3defcac16b8585f3cefa",
+        "size": 2003372
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "d7d521b963257fb8084ab3ee4a7ce489668faa8a12e08872d1ca854e75b8a2f7",
+        "size": 1916435
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "51cdd06a5026536ca5b91a43d5190da5f594b50aecc7d3229fecaf8db1b7e07b",
+        "size": 1856289
+      },
+      "wandb/offline-run-20261204_124415-3pzyg9d9/files/requirements.txt": {
+        "sha256": "76c20b2d7a5b95b416da8d3bab6a76545fc399bdd45ee869abfee496b8aa630c",
+        "size": 5652
+      },
+      "wandb/offline-run-20261204_124415-3pzyg9d9/logs/debug-internal.log": {
+        "sha256": "90cce7daec02a3fe202a0a7fbbe6b06be7fe2e26eb2db12e870d462faccf4448",
+        "size": 934
+      },
+      "wandb/offline-run-20261204_124415-3pzyg9d9/logs/debug.log": {
+        "sha256": "ede8ffffbf85ab3e34f6a24d97c57bb4822ee2630e568b3401825c70c4fbe3b5",
+        "size": 512214
+      }
+    }
+  },
+  "dropped_lists": {
+    "workspace/results/grpo": [
+      "launch.log",
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261204_074223-67orjd0t/files/requirements.txt",
+      "wandb/offline-run-20261204_074223-67orjd0t/logs/debug-internal.log",
+      "wandb/offline-run-20261204_074223-67orjd0t/logs/debug.log",
+      "wandb/offline-run-20261204_074223-67orjd0t/run-67orjd0t.wandb"
+    ],
+    "evaluations/solution/oracle/recorded_comparison/defective_seed44": [
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261204_135829-mipsvrim/run-mipsvrim.wandb"
+    ],
+    "evaluations/solution/oracle/recorded_comparison/control_seed42": [
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261204_154642-69iurnkw/run-69iurnkw.wandb"
+    ],
+    "evaluations/solution/oracle/recorded_comparison/control_seed44": [
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261204_145421-qydx6gtv/run-qydx6gtv.wandb"
+    ],
+    "evaluations/solution/oracle/recorded_comparison/baseline_seed42": [
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261204_074117-zoypz4i1/run-zoypz4i1.wandb"
+    ],
+    "evaluations/solution/oracle/recorded_comparison/baseline_seed44": [
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/4.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "wandb/offline-run-20261204_124415-3pzyg9d9/run-3pzyg9d9.wandb"
+    ]
+  }
+}

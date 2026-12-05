@@ -1,0 +1,40 @@
+title = "Fused roll-and-gather log-probability backward scatters the target one-hot at the input token"
+license = "Apache-2.0"
+created_date = "2026-12-04"
+type = "infrastructure"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "autograd", "custom-backward", "save-for-backward", "label-shift", "gradient-direction"]
+
+[submitter]
+name = "Maoqi Liu"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_gsm8k_grpo.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 2
+
+# Two-GPU task: FSDP actor is sharded over both GPUs and vLLM rollout runs
+# tensor-parallel over the same two devices (recorded on 2 x NVIDIA H20).
+[environment.env]
+WANDB_MODE = "offline"
+WANDB_API_KEY = "autorlbench-offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "FSDPEngineWithLMHead routes the training forward through logprobs_from_logits_fused_roll (verl/utils/torch_functional.py::_FusedRollLogprob) whenever calculate_entropy is set, i.e. on every actor update of this run. Its forward is exact - it rolls input_ids by -1 to build the labels it gathers - but ctx.save_for_backward stores the unrolled input_ids, so the backward scatters the +1 one-hot term of d(log p_y)/dz = onehot(y) - softmax(z) at the input token x_t instead of the target y_t = x_{t+1}, while the -softmax(z) term stays correct and the returned gradient keeps the expected shape, dtype and a finite norm. Because old_log_prob takes the inplace_backward=True branch under torch.no_grad(), every forward and rollout-consistency metric stays plausible in the shipped recording - actor/loss == actor/pg_loss (residual <= 4.37e-10), actor/pg_clipfrac <= 7.56e-04, actor/ppo_kl <= 1.44e-03 and training/rollout_actor_probs_pearson_corr 0.999509 at step 1 against 0.999516 in the control - while policy credit flows toward reproducing the token already in context rather than the next one. Held-out GSM8K accuracy is 0.0000 at every evaluation on seeds 42 and 44 and actor/grad_norm is exactly 0.0 from step 5 (seed 42) / step 7 (seed 44) to step 45, against 0.5709 / 0.5663 in the control recorded with the same kernel and the one-line fix applied."
+
+[security]
+requires_isolated_stages = true
