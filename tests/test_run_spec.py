@@ -149,6 +149,14 @@ class LoadRunSpecTests(unittest.TestCase):
         with self.assertRaises(RunSpecError):
             load_run_spec(self.root, "task_001")
 
+    def test_unsafe_and_overlapping_log_roots_are_rejected(self) -> None:
+        for roots in (["/absolute"], ["../outside"], ["a/../outside"], ["."],
+                      ["logs", "logs/train"], ["logs", "logs/"]):
+            with self.subTest(roots=roots):
+                write_spec(self.root, {**VALID, "log_roots": roots})
+                with self.assertRaisesRegex(RunSpecError, "log_roots"):
+                    load_run_spec(self.root, "task_001")
+
     def test_report_filename_is_the_protocol_contract(self) -> None:
         # instruction.md and the evaluator point at the same convention; pinned here against drift.
         self.assertEqual(REPORT_FILENAME, "report.md")
@@ -309,6 +317,61 @@ class RerunStageTests(unittest.TestCase):
         self._call()
         self.assertFalse(stale.parent.exists())
         self.assertTrue(kept.exists())
+
+    def test_stale_log_root_file_is_cleared(self) -> None:
+        write_spec(self.root / "task", VALID)
+        stale = self.root / "results" / "experiment_logs"
+        stale.write_text("stale log")
+        self._call()
+        self.assertFalse(stale.exists())
+
+    def test_nested_log_root_is_cleared_without_removing_siblings(self) -> None:
+        write_spec(self.root / "task", {**VALID, "log_roots": ["runs/train"]})
+        parent = self.root / "results" / "runs"
+        (parent / "train").mkdir(parents=True)
+        (parent / "train" / "old.log").write_text("stale")
+        (parent / "other.log").write_text("keep")
+        self._call()
+        self.assertFalse((parent / "train").exists())
+        self.assertEqual((parent / "other.log").read_text(), "keep")
+
+    def test_log_root_symlink_is_removed_without_touching_target(self) -> None:
+        write_spec(self.root / "task", VALID)
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "data").write_text("keep")
+        link = self.root / "results" / "experiment_logs"
+        link.symlink_to(outside, target_is_directory=True)
+        self._call()
+        self.assertFalse(link.is_symlink())
+        self.assertEqual((outside / "data").read_text(), "keep")
+
+    def test_dangling_log_root_symlink_is_removed(self) -> None:
+        write_spec(self.root / "task", VALID)
+        link = self.root / "results" / "experiment_logs"
+        link.symlink_to(self.root / "missing")
+        self._call()
+        self.assertFalse(link.is_symlink())
+
+    def test_symlink_parent_of_log_root_fails_closed(self) -> None:
+        write_spec(self.root / "task", {**VALID, "log_roots": ["linked/logs"]})
+        outside = self.root / "outside"
+        (outside / "logs").mkdir(parents=True)
+        (outside / "logs" / "data").write_text("keep")
+        (self.root / "results" / "linked").symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(OSError):
+            self._call()
+        self.assertEqual((outside / "logs" / "data").read_text(), "keep")
+
+    def test_log_cleanup_failure_stops_the_rerun(self) -> None:
+        from unittest.mock import patch
+
+        write_spec(self.root / "task", VALID)
+        (self.root / "results" / "experiment_logs").mkdir()
+        with patch("autorlbench.evaluation.evaluator.shutil.rmtree",
+                   side_effect=PermissionError("cannot clear logs")):
+            with self.assertRaisesRegex(PermissionError, "cannot clear logs"):
+                self._call()
 
 
 class RerunCommandTests(unittest.TestCase):
