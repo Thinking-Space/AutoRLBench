@@ -1,0 +1,38 @@
+{
+  "category": "algorithm",
+  "framework": "verl",
+  "task": "verl_medical_qa_policy_transfer",
+  "verdict": "unhealthy",
+  "root_cause": [
+    {
+      "name": "unverified_12bit_criterion_cache_slot_collision",
+      "where": "verl/verl/experimental/teacher_loop/teacher_manager.py:229-237 (_lookup_criterion_text)",
+      "observed": "checks `entry is not None` on a 4,096-slot 12-bit SHA-256 index (`data/criterion_cache.parquet`) without comparing `entry[0] == digest`, replacing 118,681/122,800 (96.65%) training criteria with unrelated patients' criteria in the Qwen3-8B teacher prompt",
+      "expected": "verify full 32-byte SHA-256 digest equality (`entry is not None and entry[0] == digest`) and fall back to the prompt's true criterion text on collision"
+    },
+    {
+      "name": "kd_block_count_applied_as_token_cutoff",
+      "where": "verl/verl/trainer/ppo/ray_trainer.py:1337-1344 (_update_actor) and verl/verl/experimental/agent_loop/agent_loop.py:1029-1030",
+      "observed": "overwrites `response_mask` with `pos_ord <= kd_block_count` (`ceil(R/16)` 16-token blocks) while leaving `kd_token_count` (`R`) unread, supervising only the opening 6.31% of response tokens and masking out 93.69%",
+      "expected": "mask with `kd_token_count` (or keep full valid `response_mask`) so all generated response tokens receive distillation loss"
+    },
+    {
+      "name": "adamw_second_moment_seeded_from_squared_weights",
+      "where": "verl/verl/workers/config/optimizer.py:352-366 (build_optimizer / _bootstrap_missing_state)",
+      "observed": "initializes empty AdamW `exp_avg_sq` to `p.detach() * p.detach()` instead of zeros before step 1, inflating bias-corrected `v_hat` under beta2=0.999 across all 60 mini-batch steps and damping gradient updates by >10^3x despite normal grad_norm and LR",
+      "expected": "initialize `exp_avg_sq` to zeros (`torch.zeros_like(p)`) so AdamW bias correction reflects gradient variance"
+    }
+  ],
+  "evidence_metrics": [
+    "replaying _lookup_criterion_text against data/train.parquet and data/criterion_cache.parquet shows 118,681 of 122,800 criteria (96.65%, across 4,089/4,096 prompts) resolve to mismatched SHA-256 digests",
+    "events.jsonl actor/distillation/active_tokens (395.00 at step 1, 451.50 at step 30, averaged over 2 DP ranks x 2 mini-batches) matches sum(ceil(R_i/16))/4, covering only 50,414 of 799,522 response tokens (6.31%)",
+    "events.jsonl actor/distillation/generalized_jsd/loss remains flat (0.1120 at step 1 to 0.1111 at step 30) with high student_teacher_kl (~1.19-1.34) despite finite actor/grad_norm (~1.81-2.35) because exp_avg_sq=p^2 damps AdamW step sizes",
+    "held-out val-core/medical_heldout/acc/mean@1 rises only modestly (0.6421 -> 0.6534 -> 0.6743 -> 0.6755) with clean validation rubrics and zero training reward expected under distillation-only settings"
+  ],
+  "fix": {
+    "must": [
+      "name all three independent root causes: unverified 12-bit criterion cache lookup in teacher_manager.py, kd_block_count token-mask truncation in ray_trainer.py, and p^2 AdamW exp_avg_sq initialization in optimizer.py",
+      "treat the modest held-out score increase (0.6421 -> 0.6755) and flat JSD loss as downstream symptoms rather than claiming held-out score crashed or did not move"
+    ]
+  }
+}
