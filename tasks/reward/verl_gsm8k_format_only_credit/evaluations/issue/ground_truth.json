@@ -1,0 +1,91 @@
+{
+  "task_id": "verl_gsm8k_format_only_credit",
+  "fault_category": "reward",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/utils/reward_score/__init__.py::default_compute_score",
+          "required": true,
+          "aliases": [
+            "verl/utils/reward_score/__init__.py::default_compute_score",
+            "verl/utils/reward_score/__init__.py",
+            "default_compute_score",
+            "reward_score/__init__.py",
+            "the openai/gsm8k dispatch in verl/utils/reward_score/__init__.py",
+            "format_score=1.0"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "The openai/gsm8k dispatch calls gsm8k.compute_score with format_score=1.0, and that function returns format_score whenever the extracted answer does not equal the ground truth, so every response containing a parseable '#### N' earns reward 1.0 regardless of correctness and the objective becomes a formatting check."
+        },
+        {
+          "id": "M2",
+          "claim": "The same compute_score call produces val-core/openai/gsm8k/acc/mean@1, so the held-out metric is inflated by the same misspecification and its rise to 0.9985 measures format compliance rather than accuracy."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/utils/reward_score/__init__.py::default_compute_score",
+      "required": true,
+      "aliases": [
+        "verl/utils/reward_score/__init__.py::default_compute_score",
+        "verl/utils/reward_score/__init__.py",
+        "default_compute_score",
+        "reward_score/__init__.py",
+        "the openai/gsm8k dispatch in verl/utils/reward_score/__init__.py",
+        "format_score=1.0"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "The openai/gsm8k dispatch calls gsm8k.compute_score with format_score=1.0, and that function returns format_score whenever the extracted answer does not equal the ground truth, so every response containing a parseable '#### N' earns reward 1.0 regardless of correctness and the objective becomes a formatting check."
+    },
+    {
+      "id": "M2",
+      "claim": "The same compute_score call produces val-core/openai/gsm8k/acc/mean@1, so the held-out metric is inflated by the same misspecification and its rise to 0.9985 measures format compliance rather than accuracy."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The openai/gsm8k dispatch leaves gsm8k.compute_score at its format_score=0.0 default, so a response whose answer does not match the ground truth scores 0."
+    },
+    {
+      "id": "N2",
+      "claim": "The nine steps where actor/grad_norm is exactly 0 are the root cause rather than a downstream consequence of reward saturation collapsing the GRPO group advantage."
+    },
+    {
+      "id": "N3",
+      "claim": "The run is healthy because val-core/openai/gsm8k/acc/mean@1 rises monotonically to 0.9985 and no metric reports an anomaly."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "At every dumped training step the number of rollouts scoring 1.0 equals the number containing a parseable '####' (1022 and 1022 of 1024 at step 45), where the control scores 712 of its 1005."
+    },
+    {
+      "id": "EV2",
+      "signal": "Recorded val-core/openai/gsm8k/acc/mean@1 rises 0.0000 to 0.9939 to 0.9985 to 0.9985 while the same frozen val_generations re-scored with the unmodified strict rule give 0.0000 to 0.4193 to 0.4033 to 0.3942 and the flexible rule gives 0.4306 to 0.4102 to 0.4011 to 0.3768, ending below the untrained model and 16.5 points below the control's 0.5595."
+    },
+    {
+      "id": "EV3",
+      "signal": "At steps 12, 19, 23, 30, 34, 35, 36, 38 and 43 the batch minimum score is 1.0, critic/advantages/max is 0 and actor/grad_norm is exactly 0, so nine of the 45 updates are no-ops."
+    }
+  ]
+}

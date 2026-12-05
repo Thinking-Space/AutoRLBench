@@ -1,0 +1,17 @@
+{
+  "shipped_in_workspace": {
+    "data/gsm8k/train.parquet": {
+      "sha256": "8fb13a0cd8621e5fcacdee3ffe28b3a369975478ea7ab514781f3f190cba2488",
+      "size": 6555602
+    },
+    "data/gsm8k/test.parquet": {
+      "sha256": "0dcd50ed32caa9d8f434d4e3ef8031bc3e49b0f823655a53be5c002e727f17dd",
+      "size": 1183034
+    }
+  },
+  "built_by": "verl examples/data_preprocess/gsm8k.py AS SHIPPED IN THE WORKSPACE (unmodified) --local_dataset_path data/raw/gsm8k --local_save_dir data/gsm8k",
+  "note": "Both parquet files are byte-identical to what the unmodified script produces and are the same pins used by tasks/configuration/verl_grpo_adamw_eps_too_large, tasks/infrastructure/verl_fused_roll_logprob_backward and tasks/data/verl_eval_prompt_missing_format_instruction's control. The data is not part of this task's defect: the `#### <answer>` format instruction is present in both splits (the instruction string occurs 7,485 times in train.parquet and 1,323 times in test.parquet). The defect is the format_score=1.0 argument in verl/utils/reward_score/__init__.py.",
+  "sources": {
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866"
+  }
+}
