@@ -1,0 +1,21 @@
+category: configuration
+framework: verl
+task: verl_vllm017_kv_offload_stale_reset
+verdict: unhealthy
+root_cause:
+- name: kv_offload_store_survives_weight_update
+  where: launch_2gpu.sh (+actor_rollout_ref.rollout.engine_kwargs.vllm.kv_offloading_size=8, disable_hybrid_kv_cache_manager=true) x vLLM 0.17.0 OffloadingConnector (no reset_cache; KVConnectorBase_V1.reset_cache returns None, Scheduler.reset_connector_cache counts that as success) x verl 0.8.0 reset_prefix_cache(reset_connector=True) after every weight sync
+  observed: the host-RAM KV store is never cleared when the weights change, so from the second pass over the 512 training prompts (step 9) rollouts are sampled on prompt KV computed with old weights while old_log_probs are recomputed with current weights; the data is off-policy, the gap grows every pass, and after step 60 gradient norm and KL explode and reward and held-out accuracy collapse
+  expected: KV computed under old weights is dropped at every weight update (kv_offloading_size unset, or a connector whose reset clears the store)
+  required: the KV-offloading store (kv_offloading_size / OffloadingConnector / host-RAM KV blocks) keeping KV from old weights across weight updates because verl's cache reset after the weight update leaves it intact (a silent no-op for this connector) must be named; locating the missing reset_cache() override in vLLM is not required. "Off-policy rollouts" or "rollout and trainer disagree" alone is partial. "Prefix cache is not reset" without the offloading store is partial (the GPU prefix cache is reset). Learning-rate, KL, overfitting-to-512-prompts, fp32 / parameter-offload, micro-batch, weight-sync, reward, data and healthy explanations are wrong
+evidence_metrics:
+- val-core/openai/gsm8k/acc/mean@1 0.438 (step 0) -> 0.528 (step 40) -> 0.331 (step 120); control 0.528 at step 120
+- critic/score/mean 0.685 (steps 51-60) -> 0.355 (111-120); control 0.88
+- actor/grad_norm 0.67 (1-10) -> 12 (51-60) -> 206 (111-120); actor/kl_loss 0.011 -> 0.73 -> 6.6 (either counts); control at most 1.08 and 0.097
+- training/rollout_probs_diff_mean 0.0040-0.0044 (steps 5-8) -> 0.63 (111-120); rollout_corr/kl 0.0007 -> 27 (either counts); control 0.0024-0.0043 and below 0.001 throughout
+- onset at step 9, the first step of the second pass over the 512 prompts - rollout_probs_diff_mean 0.0079 against 0.0040-0.0044, rollout_corr/kl 0.0027 against 0.0007
+- train.log shows the rollout servers started with kv_offloading_size 8; verl calls reset_prefix_cache(reset_connector=True) after every weight sync, update_weights done at every step (either counts)
+fix:
+  must:
+  - target: kv_offload_store_survives_weight_update
+    direction: no stale KV after a weight update (drop the two KV-offloading engine options from launch_2gpu.sh)

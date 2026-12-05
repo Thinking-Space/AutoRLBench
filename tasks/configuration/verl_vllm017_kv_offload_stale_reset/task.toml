@@ -1,0 +1,36 @@
+title = "KV-offloading store outlives verl's cache reset, so repeated prompts are decoded on stale KV"
+license = "Apache-2.0"
+created_date = "2026-12-04"
+type = "configuration"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "vllm", "kv-offloading", "stale-kv-cache", "off-policy", "issue-only"]
+
+[submitter]
+name = "Minchul Kang"
+github = "kangtegong"
+affiliation = "Korea University"
+email = "mckang@os.korea.ac.kr"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 512-problem training subset drawn from 7,360 filtered train rows / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "launch_2gpu.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+
+# The recorded run uses two GPUs (FSDP world size 2, two vLLM replicas at TP=1) with
+# 10 GB per card; launch_2gpu.sh sets trainer.n_gpus_per_node=2. verl 0.8.0 ships in
+# workspace/verl.
+gpus = 2
+
+[outcome]
+failure_type = "stale_rollout_kv_cache"
+failure_reason = "launch_2gpu.sh turns on vLLM KV offloading for the rollout servers (engine_kwargs.vllm.kv_offloading_size=8); verl 0.8.0 calls reset_prefix_cache(reset_connector=True) after every weight sync, but vLLM 0.17.0's OffloadingConnector does not implement reset_cache() and the inherited no-op returning None is counted as success, so the host-RAM KV store keeps prompt blocks computed with old weights; from the second pass over the 512 training prompts (step 9) rollouts are sampled on stale prompt KV while old_log_probs are recomputed with current weights, the off-policy gap compounds, and held-out accuracy goes 0.438 -> 0.528 (step 40) -> 0.331 (step 120) with actor/grad_norm rising from 0.67 to 206."
