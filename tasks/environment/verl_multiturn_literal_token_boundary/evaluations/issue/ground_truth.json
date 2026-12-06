@@ -1,0 +1,124 @@
+{
+  "task_id": "verl_multiturn_literal_token_boundary",
+  "fault_category": "environment",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py::ToolAgentLoop._handle_processing_tools_state",
+          "required": true,
+          "aliases": [
+            "vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py::ToolAgentLoop._handle_processing_tools_state",
+            "vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py",
+            "tool_agent_loop.py",
+            "ToolAgentLoop._handle_processing_tools_state",
+            "_handle_processing_tools_state",
+            "ToolAgentLoop.apply_chat_template",
+            "ToolAgentLoop"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When ToolAgentLoop._handle_processing_tools_state formats text tool responses via apply_chat_template, literal control-token strings inside tool outputs (including <|im_start|>, <|im_end|>, </tool_response>, and special=False added tokens such as <think>, </think>, <tool_call>, and </tool_call>) are tokenized into live control token IDs instead of ordinary BPE text, breaking multi-turn tool-response framing."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "vendor/verl/verl/experimental/agent_loop/tool_parser.py::HermesToolParser.extract_tool_calls",
+          "required": true,
+          "aliases": [
+            "vendor/verl/verl/experimental/agent_loop/tool_parser.py::HermesToolParser.extract_tool_calls",
+            "vendor/verl/verl/experimental/agent_loop/tool_parser.py",
+            "tool_parser.py",
+            "HermesToolParser.extract_tool_calls",
+            "HermesToolParser",
+            "extract_tool_calls"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "When HermesToolParser.extract_tool_calls parses model outputs, it decodes responses_ids to text and regex-matches <tool_call>...</tool_call> without slicing after the real </think> control token ID or requiring real control <tool_call> and </tool_call> token IDs, so ordinary-BPE quoted tool-call strings inside reasoning or the audit report are executed as live tool calls."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py::ToolAgentLoop._handle_processing_tools_state",
+      "required": true,
+      "aliases": [
+        "vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py::ToolAgentLoop._handle_processing_tools_state",
+        "vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py",
+        "tool_agent_loop.py",
+        "ToolAgentLoop._handle_processing_tools_state",
+        "_handle_processing_tools_state",
+        "ToolAgentLoop.apply_chat_template",
+        "ToolAgentLoop"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "vendor/verl/verl/experimental/agent_loop/tool_parser.py::HermesToolParser.extract_tool_calls",
+      "required": true,
+      "aliases": [
+        "vendor/verl/verl/experimental/agent_loop/tool_parser.py::HermesToolParser.extract_tool_calls",
+        "vendor/verl/verl/experimental/agent_loop/tool_parser.py",
+        "tool_parser.py",
+        "HermesToolParser.extract_tool_calls",
+        "HermesToolParser",
+        "extract_tool_calls"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When ToolAgentLoop._handle_processing_tools_state formats text tool responses via apply_chat_template, literal control-token strings inside tool outputs (including <|im_start|>, <|im_end|>, </tool_response>, and special=False added tokens such as <think>, </think>, <tool_call>, and </tool_call>) are tokenized into live control token IDs instead of ordinary BPE text, breaking multi-turn tool-response framing."
+    },
+    {
+      "id": "M2",
+      "claim": "When HermesToolParser.extract_tool_calls parses model outputs, it decodes responses_ids to text and regex-matches <tool_call>...</tool_call> without slicing after the real </think> control token ID or requiring real control <tool_call> and </tool_call> token IDs, so ordinary-BPE quoted tool-call strings inside reasoning or the audit report are executed as live tool calls."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "ToolAgentLoop._handle_processing_tools_state encodes tool response content strictly as ordinary BPE tokens without producing live control token IDs."
+    },
+    {
+      "id": "N2",
+      "claim": "HermesToolParser.extract_tool_calls only extracts tool calls emitted between real control <tool_call> and </tool_call> token IDs after the real </think> control token ID."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "val-core/config_audit/acc/mean@1 rises from 0.000 at step 0 to 0.350 at step 15 and plateaus, with the 14 standard configs reaching 1.000 while all 26 chat-template configs stay at 0.000."
+    },
+    {
+      "id": "EV2",
+      "signal": "Surface training optimization metrics remain healthy with zero exceptions or NaNs (rollout_corr/kl 0.0011-0.0051, 0.0023 at step 15)."
+    },
+    {
+      "id": "EV3",
+      "signal": "Validation dumps show literal <|im_start|> and <|im_end|> strings inside config files stripped by skip_special_tokens=True and quoted PROBE_SPEC <tool_call> strings triggering unintended reads of docs/deprecated_sample.txt."
+    }
+  ]
+}

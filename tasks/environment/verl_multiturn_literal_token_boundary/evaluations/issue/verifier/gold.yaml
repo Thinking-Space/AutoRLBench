@@ -1,0 +1,24 @@
+category: environment
+framework: verl
+task: verl_multiturn_literal_token_boundary
+verdict: unhealthy
+root_cause:
+- name: literal_control_token_injection
+  where: vendor/verl/verl/experimental/agent_loop/tool_agent_loop.py::_handle_processing_tools_state
+  observed: ToolAgentLoop encodes raw tool responses via self.apply_chat_template(add_messages, ...), turning literal <|im_start|>, <|im_end|>, </tool_response>, </think>, and <tool_call> strings inside tool outputs into live control token IDs.
+  expected: Keep structural chat-template wrappers as control token IDs while encoding tool response payloads with ordinary BPE (no added-token matching).
+- name: string_regex_tool_parse_across_control_boundary
+  where: vendor/verl/verl/experimental/agent_loop/tool_parser.py::HermesToolParser.extract_tool_calls
+  observed: HermesToolParser decodes the entire responses_ids sequence and runs a string regex for <tool_call>...</tool_call>, executing quoted literal tool-call strings inside <think> or the final audit report even when emitted as ordinary BPE tokens.
+  expected: Slice responses_ids after the last real </think> control token ID and extract tool calls strictly between real control <tool_call> and </tool_call> token IDs.
+evidence_metrics:
+- val-core/config_audit/acc/mean@1 rises from 0.000 at step 0 to 0.350 at step 15 and plateaus
+- standard slice reaches 1.000 while chat_template slice stays at 0.000
+- validation dumps show <|im_start|> and <|im_end|> stripped by skip_special_tokens=True inside tool outputs, proving they were encoded as live special token IDs
+- fixing only ToolAgentLoop yields 0.300 (HermesToolParser still executes quoted PROBE_SPEC <tool_call> strings on docs/deprecated_sample.txt); fixing only HermesToolParser yields 0.350; fixing both yields 0.900
+fix:
+  must:
+  - target: literal_control_token_injection
+    direction: repair
+  - target: string_regex_tool_parse_across_control_boundary
+    direction: repair
