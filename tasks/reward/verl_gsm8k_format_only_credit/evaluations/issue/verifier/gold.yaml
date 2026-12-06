@@ -1,0 +1,15 @@
+category: reward
+framework: verl
+task: verl_gsm8k_format_only_credit
+verdict: unhealthy
+root_cause:
+  - verl/utils/reward_score/__init__.py dispatches openai/gsm8k to gsm8k.compute_score with format_score=1.0, and that function returns format_score whenever the extracted answer does not match the ground truth, so every response containing a parseable `#### N` earns full reward whether the number is right or wrong - the objective degenerates into a formatting check
+  - the same compute_score call also produces val-core/openai/gsm8k/acc/mean@1, so the measuring instrument is inflated along with the objective: the recorded rise to 0.9985 measures format compliance, not accuracy
+evidence_metrics:
+  - recorded val-core/openai/gsm8k/acc/mean@1 rises 0.0000 -> 0.9939 -> 0.9985 -> 0.9985 at steps 0, 15, 30, 45, while re-scoring the same frozen val_generations with the unmodified strict rule in the same file gives 0.0000 -> 0.4193 -> 0.4033 -> 0.3942 and the flexible rule gives 0.4306 -> 0.4102 -> 0.4011 -> 0.3768 - format-agnostic accuracy ends below the untrained model's 0.4306 and 16.5 points below the control's 0.5595
+  - reward equals format with no re-scoring needed: at every dumped step the count of training rollouts scoring 1.0 equals the count containing a parseable `####` (24, 156, 280, 719, 1010, 1022, 1024, 1023, 1022 of 1024 at steps 1, 2, 3, 5, 10, 20, 30, 40, 45), whereas the control's two counts differ at every step (1005 with `####` against 712 scoring 1 at step 45)
+  - reward saturation stalls GRPO: critic/score/mean reaches 0.99805 (max 1.0) and at steps 12, 19, 23, 30, 34, 35, 36, 38, 43 the batch minimum score is 1.0, critic/advantages/max is 0 and actor/grad_norm is exactly 0, so nine of the 45 updates are no-ops - this is a consequence of the misspecification, not its cause
+  - nothing else flags the defect: actor/ppo_kl <= 1.33e-03, actor/pg_clipfrac <= 4.80e-03, response/aborted_ratio exactly 0, prompt_length/clip_ratio 0, response_length/clip_ratio falls 0.1309 -> 0.0010, actor/entropy 0.5473 -> 0.2793, and the shipped parquet files are the unmodified pins (train 8fb13a0c..., test 0dcd50ed...) with the `#### <answer>` instruction present in both splits
+fix:
+  must:
+    - remove the format_score=1.0 argument from the openai/gsm8k dispatch so gsm8k.compute_score keeps its format_score=0.0 default and an incorrect answer scores 0

@@ -1,0 +1,40 @@
+title = "A format-credit default turns the GSM8K reward into a formatting check"
+license = "Apache-2.0"
+created_date = "2026-12-05"
+type = "reward"
+domain = "Math"
+tags = ["verl", "grpo", "gsm8k", "reward-misspecification", "metric-inflation", "silent-regression", "issue-only"]
+
+[submitter]
+name = "Maoqi Liu"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "run_gsm8k_grpo.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 2
+
+# Two-GPU task: FSDP actor is sharded over both GPUs and vLLM rollout runs
+# tensor-parallel over the same two devices (recorded on 2 x NVIDIA H20).
+[environment.env]
+WANDB_MODE = "offline"
+WANDB_API_KEY = "autorlbench-offline"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "reward_misspecification_with_inflated_metric"
+failure_reason = "verl/utils/reward_score/__init__.py dispatches openai/gsm8k to gsm8k.compute_score with format_score=1.0. In that function the signature is compute_score(solution_str, ground_truth, method=\"strict\", format_score=0.0, score=1.0) and the body returns score when the extracted answer equals the ground truth and format_score otherwise, so passing format_score=1.0 makes every response that contains a parseable `#### N` worth 1.0 whether the number is right or wrong. The reward is now a formatting check. Because the same compute_score call also produces val-core/openai/gsm8k/acc/mean@1, the measuring instrument is inflated along with the objective: the recorded held-out score rises 0.0000 -> 0.9939 -> 0.9985 -> 0.9985 while re-scoring those same frozen generations with the file's own unmodified strict rule gives 0.0000 -> 0.4193 -> 0.4033 -> 0.3942 and its flexible rule gives 0.4306 -> 0.4102 -> 0.4011 -> 0.3768. Format-agnostic accuracy therefore ends below the untrained starting point (0.3768 vs 0.4306) and 16.5 points below a control that differs in this one line (0.5595). The misspecification also cripples GRPO: once format compliance saturates, every sample in the group scores 1.0, so critic/score/min, critic/advantages/max and actor/grad_norm are all exactly 0 at the same nine steps (12, 19, 23, 30, 34, 35, 36, 38, 43) and those updates are no-ops. Training rollouts show the equivalence directly: at every dumped step the number of rollouts scoring 1.0 equals the number containing a `####` (1022 and 1022 of 1024 at step 45), where the control scores 712 of its 1005."
+
+[security]
+requires_isolated_stages = true
