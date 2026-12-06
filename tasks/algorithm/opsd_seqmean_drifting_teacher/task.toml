@@ -1,0 +1,32 @@
+title = "OPSD preference judge develops output-length collapse"
+license = "Apache-2.0"
+created_date = "2026-12-02"
+type = "algorithm"
+domain = "General preference judging"
+tags = ["output-length-collapse", "self-distillation", "token-weighting"]
+
+[submitter]
+name = "Le Liu"
+github = "MRLE"
+affiliation = "Beijing Jiaotong University"
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+
+[dataset]
+name = "HelpSteer3 preference/validation (160 training pairs; 32 disjoint probes)"
+
+[training]
+framework = "TRL 0.27.0 + vLLM 0.24.0"
+algo = "Sampled-token OPSD"
+script = "launch.sh"
+script_args = []
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "output_length_collapse"
+failure_reason = "The sampled-token objective combines equal weighting of sequence token means with an evolving privileged teacher, producing mean completion length3958.225 and83.75% truncation over updates11–20; the matched joint repair yields2148.750 and2.50%."

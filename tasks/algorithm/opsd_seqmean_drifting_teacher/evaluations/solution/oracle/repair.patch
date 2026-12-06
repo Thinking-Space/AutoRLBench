@@ -1,0 +1,25 @@
+--- a/experiment.py
++++ b/experiment.py
+@@ -75,8 +75,9 @@
+                 raise ValueError('Sample identity mismatch or empty sample')
+             started = time.monotonic()
+             old = selected_logprobs(model, row['student'], sample['ids']).cpu().tolist()
+-            # Current base + current LoRA, privileged winner prompt, no gradients.
+-            teacher = selected_logprobs(model, row['teacher'], sample['ids']).cpu().tolist()
++            # Reference policy scores the same completion under privileged context.
++            with model.disable_adapter():
++                teacher = selected_logprobs(model, row['teacher'], sample['ids']).cpu().tolist()
+             sampling_parity = difference(sample['sampler_logprobs'], old)
+             item = {**row, **sample, 'old_logps': old, 'teacher_logps': teacher,
+                     'adapter_identity': identity, 'sampling_parity': sampling_parity,
+--- a/trainer.py
++++ b/trainer.py
+@@ -94,7 +94,7 @@
+                 raise ValueError('HF current/old recompute parity failed')
+             advantage = (teacher - old).detach()
+             terms = -(current - old).exp() * advantage
+-            loss = terms.sum() / (len(row['ids']) * inputs['opsd_window_size'])
++            loss = terms.sum() / inputs['opsd_window_tokens']
+             if not torch.isfinite(loss):
+                 raise ValueError('Non-finite OPSD loss')
+         if self.on_micro is not None:

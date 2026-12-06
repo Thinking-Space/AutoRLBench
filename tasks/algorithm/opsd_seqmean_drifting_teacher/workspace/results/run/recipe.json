@@ -1,0 +1,61 @@
+{
+  "precision": {
+    "backbone": "bfloat16",
+    "projection": "bfloat16",
+    "logsoftmax": "float32",
+    "loss": "float32",
+    "trainable_lora": "float32"
+  },
+  "seed": 42,
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "microbatch": 1,
+  "effective_batch": 8,
+  "max_optimizer_steps": 20,
+  "max_completion_tokens": 4096,
+  "max_context_tokens": 16384,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "samples_per_pair": 1,
+  "sampling_concurrency": 8,
+  "projection_chunk_positions": 256,
+  "runtime": {
+    "sampler_lifecycle": "process_per_window",
+    "enforce_eager": false,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.85,
+    "worker_timeout_seconds": 3600,
+    "activation_offload": false,
+    "tf32": false
+  },
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "expected_trainable_parameters": 32464896
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "lr": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-12,
+    "weight_decay": 0.0,
+    "foreach": false,
+    "clip_norm": 1.0
+  },
+  "warmup_steps": 3,
+  "tracking": "local_only",
+  "status": "FORMAL_RUN_AUTHORIZED_20261202",
+  "heldout_probe": {
+    "count": 32,
+    "steps": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ]
+  }
+}
