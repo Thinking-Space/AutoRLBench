@@ -307,16 +307,13 @@ python3 "$AUTORLBENCH_ENVIRONMENT/fetch_hf.py" \
     --dest "$AUTORLBENCH_WORKSPACE/e5-base-v2"
 
 # --- Datasets ----------------------------------------------------------------
-# Train / eval parquets and the retrieval corpus + FAISS index, both via the
-# standard in-container `autorlbench_dataset` (installed from the repo's
-# docker/autorlbench_datasets before this script runs). The two recipes pin
-# revisions, assert row counts / byte counts, and land in the shared
-# $AUTORLBENCH_DATASETS cache, hardlinked per run.
-autorlbench_dataset \
+# Build pinned training/evaluation data and retrieval assets in the shared
+# dataset cache, then materialize them in the workspace.
+python3 "$AUTORLBENCH_ENVIRONMENT/prepare_datasets.py" \
     --recipe search_r1_nq_hotpotqa \
     --dest "$AUTORLBENCH_WORKSPACE/nq_hotpotqa_train"
 
-autorlbench_dataset \
+python3 "$AUTORLBENCH_ENVIRONMENT/prepare_datasets.py" \
     --recipe wiki18_e5 \
     --dest "$AUTORLBENCH_WORKSPACE/wiki-18"
 
