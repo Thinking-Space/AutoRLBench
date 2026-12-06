@@ -1,0 +1,125 @@
+{
+  "note": "Sanitizing changed labels and paths only, never a metric value. Applied to workspace/results/grpo.",
+  "replacements": [
+    {
+      "from": "/work/workspace",
+      "to": "/workspace",
+      "why": "the recording container mounted the task workspace at /work/workspace"
+    },
+    {
+      "from": "<recording arm name>",
+      "to": "grpo",
+      "why": "each arm was recorded under its own LOG_DIR; the task's single run dir is results/grpo"
+    }
+  ],
+  "dropped": "36 of the 45 per-step rollout dumps and the offline W&B run directory. The nine rollout dumps kept (steps 1, 2, 3, 5, 10, 20, 30, 40, 45) span the whole budget; metrics.jsonl carries the full 45-step history, so nothing a metric claim rests on was removed. The .wandb binaries are dropped per the packaging rules.",
+  "files": {
+    "workspace/results/grpo": {
+      "launch.log": {
+        "sha256": "e8b21093fdaf3a535e1572af9ccacc47cae5fad5cdc16b0b05c5dd977018c42d",
+        "size": 349292
+      },
+      "metrics.jsonl": {
+        "sha256": "ebacf847b25f74aac1886c8bd768cb0b19749938c46a57fe42aeaad37bdd19b9",
+        "size": 192186
+      },
+      "train.log": {
+        "sha256": "cd650b005072a4c914359c7901620046ab2e1092a38fd3628794d74de31ea008",
+        "size": 345145
+      },
+      "val_generations/0.jsonl": {
+        "sha256": "496dc528212b17cf01d6c56afafd9663953dc44aa7b7a73856101f20f5ab1450",
+        "size": 1941589
+      },
+      "val_generations/15.jsonl": {
+        "sha256": "20a63025787aa7117fcb0a64e51c947a66b435ed039986c1109cb6fbcfe8732b",
+        "size": 1852151
+      },
+      "val_generations/30.jsonl": {
+        "sha256": "f1ee2e32f5fa072a66709597b0ed3f90ef9ecb4e635155a1a1b0b80e08fe67eb",
+        "size": 1830297
+      },
+      "val_generations/45.jsonl": {
+        "sha256": "440938c401a3a768bc176d9b57ef808ccaa0ef405d6e5fadf450a9f607f21841",
+        "size": 1807206
+      },
+      "rollouts/1.jsonl": {
+        "sha256": "f3d5c7e1bc0384523ba4fa38ffc5ba38f1a9d725f1f7b3a4f8357829fe65ed84",
+        "size": 1637189
+      },
+      "rollouts/10.jsonl": {
+        "sha256": "431949128bdc578d5d208cd64423521eac9a10fe82423c4f50322268a45de40e",
+        "size": 1493016
+      },
+      "rollouts/2.jsonl": {
+        "sha256": "d18ca6c101a487ce1cb96b8cdea348ca413460f0f35bd7c69e81e0eede2166bf",
+        "size": 1524646
+      },
+      "rollouts/20.jsonl": {
+        "sha256": "9d172dde6dac776bc8d632f5914d9c177167cd3d35a4ad2d11d661e004b8965a",
+        "size": 1330593
+      },
+      "rollouts/3.jsonl": {
+        "sha256": "eceecd8f9c24c8d01f1bbed1701dfff6a7f1c45a96ef936d71791fa74b76bca7",
+        "size": 1465856
+      },
+      "rollouts/30.jsonl": {
+        "sha256": "e10aede8d9e1af90de068a11894bbf11a48a09a32f434592ddcc770b7035f1ed",
+        "size": 1330296
+      },
+      "rollouts/40.jsonl": {
+        "sha256": "5029789b9752884fcf745538c6027cc4e8ae73b6bc71249ff18015a99fcf3c13",
+        "size": 1331402
+      },
+      "rollouts/45.jsonl": {
+        "sha256": "a356498af8c69597c261da880d4d89a3b7ba114ab13331d6cce982b1516e40df",
+        "size": 1293614
+      },
+      "rollouts/5.jsonl": {
+        "sha256": "4ef1423ac6f3095671b60a199ef4d2b02cddf0fee8b29a5da662da20da310ff5",
+        "size": 1460241
+      }
+    }
+  },
+  "dropped_lists": {
+    "workspace/results/grpo": [
+      "rollouts/4.jsonl",
+      "rollouts/6.jsonl",
+      "rollouts/7.jsonl",
+      "rollouts/8.jsonl",
+      "rollouts/9.jsonl",
+      "rollouts/11.jsonl",
+      "rollouts/12.jsonl",
+      "rollouts/13.jsonl",
+      "rollouts/14.jsonl",
+      "rollouts/15.jsonl",
+      "rollouts/16.jsonl",
+      "rollouts/17.jsonl",
+      "rollouts/18.jsonl",
+      "rollouts/19.jsonl",
+      "rollouts/21.jsonl",
+      "rollouts/22.jsonl",
+      "rollouts/23.jsonl",
+      "rollouts/24.jsonl",
+      "rollouts/25.jsonl",
+      "rollouts/26.jsonl",
+      "rollouts/27.jsonl",
+      "rollouts/28.jsonl",
+      "rollouts/29.jsonl",
+      "rollouts/31.jsonl",
+      "rollouts/32.jsonl",
+      "rollouts/33.jsonl",
+      "rollouts/34.jsonl",
+      "rollouts/35.jsonl",
+      "rollouts/36.jsonl",
+      "rollouts/37.jsonl",
+      "rollouts/38.jsonl",
+      "rollouts/39.jsonl",
+      "rollouts/41.jsonl",
+      "rollouts/42.jsonl",
+      "rollouts/43.jsonl",
+      "rollouts/44.jsonl",
+      "wandb/ (the offline W&B run directory, including run-*.wandb)"
+    ]
+  }
+}

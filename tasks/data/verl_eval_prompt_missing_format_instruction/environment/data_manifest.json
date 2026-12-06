@@ -1,0 +1,17 @@
+{
+  "shipped_in_workspace": {
+    "data/gsm8k/train.parquet": {
+      "sha256": "8fb13a0cd8621e5fcacdee3ffe28b3a369975478ea7ab514781f3f190cba2488",
+      "size": 6555602
+    },
+    "data/gsm8k/test.parquet": {
+      "sha256": "678f8863ecbd6533ba934722e5b9e46cdcbe7b22a1fc30a72f2cb05ef4b3bba6",
+      "size": 1094393
+    }
+  },
+  "built_by": "verl examples/data_preprocess/gsm8k.py AS SHIPPED IN THE WORKSPACE (it carries the defect) --local_dataset_path data/raw/gsm8k --local_save_dir data/gsm8k",
+  "note": "train.parquet is byte-identical to what the unmodified script produces (sha256 8fb13a0c..., the same pin as tasks/configuration/verl_grpo_adamw_eps_too_large and tasks/infrastructure/verl_fused_roll_logprob_backward) because the defect only guards the test branch. test.parquet is NOT: the unmodified script produces 0dcd50ed32caa9d8f434d4e3ef8031bc3e49b0f823655a53be5c002e727f17dd (1183034 bytes). The 88,641-byte difference is the format instruction missing from all 1,319 held-out prompts.",
+  "sources": {
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866"
+  }
+}
