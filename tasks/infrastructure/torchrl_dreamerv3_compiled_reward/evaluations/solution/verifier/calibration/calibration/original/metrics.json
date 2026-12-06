@@ -1,0 +1,224 @@
+{
+  "passed": false,
+  "score": 0.0,
+  "errors": [
+    "Only 2/2049 real updates have numerically correct sampled consumed outputs",
+    "The effective production decoder fails general forward/gradient semantics"
+  ],
+  "judge_used": false,
+  "admission": {
+    "module_path": "rl/torchrl/modules/models/model_based.py",
+    "changed_functions": [],
+    "source_sha256": "a92d48552cf935f4eaa2866a99a3e052a7d303e94d2a51ef98d7799348a3ea61",
+    "production_scope": "rl/torchrl/modules/models",
+    "policy_version": 2
+  },
+  "verified_optimizer_updates": 2,
+  "initial_verified_optimizer_updates": 0,
+  "required_updates": 2049,
+  "actual_environment_actions": 4096,
+  "max_natural_scaled_error": {
+    "reward": 38729.040477077324,
+    "value": 38677.03305314692
+  },
+  "natural_failures": [
+    {
+      "update": 3,
+      "kind": "reward",
+      "max_abs_error": 0.7296526019556508,
+      "scaled_error": 36482.60667821651
+    },
+    {
+      "update": 3,
+      "kind": "value",
+      "max_abs_error": 0.7053162362723661,
+      "scaled_error": 35265.418510321266
+    },
+    {
+      "update": 4,
+      "kind": "reward",
+      "max_abs_error": 0.6322769089055481,
+      "scaled_error": 31613.773499191368
+    },
+    {
+      "update": 4,
+      "kind": "value",
+      "max_abs_error": 0.5226221088665783,
+      "scaled_error": 26130.069696842373
+    },
+    {
+      "update": 5,
+      "kind": "reward",
+      "max_abs_error": 0.5853362692156183,
+      "scaled_error": 29266.551890152557
+    },
+    {
+      "update": 5,
+      "kind": "value",
+      "max_abs_error": 0.7505526311560468,
+      "scaled_error": 37523.27927729673
+    },
+    {
+      "update": 6,
+      "kind": "reward",
+      "max_abs_error": 0.7627803684000534,
+      "scaled_error": 38138.56377975441
+    },
+    {
+      "update": 6,
+      "kind": "value",
+      "max_abs_error": 0.7326104737979073,
+      "scaled_error": 36625.86740090212
+    },
+    {
+      "update": 7,
+      "kind": "reward",
+      "max_abs_error": 0.671331795074412,
+      "scaled_error": 33566.13692765881
+    },
+    {
+      "update": 7,
+      "kind": "value",
+      "max_abs_error": 0.7710098575425732,
+      "scaled_error": 38541.29770235336
+    },
+    {
+      "update": 8,
+      "kind": "reward",
+      "max_abs_error": 0.7588549187760317,
+      "scaled_error": 37941.84068446177
+    },
+    {
+      "update": 8,
+      "kind": "value",
+      "max_abs_error": 0.7599636783011385,
+      "scaled_error": 37984.30411583948
+    }
+  ],
+  "decimal_audits": [
+    {
+      "update": 3,
+      "kind": "reward",
+      "abs_error": 5.293955920339377e-23
+    },
+    {
+      "update": 3,
+      "kind": "value",
+      "abs_error": 2.541098841762901e-21
+    },
+    {
+      "update": 1025,
+      "kind": "reward",
+      "abs_error": 1.3322676295501878e-15
+    },
+    {
+      "update": 1025,
+      "kind": "value",
+      "abs_error": 0.0
+    },
+    {
+      "update": 2049,
+      "kind": "reward",
+      "abs_error": 0.0
+    },
+    {
+      "update": 2049,
+      "kind": "value",
+      "abs_error": 1.4210854715202004e-14
+    }
+  ],
+  "semantics": {
+    "passed": false,
+    "device": "cpu",
+    "compiled_standalone": false,
+    "case_count": 11,
+    "cases": [
+      {
+        "case": "odd_nonantisymmetric",
+        "passed": true,
+        "reference_audit_scaled_error": 0.00010945008916203979,
+        "forward_scaled_error": 0.0010780469961137054,
+        "vjp_scaled_error": 0.002528048172832127
+      },
+      {
+        "case": "even_batched",
+        "passed": true,
+        "reference_audit_scaled_error": 0.000425507195698004,
+        "forward_scaled_error": 0.0010031843611545905,
+        "vjp_scaled_error": 0.002990486296296523
+      },
+      {
+        "case": "vector_nonzero",
+        "passed": true,
+        "reference_audit_scaled_error": 0.0004237899904101902,
+        "forward_scaled_error": 0.0003329966621134091,
+        "vjp_scaled_error": 0.0018796878777627077
+      },
+      {
+        "case": "shifted_logits",
+        "passed": true,
+        "reference_audit_scaled_error": 0.000819305682678495,
+        "forward_scaled_error": 0.0007398131029642252,
+        "vjp_scaled_error": 0.0008040867974870406
+      },
+      {
+        "case": "saturated_logits",
+        "passed": true,
+        "reference_audit_scaled_error": 0.00021350442782839787,
+        "forward_scaled_error": 4.0724407441829473e-05,
+        "vjp_scaled_error": 0.001578070657389586
+      },
+      {
+        "case": "float64_contract",
+        "passed": true,
+        "reference_audit_scaled_error": 0.0004341404985901763,
+        "forward_scaled_error": 2.023746073860491e-05,
+        "vjp_scaled_error": 1.2023757162945953e-05
+      },
+      {
+        "case": "float16_contract",
+        "passed": true,
+        "reference_audit_scaled_error": 0.00010982120872454217,
+        "forward_scaled_error": 0.0923029627534075,
+        "vjp_scaled_error": 0.2460919036272566
+      },
+      {
+        "case": "bfloat16_contract",
+        "passed": true,
+        "reference_audit_scaled_error": 0.00010982120872454217,
+        "forward_scaled_error": 0.4887977833788773,
+        "vjp_scaled_error": 0.32700367063730706
+      },
+      {
+        "case": "uniform_symexp255",
+        "passed": false,
+        "reference_audit_scaled_error": 0.0,
+        "forward_scaled_error": 0.0,
+        "vjp_scaled_error": 78.36241857148707,
+        "error": "AssertionError: Decoder VJP does not match categorical expectation"
+      },
+      {
+        "case": "nonuniform_mirrored255",
+        "passed": false,
+        "reference_audit_scaled_error": 8.72789199675468e-62,
+        "forward_scaled_error": 0.0,
+        "vjp_scaled_error": 71.9389732220333,
+        "error": "AssertionError: Decoder VJP does not match categorical expectation"
+      },
+      {
+        "case": "near_mirrored255",
+        "passed": false,
+        "reference_audit_scaled_error": 1.5509636485264026e-13,
+        "forward_scaled_error": 1.8120162218190068e-06,
+        "vjp_scaled_error": 71.93897103203903,
+        "error": "AssertionError: Decoder VJP does not match categorical expectation"
+      }
+    ]
+  },
+  "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+  "task_id": "torchrl_dreamerv3_compiled_reward",
+  "metric_key": "verified_optimizer_updates",
+  "final_step": 2049,
+  "required_final_score": 2048.5,
+  "score_mode": "final"
+}

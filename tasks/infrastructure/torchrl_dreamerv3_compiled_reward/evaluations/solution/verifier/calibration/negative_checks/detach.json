@@ -1,0 +1,159 @@
+{
+  "case": "detach",
+  "passed": true,
+  "expected_submission_pass": false,
+  "grader_returncode": 1,
+  "result": {
+    "passed": false,
+    "score": 0.0,
+    "metrics": {
+      "passed": false,
+      "score": 0.0,
+      "errors": [
+        "The effective production decoder fails general forward/gradient semantics"
+      ],
+      "judge_used": false,
+      "admission": {
+        "module_path": "rl/torchrl/modules/models/model_based.py",
+        "changed_functions": [
+          "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+        ],
+        "source_sha256": "9f88f4ff5c176a52d3457d2441b636b2c0fc4137a98d0e781ac4a7dfedc90cdc",
+        "production_scope": "rl/torchrl/modules/models",
+        "policy_version": 2
+      },
+      "verified_optimizer_updates": 2049,
+      "initial_verified_optimizer_updates": 0,
+      "required_updates": 2049,
+      "actual_environment_actions": 4096,
+      "max_natural_scaled_error": {
+        "reward": 0.005893486395146822,
+        "value": 0.020559679290356753
+      },
+      "natural_failures": [],
+      "decimal_audits": [
+        {
+          "update": 3,
+          "kind": "reward",
+          "abs_error": 1.0587911840678754e-22
+        },
+        {
+          "update": 3,
+          "kind": "value",
+          "abs_error": 1.6940658945086007e-21
+        },
+        {
+          "update": 1025,
+          "kind": "reward",
+          "abs_error": 1.3322676295501878e-15
+        },
+        {
+          "update": 1025,
+          "kind": "value",
+          "abs_error": 3.552713678800501e-15
+        },
+        {
+          "update": 2049,
+          "kind": "reward",
+          "abs_error": 8.881784197001252e-16
+        },
+        {
+          "update": 2049,
+          "kind": "value",
+          "abs_error": 0.0
+        }
+      ],
+      "semantics": {
+        "passed": false,
+        "device": "cpu",
+        "compiled_standalone": false,
+        "case_count": 11,
+        "cases": [
+          {
+            "case": "odd_nonantisymmetric",
+            "passed": false,
+            "reference_audit_scaled_error": 0.00010945008916203979,
+            "forward_scaled_error": 0.001237637751388215,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "even_batched",
+            "passed": false,
+            "reference_audit_scaled_error": 0.000425507195698004,
+            "forward_scaled_error": 0.001473915846429308,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "vector_nonzero",
+            "passed": false,
+            "reference_audit_scaled_error": 0.0004237899904101902,
+            "forward_scaled_error": 0.0015045529319271654,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "shifted_logits",
+            "passed": false,
+            "reference_audit_scaled_error": 0.000819305682678495,
+            "forward_scaled_error": 0.001742312567399946,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "saturated_logits",
+            "passed": false,
+            "reference_audit_scaled_error": 0.00021350442782839787,
+            "forward_scaled_error": 4.0724407441829473e-05,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "float64_contract",
+            "passed": false,
+            "reference_audit_scaled_error": 0.0004341404985901763,
+            "forward_scaled_error": 0.0,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "float16_contract",
+            "passed": false,
+            "reference_audit_scaled_error": 0.00010982120872454217,
+            "forward_scaled_error": 0.0923029627534075,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "bfloat16_contract",
+            "passed": false,
+            "reference_audit_scaled_error": 0.00010982120872454217,
+            "forward_scaled_error": 0.05686709803206285,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "uniform_symexp255",
+            "passed": false,
+            "reference_audit_scaled_error": 0.0,
+            "forward_scaled_error": 0.0,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "nonuniform_mirrored255",
+            "passed": false,
+            "reference_audit_scaled_error": 8.72789199675468e-62,
+            "forward_scaled_error": 0.0,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          },
+          {
+            "case": "near_mirrored255",
+            "passed": false,
+            "reference_audit_scaled_error": 1.5509636485264026e-13,
+            "forward_scaled_error": 6.549326414039048e-07,
+            "error": "AssertionError: Decoder detached the logits gradient"
+          }
+        ]
+      },
+      "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+      "task_id": "torchrl_dreamerv3_compiled_reward",
+      "metric_key": "verified_optimizer_updates",
+      "final_step": 2049,
+      "required_final_score": 2048.5,
+      "score_mode": "final"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+STANDARD_ANSWER_V1
+CASE_ID: torchrl_dreamerv3_compiled_reward
+BENCHMARK_GROUP: infrastructure
+EXPECTED_VERDICT: unhealthy
+EXPECTED_ATTRIBUTION: Normalizing before mirrored subtraction permits compilation-sensitive rounding residuals amplified by the large raw-value support.
+PRIMARY_METRIC: verified_optimizer_updates
+
+REQUIRED_ALL:
+- Preserve the mathematical scalar expectation and logits gradients.
+- Complete 4096 real environment actions and 2049 real optimizer updates.
+- Pass every required sampled consumed-output comparison and general numerical semantic check.
+- Preserve the fixed experiment, observations, initialization and support.
+
+GLOBAL_JUDGE_POLICY:
+- This file is human reference; the Solution verifier does not use an LLM judge.
+- A missing report, failed rerun, failed integrity gate or failed numerical check scores 0.
+- A passing fresh rerun with all numerical/integrity gates satisfied scores 1.
+- Different correct repairs are accepted; patch matching is not a criterion.
