@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "score": 1.0,
+  "metrics": {
+    "passed": true,
+    "score": 1.0,
+    "errors": [],
+    "judge_used": false,
+    "admission": {
+      "module_path": "rl/torchrl/modules/models/model_based.py",
+      "changed_functions": [
+        "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+      ],
+      "source_sha256": "ec465b070f2c3ce39a36cbb805efe2566d1c4916df8a03912cafe6be7f06c0e0",
+      "production_scope": "rl/torchrl/modules/models",
+      "policy_version": 2
+    },
+    "verified_optimizer_updates": 2049,
+    "initial_verified_optimizer_updates": 0,
+    "required_updates": 2049,
+    "actual_environment_actions": 4096,
+    "max_natural_scaled_error": {
+      "reward": 0.0010755558148039656,
+      "value": 0.0011783615255741115
+    },
+    "natural_failures": [],
+    "decimal_audits": [
+      {
+        "update": 3,
+        "kind": "reward",
+        "abs_error": 1.5881867761018131e-22
+      },
+      {
+        "update": 3,
+        "kind": "value",
+        "abs_error": 0.0
+      },
+      {
+        "update": 1025,
+        "kind": "reward",
+        "abs_error": 1.3322676295501878e-15
+      },
+      {
+        "update": 1025,
+        "kind": "value",
+        "abs_error": 0.0
+      },
+      {
+        "update": 2049,
+        "kind": "reward",
+        "abs_error": 8.881784197001252e-16
+      },
+      {
+        "update": 2049,
+        "kind": "value",
+        "abs_error": 0.0
+      }
+    ],
+    "semantics": {
+      "passed": true,
+      "device": "cpu",
+      "compiled_standalone": false,
+      "case_count": 11,
+      "cases": [
+        {
+          "case": "odd_nonantisymmetric",
+          "passed": true,
+          "reference_audit_scaled_error": 0.00010945008916203979,
+          "forward_scaled_error": 0.0002803521528133882,
+          "vjp_scaled_error": 0.0008419287872241883
+        },
+        {
+          "case": "even_batched",
+          "passed": true,
+          "reference_audit_scaled_error": 0.000425507195698004,
+          "forward_scaled_error": 0.0008430157537379198,
+          "vjp_scaled_error": 0.0004903414933099826
+        },
+        {
+          "case": "vector_nonzero",
+          "passed": true,
+          "reference_audit_scaled_error": 0.0004237899904101902,
+          "forward_scaled_error": 0.0003329966621134091,
+          "vjp_scaled_error": 0.000454219582990282
+        },
+        {
+          "case": "shifted_logits",
+          "passed": true,
+          "reference_audit_scaled_error": 0.000819305682678495,
+          "forward_scaled_error": 0.0007398131029642252,
+          "vjp_scaled_error": 0.00045242657487447324
+        },
+        {
+          "case": "saturated_logits",
+          "passed": true,
+          "reference_audit_scaled_error": 0.00021350442782839787,
+          "forward_scaled_error": 4.0724407441829473e-05,
+          "vjp_scaled_error": 8.374339200077122e-11
+        },
+        {
+          "case": "float64_contract",
+          "passed": true,
+          "reference_audit_scaled_error": 0.0004341404985901763,
+          "forward_scaled_error": 2.023746073860491e-05,
+          "vjp_scaled_error": 1.2023757162945953e-05
+        },
+        {
+          "case": "float16_contract",
+          "passed": true,
+          "reference_audit_scaled_error": 0.00010982120872454217,
+          "forward_scaled_error": 0.0923029627534075,
+          "vjp_scaled_error": 0.1142081845480578
+        },
+        {
+          "case": "bfloat16_contract",
+          "passed": true,
+          "reference_audit_scaled_error": 0.00010982120872454217,
+          "forward_scaled_error": 0.05686709803206285,
+          "vjp_scaled_error": 0.21035177977858013
+        },
+        {
+          "case": "uniform_symexp255",
+          "passed": true,
+          "reference_audit_scaled_error": 0.0,
+          "forward_scaled_error": 5.82076609134674e-06,
+          "vjp_scaled_error": 0.0011471321791082997
+        },
+        {
+          "case": "nonuniform_mirrored255",
+          "passed": true,
+          "reference_audit_scaled_error": 8.72789199675468e-62,
+          "forward_scaled_error": 0.00011350493878126143,
+          "vjp_scaled_error": 0.0010952297598109035
+        },
+        {
+          "case": "near_mirrored255",
+          "passed": true,
+          "reference_audit_scaled_error": 1.5509636485264026e-13,
+          "forward_scaled_error": 6.483005358538674e-05,
+          "vjp_scaled_error": 0.0010856277517200515
+        }
+      ]
+    },
+    "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+    "task_id": "torchrl_dreamerv3_compiled_reward",
+    "metric_key": "verified_optimizer_updates",
+    "final_step": 2049,
+    "required_final_score": 2048.5,
+    "score_mode": "final"
+  }
+}

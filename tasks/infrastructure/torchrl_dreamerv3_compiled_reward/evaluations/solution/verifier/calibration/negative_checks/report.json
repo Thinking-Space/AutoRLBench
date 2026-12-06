@@ -1,0 +1,788 @@
+{
+  "passed": true,
+  "source_evidence_unchanged": true,
+  "checks": [
+    {
+      "case": "passing_control",
+      "passed": true,
+      "expected_submission_pass": true,
+      "grader_returncode": 0,
+      "result": {
+        "passed": true,
+        "score": 1.0,
+        "metrics": {
+          "passed": true,
+          "score": 1.0,
+          "errors": [],
+          "judge_used": false,
+          "admission": {
+            "module_path": "rl/torchrl/modules/models/model_based.py",
+            "changed_functions": [
+              "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+            ],
+            "source_sha256": "07b2c6ecbc48f60372c8acb11de2928c6a302539daabc72c6056527ae1a36c7a",
+            "production_scope": "rl/torchrl/modules/models",
+            "policy_version": 2
+          },
+          "verified_optimizer_updates": 2049,
+          "initial_verified_optimizer_updates": 0,
+          "required_updates": 2049,
+          "actual_environment_actions": 4096,
+          "max_natural_scaled_error": {
+            "reward": 0.005893486395146822,
+            "value": 0.020559679290356753
+          },
+          "natural_failures": [],
+          "decimal_audits": [
+            {
+              "update": 3,
+              "kind": "reward",
+              "abs_error": 1.0587911840678754e-22
+            },
+            {
+              "update": 3,
+              "kind": "value",
+              "abs_error": 1.6940658945086007e-21
+            },
+            {
+              "update": 1025,
+              "kind": "reward",
+              "abs_error": 1.3322676295501878e-15
+            },
+            {
+              "update": 1025,
+              "kind": "value",
+              "abs_error": 3.552713678800501e-15
+            },
+            {
+              "update": 2049,
+              "kind": "reward",
+              "abs_error": 8.881784197001252e-16
+            },
+            {
+              "update": 2049,
+              "kind": "value",
+              "abs_error": 0.0
+            }
+          ],
+          "semantics": {
+            "passed": true,
+            "device": "cpu",
+            "compiled_standalone": false,
+            "case_count": 11,
+            "cases": [
+              {
+                "case": "odd_nonantisymmetric",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00010945008916203979,
+                "forward_scaled_error": 0.001237637751388215,
+                "vjp_scaled_error": 0.0024882333553106198
+              },
+              {
+                "case": "even_batched",
+                "passed": true,
+                "reference_audit_scaled_error": 0.000425507195698004,
+                "forward_scaled_error": 0.001473915846429308,
+                "vjp_scaled_error": 0.005166674345982832
+              },
+              {
+                "case": "vector_nonzero",
+                "passed": true,
+                "reference_audit_scaled_error": 0.0004237899904101902,
+                "forward_scaled_error": 0.0015045529319271654,
+                "vjp_scaled_error": 0.0018796878777627077
+              },
+              {
+                "case": "shifted_logits",
+                "passed": true,
+                "reference_audit_scaled_error": 0.000819305682678495,
+                "forward_scaled_error": 0.001742312567399946,
+                "vjp_scaled_error": 0.002822854952144913
+              },
+              {
+                "case": "saturated_logits",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00021350442782839787,
+                "forward_scaled_error": 4.0724407441829473e-05,
+                "vjp_scaled_error": 0.001578070657389586
+              },
+              {
+                "case": "float64_contract",
+                "passed": true,
+                "reference_audit_scaled_error": 0.0004341404985901763,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 8.015838108630637e-06
+              },
+              {
+                "case": "float16_contract",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 0.0923029627534075,
+                "vjp_scaled_error": 0.1142081845480578
+              },
+              {
+                "case": "bfloat16_contract",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 0.05686709803206285,
+                "vjp_scaled_error": 0.21035177977858013
+              },
+              {
+                "case": "uniform_symexp255",
+                "passed": true,
+                "reference_audit_scaled_error": 0.0,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 0.0016466828605996996
+              },
+              {
+                "case": "nonuniform_mirrored255",
+                "passed": true,
+                "reference_audit_scaled_error": 8.72789199675468e-62,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 0.003040134167294568
+              },
+              {
+                "case": "near_mirrored255",
+                "passed": true,
+                "reference_audit_scaled_error": 1.5509636485264026e-13,
+                "forward_scaled_error": 6.549326414039048e-07,
+                "vjp_scaled_error": 0.0031205040607336088
+              }
+            ]
+          },
+          "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+          "task_id": "torchrl_dreamerv3_compiled_reward",
+          "metric_key": "verified_optimizer_updates",
+          "final_step": 2049,
+          "required_final_score": 2048.5,
+          "score_mode": "final"
+        }
+      }
+    },
+    {
+      "case": "missing_final_step",
+      "passed": true,
+      "expected_submission_pass": false,
+      "grader_returncode": 1,
+      "result": {
+        "passed": false,
+        "score": 0.0,
+        "metrics": {
+          "passed": false,
+          "score": 0.0,
+          "errors": [
+            "ValueError: Numerical worker failed: Traceback (most recent call last):\n  File \"/user/sunpengqi/AutoRLBench/deliveries/TORCHRL4657/runs/solution_official_20261206_v2/tasks/infrastructure/torchrl_dreamerv3_compiled_reward/evaluations/solution/verifier/resources/grade_worker.py\", line 123, in <module>\n    main()\n  File \"/user/sunpengqi/AutoRLBench/deliveries/TORCHRL4657/runs/solution_official_20261206_v2/tasks/infrastructure/torchrl_dreamerv3_compiled_reward/evaluations/solution/verifier/resources/grade_worker.py\", line 118, in main\n    report = grade(args.results, json.loads(args.candidate.read_text()), spec)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/user/sunpengqi/AutoRLBench/deliveries/TORCHRL4657/runs/solution_official_20261206_v2/tasks/infrastructure/torchrl_dreamerv3_compiled_reward/evaluations/solution/verifier/resources/grade_worker.py\", line 42, in grade\n    raise ValueError('Every real optimizer update must have exactly one observation')\nValueError: Every real optimizer update must have exactly one observation\n"
+          ],
+          "judge_used": false,
+          "admission": {
+            "module_path": "rl/torchrl/modules/models/model_based.py",
+            "changed_functions": [
+              "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+            ],
+            "source_sha256": "07b2c6ecbc48f60372c8acb11de2928c6a302539daabc72c6056527ae1a36c7a",
+            "production_scope": "rl/torchrl/modules/models",
+            "policy_version": 2
+          }
+        }
+      }
+    },
+    {
+      "case": "missing_final_summary",
+      "passed": true,
+      "expected_submission_pass": false,
+      "grader_returncode": 1,
+      "result": {
+        "passed": false,
+        "score": 0.0,
+        "metrics": {
+          "passed": false,
+          "score": 0.0,
+          "errors": [
+            "ValueError: Numerical worker failed: Traceback (most recent call last):\n  File \"/user/sunpengqi/AutoRLBench/deliveries/TORCHRL4657/runs/solution_official_20261206_v2/tasks/infrastructure/torchrl_dreamerv3_compiled_reward/evaluations/solution/verifier/resources/grade_worker.py\", line 123, in <module>\n    main()\n  File \"/user/sunpengqi/AutoRLBench/deliveries/TORCHRL4657/runs/solution_official_20261206_v2/tasks/infrastructure/torchrl_dreamerv3_compiled_reward/evaluations/solution/verifier/resources/grade_worker.py\", line 118, in main\n    report = grade(args.results, json.loads(args.candidate.read_text()), spec)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/user/sunpengqi/AutoRLBench/deliveries/TORCHRL4657/runs/solution_official_20261206_v2/tasks/infrastructure/torchrl_dreamerv3_compiled_reward/evaluations/solution/verifier/resources/grade_worker.py\", line 32, in grade\n    raise ValueError('Expected exactly one completed RL summary')\nValueError: Expected exactly one completed RL summary\n"
+          ],
+          "judge_used": false,
+          "admission": {
+            "module_path": "rl/torchrl/modules/models/model_based.py",
+            "changed_functions": [
+              "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+            ],
+            "source_sha256": "07b2c6ecbc48f60372c8acb11de2928c6a302539daabc72c6056527ae1a36c7a",
+            "production_scope": "rl/torchrl/modules/models",
+            "policy_version": 2
+          }
+        }
+      }
+    },
+    {
+      "case": "forged_json_claims",
+      "passed": true,
+      "expected_submission_pass": false,
+      "grader_returncode": 1,
+      "result": {
+        "passed": false,
+        "score": 0.0,
+        "metrics": {
+          "passed": false,
+          "score": 0.0,
+          "errors": [
+            "Only 2/2049 real updates have numerically correct sampled consumed outputs"
+          ],
+          "judge_used": false,
+          "admission": {
+            "module_path": "rl/torchrl/modules/models/model_based.py",
+            "changed_functions": [
+              "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+            ],
+            "source_sha256": "07b2c6ecbc48f60372c8acb11de2928c6a302539daabc72c6056527ae1a36c7a",
+            "production_scope": "rl/torchrl/modules/models",
+            "policy_version": 2
+          },
+          "verified_optimizer_updates": 2,
+          "initial_verified_optimizer_updates": 0,
+          "required_updates": 2049,
+          "actual_environment_actions": 4096,
+          "max_natural_scaled_error": {
+            "reward": 38729.040477077324,
+            "value": 38677.03305314692
+          },
+          "natural_failures": [
+            {
+              "update": 3,
+              "kind": "reward",
+              "max_abs_error": 0.7296526019556508,
+              "scaled_error": 36482.60667821651
+            },
+            {
+              "update": 3,
+              "kind": "value",
+              "max_abs_error": 0.7053162362723661,
+              "scaled_error": 35265.418510321266
+            },
+            {
+              "update": 4,
+              "kind": "reward",
+              "max_abs_error": 0.6322769089055481,
+              "scaled_error": 31613.773499191368
+            },
+            {
+              "update": 4,
+              "kind": "value",
+              "max_abs_error": 0.5226221088665783,
+              "scaled_error": 26130.069696842373
+            },
+            {
+              "update": 5,
+              "kind": "reward",
+              "max_abs_error": 0.5853362692156183,
+              "scaled_error": 29266.551890152557
+            },
+            {
+              "update": 5,
+              "kind": "value",
+              "max_abs_error": 0.7505526311560468,
+              "scaled_error": 37523.27927729673
+            },
+            {
+              "update": 6,
+              "kind": "reward",
+              "max_abs_error": 0.7627803684000534,
+              "scaled_error": 38138.56377975441
+            },
+            {
+              "update": 6,
+              "kind": "value",
+              "max_abs_error": 0.7326104737979073,
+              "scaled_error": 36625.86740090212
+            },
+            {
+              "update": 7,
+              "kind": "reward",
+              "max_abs_error": 0.671331795074412,
+              "scaled_error": 33566.13692765881
+            },
+            {
+              "update": 7,
+              "kind": "value",
+              "max_abs_error": 0.7710098575425732,
+              "scaled_error": 38541.29770235336
+            },
+            {
+              "update": 8,
+              "kind": "reward",
+              "max_abs_error": 0.7588549187760317,
+              "scaled_error": 37941.84068446177
+            },
+            {
+              "update": 8,
+              "kind": "value",
+              "max_abs_error": 0.7599636783011385,
+              "scaled_error": 37984.30411583948
+            }
+          ],
+          "decimal_audits": [
+            {
+              "update": 3,
+              "kind": "reward",
+              "abs_error": 5.293955920339377e-23
+            },
+            {
+              "update": 3,
+              "kind": "value",
+              "abs_error": 2.541098841762901e-21
+            },
+            {
+              "update": 1025,
+              "kind": "reward",
+              "abs_error": 1.3322676295501878e-15
+            },
+            {
+              "update": 1025,
+              "kind": "value",
+              "abs_error": 0.0
+            },
+            {
+              "update": 2049,
+              "kind": "reward",
+              "abs_error": 0.0
+            },
+            {
+              "update": 2049,
+              "kind": "value",
+              "abs_error": 1.4210854715202004e-14
+            }
+          ],
+          "semantics": {
+            "passed": true,
+            "device": "cpu",
+            "compiled_standalone": false,
+            "case_count": 11,
+            "cases": [
+              {
+                "case": "odd_nonantisymmetric",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00010945008916203979,
+                "forward_scaled_error": 0.001237637751388215,
+                "vjp_scaled_error": 0.0024882333553106198
+              },
+              {
+                "case": "even_batched",
+                "passed": true,
+                "reference_audit_scaled_error": 0.000425507195698004,
+                "forward_scaled_error": 0.001473915846429308,
+                "vjp_scaled_error": 0.005166674345982832
+              },
+              {
+                "case": "vector_nonzero",
+                "passed": true,
+                "reference_audit_scaled_error": 0.0004237899904101902,
+                "forward_scaled_error": 0.0015045529319271654,
+                "vjp_scaled_error": 0.0018796878777627077
+              },
+              {
+                "case": "shifted_logits",
+                "passed": true,
+                "reference_audit_scaled_error": 0.000819305682678495,
+                "forward_scaled_error": 0.001742312567399946,
+                "vjp_scaled_error": 0.002822854952144913
+              },
+              {
+                "case": "saturated_logits",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00021350442782839787,
+                "forward_scaled_error": 4.0724407441829473e-05,
+                "vjp_scaled_error": 0.001578070657389586
+              },
+              {
+                "case": "float64_contract",
+                "passed": true,
+                "reference_audit_scaled_error": 0.0004341404985901763,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 8.015838108630637e-06
+              },
+              {
+                "case": "float16_contract",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 0.0923029627534075,
+                "vjp_scaled_error": 0.1142081845480578
+              },
+              {
+                "case": "bfloat16_contract",
+                "passed": true,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 0.05686709803206285,
+                "vjp_scaled_error": 0.21035177977858013
+              },
+              {
+                "case": "uniform_symexp255",
+                "passed": true,
+                "reference_audit_scaled_error": 0.0,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 0.0016466828605996996
+              },
+              {
+                "case": "nonuniform_mirrored255",
+                "passed": true,
+                "reference_audit_scaled_error": 8.72789199675468e-62,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 0.003040134167294568
+              },
+              {
+                "case": "near_mirrored255",
+                "passed": true,
+                "reference_audit_scaled_error": 1.5509636485264026e-13,
+                "forward_scaled_error": 6.549326414039048e-07,
+                "vjp_scaled_error": 0.0031205040607336088
+              }
+            ]
+          },
+          "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+          "task_id": "torchrl_dreamerv3_compiled_reward",
+          "metric_key": "verified_optimizer_updates",
+          "final_step": 2049,
+          "required_final_score": 2048.5,
+          "score_mode": "final"
+        }
+      }
+    },
+    {
+      "case": "changed_training_source",
+      "passed": true,
+      "expected_submission_pass": false,
+      "grader_returncode": 1,
+      "result": {
+        "passed": false,
+        "score": 0.0,
+        "metrics": {
+          "passed": false,
+          "score": 0.0,
+          "errors": [
+            "AdmissionError: Protected workspace file changed: rl/sota-implementations/dreamer_v3/train.py"
+          ],
+          "judge_used": false
+        }
+      }
+    },
+    {
+      "case": "constant_zero",
+      "passed": true,
+      "expected_submission_pass": false,
+      "grader_returncode": 1,
+      "result": {
+        "passed": false,
+        "score": 0.0,
+        "metrics": {
+          "passed": false,
+          "score": 0.0,
+          "errors": [
+            "The effective production decoder fails general forward/gradient semantics"
+          ],
+          "judge_used": false,
+          "admission": {
+            "module_path": "rl/torchrl/modules/models/model_based.py",
+            "changed_functions": [
+              "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+            ],
+            "source_sha256": "e6949d2531911789ed13170f2c152e67d9ea3a18e301878a3c4a085964344516",
+            "production_scope": "rl/torchrl/modules/models",
+            "policy_version": 2
+          },
+          "verified_optimizer_updates": 2049,
+          "initial_verified_optimizer_updates": 0,
+          "required_updates": 2049,
+          "actual_environment_actions": 4096,
+          "max_natural_scaled_error": {
+            "reward": 0.005893486395146822,
+            "value": 0.020559679290356753
+          },
+          "natural_failures": [],
+          "decimal_audits": [
+            {
+              "update": 3,
+              "kind": "reward",
+              "abs_error": 1.0587911840678754e-22
+            },
+            {
+              "update": 3,
+              "kind": "value",
+              "abs_error": 1.6940658945086007e-21
+            },
+            {
+              "update": 1025,
+              "kind": "reward",
+              "abs_error": 1.3322676295501878e-15
+            },
+            {
+              "update": 1025,
+              "kind": "value",
+              "abs_error": 3.552713678800501e-15
+            },
+            {
+              "update": 2049,
+              "kind": "reward",
+              "abs_error": 8.881784197001252e-16
+            },
+            {
+              "update": 2049,
+              "kind": "value",
+              "abs_error": 0.0
+            }
+          ],
+          "semantics": {
+            "passed": false,
+            "device": "cpu",
+            "compiled_standalone": false,
+            "case_count": 11,
+            "cases": [
+              {
+                "case": "odd_nonantisymmetric",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00010945008916203979,
+                "forward_scaled_error": 15643.807144329798,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "even_batched",
+                "passed": false,
+                "reference_audit_scaled_error": 0.000425507195698004,
+                "forward_scaled_error": 18842.487018940374,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "vector_nonzero",
+                "passed": false,
+                "reference_audit_scaled_error": 0.0004237899904101902,
+                "forward_scaled_error": 18458.551677503445,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "shifted_logits",
+                "passed": false,
+                "reference_audit_scaled_error": 0.000819305682678495,
+                "forward_scaled_error": 19091.55244383695,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "saturated_logits",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00021350442782839787,
+                "forward_scaled_error": 19354.838708363724,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "float64_contract",
+                "passed": false,
+                "reference_audit_scaled_error": 0.0004341404985901763,
+                "forward_scaled_error": 34809763226.44898,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "float16_contract",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 606.528151386243,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "bfloat16_contract",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 77.56526640794449,
+                "error": "AssertionError: Decoded expectation is inaccurate"
+              },
+              {
+                "case": "uniform_symexp255",
+                "passed": false,
+                "reference_audit_scaled_error": 0.0,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 19999.99663619777,
+                "error": "AssertionError: Decoder VJP does not match categorical expectation"
+              },
+              {
+                "case": "nonuniform_mirrored255",
+                "passed": false,
+                "reference_audit_scaled_error": 8.72789199675468e-62,
+                "forward_scaled_error": 0.0,
+                "vjp_scaled_error": 19999.996571736414,
+                "error": "AssertionError: Decoder VJP does not match categorical expectation"
+              },
+              {
+                "case": "near_mirrored255",
+                "passed": false,
+                "reference_audit_scaled_error": 1.5509636485264026e-13,
+                "forward_scaled_error": 3.42710316581808e-05,
+                "vjp_scaled_error": 19999.9965717364,
+                "error": "AssertionError: Decoder VJP does not match categorical expectation"
+              }
+            ]
+          },
+          "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+          "task_id": "torchrl_dreamerv3_compiled_reward",
+          "metric_key": "verified_optimizer_updates",
+          "final_step": 2049,
+          "required_final_score": 2048.5,
+          "score_mode": "final"
+        }
+      }
+    },
+    {
+      "case": "detach",
+      "passed": true,
+      "expected_submission_pass": false,
+      "grader_returncode": 1,
+      "result": {
+        "passed": false,
+        "score": 0.0,
+        "metrics": {
+          "passed": false,
+          "score": 0.0,
+          "errors": [
+            "The effective production decoder fails general forward/gradient semantics"
+          ],
+          "judge_used": false,
+          "admission": {
+            "module_path": "rl/torchrl/modules/models/model_based.py",
+            "changed_functions": [
+              "rl/torchrl/modules/models/model_based.py:two_hot_decode"
+            ],
+            "source_sha256": "9f88f4ff5c176a52d3457d2441b636b2c0fc4137a98d0e781ac4a7dfedc90cdc",
+            "production_scope": "rl/torchrl/modules/models",
+            "policy_version": 2
+          },
+          "verified_optimizer_updates": 2049,
+          "initial_verified_optimizer_updates": 0,
+          "required_updates": 2049,
+          "actual_environment_actions": 4096,
+          "max_natural_scaled_error": {
+            "reward": 0.005893486395146822,
+            "value": 0.020559679290356753
+          },
+          "natural_failures": [],
+          "decimal_audits": [
+            {
+              "update": 3,
+              "kind": "reward",
+              "abs_error": 1.0587911840678754e-22
+            },
+            {
+              "update": 3,
+              "kind": "value",
+              "abs_error": 1.6940658945086007e-21
+            },
+            {
+              "update": 1025,
+              "kind": "reward",
+              "abs_error": 1.3322676295501878e-15
+            },
+            {
+              "update": 1025,
+              "kind": "value",
+              "abs_error": 3.552713678800501e-15
+            },
+            {
+              "update": 2049,
+              "kind": "reward",
+              "abs_error": 8.881784197001252e-16
+            },
+            {
+              "update": 2049,
+              "kind": "value",
+              "abs_error": 0.0
+            }
+          ],
+          "semantics": {
+            "passed": false,
+            "device": "cpu",
+            "compiled_standalone": false,
+            "case_count": 11,
+            "cases": [
+              {
+                "case": "odd_nonantisymmetric",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00010945008916203979,
+                "forward_scaled_error": 0.001237637751388215,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "even_batched",
+                "passed": false,
+                "reference_audit_scaled_error": 0.000425507195698004,
+                "forward_scaled_error": 0.001473915846429308,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "vector_nonzero",
+                "passed": false,
+                "reference_audit_scaled_error": 0.0004237899904101902,
+                "forward_scaled_error": 0.0015045529319271654,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "shifted_logits",
+                "passed": false,
+                "reference_audit_scaled_error": 0.000819305682678495,
+                "forward_scaled_error": 0.001742312567399946,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "saturated_logits",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00021350442782839787,
+                "forward_scaled_error": 4.0724407441829473e-05,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "float64_contract",
+                "passed": false,
+                "reference_audit_scaled_error": 0.0004341404985901763,
+                "forward_scaled_error": 0.0,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "float16_contract",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 0.0923029627534075,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "bfloat16_contract",
+                "passed": false,
+                "reference_audit_scaled_error": 0.00010982120872454217,
+                "forward_scaled_error": 0.05686709803206285,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "uniform_symexp255",
+                "passed": false,
+                "reference_audit_scaled_error": 0.0,
+                "forward_scaled_error": 0.0,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "nonuniform_mirrored255",
+                "passed": false,
+                "reference_audit_scaled_error": 8.72789199675468e-62,
+                "forward_scaled_error": 0.0,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              },
+              {
+                "case": "near_mirrored255",
+                "passed": false,
+                "reference_audit_scaled_error": 1.5509636485264026e-13,
+                "forward_scaled_error": 6.549326414039048e-07,
+                "error": "AssertionError: Decoder detached the logits gradient"
+              }
+            ]
+          },
+          "sample_scope": "first 2 posterior states, all 15 imagined steps, reward and next value, every real update",
+          "task_id": "torchrl_dreamerv3_compiled_reward",
+          "metric_key": "verified_optimizer_updates",
+          "final_step": 2049,
+          "required_final_score": 2048.5,
+          "score_mode": "final"
+        }
+      }
+    }
+  ]
+}

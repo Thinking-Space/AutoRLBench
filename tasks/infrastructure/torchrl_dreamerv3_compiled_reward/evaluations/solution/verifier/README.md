@@ -1,0 +1,50 @@
+# Numerical-health solution verifier
+
+`test.sh` is copied verbatim from the shared solution scaffold. It invokes
+`tests/grade_submission.py`; no LLM judge is used.
+
+After the isolated fresh rerun stops, private source admission checks every
+snapshot file and permits only pure numerical changes to existing module-level
+scalar decoding utilities and scalar-output wrappers under `rl/torchrl/modules/models/`, with
+existing signatures and optional local compiler-disable decorators. Initialization,
+support creation, projections, recurrent dynamics, activations, normalization,
+RNG, encoding and objective functions remain protected. Other
+module and class structure is compared structurally;
+all other files are pinned by SHA-256. IO, global mutation, imports, arbitrary
+Torch APIs, in-place changes and new executable files are rejected. The grader
+never imports the submitted module. It passes admitted definitions only to a
+separate `python -I` CPU worker. This is a narrow repair contract, not a claim
+that arbitrary Python AST validation is a general security sandbox.
+
+The fixed observation code records two actual posterior states across all 15
+imagined steps, for rewards and next values, after **every real optimizer
+update**. Those tensors are owned forward outputs from the full compiled
+learner, copied after its optimizer update; compilation warmup does not count.
+The grader checks exactly 2,049 consecutive records, the real action schedule,
+4,096 final environment actions, and the three independent evaluations. It
+rejects nonfinite logs/tensors, missing final artifacts and inconsistent tensor
+receipts. Hashes bind observations to captures; source admission is what
+prevents a candidate from replacing the observation producer.
+
+For each update, an independent FP64 reference evaluates the expectation on the
+actual captured logits/support. Stable `expm1` differences preserve cancellation;
+80-digit Decimal independently audits selected natural rows and every auxiliary
+semantic case. An output passes when
+`abs(actual-reference) <= 2e-5 + 5e-5*abs(reference)` for every sampled element.
+This is sampled numerical health across every update, not an exhaustive check
+of all training tensors. A failed required update rejects the run.
+
+The metric is `verified_optimizer_updates`: naturally 0 before training and
+at most 2,049 after the fixed horizon. `score_mode=final`; its threshold is
+2,048.5, meaning all 2,049 integer-counted updates must pass. No later success
+can cancel an earlier correctness failure. A separate general API suite checks
+nonzero and nonuniform logits, odd/even and non-antisymmetric supports, output
+shape/dtype/device, input integrity and analytic VJPs. It rejects constant-zero
+and detached-gradient implementations and accepts distinct correct algorithms.
+
+The acceptance contract does not require improved episodic return. Calibration
+runs and exact observed margins are preserved under `calibration/`; the task
+README states the number of runs per implementation and their limitations.
+The worker timeout is 600 seconds in addition to the 3,600-second training
+budget. The verifier writes `metrics.json` and `result.json`, and fails closed
+on absent source, invalid captures, admission errors or worker failure.

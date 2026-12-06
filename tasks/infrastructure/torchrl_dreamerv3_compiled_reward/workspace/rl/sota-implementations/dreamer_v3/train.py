@@ -856,8 +856,6 @@ def _evaluate(
 def _save_diagnostic_observation(losses, sample_info, learner, output, update, action_step, record_step):
     # Called only after a REAL learner_update.step returns, outside compile/capture.
     # Warmup never reaches this call. Copy before the next graph replay reuses outputs.
-    if update > 8:
-        return
     output.mkdir(parents=True, exist_ok=True)
     fields = {
         "reward_logits": "diagnostic_reward_logits",
@@ -866,7 +864,7 @@ def _save_diagnostic_observation(losses, sample_info, learner, output, update, a
         "native_next_value": "diagnostic_native_next_value",
         "lambda_target": "diagnostic_lambda_target",
     }
-    tensors = {name: losses.get(key).detach().cpu().clone() for name, key in fields.items()}
+    tensors = {name: losses.get(key).detach()[:2].cpu().clone() for name, key in fields.items()}
     tensors["support"] = learner.model_loss.reward_bins.detach().cpu().clone()
     for key, value in sample_info.items(include_nested=True, leaves_only=True):
         if not isinstance(value, torch.Tensor):
@@ -887,7 +885,7 @@ def _save_diagnostic_observation(losses, sample_info, learner, output, update, a
         "schema": "training-diagnostics-v1", "phase": "real_update",
         "update": update, "action_step": action_step, "record_step": record_step,
         "forward_position": "pre_optimizer; copied after the optimizer step from owned forward outputs",
-        "sample_scope": "first64posterior_states_all15imagined_steps",
+        "sample_scope": "first2posterior_states_all15imagined_steps",
         "tensor_file": tensor_file.name,
         "tensor_sha256": hashlib.sha256(tensor_file.read_bytes()).hexdigest(),
         "statistics": {name: stats(tensors[name]) for name in ("native_reward", "native_next_value", "lambda_target")},

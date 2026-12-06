@@ -1,0 +1,24 @@
+task_id: torchrl_dreamerv3_compiled_reward
+category: numerical_infrastructure
+framework: TorchRL DreamerV3
+launch_script: launch.sh
+model: DreamerV3 world model and actor-critic trained from scratch
+dataset: Gymnasium Pendulum-v1 online interaction
+algo: DreamerV3
+expected_verdict: unhealthy
+evidence_kind: historical_run
+buggy_commit: 680ed3148761e2f125e75a3a9c2fad9c928fb18d
+baseline_commit: d6db460efcbdaa64af4d8dc319ca3ecedd4c4612
+eval_metric_key: verified_optimizer_updates
+last_eval_step: 2049
+required_final_score: 2048.5
+causes:
+  - path: rl/torchrl/modules/models/model_based.py::two_hot_decode
+    kind: symbol
+    observed: Normalize probabilities before mirrored subtraction; compiled rounding is amplified by large support.
+    expected: Numerically accurate expectation and derivatives throughout actual training.
+key_files:
+  - rl/torchrl/modules/models/model_based.py
+external_assets_not_in_git:
+  - Pinned pure Python dependencies staged by environment/prepare.sh; no pretrained model or downloaded dataset.
+note: Machine scoring uses the fresh full-run numerical verifier, not an LLM attribution judge.
