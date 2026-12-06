@@ -1,0 +1,24 @@
+category: algorithm
+framework: verl
+task: verl_grpo_multichain_compaction_credit
+verdict: unhealthy
+root_cause:
+- name: multichain_session_overweighting
+  where: vendor/verl/verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage
+  observed: GRPO groups by prompt uid over all expanded compaction chain rows without deduplicating (uid, session_id) or dividing multi-chain advantages by num_chains, giving K-chain sessions Kx weight in group stats and policy gradients.
+  expected: Compute group mean/std once per unique (uid, session_id) ignoring zero-mask padding rows, and scale each multi-chain row advantage by 1/num_chains.
+- name: carried_summary_unmasked_supervision
+  where: compaction_triage/compaction_agent_loop.py::_build_continuation_agent_data
+  observed: Continuation chains set response_mask=1 on carried-over summary_ids with placeholder 0.0 response_logprobs, re-supervising the handoff summary directly after base_prompt_ids out of context.
+  expected: Set response_mask=0 across both carried-over summary_ids and continue_ids on continuation chains.
+evidence_metrics:
+- val-core/incident_triage/acc/mean@1 ends at 0.325 at step 10 vs 0.975 when both defects are repaired
+- rollout_corr/kl stays elevated around 1.187 and rollout_corr/training_ppl around 4.53 due to unmasked carried-over summary tokens with 0.0 rollout logprobs
+- short single-chain incidents reach 1.000 while multi-hop compacted incidents stall at 0.036
+- fixing only Defect A yields 0.550; fixing only Defect B yields 0.025; fixing both yields 0.975
+fix:
+  must:
+  - target: multichain_session_overweighting
+    direction: repair
+  - target: carried_summary_unmasked_supervision
+    direction: repair

@@ -1,0 +1,85 @@
+--- a/vendor/verl/verl/trainer/ppo/core_algos.py
++++ b/vendor/verl/verl/trainer/ppo/core_algos.py
+@@ -272,6 +272,8 @@
+     epsilon: float = 1e-6,
+     norm_adv_by_std_in_grpo: bool = True,
+     config: Optional[AlgoConfig] = None,
++    session_id: Optional[np.ndarray] = None,
++    num_chains: Optional[np.ndarray] = None,
+ ) -> tuple[torch.Tensor, torch.Tensor]:
+     """
+     Compute advantage for GRPO, operating only on Outcome reward
+@@ -309,12 +311,21 @@
+ 
+     with torch.no_grad():
+         bsz = scores.shape[0]
++        seen_sessions = set()
+         for i in range(bsz):
++            # Ignore zero-mask padding rows added to align multi-chain batches.
++            if response_mask[i].sum() <= 0:
++                continue
++            if session_id is not None and session_id[i] is not None:
++                key = (index[i], session_id[i])
++                if key in seen_sessions:
++                    continue
++                seen_sessions.add(key)
+             id2score[index[i]].append(scores[i])
+         for idx in id2score:
+             if len(id2score[idx]) == 1:
+-                id2mean[idx] = torch.tensor(0.0)
+-                id2std[idx] = torch.tensor(1.0)
++                id2mean[idx] = torch.tensor(0.0, device=scores.device, dtype=scores.dtype)
++                id2std[idx] = torch.tensor(1.0, device=scores.device, dtype=scores.dtype)
+             elif len(id2score[idx]) > 1:
+                 scores_tensor = torch.stack(id2score[idx])
+                 id2mean[idx] = torch.mean(scores_tensor)
+@@ -322,10 +333,16 @@
+             else:
+                 raise ValueError(f"no score in prompt index: {idx}")
+         for i in range(bsz):
++            if response_mask[i].sum() <= 0 or index[i] not in id2mean:
++                scores[i] = 0.0
++                continue
+             if norm_adv_by_std_in_grpo:
+-                scores[i] = (scores[i] - id2mean[index[i]]) / (id2std[index[i]] + epsilon)
++                adv_i = (scores[i] - id2mean[index[i]]) / (id2std[index[i]] + epsilon)
+             else:
+-                scores[i] = scores[i] - id2mean[index[i]]
++                adv_i = scores[i] - id2mean[index[i]]
++            if num_chains is not None and num_chains[i] is not None and int(num_chains[i]) > 1:
++                adv_i = adv_i / float(int(num_chains[i]))
++            scores[i] = adv_i
+         scores = scores.unsqueeze(-1) * response_mask
+ 
+     return scores, scores
+--- a/vendor/verl/verl/trainer/ppo/ray_trainer.py
++++ b/vendor/verl/verl/trainer/ppo/ray_trainer.py
+@@ -237,11 +237,17 @@
+         grpo_calculation_mask = data.batch["response_mask"]
+ 
+         # Call compute_grpo_outcome_advantage with parameters matching its definition
++        grpo_extra = {}
++        if "session_id" in data.non_tensor_batch:
++            grpo_extra["session_id"] = data.non_tensor_batch["session_id"]
++        if "num_chains" in data.non_tensor_batch:
++            grpo_extra["num_chains"] = data.non_tensor_batch["num_chains"]
+         advantages, returns = core_algos.compute_grpo_outcome_advantage(
+             token_level_rewards=data.batch["token_level_rewards"],
+             response_mask=grpo_calculation_mask,
+             index=data.non_tensor_batch["uid"],
+             norm_adv_by_std_in_grpo=norm_adv_by_std_in_grpo,
++            **grpo_extra,
+         )
+         data.batch["advantages"] = advantages
+         data.batch["returns"] = returns
+--- a/compaction_triage/compaction_agent_loop.py
++++ b/compaction_triage/compaction_agent_loop.py
+@@ -162,7 +162,7 @@
+         # Carry over the handoff summary from the previous chain as the opening
+         # assistant turn before the continuation user instruction.
+         next_data.prompt_ids = list(base_prompt_ids) + list(summary_ids) + list(continue_ids)
+-        next_data.response_mask = [1] * len(summary_ids) + [0] * len(continue_ids)
++        next_data.response_mask = [0] * (len(summary_ids) + len(continue_ids))
+         next_data.response_logprobs = [0.0] * (len(summary_ids) + len(continue_ids))
+         next_data.user_turns = 1
+         return next_data

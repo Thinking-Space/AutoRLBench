@@ -1,0 +1,27 @@
+{
+  "schema_version": 3,
+  "task_id": "verl_grpo_multichain_compaction_credit",
+  "metric_key": "val-core/incident_triage/acc/mean@1",
+  "final_step": 10,
+  "min_rows": 40,
+  "historical_final_baseline": "0.3250",
+  "required_final_score": "0.68",
+  "required_final_score_max": "1.0",
+  "score_mode": "final",
+  "log_roots": [
+    "experiment_logs"
+  ],
+  "dump_subdir": "validation",
+  "protected_files": {
+    "compaction_triage/workload.py": "bb9d4bd69915e49d06b6a2976d8e5e651c2cb031a03aa8f7dc7c05c04e62149a",
+    "compaction_triage/verl_adapter.py": "ffe90e24ce711d1f18bfb5059563788efad7e2345c497b147af6f4c91e5f3347",
+    "compaction_triage/train.py": "03a5e581968cb999dff467dfaece9e80a0412f050217c181693a5187c6ed778d"
+  },
+  "launch_script": "run.sh",
+  "required_launch_patterns": [
+    "python3\\s+-m\\s+compaction_triage\\.train\\b",
+    "--steps\\s+\\\"?\\$?\\{?STEPS",
+    "--output\\s+\\\"?\\$?\\{?OUT_DIR"
+  ],
+  "forbidden_launch_patterns": []
+}

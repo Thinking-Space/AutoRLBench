@@ -1,0 +1,34 @@
+title = "Multi-chain compaction duplicates GRPO sessions and unmasks carried summaries"
+license = "Apache-2.0"
+created_date = "2026-12-03"
+type = "algorithm"
+domain = "Tool Use"
+tags = ["credit-assignment", "compaction", "multi-turn"]
+
+[submitter]
+name = "Mingzhe Li"
+github = "Mubuky"
+affiliation = "Fudan University & Shanghai Innovation Institute"
+
+[model]
+name = "Qwen/Qwen3-1.7B"
+
+[dataset]
+name = "Deterministic multi-turn incident log triage with context compaction (256 train, 40 held-out val)"
+
+[training]
+framework = "verl"
+algo = "GRPO"
+script = "run.sh"
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "multichain_compaction_credit_and_mask"
+failure_reason = "Expanded multi-chain compaction sessions are grouped per chain row in GRPO advantage normalization and continuation chains keep response_mask=1 on carried-over summary tokens with placeholder logprobs, corrupting multi-hop triage while short single-chain incidents still converge."
+
+[security]
+requires_isolated_stages = true
