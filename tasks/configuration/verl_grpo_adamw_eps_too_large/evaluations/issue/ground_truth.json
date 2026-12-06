@@ -1,0 +1,96 @@
+{
+  "task_id": "verl_grpo_adamw_eps_too_large",
+  "fault_category": "configuration",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "config_key",
+          "canonical_name": "run_gsm8k_grpo.sh::ADAM_EPS",
+          "required": true,
+          "aliases": [
+            "run_gsm8k_grpo.sh::ADAM_EPS",
+            "ADAM_EPS",
+            "actor_rollout_ref.actor.optim.override_optimizer_config.eps"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "verl/workers/config/optimizer.py::build_optimizer",
+          "required": false,
+          "aliases": [
+            "verl/workers/config/optimizer.py::build_optimizer",
+            "verl/workers/config/optimizer.py",
+            "build_optimizer",
+            "optimizer.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When run_gsm8k_grpo.sh sets ADAM_EPS=0.001, build_optimizer forwards eps=0.001 through actor_rollout_ref.actor.optim.override_optimizer_config to torch.optim.AdamW for the actor."
+        },
+        {
+          "id": "M2",
+          "claim": "When the actor's per-parameter gradient RMS is about 1e-5 to 5e-5, eps=0.001 dominates sqrt(v_hat), removing effective Adam normalization and making actor updates substantially smaller than the configured learning rate would otherwise produce, which delays learning."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "config_key",
+      "canonical_name": "run_gsm8k_grpo.sh::ADAM_EPS",
+      "required": true,
+      "aliases": [
+        "run_gsm8k_grpo.sh::ADAM_EPS",
+        "ADAM_EPS",
+        "actor_rollout_ref.actor.optim.override_optimizer_config.eps"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "verl/workers/config/optimizer.py::build_optimizer",
+      "required": false,
+      "aliases": [
+        "verl/workers/config/optimizer.py::build_optimizer",
+        "verl/workers/config/optimizer.py",
+        "build_optimizer",
+        "optimizer.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When run_gsm8k_grpo.sh sets ADAM_EPS=0.001, build_optimizer forwards eps=0.001 through actor_rollout_ref.actor.optim.override_optimizer_config to torch.optim.AdamW for the actor."
+    },
+    {
+      "id": "M2",
+      "claim": "When the actor's per-parameter gradient RMS is about 1e-5 to 5e-5, eps=0.001 dominates sqrt(v_hat), removing effective Adam normalization and making actor updates substantially smaller than the configured learning rate would otherwise produce, which delays learning."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The training configuration sets ADAM_EPS=0.001 and the optimizer construction passes eps=0.001 into torch.optim.AdamW."
+    },
+    {
+      "id": "EV2",
+      "signal": "The actor reports per-parameter gradient RMS values around 1e-5 to 5e-5 while actor/grad_norm remains between about 0.2 and 1.0, making the configured epsilon much larger than the gradient scale."
+    },
+    {
+      "id": "EV3",
+      "signal": "Training score first reaches 0.3 around step 35, while held-out strict accuracy reaches only 0.486 by step 100 despite stable per-step metrics."
+    }
+  ]
+}

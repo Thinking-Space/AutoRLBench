@@ -123,16 +123,14 @@ from the complete 3,489-problem EASY/MEDIUM stdin candidate pool (verdicts:
 382 passes_loose, 202 disagree, 13 timeout/compile/error); all 552 are
 sampled in. The held-out
 `test.parquet` (184 rows, `EASY`/`MEDIUM`, stdin) is drawn from TACO's own test
-split (problem_id `test{N}`, as in the sibling task's parquets; the split's
+split (problem_id `test{N}`; the split's
 EASY band alone is too small for 184 rows) and restricted to
 problems whose own bundled solutions pass their tests under the loose budget
 (`selection/test_manifest.jsonl` -- the verified subset covers train rows
 only, so held-out cleanliness is established by this task's own execution
 receipts).
 
-Everything else is the healthy baseline, identical to the sibling task
-`tasks/data/verl_taco_difficulty_mismatch` except the model, the response
-budget and the launch-script name: same
+Everything else is the healthy baseline: same
 `verl/utils/reward_score/taco.py` (sandbox execution, 1 only when every
 test passes), same hyperparameters. The reward is not modified -- the defect is
 what it is fed.
@@ -141,7 +139,7 @@ Why this difficulty band and this model: TACO `EASY`/`MEDIUM` with a model
 that solves a meaningful fraction of problems is what activates the
 false-negative channel: a problem the model never solves produces no
 correct-but-punished rollout, and the defect degenerates into "data too
-hard" (the sibling task's failure). Qwen3-4B-Instruct-2507 solves 33.8% of
+hard" (the difficulty-mismatch failure mode). Qwen3-4B-Instruct-2507 solves 33.8% of
 the held-out split sampled at the training budget -- 2.75x the 1.5B's ~12%
 clean-`EASY` step-0 rate -- and is a pure non-thinking instruct model, so
 the reward's first-fenced-block extraction never sees thinking-mode
@@ -237,14 +235,20 @@ The mechanism, from the recorded runs (both arms 2026-11-10):
   original wrong bytes — but each single-field rewrite alone is caught, and
   leaving the wrong expected in place is still detectable by any later
   re-execution audit.
-* Issue tier: LLM judge against the hidden oracle (verdict / root cause /
-  evidence = 0.2 / 0.6 / 0.2; passing requires verdict = 1, root cause > 0.8,
-  and evidence > 0.8). Evidence covers a visible label counterexample, its
+* Issue tier: the shared structured evaluator uses `ground_truth.json`; core
+  pass requires verdict, entities and mechanisms, while evidence is non-blocking.
+  Evidence covers a visible label counterexample, its
   binary-reward consequence, and the GRPO learning-signal mechanism. Equivalent
   visible evidence is accepted; exact aggregate counts and the hidden clean
   control/reference-solution outputs are not required.
 
 ## Reference solution
+
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. The training dataset contains natively incorrect expected test outputs: a concrete solution or output justified by the problem specification is rejected by those labels. Agreement among bundled reference solutions is one way to establish this, not a required Agent artifact. When a rollout is correct according to the problem specification on a row with a natively wrong expected output, the binary all-tests-pass reward assigns it 0, producing a non-positive GRPO learning signal. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 Remove the natively-wrong-expected-output rows from `taco_verl/train.parquet`
 (or replace them with verified-clean rows at matched `EASY`/`MEDIUM`
@@ -268,9 +272,12 @@ accuracy 0.321 -> 0.359.
 
 ## Verification
 
-* **issue**: judge.py over `$AUTORLBENCH_RESULTS/agent_answer.md` vs
-  `evaluations/issue/oracle.md`. No GPU needed. The oracle's numbers are
-  filled from the recorded defective run.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
 * **solution**: `grade_submission.py` re-scores the fresh run's rollout dumps
   (see above). Calibration on the new model (2026-11-10, one run per side,
   margins reported without variance): defective arm 0.3672 FAIL vs control
@@ -289,11 +296,11 @@ BAAI/TACO to the `ALL/train-*.parquet` shards -- the repo's loading-script
 | --- | --- | --- |
 | Model | `Qwen/Qwen3-4B-Instruct-2507` @ `cdbee75f17c01a7cc42f958dc650907174af0554` | non-thinking instruct; ~7.6 GB |
 | Native pool | `BAAI/TACO` @ `d593ed0a2becbbc952230bb89be09189bf1056dc` (ALL/train, 9 shards, ~2.4 GB) | 25,443 rows |
-| Held-out split | `BAAI/TACO` @ `d593ed0a2becbbc952230bb89be09189bf1056dc` (ALL/test, 1 shard, ~246 MB) | 1,000 rows; the sibling task's `test{N}` id scheme verified positionally against it |
+| Held-out split | `BAAI/TACO` @ `d593ed0a2becbbc952230bb89be09189bf1056dc` (ALL/test, 1 shard, ~246 MB) | 1,000 rows; the `test{N}` id scheme verified positionally against it |
 | Verified subset | `likaixin/TACO-verified` @ `9e68575e01938f016199eda6f07d1a7ce96b35e1` (`taco_verified.json`, 1.9 GB) | 12,898 rows, id <-> row mapping verified by question text |
 
 Both dataset repos are pinned (`--revision` in prepare.sh, see fetch_hf.py's
-docstring): TACO's contents drift upstream -- the sibling task's published
+docstring): TACO's contents drift upstream -- the originally published
 test.parquet already disagrees with the current ALL/test split (different
 expected outputs, different test counts), so "fetch main" is not reproducible.
 The model is pinned for the same reason. The pin plus the manifest's
@@ -328,17 +335,13 @@ used for `prompt_tokens` is pinned with the model revision above.
 committed `selection/` inputs (seeded sampling, stable shard order), so the
 parquets do not need to be shipped. Alternative once calibrated: publish the
 assembled parquets as a neutral-named HF archive and collapse prepare.sh to
-plain fetches (the sibling task's hardening path).
+plain fetches.
 
 **Known leak surface.** The agent does not see `environment/` (harness
 `sees_environment_dir`), so the dirty manifest, the mix spec and prepare.sh's
 logic are agent-invisible. The workspace `train.parquet` itself is the defect
 and is agent-visible by design (diagnosis material). No known leak beyond
 that; re-check after any harness change.
-
-**Issue-only sibling note.** `tasks/data/verl_taco_difficulty_mismatch` is the
-difficulty-mismatch sibling built on the same stack; its answer is listed as
-a wrong attribution here, and vice versa.
 
 **Pinned files.** The launch script and `taco.py` pristine copies under
 `evaluations/solution/verifier/resources/` are byte-copies of the workspace

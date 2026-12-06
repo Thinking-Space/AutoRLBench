@@ -228,6 +228,11 @@ class HarborTaskMaterializer:
         }
         write_text(tests_dir / "autorlbench-rerun.json", json.dumps(control))
         copy_tree(evaluation.verifier, tests_dir / "verifier")
+        if evaluation.level == "issue":
+            from .. import issue_eval
+            shutil.copy2(evaluation.ground_truth, tests_dir / "ground_truth.json")
+            shutil.copytree(Path(issue_eval.__file__).parent, tests_dir / "issue_eval",
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         if evaluation.oracle.is_dir():
             copy_tree(evaluation.oracle, tests_dir / "oracle")
         else:
@@ -307,6 +312,11 @@ export PYTHONNOUSERSITE=1
 cd /tests || exit 96
 rm -f -- "$AUTORLBENCH_RESULTS/result.json" "$AUTORLBENCH_RESULTS/metrics.json" \
   /logs/verifier/autorlbench-result.json /logs/verifier/reward.txt /logs/verifier/reward.json
+if [ "$AUTORLBENCH_EVALUATION_LEVEL" = "issue" ]; then
+  # Never trust an Agent-supplied cache or prewritten grading detail artifact.
+  rm -rf -- /logs/verifier/issue-cache
+  rm -f -- /logs/verifier/issue-details.json
+fi
 
 # --- AutoRLBench report gate: no report.md, no rerun, no grading ----------
 if [ "$AUTORLBENCH_EVALUATION_LEVEL" = "solution" ] && [ ! -s "$AUTORLBENCH_WORKSPACE/{REPORT_FILENAME}" ]; then
@@ -468,6 +478,19 @@ exit "$verifier_status"
         }
         if config.judge_model:
             verifier_env["AUTORLBENCH_JUDGE_MODEL"] = config.judge_model
+        if evaluation.level == "issue":
+            verifier_env.update({
+                "AUTORLBENCH_GROUND_TRUTH": "/tests/ground_truth.json",
+                "AUTORLBENCH_ISSUE_EVALUATOR": "/tests/issue_eval/runner.py",
+                "AUTORLBENCH_ISSUE_CACHE": "/logs/verifier/issue-cache",
+                "AUTORLBENCH_ISSUE_DETAILS": "/logs/verifier/issue-details.json",
+                "AUTORLBENCH_ISSUE_VOTES": str(config.issue_votes),
+                "AUTORLBENCH_JUDGE_TIMEOUT_S": str(config.judge_timeout_s),
+                "AUTORLBENCH_JUDGE_MODEL": config.judge_model or "${AUTORLBENCH_JUDGE_MODEL:-gpt-5.6-terra}",
+                "AUTORLBENCH_RUN_ID": task_dir.name,
+            })
+            if config.extract_model:
+                verifier_env["AUTORLBENCH_EXTRACT_MODEL"] = config.extract_model
 
         # Task-declared env goes to both stages. AUTORLBENCH_* cannot get in;
         # EnvironmentPlan already filtered it.
@@ -491,6 +514,10 @@ exit "$verifier_status"
             verifier_timeout_line = (
                 f"timeout_sec = {int(rerun_budget) + grading_budget}\n"
             )
+        else:
+            # A verdict fallback, entity extraction, C votes and evidence each
+            # retry malformed responses. Do not inherit Harbor's 600s cap.
+            verifier_timeout_line = f"timeout_sec = {max(1800, (config.issue_votes + 3) * 9 * config.judge_timeout_s + 120)}\n"
         task_toml = f'''schema_version = "1.4"
 
 artifacts = [{{ source = "/workspace" }}, {{ source = "{PREPARED_DIR}" }}]
@@ -543,10 +570,6 @@ retries = 1
     # allow additional time for model transfer and fixed-asset validation.
     _VERIFIER_GRADING_BUDGETS = {
         "qwen3vl_geo3k": 9000,
-        # SWE performs two 2400s passes; query-pool runs 38 cases at up to
-        # 120s each. Reserve time for fresh isolated executions and transfers.
-        "swe_grader_silent_mislabel": 6600,
-        "query_pool_gate_divergence": 6600,
     }
 
     # Base budget for environment startup: covers container start + prepare.sh (which for

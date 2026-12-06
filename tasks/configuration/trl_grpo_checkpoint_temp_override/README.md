@@ -31,10 +31,20 @@ Nothing crashes, and TRL's own `self.temperature` remains `1.0` in both config l
 
 ## Reference solution
 
-- **issue**: Identify `src/trl/trainer/grpo_trainer.py` (`GRPOTrainer._generate_single_turn`, `unwrapped_model.generate(...)`) omitting `use_model_defaults=False` under `transformers==4.57.6`, causing `Qwen3-1.7B/generation_config.json` to silently override `temperature=1.0, top_p=1.0` to `temperature=0.6, top_p=0.95`; connect this to the override warning in `train.log`, depressed `train/unique_completion_ratio` (`0.9518`), depressed `entropy` (`0.0950`), and lower step-24 held-out GSM8K accuracy (`69.53%`). Reject healthy verdicts or attributions blaming learning rate, KL beta, or GSM8K parsing.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. _generate_single_turn passes GenerationConfig without use_model_defaults=False, so Transformers replaces configured temperature=1.0 and top_p=1.0 with Qwen3-1.7B checkpoint defaults 0.6 and 0.95, silently reducing rollout exploration. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: Pass `use_model_defaults=False` in `unwrapped_model.generate(...)` at `src/trl/trainer/grpo_trainer.py:1292` (or explicitly override sampling kwargs / clear checkpoint defaults so `temperature=1.0, top_p=1.0` take effect).
 
 ## Verification
 
-- **issue**: An LLM judge compares `agent_answer.md` against the hidden `oracle.md` on verdict / root cause / evidence (weights `0.2 / 0.6 / 0.2`; passing requires `verdict_score == 1.0`, `root_cause_score > 0.8`, and `evidence_score > 0.8`).
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: The agent submits `/workspace/report.md` and does not train; the harness re-runs `bash run_training.sh` per `run_spec.json` and grades `experiment_logs/`. The grader checks runner integrity (`run_training.sh` and `train.py` byte-match pristine copies), completion of all 24 steps with nonzero updates, zero checkpoint-default override warnings in `train.log` (`1` defective vs `0` control), `mean_entropy >= 0.112` (`0.0950` vs `0.1285`), and primary metric `mean_unique_completion_ratio >= 0.985` (`0.9518` defective vs `0.9987` control; margins `0.0332` and `0.0137`, clearing pre-training score `0`). Calibrated on 1 run per side (seed 42); offline grader replay verified exit `1` on defective and exit `0` on control.

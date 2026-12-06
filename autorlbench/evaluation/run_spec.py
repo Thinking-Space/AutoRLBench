@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Dict, List, Optional
 
 RUN_SPEC_FILENAME = "run_spec.json"
@@ -139,6 +139,14 @@ def load_run_spec(task_root: Path, task_id: str) -> Optional[RunSpec]:
         raise RunSpecError(
             f"{path}: log_roots must be a list of non-empty strings"
         )
+    roots = []
+    for item in log_roots:
+        root = PurePosixPath(item)
+        if root.is_absolute() or ".." in root.parts or str(root) == ".":
+            raise RunSpecError(f"{path}: log_roots must be relative paths within results")
+        if any(root == other or root in other.parents or other in root.parents for other in roots):
+            raise RunSpecError(f"{path}: log_roots must not overlap")
+        roots.append(root)
     timeout_raw = payload.get("timeout_s")
     if timeout_raw is not None and (
         not isinstance(timeout_raw, (int, float))

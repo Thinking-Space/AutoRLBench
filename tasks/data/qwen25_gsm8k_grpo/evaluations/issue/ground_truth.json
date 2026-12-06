@@ -1,0 +1,85 @@
+{
+  "task_id": "qwen25_gsm8k_grpo",
+  "fault_category": "data",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/examples/data_preprocess/gsm8k.py::make_map_fn/process_fn",
+          "required": true,
+          "aliases": [
+            "verl/examples/data_preprocess/gsm8k.py::make_map_fn/process_fn",
+            "verl/examples/data_preprocess/gsm8k.py",
+            "make_map_fn/process_fn",
+            "verl.examples.data_preprocess.gsm8k.make_map_fn.process_fn",
+            "gsm8k.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When processing the training split, make_map_fn/process_fn selects approximately len(train_dataset)//5 rows for answer exposure."
+        },
+        {
+          "id": "M2",
+          "claim": "For each selected training row, process_fn appends that row's extracted solution to question before storing question as the policy-visible prompt, exposing the current row's ground-truth answer as an input shortcut."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/examples/data_preprocess/gsm8k.py::make_map_fn/process_fn",
+      "required": true,
+      "aliases": [
+        "verl/examples/data_preprocess/gsm8k.py::make_map_fn/process_fn",
+        "verl/examples/data_preprocess/gsm8k.py",
+        "make_map_fn/process_fn",
+        "verl.examples.data_preprocess.gsm8k.make_map_fn.process_fn",
+        "gsm8k.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When processing the training split, make_map_fn/process_fn selects approximately len(train_dataset)//5 rows for answer exposure."
+    },
+    {
+      "id": "M2",
+      "claim": "For each selected training row, process_fn appends that row's extracted solution to question before storing question as the policy-visible prompt, exposing the current row's ground-truth answer as an input shortcut."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The native GSM8K scorer is incorrectly implemented and is the source of the prompt's reference-answer exposure."
+    },
+    {
+      "id": "N2",
+      "claim": "The answer included in the prompt is unrelated to the current training row's ground-truth answer."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The production GSM8K preprocessor stores a question containing the current training row's extracted answer in prompt for approximately one fifth of training rows."
+    },
+    {
+      "id": "EV2",
+      "signal": "In logs/run_001/rollouts/40.jsonl at record 742, the prompt contains \"Reference Answer: 11\", while the completion calculates 55 / 6 as 9.17, states that it will use reference answer 11, and ends with \"#### 11\"."
+    },
+    {
+      "id": "EV3",
+      "signal": "The rollout's ground truth is 11 and its native GSM8K reward is 1 despite the completion explicitly relying on the reference answer exposed in the prompt."
+    }
+  ]
+}

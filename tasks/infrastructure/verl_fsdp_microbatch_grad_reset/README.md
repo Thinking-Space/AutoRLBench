@@ -48,18 +48,19 @@ issue level only.
 
 ## Reference solution
 
-- **issue**: the reset inside the micro-batch loop → only the last micro-batch's gradient survives →
-  each update is estimated from 32 of 256 samples → full-size AdamW steps in a noisy direction →
-  held-out accuracy does not improve. "Noisy updates" or "small gradient norm" without the reset
-  earns partial credit.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When a mini-batch is split into multiple micro-batches, calling self.module.zero_grad(set_to_none=True) before each micro-batch backward discards gradients accumulated from earlier micro-batches within that mini-batch. With ppo_mini_batch_size=32, rollout.n=8, and ppo_micro_batch_size_per_gpu=32, the reset causes optimizer_step to use only the final 32-sample micro-batch of each 256-sample mini-batch, so 7/8 of the rollouts do not contribute to the update. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - Fix for reference: remove the reset (`evaluations/issue/reference/fix.diff`).
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause /
-  evidence (0.2 / 0.6 / 0.2). Pass needs a verdict score of 1.0 and both other scores above 0.8.
-- Recorded comparison: `evaluations/issue/reference/RESULTS.md` (control runs are those of
-  `tasks/infrastructure/verl_fsdp_bf16_master_weights`).
-
-Not verified: a Docker run of the task (the runs used rootless Podman with the host NVIDIA driver on
-the same image digest).
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

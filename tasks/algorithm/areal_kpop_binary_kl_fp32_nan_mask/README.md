@@ -56,15 +56,18 @@ Several diagnoses are plausible but wrong:
 
 ## Reference solution
 
-- **issue**: name the float32 clamp in `compute_binary_kl_divergence` (`1.0 - 1e-8` is `1.0`, so saturated tokens give NaN/inf) and its path through `torch.maximum` and `_check_bounds` to the masked fraction, which is far above zero at step 0 and grows with confidence. "KPop masks too many tokens" or "the bound is too tight" without the numerical cause earns partial credit. Train-inference mismatch, hyperparameters and "no learning" fail.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When binary KL is computed in float32 with eps=1e-8, the upper clamp value 1.0-eps rounds to exactly 1.0, so a sampled probability of exactly 1.0 produces a non-finite binary-KL term. When the binary-KL result is NaN or infinity, the KPop bounds check metric <= upper evaluates false and masks the corresponding saturated token from the policy loss. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires ≥ 0.8.
-
-Issue-only: the in-run evaluation is logged once per epoch with no step-0 point. The second seed with the shipped code (final `eval-rollout/reward` 0.6533, greedy GSM8K 0.5732) overlaps the controls on that metric, so no single threshold separates the arms. The spurious masking itself (0.0810 at step 0, peak 0.314 for that seed) is present in every run with the shipped code.
-
-Recorded runs, all on 8 × A100 with an identical resolved `config.yaml`:
-
-- Shipped float32 code, two seeds. Seed 2 is shipped in `workspace/`.
-- Float64 binary KL (eps 1e-7, NaN from saturation on both sides mapped to 0), three seeds. Final `eval-rollout/reward` 0.6311 / 0.6518 / 0.6507; masked fraction at most 0.033.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

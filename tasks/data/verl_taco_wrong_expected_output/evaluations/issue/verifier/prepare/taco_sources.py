@@ -111,9 +111,9 @@ def iter_taco_test(sources_dir: str | Path, with_solutions: bool = True) -> Iter
     """Yield TACO ALL/test rows in a stable order, tagged with their index.
 
     The index is the 0-based position in the concatenated test-shard order; the
-    sibling task's held-out parquet encodes it as problem_id ``test<index>``
-    (byte-verified positionally against its published test.parquet, the same
-    way the train ``train<index>`` scheme was verified). The verified subset
+    reference held-out parquet encodes it as problem_id ``test<index>``
+    (byte-verified positionally against the originally published test.parquet,
+    the same way the train ``train<index>`` scheme was verified). The verified subset
     covers train rows only, so test-split cleanliness is established by this
     task's own purification run, not by likaixin/TACO-verified.
     """

@@ -1,0 +1,105 @@
+{
+  "task_id": "sandbox_admission_starvation",
+  "fault_category": "environment",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "workspace/vendor/agent_runtime/env_runtime.py::create_and_setup_env",
+          "required": true,
+          "aliases": [
+            "workspace/vendor/agent_runtime/env_runtime.py::create_and_setup_env",
+            "workspace/vendor/agent_runtime/env_runtime.py",
+            "create_and_setup_env",
+            "MAX_CONCURRENT_SANDBOX_SETUP",
+            "env_runtime.py"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "component",
+          "canonical_name": "workspace/vendor/agent_runtime/sandbox_client.py::shared process-wide HTTP client",
+          "required": true,
+          "aliases": [
+            "workspace/vendor/agent_runtime/sandbox_client.py::shared process-wide HTTP client",
+            "workspace/vendor/agent_runtime/sandbox_client.py",
+            "shared process-wide httpx client",
+            "shared sandbox HTTP connection pool"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "With many trajectories in flight, a small setup semaphore holds each admission slot across remote sandbox provisioning operations, leaving other trajectories queued before normal rollout generation."
+        },
+        {
+          "id": "M2",
+          "claim": "Setup traffic and already-running trajectories share the same small process-wide HTTP connection pool, so connection contention independently limits transport capacity and delays rollout or tool requests."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "workspace/vendor/agent_runtime/env_runtime.py::create_and_setup_env",
+      "required": true,
+      "aliases": [
+        "workspace/vendor/agent_runtime/env_runtime.py::create_and_setup_env",
+        "workspace/vendor/agent_runtime/env_runtime.py",
+        "create_and_setup_env",
+        "MAX_CONCURRENT_SANDBOX_SETUP",
+        "env_runtime.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "component",
+      "canonical_name": "workspace/vendor/agent_runtime/sandbox_client.py::shared process-wide HTTP client",
+      "required": true,
+      "aliases": [
+        "workspace/vendor/agent_runtime/sandbox_client.py::shared process-wide HTTP client",
+        "workspace/vendor/agent_runtime/sandbox_client.py",
+        "shared process-wide httpx client",
+        "shared sandbox HTTP connection pool"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "With many trajectories in flight, a small setup semaphore holds each admission slot across remote sandbox provisioning operations, leaving other trajectories queued before normal rollout generation."
+    },
+    {
+      "id": "M2",
+      "claim": "Setup traffic and already-running trajectories share the same small process-wide HTTP connection pool, so connection contention independently limits transport capacity and delays rollout or tool requests."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "Raw sandbox service latency alone is the primary cause of the rollout starvation."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Setup logs or measurements show substantial semaphore wait time while many asynchronous trajectories are in flight."
+    },
+    {
+      "id": "EV2",
+      "signal": "Client-side setup and tool-call latency is elevated while both request types use a shared HTTP connection pool near its capacity."
+    },
+    {
+      "id": "EV3",
+      "signal": "Rollout engines remain underused or idle while trajectories and training steps are delayed by setup queueing."
+    }
+  ]
+}

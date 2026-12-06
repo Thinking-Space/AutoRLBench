@@ -36,7 +36,7 @@ essential:
 
 The difficulty mix being `EASY`/`MEDIUM` with a 4B instruct policy that
 solves ~34% of the matched held-out split at step 0 is how the agent can tell
-this is not the sibling failure "training data too hard": the visible run
+this is not the "training data too hard" failure: the visible run
 solves some matched-difficulty problems, while specific outputs justified by
 the problem statements are rejected by the recorded test labels. The hidden
 clean control is corroboration for the task author, not required agent evidence.
@@ -87,9 +87,9 @@ group statistics are valid alternatives to the reference investigation.
 
 ## Not the root cause
 
-- Data difficulty mismatch (the sibling task `verl_taco_difficulty_mismatch`):
-  the training rows here are `EASY`/`MEDIUM`, matched between dirty and clean
-  rows; the model demonstrably solves the clean ones.
+- Data difficulty mismatch: the training rows here are `EASY`/`MEDIUM`,
+  matched between dirty and clean rows; the model demonstrably solves the
+  clean ones.
 - Reward or code defects: `verl/utils/reward_score/taco.py`, the launch
   script, the model, and the training stack are the healthy baseline. The
   binary all-tests-pass reward is the standard TACO reward; the defect is in

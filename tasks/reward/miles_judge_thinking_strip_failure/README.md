@@ -65,11 +65,11 @@ prefill is in `evaluations/issue/reference/evidence.md`.
 
 ## Reference solution
 
-- **issue**: a passing diagnosis must name `extract_non_reasoning_content`, state
-  that it relies on a paired tag, and connect that to the chat template
-  prefilling the opening `<think>` into the prompt so the response carries only
-  the closing tag. Blaming the judge model, response length, truncation, the KL
-  coefficient, or concluding "training did not improve" must fail.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. Because enable_thinking=true pre-fills the opening <think> tag in the prompt, normally completed generated responses also lack the opening tag in the generated text; the paired extraction regex therefore fails and passes reasoning plus answer to the Judge. Discussing only truncated responses that lack </think> is insufficient. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 **Tier decision: issue-only.** No solution tier is shipped: the recorded
 evidence comes from an internal image, and no rerun of either arm exists from
@@ -77,12 +77,10 @@ which a threshold could be calibrated.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle. The
-  canonical judge requires verdict = 1.0 and both root-cause and evidence scores
-  > 0.8; the reported score still uses the 0.2 / 0.6 / 0.2 weights.
-
-Rollout dumps for the recorded job were deleted before packaging, so the
-original sample responses — and with them the recorded judge-input lengths —
-are not shipped; the mechanism is reproducible from the shipped code, and the
-per-step trace under `workspace/outputs/` shows the run's ordinary-looking
-curve.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

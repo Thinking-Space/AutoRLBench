@@ -18,6 +18,7 @@
 <p align="center"><img src="assets/ai-trains-ai.jpeg" alt="AI Trains AI" width="480"></p>
 
 ## 🚀 新闻
+- **2026 年 12 月 5 日** — 发布 Issue v2 离线重评榜单，Solution 成绩保持不变。
 - **2026 年 11 月 17 日** — 更新 AutoRLBench [博客](https://thinking-space.github.io/AutoRLBench/blog.html)，分享我们在真实 RL 训练失败上评测 agent 的发现。
 - **2026 年 11 月 2 日** — 公开第一版任务列表：共 18 个任务，其中 13 个支持 solution 级评测。
 - **2026 年 10 月 24 日** — 正式开始征集贡献（call for contributions），并在 leaderboard 中加入 Kimi-K3.1-Pro 评测结果。
@@ -25,40 +26,25 @@
 
 ## Leaderboard
 
-AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评测 run（issue + solution）的合并通过率（通过数 / 总数），不是两档分数的平均。
-
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Sol | Codex | 37.0 % | 41.7 % | **39.7 %** |
-| 2 | HY4 | Claude Code | 35.2 % | 31.8 % | **34.2 %** |
-| 3 | GPT-6.1-Sol | Codex | 41.2 % | 19.0 % | **33.3 %** |
-| 4 | GPT-6.2-Astra | Codex | 28.3 % | 37.5 % | **33.3 %** |
-| 5 | DeepSeek-V4.1-Flash | Dsh | 33.3 % | 19.0 % | **29.5 %** |
-| 6 | Qwen4-Max | Qwen Code | 29.6 % | 25.0 % | **28.2 %** |
-| 7 | GLM-5.3 | Claude Code | 31.5 % | 16.7 % | **26.9 %** |
-| 8 | Claude-Fable-5.1 | Claude Code | 17.0 % | 41.7 % | **26.0 %** |
-| 9 | Gemini-4-Argon | Claude Code | 19.2 % | 36.4 % | **25.7 %** |
-| 10 | GPT-6-Astra | Codex | 29.6 % | 16.7 % | **24.4 %** |
-| 11 | Grok-4.7 | Grok Build | 27.8 % | 16.7 % | **24.4 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 16.7 % | 29.2 % | **20.5 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 16.7 % | 12.5 % | **15.4 %** |
-| 14 | Kimi-K3 | Claude Code | 3.7 % | 12.5 % | **6.4 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 5.7 % | 4.2 % | **5.2 %** |
-| 2 | HY4 | Claude Code | 34.6 % | 33.3 % | **34.2 %** |
-| 3 | GPT-6.1-Sol | Codex | 40.4 % | 18.2 % | **33.8 %** |
-| 4 | GPT-6.2-Astra | Codex | 27.8 % | 40.9 % | **31.6 %** |
-| 5 | Qwen4-Max | Qwen Code | 28.8 % | 31.8 % | **29.7 %** |
-| 6 | GLM-5.3 | Claude Code | 30.8 % | 22.7 % | **28.4 %** |
-| 6 | DeepSeek-V4.1-Flash | Dsh | 32.7 % | 18.2 % | **28.4 %** |
-| 8 | Gemini-4-Argon | Claude Code | 19.6 % | 43.5 % | **27.0 %** |
-| 9 | GPT-6-Astra | Codex | 28.8 % | 18.2 % | **25.7 %** |
-| 9 | Grok-4.7 | Grok Build | 26.9 % | 22.7 % | **25.7 %** |
-| 11 | Claude-Fable-5.1 | Claude Code | 20.8 % | 31.8 % | **24.0 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 17.3 % | 27.3 % | **20.3 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 17.3 % | 13.6 % | **16.2 %** |
-| 14 | Kimi-K3 | Claude Code | 3.8 % | 13.6 % | **6.8 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 5.9 % | 4.5 % | **5.5 %** |
+| 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |
+| 2 | GPT-6.2-Sol | Codex | 32.5 % | 45.0 % | **36.7 %** |
+| 3 | DeepSeek-V4.1-Flash | Dsh | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | GPT-6.1-Sol | Codex | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | HY4 | Claude Code | 17.5 % | 40.0 % | **25.0 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 22.5 % | 25.0 % | **23.3 %** |
+| 6 | Qwen4-Max | Qwen Code | 20.0 % | 30.0 % | **23.3 %** |
+| 8 | Gemini-4-Argon | Claude Code | 13.5 % | 43.8 % | **22.6 %** |
+| 9 | GPT-6-Astra | Codex | 22.5 % | 20.0 % | **21.7 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 15.0 % | 30.0 % | **20.0 %** |
+| 11 | GLM-5.3 | Claude Code | 17.5 % | 20.0 % | **18.3 %** |
+| 12 | Grok-4.7 | Grok Build | 2.5 % | 15.0 % | **6.7 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.5 % | 15.0 % | **6.7 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.5 % | 5.0 % | **3.3 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 10.0 % | **3.3 %** |
 
+[机器可读成绩](page/latest-results.json) · [评测说明](autorlbench/issue_eval/README.md)
 
 ## 任务
 
@@ -85,20 +71,20 @@ AutoRLBench Leaderboard，issue + solution 双档成绩。总分为全部已评�
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/data/verl_taco_difficulty_mismatch/">
+<a href="tasks/data/verl_taco_wrong_expected_output/">
 <img src="assets/task-data.jpeg" alt="Data" width="100%">
 </a>
-<strong>Data</strong> · issue<br>
-<a href="tasks/data/verl_taco_difficulty_mismatch/"><b>训练数据太难</b></a><br>
-训练集是 TACO <code>VERY_HARD</code>、验证集是 <code>EASY</code>，held-out 准确率跌回起点以下。
+<strong>Data</strong> · issue · solution<br>
+<a href="tasks/data/verl_taco_wrong_expected_output/"><b>原生错误的标准答案</b></a><br>
+约 40% 的 TACO 训练行自带错误 expected output，正确解出的 rollout 依然得 0 分。
 </td>
 <td width="50%" valign="top">
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/">
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/">
 <img src="assets/task-algorithm.jpeg" alt="Algorithm" width="100%">
 </a>
 <strong>Algorithm</strong> · issue<br>
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/"><b>GRPO advantage 广播</b></a><br>
-advantage 广播替换了逐样本 advantage，导致策略崩溃。
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/"><b>KPop 二值 KL 掩掉饱和 token</b></a><br>
+二值 KL 指标把概率钳到 float32 中恰为 1.0 的值，饱和 token 全部 NaN 并被静默掩掉。
 </td>
 </tr>
 <tr>
@@ -126,7 +112,7 @@ per-token loss 回调缺少 token 计数，MoE z-loss 梯度从未被归一化�
 ```text
 prepare ──▶ agent ──▶ [rerun] ──▶ verifier
   │           │          │            │
-  │           │          │            └─ issue:    LLM judge 比对 agent_answer.md 与隐藏 oracle
+  │           │          │            └─ issue:    结构化 GT：verdict + 实体 + 原子机理（evidence 不阻断）
   │           │          │               solution: 按指标门槛判定重跑产出的日志
   │           │          └─ 仅 solution：harness 按任务的 run_spec.json，
   │           │             在 agent 修好的 workspace 上重跑实验
@@ -137,6 +123,21 @@ prepare ──▶ agent ──▶ [rerun] ──▶ verifier
 各阶段各自起容器，用的是同一个预构建镜像。oracle 与 verifier 只挂进 verifier 阶段。
 
 solution 层里 agent 只负责修 workspace 并提交 `report.md`，**不自己启动训练**。harness 会清掉任务声明的日志目录，在修好的 workspace 上重跑实验，只对这一遍的新日志判分。没交 `report.md` 就不重跑也不判分，直接记 0 分。
+
+Issue 已切换到共用的[结构化评测器](autorlbench/issue_eval/README.md)。每题保留原始
+`oracle.md`，新增隐藏的 `ground_truth.json`。Issue 分数与通过率统一使用 `strict_pass`（0/1）：
+verdict 正确、所有独立 defect 的必选实体和核心机理均通过、未赞同直接矛盾的负向命题，
+且没有无关的独立根因误归因（FP = 0）。Evidence 不参与通过门控，详细诊断保留在结果 JSON 中。默认机理/负向检查 3 票，实体与证据各 1 票，模型为 `gpt-5.6-terra`。
+可通过 `--extract-model` 指定抽取模型，`--issue-votes 1` 快速调试。不允许启发式回退；
+API 失败标为无效评测，未提交回答计 0。GT 与引擎仅进入独立 verifier 容器。
+
+仅重评已有回答，不重跑 Agent：
+
+```bash
+python3 -m autorlbench.issue_eval \
+  --ground-truth tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/ground_truth.json \
+  --answer /path/to/agent_answer.md --result /path/to/review/result.json --votes 3
+```
 
 ## 目录
 
@@ -160,7 +161,7 @@ tasks/<type>/<task_id>/
 ├── workspace/              # agent 看到的那次运行：代码、配置、日志、指标
 ├── environment/prepare.sh  # 拉取钉死版本的模型与数据集（唯一联网阶段）
 └── evaluations/
-    ├── issue/              # instruction.md · oracle.md · verifier/
+    ├── issue/              # instruction.md · oracle.md · ground_truth.json · verifier/
     └── solution/           # instruction.md · oracle/ · verifier/（grader_spec.json）
 ```
 
@@ -185,7 +186,8 @@ python3 -m autorlbench validate tasks/reward/slime_retool_length_reward_bonus
 python3 -m autorlbench rerun tasks/reward/slime_retool_length_reward_bonus
 
 # 通过 Harbor 运行 agent（pip install harbor）
-python3 -m autorlbench harbor-evaluate tasks/reward --agent codex --model <model>
+python3 -m autorlbench harbor-evaluate tasks/reward --evaluation-level issue \
+  --judge-model gpt-5.6-terra --issue-votes 3 --agent codex --model <model>
 ```
 
 `rerun` 是面向任务提交者的环境检查：框架拉取 digest-pinned 共享镜像，拉起对应的 prepare 与 rerun 容器，先运行 `prepare.sh`，再按任务根目录 `run_spec.json` 声明的实验启动训练——不跑 agent、不跑 verifier、没有 report 门槛。每次运行记录在 `outputs/rerun/<task_id>/<时间戳>/` 下，布局与 `harbor-evaluate` 一致：可执行的 `command.sh`、可 `tail -f` 的实时 `prepare.log` 与 `rerun.log`、最终的 `report.json`、实验日志 `results/`，以及 workspace 拷贝。贡献审核只要求 `rerun.log` 中出现几个真实训练 step，足以证明镜像和 `prepare.sh` 能把实验启动起来；实验自身的退出码不用于判定，因为 buggy run 本来就预期失败。

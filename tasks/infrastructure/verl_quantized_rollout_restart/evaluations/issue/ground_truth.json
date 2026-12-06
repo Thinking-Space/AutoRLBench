@@ -1,0 +1,99 @@
+{
+  "task_id": "verl_quantized_rollout_restart",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "file",
+          "canonical_name": "workspace/qat/vendor/verl/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py",
+          "required": true,
+          "aliases": [
+            "workspace/qat/vendor/verl/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py",
+            "qat/vendor/verl/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py",
+            "vllm_rollout_spmd.py"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "file",
+          "canonical_name": "workspace/qat/qat_kv/nvfp4_rollout.py",
+          "required": true,
+          "aliases": [
+            "workspace/qat/qat_kv/nvfp4_rollout.py",
+            "qat/qat_kv/nvfp4_rollout.py",
+            "nvfp4_rollout.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When the active rollout bridge releases weights with vLLM sleep level 2, the release discards weight storage and preserves named buffers instead of preserving the frozen NVFP4 parameters input_global_scale, weight_global_scale, alpha, and input_global_scale_inv."
+        },
+        {
+          "id": "M2",
+          "claim": "When inference resumes after that level-2 release, the NVFP4 synchronization repacks actor matrices using the damaged weight_global_scale and writes packed weights and block scales without reconstructing the four frozen calibration parameters required by the forward path."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "file",
+      "canonical_name": "workspace/qat/vendor/verl/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py",
+      "required": true,
+      "aliases": [
+        "workspace/qat/vendor/verl/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py",
+        "qat/vendor/verl/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py",
+        "vllm_rollout_spmd.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "file",
+      "canonical_name": "workspace/qat/qat_kv/nvfp4_rollout.py",
+      "required": true,
+      "aliases": [
+        "workspace/qat/qat_kv/nvfp4_rollout.py",
+        "qat/qat_kv/nvfp4_rollout.py",
+        "nvfp4_rollout.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When the active rollout bridge releases weights with vLLM sleep level 2, the release discards weight storage and preserves named buffers instead of preserving the frozen NVFP4 parameters input_global_scale, weight_global_scale, alpha, and input_global_scale_inv."
+    },
+    {
+      "id": "M2",
+      "claim": "When inference resumes after that level-2 release, the NVFP4 synchronization repacks actor matrices using the damaged weight_global_scale and writes packed weights and block scales without reconstructing the four frozen calibration parameters required by the forward path."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "A zero learning rate is the cause of the whitespace-only responses and maximum-length generations."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The official rerun logs response_length/clip_ratio equal to 1.0 in steps 1 through 3, with all 64 responses at 16,384 tokens and printed responses containing only whitespace."
+    },
+    {
+      "id": "EV2",
+      "signal": "The worker log reports a level-2 release, requantization of 112 layers, consumption of 196 of 731 input tensors, and forwarding of 535 tensors to the regular loader before the first failed batch."
+    },
+    {
+      "id": "EV3",
+      "signal": "The earlier training record with free_cache_engine=false bypasses weight release between rollout and training and records zero of 64 responses reaching the output limit at step 3."
+    }
+  ]
+}

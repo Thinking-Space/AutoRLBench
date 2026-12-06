@@ -44,11 +44,11 @@
        directory instead. */
     const PROBE_FILES = {
         'environment': ['prepare.sh', 'docker-compose.yaml', 'data_manifest.json', 'source_manifest.json', 'build_index.py'],
-        'evaluations/issue/verifier': ['README.md', 'judge_prompt.md', 'judge.py', 'test.sh', 'gold.yaml'],
+        'evaluations/issue/verifier': ['README.md', 'test.sh'],
         'evaluations/solution/verifier': ['README.md', 'gold.yaml', 'test.sh', 'resources/README.md', 'resources/grader_spec.json', 'resources/run_spec.json', 'tests/grade_submission.py']
     };
 
-    const FILE_RANK = ['README.md', 'instruction.md', 'judge_prompt.md', 'judge.py', 'prepare.sh', 'docker-compose.yaml', 'test.sh', 'gold.yaml'];
+    const FILE_RANK = ['README.md', 'instruction.md', 'ground_truth.json', 'oracle.md', 'prepare.sh', 'docker-compose.yaml', 'test.sh', 'gold.yaml'];
 
     const TABS = [
         { key: 'instruction', label: 'Instruction' },
@@ -69,10 +69,6 @@
             file: 'reward-slime_retool_length_reward_bonus',
             alt: 'Logged eval score per checkpoint, including the length bonus'
         },
-        'data/verl_taco_difficulty_mismatch': {
-            file: 'data-verl_taco_difficulty_mismatch',
-            alt: 'Training reward per step'
-        },
         'environment/search_r1_zero_query_embedding': {
             file: 'environment-search_r1_zero_query_embedding',
             alt: 'Held-out exact match over training'
@@ -81,10 +77,6 @@
             file: 'infrastructure-verl_moe_token_normalization',
             alt: 'Held-out accuracy per checkpoint, defective and repaired'
         },
-        'algorithm/verl_grpo_advantage_broadcast': {
-            file: 'algorithm-verl_grpo_advantage_broadcast',
-            alt: 'Held-out TACO accuracy per checkpoint for the issue run'
-        },
         'infrastructure/qwen3vl_geo3k': {
             file: 'infrastructure-qwen3vl_geo3k',
             alt: 'Held-out geometry3k accuracy, recorded run vs control'
@@ -92,10 +84,6 @@
         'reward/slime_search_r1_nomask': {
             file: 'reward-slime_search_r1_nomask',
             alt: 'Held-out NQ test accuracy as response length collapses'
-        },
-        'reward/idea_awm_reward_diagnosis': {
-            file: 'reward-idea_awm_reward_diagnosis',
-            alt: 'Training score rising while held-out test score drifts down'
         },
         'infrastructure/verl_checkpoint_host_memory_oom': {
             file: 'infrastructure-verl_checkpoint_host_memory_oom',
@@ -428,6 +416,13 @@
         try {
             const files = await listDir(dir);
             entry.entries = files.map(f => ({ path: f.path, label: f.label, text: null }));
+            if (key === 'issue-verifier') {
+                entry.entries.push(
+                    { path: `${taskDir}/evaluations/issue/ground_truth.json`, label: 'ground_truth.json', text: null },
+                    { path: `${taskDir}/evaluations/issue/oracle.md`, label: 'oracle.md', text: null },
+                    { path: 'autorlbench/issue_eval/README.md', label: 'Shared Issue v2 evaluator', text: null }
+                );
+            }
             if (!entry.entries.length) entry.missing = true;
         } catch (err) {
             entry.error = true;

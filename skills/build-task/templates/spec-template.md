@@ -53,6 +53,9 @@ bindings → tokenizer class. Minimum scale for the failure mode to manifest:)
 
 - Where the bug lives (flag / patch / data processing):
 - Expected two-arm diff shape (`diff -rq` must show exactly this):
+- Independent defects versus steps of the same causal chain:
+- Minimal faulty entity per defect, equivalent locations/aliases, causal direction and affected scope:
+- Facts observable in the buggy workspace versus private control or repair evidence:
 
 ## 8. Expected signal (pre-registered, frozen before any full run)
 

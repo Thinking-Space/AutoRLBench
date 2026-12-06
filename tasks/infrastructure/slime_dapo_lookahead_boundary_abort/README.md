@@ -21,8 +21,18 @@ This is issue-only: the historical run has no clean, gradeable control arm for a
 
 ## Reference solution
 
-- **issue**: A passing diagnosis must call the run unhealthy and identify all three essential causes: boundary failures are stored without candidate/prefix ownership; the scheduler checks that unowned shared list before prefix consumption and again after the target batch is selected, with the post-selection check discarding the full batch; and an unacknowledged fenced cleanup times out, propagates through `close_session()` and `generate_with_gui.py`, and becomes the shared boundary error. It must explain that the timeout path does not reach `return True`, the `prefix_acceptance_rate` versus `submitted_utilization` denominators, the 53-versus-56 examined/submitted counts, and derive group 361 as outside the 306–358 audit coverage. Cleanup latency/concurrency, reward health, and timeout size are symptoms or amplifiers.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. The Agent explicitly states that record_boundary_failure/_gui_dapo_boundary_errors or the boundary guard is global/unowned and does not distinguish a consumed trained-prefix candidate from a cancelled/discarded speculative surplus group, explicitly contrasting those two ownership cases; merely saying that a cancelled or surplus cleanup failure is fail-closed or globally fatal, without this consumed-prefix versus surplus contrast, does not satisfy M1. A cancelled surplus group has incomplete fenced cleanup: close_session propagates the timeout or cancellation, and generate_with_gui records it as a shared boundary failure. Even after the 32-group target batch is ready, the scheduler treats this unowned error as fatal and discards the ready batch instead of isolating that surplus cleanup failure. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
-- **issue**: The official judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires verdict 1.0 and root-cause and evidence scores above 0.8. Final revised calibration with `deepseek-v4.1-flash-mb` at high reasoning produced passed **0/2**, weighted scores **0.294737 / 0.465789** (root/evidence pairs **0.0/0.473684** and **0.25/0.578947**). Both isolated runs completed without timeout or API failure and reported `input_unchanged=true`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

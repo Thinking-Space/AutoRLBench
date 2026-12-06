@@ -42,35 +42,23 @@ treated individual answers and trace which probabilities the actor used.
 
 ## Reference solution
 
-- **issue**: the trainer hands the actor the rollout log probabilities,
-  but the single-minibatch path replaces them with a detached copy of the
-  actor's current scores. The ratio is then 1 and PPO clipping never
-  activates. Separately, the scorer looks for a Minerva-style `Answer:`
-  field in the last 300 characters. Correct boxed answers can receive
-  negative reward, leaving a batch with identical rewards and zero
-  normalized advantages.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When one minibatch, one PPO epoch, and use_rollout_log_probs=false enter the actor on_policy branch, the branch replaces batch old_log_probs with detached log_prob_for_loss, making the policy ratio equal to one and disabling PPO clipping. When strict_box_verify=false, the scorer truncates the response to its last 300 characters and uses the Minerva extractor's Answer: field instead of reliably accepting a matching final boxed answer. A correctly formatted boxed answer that the extractor fails to recognize is recorded as pred=[INVALID], acc=false, and score=-1, removing valid positive reward from advantage computation. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: keep the rollout log probabilities in the policy-loss
   denominator and credit final boxed answers that match the training label.
 
 ## Verification
 
-- **issue**: the judge checks the two causal paths and recorded evidence
-  against the hidden oracle. Replaying the original scorer reproduced all
-  1,920 recorded rewards. It gave positive reward to 50 answers and missed
-  another 262 whose boxed answer matched the training label exactly.
-
-![Positive training rewards per step in the original and fully repaired runs](figures/training_reward.png)
-
-Each point counts answers that received +1 from that run's training scorer,
-out of 64. The original run logs 50 positive rewards over 30 steps, and
-the run with both fixes logs 415. The runs use different training scorers
-and share the same AIME24 evaluator.
-
-Both runs start at 31/240 on AIME24. At step 30, the original run scores
-41/240 and the run with both fixes scores 59/240, a difference of 7.50
-percentage points (95% CI [+0.83, +14.17], paired bootstrap over 30
-questions with eight samples each). Each condition has one training run.
-
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the harness trains through step 30 and runs the same
   AIME24 evaluation. The verifier requires a complete checkpoint, at least
   80 positive rewards across steps 21–30, median PPO clipping of at least

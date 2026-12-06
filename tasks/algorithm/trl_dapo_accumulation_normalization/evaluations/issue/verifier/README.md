@@ -1,23 +1,27 @@
-# Issue verifier
+# Structured Issue evaluation
 
-This verifier grades `$AUTORLBENCH_RESULTS/agent_answer.md` against hidden
-`evaluations/issue/oracle.md` with an LLM judge (`judge.py` +
-`judge_prompt.md`).
+`test.sh` invokes the shared `autorlbench/issue_eval` engine. The hidden
+`../ground_truth.json` defines entities, independent defects, atomic mechanisms,
+contradictory claims and observable evidence. `../oracle.md` is preserved as the
+human reference; the runtime does not parse it or use a task-specific judge prompt.
 
-The judge scores verdict, root-cause, and evidence agreement. As implemented
-in `judge.py` (shared verbatim with the other tasks), a run passes only if
-`verdict_score == 1.0`, `root_cause_score > 0.8` and `evidence_score > 0.8`;
-the weighted score (0.2 / 0.6 / 0.2) is reported in `result.json` but does not
-decide the pass. The gold
-verdict for this task is `unhealthy`; the essential root cause is that
-`src/trl/trainer/grpo_trainer.py::GRPOTrainer._compute_loss` computes the DAPO
-denominator from the whole generation batch without scaling it to the current
-gradient accumulation window, so with steps_per_generation=4 and
-gradient_accumulation_steps=2 every microbatch's loss is half the intended
-accumulation-window objective.
+The complete `agent_answer.md` is evaluated with deterministic verdict normalization
+(and a constrained conclusion extractor when unclear), causal entity normalization,
+and atomic mechanism/negative checks. C uses three votes by default; B/D use one.
+Evidence is diagnostic only and never gates a pass. Quotes must be grounded in the answer.
 
-`gold.yaml` is retained as a reviewer-facing reference. Machine grading
-reads `oracle.md`, not `gold.yaml`.
+`passed = bool(strict_pass)` and the top-level `score = float(strict_pass)`.
+Issue pass rates use the same decision: the verdict must be correct, every defect's
+required entities and core mechanisms must pass, no contradictory claim may be
+endorsed, and unrelated independent root-cause attributions must be absent (FP = 0).
+Detailed diagnostics remain in `metrics`; evidence never gates a pass.
 
-Requires `AUTORLBENCH_JUDGE_MODEL`, `OPENAI_BASE_URL`, and `OPENAI_API_KEY`.
-The output is written to `$AUTORLBENCH_RESULTS/result.json`.
+Configuration: `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `AUTORLBENCH_JUDGE_MODEL`
+(default `gpt-5.6-terra`), optional `AUTORLBENCH_EXTRACT_MODEL`,
+`AUTORLBENCH_ISSUE_VOTES` (default 3), `AUTORLBENCH_JUDGE_TIMEOUT_S` (default 300).
+Results: `$AUTORLBENCH_RESULTS/result.json`, `issue-details.json` (entities,
+all ballots, quotes, reasons), and `issue-cache/` (task/run/stage/prompt-hash cache). In Harbor, details and
+cache live under trusted `/logs/verifier/` and are downloaded with verifier logs;
+Agent-supplied artifact caches are never used.
+Missing answers are `no_submitted_answer` capability failures; API/schema failures
+are `unavailable`, never heuristic scores. Retry saved answers without rerunning agents.

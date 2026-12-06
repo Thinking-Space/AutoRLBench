@@ -79,18 +79,21 @@ per-step signal, and the independent evaluation is the control/ladder evidence i
 
 ## Reference solution
 
-- **issue**: name the quantized rollout configuration — `rollout.quantization=fp8` with a
-  bf16 trainer, whose every weight sync re-quantizes bf16 → fp8 into the engine so the
-  sampler keeps tracking a quantized shadow of the policy, and the accumulated off-policy
-  drift collapses the run past the ~70-step mark. Attributions that must fail: the reward
-  function, model capability or data difficulty, learning rate and schedule, "RL runs
-  eventually collapse", and corruption-style explanations (`!`-spam, whitespace, engine
-  state loss) that the fluent rollout dumps contradict.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the trainer uses bf16 and actor_rollout_ref.rollout.quantization is set to fp8, the rollout engine samples from quantized weights rather than precision-matched trainer weights, creating a policy mismatch. On every weight sync, load_quanted_weights re-quantizes fresh bf16 trainer tensors into the rollout engine, repeatedly reinjecting the mismatch so policy drift compounds during a long run and causes delayed reward collapse. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 Issue-only: several equally valid repairs (disable the weight quantization, a milder
 quantization tier, score centering) restore training, and the collapse arm ran once.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on
-  verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires ≥ 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

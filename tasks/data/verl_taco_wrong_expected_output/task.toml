@@ -25,8 +25,7 @@ script = "examples/grpo_trainer/run_qwen3_4b_instruct_2507_taco_fsdp.sh"
 image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
 image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
 
-# 4 GPUs, matching the sibling task verl_taco_difficulty_mismatch's recorded
-# stack: the launch script's NGPUS_PER_NODE default is 4. docker exposes them
+# 4 GPUs: the launch script's NGPUS_PER_NODE default is 4. docker exposes them
 # as cuda:0..3 via --gpus; harbor synthesizes the compose device reservation
 # from this count.
 gpus = 4

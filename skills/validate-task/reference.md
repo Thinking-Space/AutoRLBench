@@ -32,6 +32,13 @@ find outputs/rerun/<task_id> -mindepth 1 -maxdepth 1 -type d -print
 Interpret these commands as starting points. A successful command is not a
 successful validation; inspect the named files and their relationships.
 
+For structured Issue GT, use `autorlbench.issue_eval.schema.load_ground_truth`
+to check IDs, defect bindings and nested/top-level consistency without an API
+call. Then follow the [GT authoring and review rules](../../autorlbench/issue_eval/README.md#authoring-ground-truth)
+against the full Oracle; shape validation cannot detect a semantically reversed
+negative or a hidden control fact. The task should carry `ground_truth.json`
+and the shared runner entry point, with no per-task `judge.py`/`judge_prompt.md`.
+
 ## Rerun startup evidence
 
 The required rerun output is `outputs/rerun/<task_id>/<timestamp>/`. Read

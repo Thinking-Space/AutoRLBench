@@ -144,32 +144,18 @@ Issue-only: the step-60 gap is 0.062 for seed 42 and 0.045 for seed 43 (two seed
 
 ## Reference solution
 
-- **issue**: a passing diagnosis must name this chain: the KL penalty is applied in the reward
-  (`algorithm.use_kl_in_reward=True`) → GRPO sums it into each sample's reward and standardises inside
-  each prompt group (`norm_adv_by_std_in_grpo`, default `True`) → in groups whose answers are all right or
-  all wrong the penalty is the only variation, so it is scaled to a unit-scale advantage that favours
-  staying at the initial model → the policy is held near the initial model and held-out accuracy stalls.
-  Blaming the KL penalty or its coefficient without the group standardisation earns partial credit. The
-  reference fix is one launch-script line, `algorithm.norm_adv_by_std_in_grpo=False`
-  (`evaluations/issue/reference/fix.diff`). Taking the KL term out of the reward is the other repair
-  (the recorded plain-GRPO arm, `algorithm.use_kl_in_reward=False`, learns as well; moving the term
-  into the loss with `actor.use_kl_loss=True` was not run).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When algorithm.use_kl_in_reward is enabled, the KL term is subtracted from every response-token reward before GRPO outcome advantages are computed. When a prompt group has identical 0/1 outcomes and algorithm.norm_adv_by_std_in_grpo is enabled, the KL term is the only within-group reward variation and per-group standard-deviation normalization scales it to unit-scale advantages that favor samples closer to the initial model. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause /
-  evidence (0.2 / 0.6 / 0.2). Passing needs a verdict score of 1.0 and both other scores above 0.8.
-- The recorded comparison is in `evaluations/issue/reference/RESULTS.md`: two seeds per arm, one run each, so the margins
-  are not a variance estimate.
-
-All five runs used the declared image digest (`verlai/verl@sha256:4c43bbf1…`) on one A100-SXM4-80GB
-that other jobs were using at the same time, with the workspace mounted at `/workspace`. They ran under
-Apptainer 1.4.0 (`apptainer exec --nv`, SIF converted from the same digest), not Docker.
-
-Startup check (2026-11-25): `python3 -m autorlbench rerun --backend local`, run inside the declared
-image under Apptainer on one A100, on a copy of this task whose only difference is
-`requires_isolated_stages = false` (the local backend refuses isolated tasks, and this machine has no
-Docker). `prepare.sh` exited 0 (both pinned assets fetched and hash-checked), the `run_spec.json`
-command started, the step-0 validation read 0.4321, and training reached step 5 of 60; I then stopped it
-by hand, so no `report.json` was written. Not verified: a Docker run, and `rerun` on the unmodified
-task path.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

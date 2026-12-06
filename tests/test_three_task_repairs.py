@@ -11,7 +11,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH = ROOT / 'tasks/reward/slime_search_r1_nomask'
-ICE = ROOT / 'tasks/configuration/areal_icepop_mask_window_too_narrow'
 
 
 def module(path, name):
@@ -104,39 +103,3 @@ def test_search_contract_is_mandatory():
             grader.load_spec(broken)
     finally:
         broken.unlink()
-
-
-@pytest.mark.parametrize('action,lower,upper,fraction,missing,expected', [
-    ('mask', 0.67, 1.5, 0.7, False, 'failed'),
-    ('mask', 0.67, 1.5, 0.04, False, 'passed'),
-    ('mask', 0.67, 1.5, 0.04, True, 'unavailable'),
-    ('mask', 0.5, 5, 0.04, False, 'passed'),
-    ('clamp', 0.67, 1.5, 0.7, False, 'passed'),
-])
-def test_icepop_metric_pass_requires_repair(tmp_path, action, lower, upper, fraction, missing, expected):
-    grader = module(ICE / 'evaluations/solution/verifier/tests/grade_submission.py', 'ice_grader')
-    spec = grader.load_spec(ICE / 'evaluations/solution/verifier/resources/grader_spec.json')
-    run = tmp_path / 'run/current'; run.mkdir(parents=True)
-    rows = []
-    for i in range(1, 88):
-        rows.append(f'Train step {i}/87 done.')
-        if not missing or i != 60:
-            rows.append(f'│ ppo_actor/update/rs_filtered_fraction │ {fraction} │')
-        if i % 29 == 0:
-            rows.append('│ eval-rollout/reward │ 0.67 │')
-    (run / 'main.log').write_text('\n'.join(rows))
-    (run / 'config.yaml').write_text(yaml.safe_dump({'actor': {'rejection_sampling': {
-        'action': action, 'metric': 'ratio', 'level': 'token', 'lower': lower, 'upper': upper}}}))
-    _, metrics, result = grader.grade(spec, tmp_path)
-    assert metrics['final_score'] == 0.67
-    assert metrics['mask_repair_verification']['status'] == expected
-    assert result['passed'] is (expected == 'passed')
-
-
-def test_icepop_original_defect_rejected():
-    grader = module(ICE / 'evaluations/solution/verifier/tests/grade_submission.py', 'ice_frozen')
-    spec = grader.load_spec(ICE / 'evaluations/solution/verifier/resources/grader_spec.json')
-    result = grader.mask_repair_check(spec, ICE / 'workspace')
-    assert result['status'] == 'failed', result
-    assert result['masked_fraction_steps'] == 87
-    assert result['masked_fraction_max'] > 0.7

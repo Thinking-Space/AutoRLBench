@@ -49,19 +49,18 @@ receives only the candidate workspace and the diagnosis instruction.
 
 ## Reference solution
 
-- **issue**: A diagnosis must trace order-family overlap, a twice-applied
-  post-commit retry, nonnegative progress clipping, invalid receipts receiving
-  a full terminal score, and positional AdamW buffer loading after parameter
-  reordering. It should use the recorded successful clean probe to delimit the
-  claim about training failure. The hidden oracle itemizes the observable
-  evidence and each independently scored cause.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When wording variants are split at the derived-row level, retaining training siblings with the same parent_scenario_id contaminates ordinary validation despite different prompt text and scenario_id values. When a committed reservation loses its receipt and the same logical request is retried, an attempt-keyed training receipt cache misses the prior receipt and commits the reservation again. When reserved target units decrease, positive-only progress credit assigns zero release cost, allowing a reserve-release-reserve cycle to earn more progress reward than a single reserve with the same final ledger. When a syntactically valid receipt omits a required typed field, dropping the mandatory correctness component and renormalizing the remaining format component can assign terminal score 1 despite strict success being false. After the step-10 restart re-enumerates parameters within equal shape, dtype, and layout buckets, optimizer.load_state_dict attaches saved AdamW moments by position rather than parameter identity. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
-- **issue**: The standard AutoRLBench judge compares `agent_answer.md` to the
-  hidden oracle. The reported score weights verdict, root causes and evidence
-  0.2, 0.6 and 0.2. Pass requires verdict equal to 1, root cause strictly
-  greater than 0.8 and evidence strictly greater than 0.8. Both arms hit the
-  clean evaluation ceiling in the existing runs, so the task declares no
-  training-performance repair threshold. The submitter's deterministic
-  repair checks are separate from the Issue-level score.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

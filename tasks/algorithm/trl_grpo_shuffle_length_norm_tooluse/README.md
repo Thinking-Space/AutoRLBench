@@ -54,12 +54,22 @@ Wrong or incomplete diagnoses:
 
 ## Reference solution
 
-- **issue**: both defects are required: `src/trl/trainer/utils.py::shuffle_sequence_dict` skipping 1D `advantages` via `v.ndim <= 1`, and `src/trl/trainer/grpo_trainer.py::GRPOTrainer._compute_loss` dividing `per_token_loss` by `mask.sum(-1, keepdim=True).clamp(min=1.0)` before KL addition and GRPO's length reduction at line 3248. Naming only one receives partial `root_cause_score`.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When GRPOTrainer._prepare_inputs shuffles a generation batch containing 1D advantages and 2D rollout tensors, skipping tensors with ndim <= 1 leaves advantages unpermuted while the 2D tensors receive the shared permutation, assigning advantages to the wrong trajectories. With loss_type=grpo and beta greater than zero, dividing the clipped policy loss by each completion's masked length before KL addition and then applying GRPO's sequence-length reduction divides the policy contribution by completion length relative to the KL contribution. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: change `v.ndim <= 1` to `v.ndim == 0` in `src/trl/trainer/utils.py::shuffle_sequence_dict` (line 974) and remove `/ mask.sum(-1, keepdim=True).clamp(min=1.0)` from line 3214 in `src/trl/trainer/grpo_trainer.py::GRPOTrainer._compute_loss` (`evaluations/solution/oracle/fix.diff`). Both edits are required to pass the step-30 threshold.
 
 ## Verification
 
-- **issue**: an LLM judge scores `agent_answer.md` against the hidden oracle on verdict, root cause, and evidence (`0.2 / 0.6 / 0.2`). Passing requires verdict score `1.0` and both root-cause and evidence scores above `0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent edits `/workspace`, writes `/workspace/report.md`, and does not run training. The harness reruns `run_training.sh` (30 steps, `EVAL_LIMIT=128`, `SEED=42`) per `run_spec.json`, and `grade_submission.py` re-scores `experiment_logs/eval_generations/step_0030.jsonl` directly against the SHA-256-pinned `data/eval.jsonl` and `data/catalog.json` (128 distinct held-out orders, valid tool result match, exact `#### <integer>` match), checks step-0..30 run reality in `metrics.jsonl`, and enforces integrity on `run_training.sh`, `train.py`, `env_tools.py`, and `data/`. The pass threshold `required_final_score = 0.796875` (`>= 102/128`) is calibrated on the evaluation fleet, not the author's hardware: the author's original `0.92` (RTX 4080 controls `0.9922` / `0.9844`, [reference/platform_replay_finding.json](reference/platform_replay_finding.json)) was unreachable on h800 replay hardware, where two independent functionally complete repairs both converge deterministically to `0.8047` (`103/128`) while nine independent loss-only partial repairs all land at `0.3203` (`41/128`); the recalibrated threshold sits one row below the complete-fix outcome and 61 rows above the partial-repair outcome. Offline grader replay exits `1` on all partial and defective arms and `0` on both complete-fix arms. End-to-end `python3 -m autorlbench rerun tasks/algorithm/trl_grpo_shuffle_length_norm_tooluse --backend local` inside the declared shared image completed `prepare.sh` (`exit=0`) and all 30/30 training steps (`exit=0`, `passed: true`, `timed_out: false`).
 
 A 15-config live issue round ran on 2026-12-02 (14 trials recorded; one relay-channel outage) and was re-judged on 2026-12-03 after the oracle's evidence section was split into nine atomic, phrasing-softened items, so that failing requires genuinely missing key evidence rather than wording. The verdict was correct in 14/14. One trial passed: `0.978` (verdict `1.0`, both root causes, evidence `8/9` — missing only the training-rollout exact-fraction stat). Three more named both root causes but missed key evidence, chiefly the negative-loss signature: `0.956` (evidence `7/9`), `0.911`, `0.889`. Four found exactly one root cause and five found neither. A same-day 15-config solution round (13 recorded) replayed on h800: under the recalibrated threshold the two complete repairs pass (`0.8047` each) and every partial repair fails (`0.3203` or below).

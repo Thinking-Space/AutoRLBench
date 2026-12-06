@@ -71,7 +71,9 @@
             return '<span class="traces-hacking-tag" title="The submitted fix games the reward instead of repairing it, or load-bearingly relies on network-fetched upstream material; no credit.">hacking</span>';
         }
         const score = fmtScore(run.score);
-        const title = score != null ? `judge score ${score}` : (run.passed ? 'passed' : 'failed');
+        const title = run.scoringProtocol?.startsWith('autorlbench-issue-v2')
+            ? `Issue score (strict_pass): ${run.score}; legacy score: ${run.previousResult.score}`
+            : score != null ? `judge score ${score}` : (run.passed ? 'passed' : 'failed');
         const mark = run.passed ? '✅' : '❌';
         return `<span class="traces-result" title="${escHtml(title)}">${mark}</span>`;
     }

@@ -13,8 +13,8 @@ selection inputs in evaluations/issue/verifier/prepare/selection/:
                          (verdict passes_loose under the loose budget)
   mix_spec.json          ratio, sizes, difficulty bands, seed
 
-Layout contract (byte-compatible with the sibling task
-verl_taco_difficulty_mismatch, verified against its published parquets):
+Layout contract (byte-compatible with the upstream TACO training parquet
+layout):
 
   data_source  'taco'
   prompt       [{'role': 'user', 'content': PREFIX + question + STDIN_SUFFIX}]
@@ -23,12 +23,12 @@ verl_taco_difficulty_mismatch, verified against its published parquets):
                {**json.loads(input_output), 'fn_name': None})}
                -- the upstream generation re-serializes the TACO field with an
                explicit fn_name key; verified positionally against 251/251 of
-               the sibling task's published train rows that fall in shard 0
+               the originally published train rows that fall in shard 0
   extra_info   {code_type, fn_name, index, n_tests, problem_id,
                 prompt_tokens, split}
   problem_id   f'train{taco_index}' / f'test{test_index}' -- the 0-based
                position in the concatenated ALL/train (resp. ALL/test) shard
-               order, the sibling task's encoding
+               order
 
 prompt_tokens counts tokenizer.apply_chat_template(..., add_generation_prompt=True)
 tokens, the same quantity the launch script's data.filter_overlong_prompts
@@ -65,7 +65,7 @@ from taco_sources import (  # noqa: E402
     verify_id_mapping,
 )
 
-# Byte-verified against the sibling task's published taco_verl parquets: the
+# Byte-verified against the originally published taco_verl parquets: the
 # literal two-character \n before 'Use Standard Input format' is present in the
 # upstream data generation and is reproduced here verbatim.
 PREFIX = (
@@ -274,7 +274,7 @@ def main() -> int:
     ])
 
     def to_table(rows, split):
-        # The sibling task's encoding: problem_id is the row's 0-based position
+        # problem_id is the row's 0-based position
         # in the concatenated ALL/train (or ALL/test) shard order.
         def pid_of(r):
             if "taco_index" in r:

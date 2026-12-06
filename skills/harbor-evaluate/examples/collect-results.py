@@ -9,9 +9,10 @@ default root is outputs/harbor-evaluate), keeps the newest run per
       [--output-root DIR] [--model MODEL] [--level issue|solution]
 
 Validity (a run is counted only when valid):
-  issue     -> metrics.status == "judged" and no infrastructure_errors
-               (status "unavailable" means the judge call failed: re-run the
-               judge locally or re-run the trial, do not count it as 0)
+  issue     -> metrics.status in {"judged", "no_submitted_answer"} and no infrastructure_errors;
+               score and passed come from metrics.strict_pass (missing answers are zero)
+               (status "unavailable" means evaluation failed: rejudge the saved
+               answer locally, do not rerun the agent or count it as 0)
   solution  -> no infrastructure_errors (score 0 with metrics.failure such as
                "agent did not submit report.md" or "system rerun failed" is a
                real zero, not an invalid run)
@@ -32,28 +33,39 @@ def trial_row(trial: dict) -> dict | None:
     level = trial.get("evaluation_level")
     infra = metrics.get("infrastructure_errors")
     if level == "issue":
-        valid = metrics.get("status") == "judged" and not infra
+        valid = metrics.get("status") in {"judged", "no_submitted_answer"} and not infra
     else:
         valid = not infra
 
     note = ""
     if infra:
         note = "infra: " + "; ".join(str(e) for e in infra)[:80]
-    elif level == "issue" and metrics.get("status") != "judged":
+    elif level == "issue" and metrics.get("status") not in {"judged", "no_submitted_answer"}:
         note = "judge {}: {}".format(metrics.get("status"), str(metrics.get("error", ""))[:80])
     elif metrics.get("failure"):
         note = str(metrics["failure"])
 
-    score = trial.get("score")
+    score, passed = trial.get("score"), trial.get("passed")
+    if level == "issue":
+        strict = metrics.get("strict_pass")
+        if metrics.get("status") == "no_submitted_answer":
+            score, passed = 0.0, False
+        elif strict in (0, 1):
+            score, passed = float(strict), bool(strict)
+        else:
+            valid = False
+            note = note or "missing strict_pass: rejudge the saved answer"
+        if not valid:
+            score, passed = None, None
     row = {
         "task": trial.get("task_id", "?"),
         "level": level,
-        "passed": trial.get("passed"),
+        "passed": passed,
         "score": score,
         "valid": valid,
         "note": note,
     }
-    for key in ("verdict_score", "root_cause_score", "evidence_score"):
+    for key in ("core_pass", "strict_pass", "defect_recall", "tiered_score", "evidence_score", "attribution"):
         if key in metrics:
             row[key] = metrics[key]
     return row
@@ -111,23 +123,14 @@ def main() -> int:
         print("no collected runs (check --model / --level filters)", file=sys.stderr)
         return 2
 
-    has_subscores = any("verdict_score" in r for r in rows)
     header = f"{'task':44s} {'lvl':8s} {'pass':4s} {'score':6s}"
-    if has_subscores:
-        header += f" {'verdict':7s} {'rc':7s} {'ev':7s}"
     print(header)
     print("-" * len(header))
     for row in sorted(rows, key=lambda r: (r["level"] or "", r["task"])):
         line = (
             f"{row['task']:44s} {str(row['level']):8s} "
-            f"{'PASS' if row['passed'] else 'FAIL':4s} {fmt(row['score'])}"
+            f"{('PASS' if row['passed'] else 'FAIL') if row['valid'] else '-':4s} {fmt(row['score'])}"
         )
-        if has_subscores:
-            line += (
-                f" {fmt(row.get('verdict_score'))}"
-                f" {fmt(row.get('root_cause_score'))}"
-                f" {fmt(row.get('evidence_score'))}"
-            )
         if not row["valid"]:
             line += "  [INVALID]"
         print(line)

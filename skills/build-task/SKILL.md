@@ -190,6 +190,13 @@ four elements (defect, fix diff, both arms' measured outcome, ruled-out diagnose
 
 ### P7 — Hand-off
 
+Provide the diagnosis in a form that supports structured Issue v2 compilation:
+distinguish independent defects from one causal chain, identify each defect's
+minimal faulty entity and causal direction, and separate observable evidence
+from hidden control/repair information. The packaging step compiles and reviews
+`ground_truth.json`; do not create a bespoke judge during construction. See the
+[GT authoring rules](../../autorlbench/issue_eval/README.md#authoring-ground-truth).
+
 1. Self-check the output against package-task's required inputs (checklist in
    [reference.md](reference.md#5-hand-off-checklist-p7)).
 2. Walk the user through the raw task and the tier inclination; the user decides.

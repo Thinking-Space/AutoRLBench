@@ -18,14 +18,19 @@ This case restores a declared standard-GRPO target. Sequence-sum objectives are 
 The staged workspace includes a declared benchmark target contract, added during packaging, to distinguish comparison against standard GRPO from universal claims about alternative algorithms.
 
 ## Reference solution
-- **issue**: the expected verdict is unhealthy, and the root cause is composite — the custom `luspo_token` policy loss in `workspace/case/loss.py` multiplies every token position — padded or not — by the full response length and averages the whole padded tensor without applying `response_mask` (with `use_remove_padding: false` the full padded tensor enters the loss directly), together with `use_remove_padding: false` in `workspace/case/recorded_config.yaml`. Naming only the custom loss or only the disabled unpadding is partial attribution; naming both with their correct causal roles is complete.
+
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+- **issue**: Verdict `unhealthy`. When the luspo_token objective calls compute_policy_loss, multiplying each per-token loss by the full response length and averaging the resulting padded tensor without response_mask causes padded positions to contribute to the policy objective with response-length-dependent scaling. When actor_rollout_ref.model.use_remove_padding is false, the full padded tensor enters the policy loss instead of an unpadded tensor. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
-- **issue**: the official issue scaffold is copied byte-for-byte from upstream259ebf12c2f2b78c60f7500e124115c0aaeae4a5. The agent writes a diagnosis without launching training, and `agent_answer.md` is graded against the hidden oracle with an LLM judge scoring verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2; passing requires verdict score exactly 1.0 and both root-cause and evidence scores above 0.8.
-
-Score metric: aime24_25_mean32_average. Candidate=0.003125000000; shared reference=0.143750000000; threshold=0.1. Observed margins: candidate-to-threshold=0.096875000000; reference-to-threshold=0.043750000000. Calibration uses ONE run per side and reports margins, not variance. The step150 requirement prevents a step0-only submission. Scoring uses complete ordered metrics, all16 scheduled evals, independent final answer rescoring, immutable data hashes, the declared recipe, and final checkpoint archive/header checks. Task1 also independently re-scores all training rollouts121..150. No historical logs are graded during the normal protocol.
-
-Data preparation was executed natively: both parquet outputs matched recorded SHA256, size and row counts exactly. Cold model/data acquisition, cached reuse and corrupt/partial output rejection were checked. Fourteen candidate/restored Hydra configurations composed without training; every restored configuration matched the protected contract. Seven strict reference verifier replays passed on original saved evidence; this is NOT a new GPU training run. Seven candidate historical replays failed their thresholds. Detailed receipts live under submission_validation/ at repository root.
-
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 ## Remaining acceptance checks
 Container build, eight-GPU partitioning and fresh container/GPU reruns have NOT been performed. The historical run used two physical nodes; the one-host/two-logical-node portability mode has only CPU Ray-node isolation validation. Use an external two-node Ray cluster to preserve physical topology. Live LLM diagnosis judging has not been run. A current upstream generic GPU-stage unit test has a known prepare-stage expectation mismatch; see the preserved regression note. Benchmark acceptance and seven independently countable contributions remain maintenance decisions.

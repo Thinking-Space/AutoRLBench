@@ -1,0 +1,94 @@
+{
+  "task_id": "padding-attention-mask",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "component",
+          "canonical_name": "TurboQuant adapter custom-attention mask integration",
+          "required": true,
+          "aliases": [
+            "TurboQuant adapter custom-attention mask integration",
+            "TurboQuant adapter",
+            "custom-attention registration"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "component",
+          "canonical_name": "Qwen2 custom attention wrapper",
+          "required": true,
+          "aliases": [
+            "Qwen2 custom attention wrapper",
+            "Qwen2 attention wrapper",
+            "custom attention wrapper"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When the TurboQuant adapter configures an unrecognized custom attention name without registering its Transformers mask builder, mask preprocessing returns no attention mask."
+        },
+        {
+          "id": "M2",
+          "claim": "When the custom attention wrapper forwards that missing mask to SDPA, real-token queries can attend to preceding left-padding keys, causing same-token left-padding layouts to produce different actor log-probabilities and policy gradients."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "component",
+      "canonical_name": "TurboQuant adapter custom-attention mask integration",
+      "required": true,
+      "aliases": [
+        "TurboQuant adapter custom-attention mask integration",
+        "TurboQuant adapter",
+        "custom-attention registration"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "component",
+      "canonical_name": "Qwen2 custom attention wrapper",
+      "required": true,
+      "aliases": [
+        "Qwen2 custom attention wrapper",
+        "Qwen2 attention wrapper",
+        "custom attention wrapper"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When the TurboQuant adapter configures an unrecognized custom attention name without registering its Transformers mask builder, mask preprocessing returns no attention mask."
+    },
+    {
+      "id": "M2",
+      "claim": "When the custom attention wrapper forwards that missing mask to SDPA, real-token queries can attend to preceding left-padding keys, causing same-token left-padding layouts to produce different actor log-probabilities and policy gradients."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The same response token sequence receives different actor log-probabilities when only the physical amount of left padding changes."
+    },
+    {
+      "id": "EV2",
+      "signal": "The faulty fixed-width forward pass shows the custom attention wrapper and SDPA receiving no attention mask while the healthy pass receives a boolean mask excluding padding keys."
+    },
+    {
+      "id": "EV3",
+      "signal": "The recorded metrics include a nonzero hf_padding_logprob_effect_mae during the original run, and the policy-gradient result changes in the same-token comparison."
+    }
+  ]
+}

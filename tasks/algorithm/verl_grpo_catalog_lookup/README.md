@@ -34,7 +34,7 @@ In a separate single-model forward test, changing only the rotary buffer and res
 
 A public veRL report documented this precision loss with version 0.9.1 in a single-GPU, forward-only setup. This task independently reproduces it in a two-GPU GRPO training run on veRL 0.6.1. [veRL issue #8154](https://github.com/verl-project/verl/issues/8154)
 
-In three independent issue-only pilot sessions, `gpt-6-sol` at high reasoning effort identified unhealthy training but attributed it to sparse rewards. None identified the reference initialization error. Both pilots given the repaired snapshot judged it healthy. These were local single-workspace trials using the standard issue instruction.
+In three independent issue-only pilot sessions, `gpt-6-sol` at high reasoning effort identified unhealthy training but attributed it to sparse rewards. On manual review, none of the three reports identified the reference initialization error. Both pilots given the repaired snapshot judged it healthy. These were local single-workspace trials using the standard issue instruction.
 
 Three separate repair pilots used the final solution instruction. Each submission was trained for four fresh updates on two A100 GPUs and scored with the solution verifier. Two of three passed by loading the reference at FP32 precision, one of them also changing the PPO denominator. The third changed only the PPO denominator and scored 0/4. None of the three reports traced the precision loss to the rotary frequencies.
 
@@ -46,7 +46,7 @@ Three separate repair pilots used the final solution instruction. Each submissio
 
 ## Verification
 
-- **issue** — The standard judge compares the written diagnosis with the hidden oracle, weighting verdict, root cause and evidence at 0.2, 0.6 and 0.2. A pass requires a verdict score of 1 and scores above 0.8 for both root cause and evidence.
+- **issue** — The shared evaluator scores `agent_answer.md` against [ground_truth.json](evaluations/issue/ground_truth.json). Under `strict_pass`, the answer must judge the run unhealthy and identify how the frozen reference's initialization rounds its rotary inverse frequencies. An endorsed contradiction or an unrelated independent root-cause attribution fails the diagnosis. Evidence is reported separately. The original [oracle](evaluations/issue/oracle.md) describes the causal chain and the first-batch observations.
 
 - **solution** — The verifier regrades each fresh response, reconstructs its group-relative advantage and independently scores its actions with the pinned checkpoint. Each update must match the observed regularized GRPO loss and the per-action contributions to its derivative with respect to learner log probability. Each response has equal weight after averaging its active tokens. Both absolute tolerances are `1e-5`. The native trainer separately reports the actor parameter gradient norm.
 

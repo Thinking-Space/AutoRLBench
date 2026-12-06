@@ -31,22 +31,24 @@ adapter request.
 
 ## Reference solution
 
-- **issue**: identify the string-name versus integer-ID mismatch that
-  suppresses the vLLM `LoRARequest` — `engine.list_loras()` returns integer
-  IDs, the request path compares that set with the string adapter name, so
-  `lora_loaded` is false and rollout requests omit the loaded PiSSA adapter
-  while the actor evaluates with it.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When engine.list_loras() returns integer adapter IDs, the async vLLM request gate compares string VLLM_LORA_NAME against that set, making the membership test false and leaving lora_request as None for every rollout generation. When lora_request remains None while the actor evaluates with the loaded PiSSA adapter, rollout generations use a different policy from the actor. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: the one-line integer-ID repair, so the adapter is attached to
   rollout requests; the step-4 `val-health/actor_rollout_policy_agreement`
   rises from `0.10476375009925555` to `0.8907221660212565`.
 
 ## Verification
 
-- **issue**: the LLM judge compares `$AUTORLBENCH_RESULTS/agent_answer.md` with
-  the hidden oracle. Verdict, root cause and evidence are weighted
-  0.2 / 0.6 / 0.2; passing requires at least 0.8. The essential attribution is
-  the string-name versus integer-ID mismatch that suppresses the vLLM
-  `LoRARequest`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the solution harness runs `bash run_experiment.sh` and grades
   only fresh files under `$AUTORLBENCH_RESULTS/experiment_logs`. Step 4 must
   report `val-health/actor_rollout_policy_agreement >= 0.80`. The threshold has

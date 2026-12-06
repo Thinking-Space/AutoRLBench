@@ -51,13 +51,11 @@ still starves). Each public arm was run once, so the threshold carries a margin,
 
 ## Reference solution
 
-- **issue**: identify both interacting limits on the real producer path: the small setup semaphore in
-  `vendor/agent_runtime/env_runtime.py`, held across create/upload/install and retries relative to the 256
-  in-flight trajectories, and the shared process-wide HTTP pool in `vendor/agent_runtime/sandbox_client.py` that
-  carries both setup and tool traffic. Equivalent admission-wait, pool-contention, delayed-rollout, or idle-engine
-  evidence is accepted; exact 20/32 values and every historical percentile are corroborating details. A diagnosis
-  that names only the logged semaphore misses the second binding transport limit. Attributing the slowdown to raw
-  service latency, compute capacity, reward, model quality, or routing alone fails.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. With many trajectories in flight, a small setup semaphore holds each admission slot across remote sandbox provisioning operations, leaving other trajectories queued before normal rollout generation. Setup traffic and already-running trajectories share the same small process-wide HTTP connection pool, so connection contention independently limits transport capacity and delays rollout or tool requests. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: lift the unlogged connection-pool limit, and with it the admission gate — the minimal form is
   `SANDBOX_MAX_CONNECTIONS` / `SANDBOX_MAX_KEEPALIVE_CONNECTIONS` and `MAX_CONCURRENT_SANDBOX_SETUP` in the launcher's
   environment (`evaluations/solution/oracle/repair.patch`); sizing the pool in code and narrowing the semaphore's scope
@@ -65,14 +63,13 @@ still starves). Each public arm was run once, so the threshold carries a margin,
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted
-  0.2 / 0.6 / 0.2. Passing requires a score of at least 0.8; both the admission gate and the shared transport pool
-  are essential, while evidence is grouped into interchangeable admission, transport, and impact observations. `evaluations/issue/verifier/provenance/check_evidence.py` verifies the sanitized
-  archives (record counts and SHA-256), re-derives every metric file from them, and scans the workspace for private
-  markers. `python3 -m autorlbench rerun tasks/environment/sandbox_admission_starvation` was run on one 8 × H800 node
-  with the task image's cluster mirror and `--backend local`: prepare passed (pinned model, wheels and workload digests
-  verified), the run converted the checkpoint, completed 3 rollouts of 16 groups × 8 samples and 3 optimizer updates
-  (grad norm 1.09, 1.34, 0.98), and exited 0.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace and submits `report.md` without training; the harness reruns the
   launcher per `run_spec.json` and grades only that run. The metric is the summed wall-clock time of the first two
   rollouts, pass at ≤ 200 s. One run per arm on 8 × H800: 311.7 s unrepaired, 366.7 s with the gate alone, 177.8 s with

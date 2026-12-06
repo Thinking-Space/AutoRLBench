@@ -143,7 +143,10 @@ def build_parser() -> argparse.ArgumentParser:
         default="solution",
         help="task evaluation to run",
     )
-    h.add_argument("--judge-model", default=None, help="model used by AutoRLBench verifiers")
+    h.add_argument("--judge-model", default=None, help="Issue mechanism/evidence model (default: AUTORLBENCH_JUDGE_MODEL or gpt-5.6-terra)")
+    h.add_argument("--extract-model", default=None, help="Issue entity extraction model (defaults to judge model)")
+    h.add_argument("--issue-votes", "--votes", dest="issue_votes", type=int, default=3, help="odd number of M/N votes (default: 3); B/D always use 1")
+    h.add_argument("--judge-timeout", type=int, default=300, help="timeout in seconds per Issue API request")
     h.add_argument(
         "--huggingface-mirror",
         default=None,
@@ -334,6 +337,9 @@ def main(argv=None) -> int:
             HarborEvaluationConfig(
                 evaluation_level=args.evaluation_level,
                 judge_model=args.judge_model,
+                extract_model=args.extract_model,
+                issue_votes=args.issue_votes,
+                judge_timeout_s=args.judge_timeout,
                 agent_network=args.agent_network,
                 verifier_network=args.verifier_network,
                 temp_dir=args.harbor_temp_dir,

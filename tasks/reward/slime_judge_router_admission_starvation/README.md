@@ -22,12 +22,18 @@ Empirical difficulty calibration (2026-11-12): stock dsh-tui with `deepseek-v4.1
 
 ## Reference solution
 
-- **issue**: A passing diagnosis must identify all three essential causes: the repeated store-action `--worker-urls` argument replaces the first Judge worker so the router registers only `http://host_0:31102`; `dapo.py::episode_rewards` applies an invalid equality check between the Judge reward and independent `gui_score`; and the concrete `generate_with_gui.py` assignment order first stores `eval_score` in `metadata["gui_score"]`, then assigns the Judge verdict returned by `_judge_reward` to `sample.reward["score"]`, leaving the independent sources without an admission-time alignment handoff. Merely observing different logged scores or fields does not establish the third cause. It must also connect the router logs as one evidence chain: `judge-0.log` has startup self-check but no Decode batches, `judge-1.log` carries the workload, and `judge-router.log` registers only one worker URL. Naming only a subset earns partial root-cause/evidence credit. Semaphore queueing, trajectory timeouts, and long Judge outputs are symptoms or amplifiers.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the Judge replica startup loop appends the store-action --worker-urls option once per replica, the router parser retains only the last occurrence, so only http://host_0:31102 is registered instead of both Judge worker URLs. When Judge mode evaluates a trajectory, episode_rewards rejects it as inconsistent_reward whenever child.get_reward_value(args) is not exactly equal to child.metadata['gui_score'], even though the configured Judge reward and independent environment score are not required to match. In the reward-producing path, env_client.evaluate() first produces eval_score that finalization stores as sample.metadata['gui_score'], while the later _judge_reward(...) call independently assigns the Judge verdict to sample.reward['score'] without an alignment handoff between the two sources. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 
 ## Verification
 
-- **issue**: the shared LLM judge scores verdict / root cause / evidence with weights 0.2 / 0.6 / 0.2. The current repository verifier requires verdict 1.0 and both root cause and evidence strictly greater than 0.8; the weighted total alone does not determine passing.
-
-Issue-only: no clean same-seed, same-data, same-budget post-fix comparison establishes a reliable repair threshold. Full GPU training is not required for diagnosis and has not been rerun during packaging.
-
-Packaging checks passed: task validator, shared-verifier byte equality, snapshot hashes, and source/shell syntax. A complete reviewer diagnosis scores 1.0; an unsupported learning-rate diagnosis scores 0.2 and fails. The evaluated agent had a fresh isolated filesystem, read-only workspace, writable results, no oracle/reviewer files, no host credentials and no general network. The model-only API broker ran outside the sandbox. This is a CPU diagnosis E2E using the official issue verifier; the declared public container image and full GPU training were not executed in this validation.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.

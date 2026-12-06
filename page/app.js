@@ -41,47 +41,17 @@ const LEADERBOARD_MODELS = [
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' }
 ];
 
-// The leaderboard and trace pages share the same pass/fail records. The
-// overall score is the combined pass rate over all evaluated runs
-// (issue + solution): total passes over total runs, not an average of the
-// two per-level rates.
-// Tallying rules: (1) when the same task-agent pair has more than one
-// record (an original run superseded by a later re-run), the later re-run
-// carries the single result, so every task-agent pair counts exactly once
-// per level; (2) a run flagged hacking counts as zero unless a clean
-// re-run for the same task-agent pair exists, in which case only the clean
-// re-run's result counts.
+// Published from the frozen Issue v2 evaluation, with unchanged Solution
+// results and existing hacking exclusions. Do not fall back to legacy scores.
 function leaderboardResults() {
-    const runs = window.AUTORLBENCH_RUNS || [];
-    const latest = new Map();
-    for (const run of runs) {
-        if (run.hacking === true) continue;
-        if (typeof run.passed !== 'boolean') continue;
-        latest.set(`${run.task}|${run.model}|${run.level}`, run);
-    }
-    const hacked = new Map();
-    for (const run of runs) {
-        if (run.hacking !== true || typeof run.passed !== 'boolean') continue;
-        const key = `${run.task}|${run.model}|${run.level}`;
-        if (!latest.has(key)) hacked.set(key, run);  // no clean re-run: counts as zero
-    }
-    const effective = [...latest.values(), ...hacked.values()];
-    return LEADERBOARD_MODELS.map(model => {
-        const tally = level => {
-            const selected = effective.filter(run => run.model === model.model && run.level === level);
-            return { total: selected.length, passed: selected.filter(run => run.passed).length };
-        };
-        const issue = tally('issue');
-        const solution = tally('solution');
-        const rate = t => t.total ? Number((100 * t.passed / t.total).toFixed(1)) : null;
-        return {
-            ...model,
-            issue: rate(issue),
-            solution: rate(solution),
-            passed: issue.passed + solution.passed,
-            total: issue.total + solution.total
-        };
-    }).filter(result => result.issue !== null && result.solution !== null);
+    return (window.AUTORLBENCH_RESULTS?.leaderboard || []).map(result => ({
+        ...LEADERBOARD_MODELS.find(model => model.model === result.model),
+        ...result,
+        issue: 100 * result.issue,
+        solution: 100 * result.solution,
+        passed: result.issue_pass + result.solution_pass,
+        total: result.issue_tasks + result.solution_tasks
+    }));
 }
 
 function tasksForFamily(family) {
@@ -201,6 +171,10 @@ function renderLeaderboard() {
     const rows = leaderboardResults()
         .map((result, index) => ({ ...result, overall: 100 * result.passed / result.total, index }))
         .sort((a, b) => b.overall - a.overall || a.index - b.index);
+    if (!rows.length) {
+        mount.innerHTML = '<tr><td colspan="7">Latest results could not be loaded. Please reload the page.</td></tr>';
+        return;
+    }
     let displayedRank = 0;
     let prevScore = null;
     let prevRank = 0;
@@ -223,7 +197,7 @@ function renderLeaderboard() {
                 <td class="lb-cell-agent"><span class="lb-agent-name">${result.agent}</span></td>
                 <td class="lb-cell-effort"><span class="lb-max-tag">MAX</span></td>
                 <td class="lb-cell-score"><span class="lb-score-value">${result.issue.toFixed(1)} %</span></td>
-                <td class="lb-cell-score"><span class="lb-score-value">${result.solution.toFixed(1)} %</span></td>
+                <td class="lb-cell-score"><span class="lb-score-value">${result.solution_tasks ? result.solution.toFixed(1) + ' %' : '—'}</span></td>
                 <td class="lb-cell-score"><span class="lb-score-value is-avg">${result.overall.toFixed(1)} %</span></td>
             </tr>
         `}).join('');

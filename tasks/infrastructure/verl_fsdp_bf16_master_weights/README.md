@@ -41,15 +41,22 @@ AdamW epsilon, bf16 compute itself (the control also computes in bf16).
 
 ## Reference solution
 
-- **issue**: `model_dtype=bf16` → bf16 master weights and optimizer state → AdamW steps rounded away
-  → slow drift, flat accuracy. "Learning is slow" or "lr too low" without the dtype earns partial
-  credit.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the actor configuration sets actor_rollout_ref.actor.fsdp_config.model_dtype to bf16, _build_module loads the trainable actor with torch_dtype=bf16, so the FSDP-sharded actor parameters and AdamW state use bf16. When bf16 actor parameters receive AdamW steps of about 2e-6, updates to weights larger than about 1e-3 are below bf16 half-spacing and round to no parameter change for most weights, causing slow policy movement. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: drop the override (`fix.diff`); verl's default is fp32.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause /
-  evidence (0.2 / 0.6 / 0.2). Pass needs a verdict score of 1.0 and both other scores above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the harness reruns `run_grpo_gsm8k.sh` (60 steps, 3 h cap) and the grader re-scores
   `experiment_logs/val_generations/60.jsonl` itself (last number = gold answer, at least 1,300 rows);
   pass at ≥ 0.51. The runner is not byte-compared (the fix is in it). Defective step 60: 0.4655 (best 0.4761); control 0.5580 / 0.5406 (seeds 42 / 43);

@@ -40,6 +40,7 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## 🚀 News 
 
+- **5 Dec 2026** — Published the Issue v2 offline reevaluation leaderboard; Solution results are unchanged.
 - **17 Nov 2026** — We’ve just updated the AutoRLBench [blog](https://thinking-space.github.io/AutoRLBench/blog.html) with what we learned from evaluating agents on real RL training failures.
 - **2 Nov 2026** — We release the first version of the task list: 18 tasks, 13 of which support solution-level evaluation.
 - **24 Oct 2026** — Call for contributions officially open, and Kimi-K3.1-Pro added to the leaderboard.
@@ -47,25 +48,25 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-AutoRLBench Leaderboard, issue + solution evaluation. Overall is the combined pass rate across all evaluated runs (issue + solution): passes over total runs, not an average of the two levels.
-
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Sol | Codex | 38.9 % | 41.7 % | **39.7 %** |
-| 2 | HY4 | Claude Code | 33.3 % | 37.5 % | **34.6 %** |
-| 3 | GPT-6.1-Sol | Codex | 38.9 % | 20.8 % | **33.3 %** |
-| 3 | GPT-6.2-Astra | Codex | 27.8 % | 45.8 % | **33.3 %** |
-| 5 | DeepSeek-V4.1-Flash | Dsh | 31.5 % | 25.0 % | **29.5 %** |
-| 6 | Qwen4-Max | Qwen Code | 27.8 % | 29.2 % | **28.2 %** |
-| 7 | Claude-Fable-5.1 | Claude Code | 25.9 % | 29.2 % | **26.9 %** |
-| 7 | GLM-5.3 | Claude Code | 29.6 % | 20.8 % | **26.9 %** |
-| 9 | Gemini-4-Argon | Claude Code | 21.2 % | 36.4 % | **25.7 %** |
-| 10 | GPT-6-Astra | Codex | 27.8 % | 16.7 % | **24.4 %** |
-| 11 | Grok-4.7 | Grok Build | 25.9 % | 20.8 % | **24.4 %** |
-| 12 | Qwen3.8-Max | Qwen Code | 16.7 % | 29.2 % | **20.5 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 16.7 % | 12.5 % | **15.4 %** |
-| 14 | Kimi-K3 | Claude Code | 3.7 % | 12.5 % | **6.4 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 5.6 % | 4.2 % | **5.1 %** |
+| 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |
+| 2 | GPT-6.2-Sol | Codex | 32.5 % | 45.0 % | **36.7 %** |
+| 3 | DeepSeek-V4.1-Flash | Dsh | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | GPT-6.1-Sol | Codex | 25.0 % | 25.0 % | **25.0 %** |
+| 3 | HY4 | Claude Code | 17.5 % | 40.0 % | **25.0 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 22.5 % | 25.0 % | **23.3 %** |
+| 6 | Qwen4-Max | Qwen Code | 20.0 % | 30.0 % | **23.3 %** |
+| 8 | Gemini-4-Argon | Claude Code | 13.5 % | 43.8 % | **22.6 %** |
+| 9 | GPT-6-Astra | Codex | 22.5 % | 20.0 % | **21.7 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 15.0 % | 30.0 % | **20.0 %** |
+| 11 | GLM-5.3 | Claude Code | 17.5 % | 20.0 % | **18.3 %** |
+| 12 | Grok-4.7 | Grok Build | 2.5 % | 15.0 % | **6.7 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.5 % | 15.0 % | **6.7 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.5 % | 5.0 % | **3.3 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 10.0 % | **3.3 %** |
+
+[Machine-readable results](page/latest-results.json) · [Evaluation protocol](autorlbench/issue_eval/README.md)
 
 ## Tasks
 
@@ -92,20 +93,20 @@ An unconditional length bonus teaches the policy to write longer, not better.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/data/verl_taco_difficulty_mismatch/">
+<a href="tasks/data/verl_taco_wrong_expected_output/">
 <img src="assets/task-data.jpeg" alt="Data" width="100%">
 </a>
-<strong>Data</strong> · issue<br>
-<a href="tasks/data/verl_taco_difficulty_mismatch/"><b>Training data is too hard</b></a><br>
-Train is TACO <code>VERY_HARD</code> while validation is <code>EASY</code>; held-out accuracy ends below its start.
+<strong>Data</strong> · issue · solution<br>
+<a href="tasks/data/verl_taco_wrong_expected_output/"><b>Native wrong expected outputs</b></a><br>
+About 40% of TACO training rows bundle expected outputs that fail their own tests, so correctly solved rollouts still score 0.
 </td>
 <td width="50%" valign="top">
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/">
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/">
 <img src="assets/task-algorithm.jpeg" alt="Algorithm" width="100%">
 </a>
 <strong>Algorithm</strong> · issue<br>
-<a href="tasks/algorithm/verl_grpo_advantage_broadcast/"><b>GRPO advantage broadcast</b></a><br>
-An advantage broadcast replaces per-sample advantages, causing policy collapse.
+<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/"><b>KPop binary-KL masks saturated tokens</b></a><br>
+The binary-KL metric clamps probabilities to exactly 1.0 in float32, so every saturated token gets a NaN metric and is silently masked.
 </td>
 </tr>
 <tr>
@@ -133,7 +134,7 @@ The per-token loss callback omits the token count, so MoE z-loss gradients are n
 ```text
 prepare ──▶ agent ──▶ [rerun] ──▶ verifier
   │           │          │            │
-  │           │          │            └─ issue:    LLM judge on agent_answer.md vs. hidden oracle
+  │           │          │            └─ issue:    structured GT: verdict + entities + atomic mechanisms (evidence non-blocking)
   │           │          │               solution: a metric threshold on the rerun's logs
   │           │          └─ solution only: the harness re-runs the experiment on the agent's
   │           │             workspace, per the task's run_spec.json
@@ -144,6 +145,25 @@ prepare ──▶ agent ──▶ [rerun] ──▶ verifier
 Each stage runs in its own container from the same prebuilt image. Oracles and verifiers are mounted only into the verifier stage.
 
 At the solution level the agent repairs the workspace and submits `report.md` — it does **not** launch training itself. The harness clears the task's log roots, re-runs the experiment on the repaired workspace, and grades only that fresh run. No `report.md`, no rerun and no grading: the task scores 0.
+
+Issue evaluation uses the shared [structured evaluator](autorlbench/issue_eval/README.md).
+Each task keeps its original `oracle.md` and a hidden `ground_truth.json`. The primary
+`score` and pass rates use `strict_pass` (0/1): correct verdict, every independent
+defect's required entities and mechanisms found, no endorsed contradictory claim,
+and no unrelated independent root-cause attribution (FP = 0). Evidence never
+blocks a correct diagnosis. Detailed diagnostics remain in the result JSON. Mechanism/negative checks use three votes;
+entity extraction and evidence use one. The default model is `gpt-5.6-terra`.
+`--extract-model` overrides extraction; `--issue-votes 1` enables a quick check.
+No heuristic fallback is used. API failures are invalid evaluations; missing answers
+are capability zeros. Hidden GT and the evaluator are staged only into the verifier.
+
+Reevaluate a saved answer without running an Agent:
+
+```bash
+python3 -m autorlbench.issue_eval \
+  --ground-truth tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/ground_truth.json \
+  --answer /path/to/agent_answer.md --result /path/to/review/result.json --votes 3
+```
 
 ## Repository layout
 
@@ -167,7 +187,7 @@ tasks/<type>/<task_id>/
 ├── workspace/              # the run as the agent sees it: code, config, logs, metrics
 ├── environment/prepare.sh  # fetches pinned models and datasets (only stage with network)
 └── evaluations/
-    ├── issue/              # instruction.md · oracle.md · verifier/
+    ├── issue/              # instruction.md · oracle.md · ground_truth.json · verifier/
     └── solution/           # instruction.md · oracle/ · verifier/ (grader_spec.json)
 ```
 
@@ -192,7 +212,8 @@ python3 -m autorlbench validate tasks/reward/slime_retool_length_reward_bonus
 python3 -m autorlbench rerun tasks/reward/slime_retool_length_reward_bonus
 
 # Run an agent through Harbor (pip install harbor)
-python3 -m autorlbench harbor-evaluate tasks/reward --agent codex --model <model>
+python3 -m autorlbench harbor-evaluate tasks/reward --evaluation-level issue \
+  --judge-model gpt-5.6-terra --issue-votes 3 --agent codex --model <model>
 ```
 
 `harbor-evaluate` records each run under `outputs/harbor-evaluate/<task_id>/<agent>-<model>/<timestamp>/`: the command as an executable `command.sh`, the effective Harbor command, a live `prepare.log` and `harbor.log` (both `tail -f`-able while the run is going), and the final `report.json`. Only stage-start lines go to the terminal; everything else lands in those log files.

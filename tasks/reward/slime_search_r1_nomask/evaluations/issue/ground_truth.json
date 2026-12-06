@@ -1,0 +1,116 @@
+{
+  "task_id": "slime_search_r1_nomask",
+  "fault_category": "reward",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "examples/search-r1/generate_with_search.py::generate",
+          "required": true,
+          "aliases": [
+            "examples/search-r1/generate_with_search.py::generate",
+            "examples/search-r1/generate_with_search.py",
+            "generate_with_search.generate",
+            "generate_with_search.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When retrieved observation tokens are appended in generate, they receive loss_mask=1 and are therefore included in optimization despite being search-engine outputs."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "examples/search-r1/generate_with_search.py::_passages2string",
+          "required": true,
+          "aliases": [
+            "examples/search-r1/generate_with_search.py::_passages2string",
+            "examples/search-r1/generate_with_search.py",
+            "generate_with_search._passages2string",
+            "generate_with_search.py",
+            "_passages2string"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "When _passages2string formats retrieved documents, it emits the document title without the passage body text, so each <information> observation omits the retrieved passage content."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "examples/search-r1/generate_with_search.py::generate",
+      "required": true,
+      "aliases": [
+        "examples/search-r1/generate_with_search.py::generate",
+        "examples/search-r1/generate_with_search.py",
+        "generate_with_search.generate",
+        "generate_with_search.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "examples/search-r1/generate_with_search.py::_passages2string",
+      "required": true,
+      "aliases": [
+        "examples/search-r1/generate_with_search.py::_passages2string",
+        "examples/search-r1/generate_with_search.py",
+        "generate_with_search._passages2string",
+        "generate_with_search.py",
+        "_passages2string"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When retrieved observation tokens are appended in generate, they receive loss_mask=1 and are therefore included in optimization despite being search-engine outputs."
+    },
+    {
+      "id": "M2",
+      "claim": "When _passages2string formats retrieved documents, it emits the document title without the passage body text, so each <information> observation omits the retrieved passage content."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "Retrieved observation tokens are excluded from the optimization loss by the active loss mask."
+    },
+    {
+      "id": "N2",
+      "claim": "The <information> observation includes the full body text of every retrieved document."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The generate code appends retrieved observation token IDs with loss_mask values of 1 and assigns that list to sample.loss_mask."
+    },
+    {
+      "id": "EV2",
+      "signal": "The _passages2string code computes the passage body from document contents but formats each retrieved item with only its title."
+    },
+    {
+      "id": "EV3",
+      "signal": "Held-out eval/nq_test improves only modestly and remains near 16–17 percent at the historical 200-step horizon."
+    }
+  ]
+}

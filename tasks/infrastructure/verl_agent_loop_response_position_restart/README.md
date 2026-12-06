@@ -58,17 +58,23 @@ the 500-character data filter.
 
 ## Reference solution
 
-- **issue**: the separate numbering of the response window → actor and reference score rollouts
-  under positions that differ from generation → the gradient optimizes a different conditional than
-  the one vLLM samples → large drift in the actor's view, little held-out gain. "Train/inference
-  mismatch" without the position ids earns partial credit.
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When the text-only branch constructs position_ids for a left-padded prompt and right-padded response, it independently numbers the response window from zero, so response token k receives position k instead of continuing the cumulative positions after the prompt. Because vLLM derives positions from the sampled token sequence while the actor and reference consume the batch position_ids, the reset response positions make rollout scoring and policy updates use a position space different from the sampled conditional distribution. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: number the concatenated window once with `compute_position_id_with_mask`
   (`fix.diff`).
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause /
-  evidence (0.2 / 0.6 / 0.2). Pass needs a verdict score of 1.0 and both other scores above 0.8.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the harness reruns `run_grpo_gsm8k.sh` (60 steps, 3 h cap) and the grader re-scores
   `experiment_logs/val_generations/60.jsonl` itself (last number = gold answer, at least 1,300 rows);
   pass at ≥ 0.51. The runner is byte-compared (the fix is in framework code). Defective step 60:

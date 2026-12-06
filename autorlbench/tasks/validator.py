@@ -102,6 +102,13 @@ def _validate_evaluation_paths(
     _expect_file(report, evaluation.instruction_md, f"{prefix}instruction.md")
     if evaluation.level == "issue":
         _expect_file(report, evaluation.oracle, f"{prefix}oracle.md")
+        _expect_file(report, evaluation.ground_truth, f"{prefix}ground_truth.json")
+        if evaluation.ground_truth.is_file():
+            from ..issue_eval.schema import load_ground_truth
+            try:
+                load_ground_truth(evaluation.ground_truth, evaluation.root.parent.parent.name)
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                report.add("error", f"{prefix}ground_truth.json", str(exc))
     else:
         _expect_dir(report, evaluation.oracle, f"{prefix}oracle")
     _expect_dir(report, evaluation.verifier, f"{prefix}verifier")

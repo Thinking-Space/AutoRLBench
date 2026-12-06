@@ -1,0 +1,108 @@
+{
+  "task_id": "miles_miniswe_format_error_retry_fanout",
+  "fault_category": "environment",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "workspace/mini_swe_agent/src/minisweagent/models/litellm_model.py::LitellmModel.query",
+          "required": true,
+          "aliases": [
+            "workspace/mini_swe_agent/src/minisweagent/models/litellm_model.py::LitellmModel.query",
+            "workspace/mini_swe_agent/src/minisweagent/models/litellm_model.py",
+            "LitellmModel.query",
+            "litellm_model.py",
+            "workspace/mini_swe_agent/src/minisweagent/agents/default.py",
+            "DefaultAgent.query",
+            "DefaultAgent.run",
+            "e.messages"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "component",
+          "canonical_name": "TITO-v2 tree attachment and retry picker",
+          "required": true,
+          "aliases": [
+            "TITO-v2 tree attachment and retry picker",
+            "find_attach_point",
+            "drop_same_prompt_retries",
+            "sibling_prompt_must_match",
+            "TITO picker_hub"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When _parse_actions(response) raises FormatError inside LitellmModel.query, the sampled assistant attempt is not appended to self.messages, so the next MiniSWE request omits that attempt from its history and includes only the correction user message."
+        },
+        {
+          "id": "M2",
+          "claim": "When TITO receives a retry whose history omits the failed assistant attempt, find_attach_point attaches it below the earlier parent and sibling_prompt_must_match=True does not classify it as the same-prompt retry because the format-error correction changes the sibling prompt, so the retry remains a training leaf."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "workspace/mini_swe_agent/src/minisweagent/models/litellm_model.py::LitellmModel.query",
+      "required": true,
+      "aliases": [
+        "workspace/mini_swe_agent/src/minisweagent/models/litellm_model.py::LitellmModel.query",
+        "workspace/mini_swe_agent/src/minisweagent/models/litellm_model.py",
+        "LitellmModel.query",
+        "litellm_model.py",
+        "workspace/mini_swe_agent/src/minisweagent/agents/default.py",
+        "DefaultAgent.query",
+        "DefaultAgent.run",
+        "e.messages"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "component",
+      "canonical_name": "TITO-v2 tree attachment and retry picker",
+      "required": true,
+      "aliases": [
+        "TITO-v2 tree attachment and retry picker",
+        "find_attach_point",
+        "drop_same_prompt_retries",
+        "sibling_prompt_must_match",
+        "TITO picker_hub"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When _parse_actions(response) raises FormatError inside LitellmModel.query, the sampled assistant attempt is not appended to self.messages, so the next MiniSWE request omits that attempt from its history and includes only the correction user message."
+    },
+    {
+      "id": "M2",
+      "claim": "When TITO receives a retry whose history omits the failed assistant attempt, find_attach_point attaches it below the earlier parent and sibling_prompt_must_match=True does not classify it as the same-prompt retry because the format-error correction changes the sibling prompt, so the retry remains a training leaf."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The run records 64 intended logical rollouts but 164 training samples, including 100 extra samples and a 2.562 sample-inflation ratio."
+    },
+    {
+      "id": "EV2",
+      "signal": "The run records fan-out in 30 rollouts with a maximum of 21 leaves per logical rollout."
+    },
+    {
+      "id": "EV3",
+      "signal": "The MiniSWE control flow raises FormatError during action parsing and sends the next request without the sampled assistant attempt that caused the parse failure."
+    }
+  ]
+}

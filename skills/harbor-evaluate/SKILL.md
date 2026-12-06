@@ -3,14 +3,15 @@ name: harbor-evaluate
 description: >-
   Evaluate a model on AutoRLBench tasks (issue diagnosis level + solution repair level):
   environment and credential setup, launching and monitoring `autorlbench harbor-evaluate`,
-  trial result validity checks, and score aggregation. Use when the user says "evaluate a
-  model / run an issue or solution eval / run an eval round".
+  trial validity, structured Issue v2 rejudging of saved answers, score aggregation,
+  and publication of frozen results. Use when asked to evaluate a model, rejudge
+  existing Issue answers, or update the AutoRLBench leaderboard.
 ---
 
 # harbor-evaluate — full model evaluation flow (issue + solution)
 
 One evaluation = one trial of an agent+model on a task. Issue level: the agent diagnoses
-read-only and writes `agent_answer.md`; an LLM judge scores it against a hidden oracle.
+read-only and writes `agent_answer.md`; the shared structured evaluator checks it against hidden `ground_truth.json` (the original Oracle remains available to human reviewers).
 Solution level: the agent repairs the workspace and submits a `report.md` (it must not run
 training itself); the harness re-runs the experiment in the verifier stage and the task's
 grader scores only that fresh run. Everything is driven by a single command, and artifacts
@@ -23,15 +24,15 @@ python3 -m autorlbench harbor-evaluate <task-root> --evaluation-level <issue|sol
         ├─ prepare: trusted environment/prepare.sh; fetches pinned models/datasets
         ├─ agent:   instruction.md + a writable copy of the workspace (inside the harbor container)
         ├─ rerun:   (solution only) separate offline container; only fresh declared logs reach verifier
-        └─ verifier: issue -> judge.py; solution -> the task's grader
+        └─ verifier: issue -> shared structured evaluator; solution -> the task's grader
 Each trial is recorded under outputs/harbor-evaluate/<task_id>/<agent>-<model>/<timestamp>/
 ```
 
 ## 0. Principles (never violate)
 
-1. **At issue level, only scores with `metrics.status == "judged"` count.** `"unavailable"`
-   means the judge call failed (API timeout / bad key / network) — that is not a zero; re-run
-   or re-judge locally (§2.4). Never let it enter the aggregate.
+1. **At issue level, only scores with `metrics.status` in `{"judged", "no_submitted_answer"}` count. A missing answer is a valid zero.** `"unavailable"`
+   means evaluation failed (API, schema, or network) — that is not a capability zero;
+   rejudge the saved answer (§2.4). Never let it enter the aggregate.
 2. **A trial with non-empty `metrics.infrastructure_errors` is invalid** (harbor non-zero
    exit / trial exception / workspace collection failure); the harness forces its score to
    0.0 — that zero says nothing about model capability. Fix the cause and re-run.
@@ -97,9 +98,9 @@ valid, then scale up.
 ### 2.1 Launch
 
 ```bash
-python3 -m autorlbench harbor-evaluate tasks/configuration/trl_gsm8k_eos_mismatch \
+python3 -m autorlbench harbor-evaluate tasks/reward/slime_retool_length_reward_bonus \
   --evaluation-level issue \
-  --judge-model <judge-model> \
+  --judge-model gpt-5.6-terra --issue-votes 3 --judge-timeout 300 \
   --agent claude-code --model <model-id> \
   --agent-kwarg reasoning_effort=max
 ```
@@ -107,6 +108,8 @@ python3 -m autorlbench harbor-evaluate tasks/configuration/trl_gsm8k_eos_mismatc
 - `--evaluation-level` **must be passed explicitly** (the default is solution).
 - `--judge-model`: the model used by the issue judge (OpenAI-compatible, via
   `OPENAI_BASE_URL/OPENAI_API_KEY`).
+- `--extract-model`: optional entity model override; defaults to the judge model.
+  `--issue-votes` controls C's mechanism and negative checks only; B/D stay at one.
 - Other options: `--huggingface-mirror` (HF mirror, passed to prepare),
   `--models-dir/--datasets-dir` (download caches, default `<repo>/models|datasets`, reused
   across tasks), `--harbor-temp-dir`, `--output-root`.
@@ -140,43 +143,50 @@ for t in report["trials"]:
     m = t["metrics"]
     print("passed:", t["passed"], "| score:", t["score"])
     print("status:", m.get("status"), "| infra_errors:", m.get("infrastructure_errors"))
-    print("verdict/root_cause/evidence:",
-          m.get("verdict_score"), m.get("root_cause_score"), m.get("evidence_score"))
-    print("judge reason:", m.get("reason"))
 EOF
 ```
 
-Validity condition: `status == "judged"` and `infrastructure_errors` absent/empty. Score
-semantics: `score = 0.2×verdict + 0.6×root_cause + 0.2×evidence` (weights vary per task;
-check the `WEIGHTS` header of that task's `evaluations/issue/verifier/judge.py`).
-**Pass rule (matches the publication standard): `verdict==1.0` AND `root_cause>0.8` AND
-`evidence>0.8`.** The most common fail shape is "right diagnosis, insufficient evidence".
+Validity condition: `status` is `judged` or `no_submitted_answer`, with no infrastructure errors.
+Issue scores and pass rates use `strict_pass` (0/1). Pass requires a correct
+verdict, every defect's required entities and minimal mechanisms, no endorsed
+contradictory claim, and no unrelated independent root-cause attribution (FP = 0).
+Evidence is non-blocking; detailed diagnostics remain in JSON. C uses 3 votes;
+B/D use 1. Use `--issue-votes 1` for debugging and `--extract-model` to override B.
+Details and all ballots are in `issue-details.json`; API caches in `issue-cache/`.
 
 ### 2.4 Handling judge failures (status=unavailable)
 
-The judge is just a script inside the verifier container, and all materials are local —
-**re-judge only; do not re-run the agent**:
+Use the shared evaluator on the saved submission. Explicitly separate retry
+results, details and cache from the original run; changing only `--result` would
+otherwise reuse the original sibling `issue-details.json` path.
+**Rejudge only; do not rerun the agent**:
 
 ```bash
 set -a; . ./.env; set +a
-T=outputs/harbor-evaluate/<task_id>/<agent>-<model>/<ts>/harbor-job/<trial>
-AUTORLBENCH_JUDGE_MODEL=<judge-model> OPENAI_BASE_URL=$OPENAI_BASE_URL OPENAI_API_KEY=$OPENAI_API_KEY \
-  python3 tasks/<type>/<task>/evaluations/issue/verifier/judge.py \
-  --answer $T/artifacts/logs/artifacts/agent_answer.md \
-  --oracle  tasks/<type>/<task>/evaluations/issue/oracle.md \
-  --prompt  tasks/<type>/<task>/evaluations/issue/verifier/judge_prompt.md \
-  --result  $T/verifier/autorlbench-result-retry.json
+trial_dir='outputs/harbor-evaluate/<task_id>/<agent>-<model>/<ts>/harbor-job/<trial>'
+review_dir='outputs/issue-rejudge/<task_id>/<unique-review-id>'
+python3 -m autorlbench.issue_eval \
+  --answer "$trial_dir/artifacts/logs/artifacts/agent_answer.md" \
+  --ground-truth 'tasks/<type>/<task>/evaluations/issue/ground_truth.json' \
+  --judge-model gpt-5.6-terra --votes 3 --timeout 300 \
+  --run-id '<original-run-id>' \
+  --result "$review_dir/result.json" \
+  --details "$review_dir/issue-details.json" \
+  --cache-dir "$review_dir/issue-cache"
 ```
 
-Once it reports `status: judged`: back up the original
-`verifier/autorlbench-result.json`, copy the retry result over it, correct the run
-directory's `report.json` accordingly, and note "re-judged locally" in the aggregate.
-
-**Re-run quota**: for `missing or invalid agent_answer.md` (the agent wrote no
-deliverable), re-run at most 3 times; before each re-run, check the agent log to confirm it
-was actually working (tool_use events, token consumption) — repeatedly "finishes the
-analysis cleanly but never writes the file" is a model capability defect: record 0 and stop.
-Judge/network/container failures do not consume the quota; fix the cause and re-run.
+Keep the original result unchanged. Store the retry in a new review directory,
+record its source trial and use that explicit retry result in the new aggregate.
+A missing or empty answer is `no_submitted_answer`, a capability zero without an
+API call. API/schema/network errors are `unavailable`; retry only the saved answer.
+Pass the complete Markdown answer, including diagnostic facts under any heading.
+If recovering an answer from a trajectory, use the submitted file content or
+unambiguous final answer, not tool logs, commands, intermediate reasoning or
+Oracle text; preserve its source and hash. Do not synthesize missing diagnoses.
+Cache keys include task, run, stage, and the model/system/prompt hash. For a
+requested local refresh, copy reusable cache into the review directory and
+refresh only affected stage keys; preserve historical cache files. Never use
+task/model-specific verdict overrides or heuristic scores.
 
 ## 3. Solution-level evaluation
 
@@ -243,14 +253,44 @@ bash skills/harbor-evaluate/examples/run-issue.sh claude-code <model-id> [judge-
 bash skills/harbor-evaluate/examples/run-solution.sh claude-code <model-id>
 
 # aggregate: scan outputs/harbor-evaluate, print per-task score/validity + totals
-python3 skills/harbor-evaluate/examples/collect-results.py [<output-root>] --model <model-id>
+python3 skills/harbor-evaluate/examples/collect-results.py --output-root <output-root> --model <model-id>
 ```
 
 Both sweep scripts call `harbor-evaluate` serially, one task at a time (prepare caches are
 reused; a failing task does not block the rest), and every run's command is stored in its
 own `command.sh` for standalone replay. The aggregation script keeps only rows that are
-`status=="judged"` (issue) / free of infra errors (solution), and clearly marks invalid
-runs for re-work.
+`status in {"judged", "no_submitted_answer"}` (issue) / free of infra errors (solution), and clearly marks invalid
+runs for re-work. Issue scores and passes are derived from `metrics.strict_pass`,
+including for older reports whose top-level score used another metric. A judged
+report without that metric is invalid until the saved answer is rejudged.
+
+### Publishing frozen results
+
+Use `strict_pass` as Issue pass/score, with the existing reviewed hacking
+exclusions still zero-credit. Keep Solution unchanged during Issue-only
+rejudging. Overall is total eligible passes divided by total evaluated Issue
+and Solution configurations, not the average of the two level rates. Select
+one official result per task/model; for repeated-run analyses, average within
+each task first and disclose the aggregation policy. Missing submissions are
+valid failures; API failures must be resolved or separately excluded.
+
+For the frozen `rows` / `solution_rows` export, use
+[publish-results.py](examples/publish-results.py). It verifies registry identity,
+unique task/model keys and eligibility, and leaves input hashes unchanged. Use
+the frozen export matching the current published task catalog:
+
+```bash
+python3 skills/harbor-evaluate/examples/publish-results.py \
+  --results outputs/reeval_issue_v2/final_run_20261205/results_votes3_excl15.json \
+  --date 2026-12-05
+```
+
+It updates both README tables and `page/latest-results.json` /
+`page/results-data.js`. The site loads the latter after `trace-data.js` to show
+new Issue results while preserving legacy records. Keep the existing website
+layout and percentage-only leaderboard; do not change charts or blog content.
+Local publication artifacts do not imply a deployed site: deployment follows
+the repository's separate GitHub Pages workflow.
 
 ## 5. Quick troubleshooting reference
 

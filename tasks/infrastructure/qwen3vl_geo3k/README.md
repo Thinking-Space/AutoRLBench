@@ -28,10 +28,20 @@ Nothing fails loudly: the run completes all 20 steps with finite gradients, plau
 
 ## Reference solution
 
-- **issue**: a passing diagnosis names `HFModelConfig.__post_init__` and the raw `AutoProcessor.from_pretrained` construction — the lost `get_rope_index` capability leaving image sequences with flat positions in training while vLLM computes the correct multimodal positions — and connects it to the training–rollout log-probability disagreement. Attributions that must fail: BF16 numerics, GRPO or the reward as the cause, and an absence of learning (validation improves on both arms).
+The diagnosis below explains the fault. The current required entities and minimal
+mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.json);
+evidence detail and repair suggestions do not add pass conditions.
+
+- **issue**: Verdict `unhealthy`. When HFModelConfig.__post_init__ initializes the processor, using raw AutoProcessor.from_pretrained instead of verl's hf_processor adapter leaves the processor without the required get_rope_index capability. When an image batch reaches AgentLoopWorker with a processor lacking get_rope_index, _compute_position_ids selects flat cumsum(mask)-1 positions for training while vLLM computes positions independently, causing trainer-rollout positional-semantic mismatch. All independent defects must be diagnosed; evidence does not gate the Issue pass.
 - **solution**: restore the upstream processor initialization — call verl's `hf_processor` factory in `HFModelConfig.__post_init__`, preserving `get_rope_index`. Sufficient because relative to the pinned upstream commit `483b8a0` the workspace replaces only the processor factory; the model, dataset, reward, launch budget, and validation protocol stay unchanged.
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden `oracle.md` on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing is a conjunctive gate, not the weighted sum: `verdict_score == 1.0` and `root_cause_score > 0.8` and `evidence_score > 0.8`.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against
+  [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
+  use `strict_pass`: correct verdict, all required defect entities and mechanisms,
+  no endorsed contradictory claim, and no unrelated independent root-cause
+  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
+  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace and submits `report.md` without launching training; the harness reruns the 20-step experiment per `run_spec.json` (4 h timeout, 8 GPUs) and requires finite nonzero gradients, repeated validation, offline W&B evidence, and freshly captured parity for all six frozen cases — every case must have correct positions and maximum absolute response-token log-probability disagreement below **1.0 nat**. Calibration: the recorded control maximum is 0.550462 nat (0.4495 below the limit), the defective maximum 3.740287 nat (2.7403 above); offline replay rejects the recorded defective side and accepts the control. Margins only, no variance — one run per side, and the step-0 validation already differs between the arms, so the final accuracy gap is not entirely attributable to the repair. The `verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12` image is not yet published; a fresh GPU experiment in the declared image is pending.

@@ -132,3 +132,12 @@ naturally also writes `report.json`. The
 experiment reached a few steps without failing on image, dependency, model, or dataset
 setup. If you interrupted the startup check after those steps, say so in one sentence
 after the pasted PR body.
+
+## Structured Issue ground truth
+
+Every Issue task must include `evaluations/issue/ground_truth.json`, reviewed against
+its preserved `oracle.md`. All tasks use the shared evaluator; do not add per-task
+judge code or prompts. See [the scoring and GT authoring contract](autorlbench/issue_eval/README.md).
+Evidence is non-blocking, independent defects receive partial diagnostic credit,
+and Issue scores and pass rates use `strict_pass`, requiring no unrelated
+independent root-cause attribution (FP = 0).

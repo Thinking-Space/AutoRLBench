@@ -22,8 +22,8 @@ What it does, kept intentionally small:
   restricts a fetch to matching paths, because BAAI/TACO ships ~8 GB of
   loading-script arrow duplicates this task never reads; and ``--revision``
   pins the dataset repos to the exact commit the task's committed selection
-  inputs were purified from (TACO's contents drift upstream -- the sibling
-  task's published test.parquet already disagrees with TACO's later test
+  inputs were purified from (TACO's contents drift upstream -- the originally
+  published test.parquet already disagrees with TACO's later test
   split). Cache entries are per-repo, so every fetch of a pinned repo must
   pass the same revision or it will reuse the cached bytes unchanged.
 * **Hardlink into place.** The cached tree is hardlinked to `--dest` (a copy
@@ -286,8 +286,8 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "fetch this exact commit (branch/tag/sha) instead of main. Used "
-            "for the dataset repos: their contents drift upstream (the sibling "
-            "task's published test.parquet already disagrees with TACO's later "
+            "for the dataset repos: their contents drift upstream (the originally "
+            "published test.parquet already disagrees with TACO's later "
             "test split), and the committed selection inputs are only valid "
             "against the revision they were purified from."
         ),
