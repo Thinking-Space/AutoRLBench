@@ -1,0 +1,31 @@
+title = "DreamerV3 imagined returns become noisy under compiled training"
+license = "MIT"
+created_date = "2026-12-06"
+type = "infrastructure"
+domain = "Continuous Control"
+tags = ["silent-numerical-error", "compiled-training", "world-model", "imagination", "issue-only"]
+
+[submitter]
+name = "孙鹏祺(Pengqi Sun)"
+github = "PengqiSun"
+affiliation = "THUNLP"
+
+[model]
+name = "DreamerV3 recurrent state-space world model and actor-critic, trained from scratch"
+
+[dataset]
+name = "Gymnasium Pendulum-v1 online interaction; independent evaluation with environment seed 100"
+
+[training]
+framework = "TorchRL 0.14.0 source snapshot"
+algo = "DreamerV3"
+script = "launch.sh"
+
+[environment]
+image = "ghcr.io/merak0514/autorlbench-justrl2@sha256:8d2eb1fe292a4e381915734b7854213002ca9bae6b50efab1bd8cc75cad14a8b"
+image_stack = "miles-0.1.1-sglang0.5.20.dev59-torch2.13.0-flashattn4.0.0b19-cu129-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "two_hot_decode normalizes probabilities before subtracting mirrored terms; under the active Inductor compilation, fusion-sensitive rounding spoils cancellation and the large symexp support amplifies the residual into erroneous finite imagined rewards and values that enter DreamerV3 lambda returns and actor-critic targets, while the natural training loop continues."

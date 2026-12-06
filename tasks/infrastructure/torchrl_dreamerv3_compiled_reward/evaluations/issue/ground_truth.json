@@ -1,0 +1,74 @@
+{
+  "task_id": "torchrl_dreamerv3_compiled_reward",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "rl/torchrl/modules/models/model_based.py::two_hot_decode",
+          "required": true,
+          "aliases": [
+            "rl/torchrl/modules/models/model_based.py::two_hot_decode",
+            "torchrl/modules/models/model_based.py::two_hot_decode",
+            "torchrl.modules.models.model_based.two_hot_decode",
+            "two_hot_decode"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "On the active Inductor path, two_hot_decode normalizes probabilities before subtracting mirrored entries; fusion-sensitive floating-point rounding can spoil their cancellation, and the large symexp support amplifies the small residual into materially incorrect finite decoded scalars."
+        },
+        {
+          "id": "M2",
+          "claim": "The faulty decoded scalars are the imagined reward and value estimates used by DreamerV3 to form lambda returns and actor-critic targets, so the numerical error corrupts learning signals even though environment interaction and optimizer updates continue."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "rl/torchrl/modules/models/model_based.py::two_hot_decode",
+      "required": true,
+      "aliases": [
+        "rl/torchrl/modules/models/model_based.py::two_hot_decode",
+        "torchrl/modules/models/model_based.py::two_hot_decode",
+        "torchrl.modules.models.model_based.two_hot_decode",
+        "two_hot_decode"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "On the active Inductor path, two_hot_decode normalizes probabilities before subtracting mirrored entries; fusion-sensitive floating-point rounding can spoil their cancellation, and the large symexp support amplifies the small residual into materially incorrect finite decoded scalars."
+    },
+    {
+      "id": "M2",
+      "claim": "The faulty decoded scalars are the imagined reward and value estimates used by DreamerV3 to form lambda returns and actor-critic targets, so the numerical error corrupts learning signals even though environment interaction and optimizer updates continue."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "At real learner update 3, the frozen natural diagnostics show imagined reward population standard deviation about 0.38224, imagined next-value standard deviation about 0.38661, and lambda-target standard deviation about 0.55841, with all sampled values finite."
+    },
+    {
+      "id": "EV2",
+      "signal": "The run completes 4096 environment actions and 2049 learner updates rather than stopping during compilation or initialization."
+    },
+    {
+      "id": "EV3",
+      "signal": "Independent one-episode evaluation returns are about -1157.08, -1835.67 and -1284.14 at environment steps 2048, 3072 and 4096, respectively."
+    }
+  ]
+}
