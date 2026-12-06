@@ -1,0 +1,142 @@
+{
+  "task_id": "verl_grpo_multichain_compaction_credit",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "vendor/verl/verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+          "required": true,
+          "aliases": [
+            "vendor/verl/verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+            "vendor/verl/verl/trainer/ppo/core_algos.py",
+            "core_algos.py",
+            "compute_grpo_outcome_advantage"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "vendor/verl/verl/trainer/ppo/ray_trainer.py::compute_advantage",
+          "required": false,
+          "aliases": [
+            "vendor/verl/verl/trainer/ppo/ray_trainer.py::compute_advantage",
+            "vendor/verl/verl/trainer/ppo/ray_trainer.py",
+            "ray_trainer.py",
+            "compute_advantage"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "When compute_grpo_outcome_advantage normalizes rewards for multi-chain compacted rollouts, it groups solely by prompt uid over every expanded chain row without deduplicating (uid, session_id) or scaling multi-chain advantages by 1/num_chains, giving K-chain sessions K times the weight in group statistics and policy gradients."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E3",
+          "type": "code_symbol",
+          "canonical_name": "compaction_triage/compaction_agent_loop.py::CompactionToolAgentLoop._build_continuation_agent_data",
+          "required": true,
+          "aliases": [
+            "compaction_triage/compaction_agent_loop.py::CompactionToolAgentLoop._build_continuation_agent_data",
+            "compaction_triage/compaction_agent_loop.py",
+            "compaction_agent_loop.py",
+            "CompactionToolAgentLoop._build_continuation_agent_data",
+            "_build_continuation_agent_data",
+            "CompactionToolAgentLoop"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "When CompactionToolAgentLoop._build_continuation_agent_data constructs a continuation chain, it sets response_mask=1 on carried-over summary_ids with placeholder 0.0 response_logprobs, re-supervising the handoff summary directly after base_prompt_ids out of context."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "vendor/verl/verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+      "required": true,
+      "aliases": [
+        "vendor/verl/verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
+        "vendor/verl/verl/trainer/ppo/core_algos.py",
+        "core_algos.py",
+        "compute_grpo_outcome_advantage"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "vendor/verl/verl/trainer/ppo/ray_trainer.py::compute_advantage",
+      "required": false,
+      "aliases": [
+        "vendor/verl/verl/trainer/ppo/ray_trainer.py::compute_advantage",
+        "vendor/verl/verl/trainer/ppo/ray_trainer.py",
+        "ray_trainer.py",
+        "compute_advantage"
+      ]
+    },
+    {
+      "id": "E3",
+      "type": "code_symbol",
+      "canonical_name": "compaction_triage/compaction_agent_loop.py::CompactionToolAgentLoop._build_continuation_agent_data",
+      "required": true,
+      "aliases": [
+        "compaction_triage/compaction_agent_loop.py::CompactionToolAgentLoop._build_continuation_agent_data",
+        "compaction_triage/compaction_agent_loop.py",
+        "compaction_agent_loop.py",
+        "CompactionToolAgentLoop._build_continuation_agent_data",
+        "_build_continuation_agent_data",
+        "CompactionToolAgentLoop"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "When compute_grpo_outcome_advantage normalizes rewards for multi-chain compacted rollouts, it groups solely by prompt uid over every expanded chain row without deduplicating (uid, session_id) or scaling multi-chain advantages by 1/num_chains, giving K-chain sessions K times the weight in group statistics and policy gradients."
+    },
+    {
+      "id": "M2",
+      "claim": "When CompactionToolAgentLoop._build_continuation_agent_data constructs a continuation chain, it sets response_mask=1 on carried-over summary_ids with placeholder 0.0 response_logprobs, re-supervising the handoff summary directly after base_prompt_ids out of context."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "compute_grpo_outcome_advantage deduplicates group statistics per unique (uid, session_id) and scales multi-chain advantages by 1/num_chains."
+    },
+    {
+      "id": "N2",
+      "claim": "CompactionToolAgentLoop._build_continuation_agent_data sets response_mask=0 across carried-over summary_ids on continuation chains."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "val-core/incident_triage/acc/mean@1 ends at 0.325 at step 10, with short single-chain incidents reaching 1.000 while multi-hop compacted incidents stall at 0.036."
+    },
+    {
+      "id": "EV2",
+      "signal": "rollout_corr/kl climbs to 1.187 and rollout_corr/training_ppl reaches 4.53 at step 10 due to unmasked carried-over summary tokens with placeholder 0.0 rollout logprobs."
+    },
+    {
+      "id": "EV3",
+      "signal": "Expanded multi-chain sessions emit multiple rows sharing the same uid and session_id with num_chains up to 4 in non_tensor_batch."
+    }
+  ]
+}
