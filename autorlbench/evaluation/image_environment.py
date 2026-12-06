@@ -68,7 +68,9 @@ def parse_image_metadata(stdout: str) -> tuple[str, dict[str, str]]:
             raise ValueError("invalid or duplicate image environment key")
         environment[key] = ""
         if key == "PATH":
-            environment[key] = _paths(value, _BIN, key)
+            # The shared Slime image prepends a root-local Cargo directory.
+            # Drop that prefix and still validate every executable search path.
+            environment[key] = _paths(value.removeprefix("/root/.cargo/bin:"), _BIN, key)
         elif key == "LD_LIBRARY_PATH" and value:
             environment[key] = _paths(value, _LIB, key)
         elif key in {"CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES"}:

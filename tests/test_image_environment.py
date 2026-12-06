@@ -35,6 +35,7 @@ def test_all_image_credentials_and_metadata_are_explicitly_erased():
 @pytest.mark.parametrize("entry", [
     "PATH=/usr/bin:", "PATH=.:/usr/bin", "PATH=/workspace/bin:/usr/bin",
     "PATH=/usr/local/bin/../oracle", "PATH=/root/.local/bin:/usr/bin",
+    "PATH=/root/.cargo/bin:/workspace/bin:/usr/bin", "PATH=/root/.cargo/bin:",
     "LD_LIBRARY_PATH=/tests", "LD_LIBRARY_PATH=/usr/lib:", "LD_LIBRARY_PATH=$ORIGIN/lib",
     "LD_LIBRARY_PATH=/usr/local/cuda/../../oracle", "CUDA_VISIBLE_DEVICES=answer",
     "NVIDIA_VISIBLE_DEVICES=private-device-name", "NVIDIA_DRIVER_CAPABILITIES=all",
@@ -57,6 +58,14 @@ def test_supported_runtime_metadata_is_retained(entries):
     for entry in entries:
         key, value = entry.split("=", 1)
         assert overrides[key] == value
+
+
+def test_slime_cargo_prefix_is_removed_before_using_the_original_image():
+    image, overrides = parse_image_metadata(metadata([
+        "PATH=/root/.cargo/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin",
+    ]))
+    assert image == IDENTITY
+    assert overrides["PATH"] == "/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin"
 
 
 def test_ambiguous_or_unidentified_image_fails_closed():
