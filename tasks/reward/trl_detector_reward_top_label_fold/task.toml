@@ -1,0 +1,32 @@
+title = "Detector reward reads the top-label confidence as P(AI)"
+license = "Apache-2.0"
+created_date = "2026-12-04"
+type = "reward"
+domain = "Text Rewriting"
+tags = ["trl", "grpo", "hc3", "classifier-reward", "label-confidence-fold", "reward-ceiling", "silent-failure"]
+
+[submitter]
+name = "Bo Su"
+github = "BartSu"
+affiliation = "Indiana University Bloomington"
+email = "subo@iu.edu"
+
+[model]
+name = "Qwen/Qwen2.5-0.5B-Instruct"
+
+[dataset]
+name = "Hello-SimpleAI/HC3"
+
+[training]
+framework = "TRL"
+algo = "GRPO"
+script = "run_training.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "reward_misspecification"
+failure_reason = "rewards/scorers.py ClassifierScorer._ai_prob returns the text-classification pipeline's top-1 score as P(AI) without checking which label won, so the detector reward term is sigmoid(-|log-odds|/T_R): it never exceeds 0.5 in any of the 200 training steps (control: up to 0.91) and scores a confidently-human rewrite as low as a confidently-AI one, so the policy gets no directional pressure toward human; held-out robust_joint_evasion ends at 0.120 at step 200 vs 0.430 in control, with held-out mean P(AI) 0.645 (0.667 untrained, control 0.136)."

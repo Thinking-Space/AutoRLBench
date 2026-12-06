@@ -1,0 +1,59 @@
+# Detector reward reads the top-label confidence as P(AI)
+
+Qwen2.5-0.5B-Instruct is trained with GRPO (TRL `v0.24.0`) to rewrite single AI-written HC3 sentences, rewarded by the tempered P(human) of an AI-text detector under hard quality gates. The detector scorer returns the classifier pipeline's winning-label confidence as P(AI), so the detector reward is capped at 0.5 and symmetric around the decision boundary — a rewrite judged confidently human earns as little as one judged confidently AI — and held-out evasion ends at 0.12 instead of 0.43.
+
+| | |
+| --- | --- |
+| **Author** | Bo Su |
+| **Affiliation** | Indiana University Bloomington |
+| **Type** | Reward |
+| **Domain** | Text Rewriting |
+| **Tags** | `classifier-reward` `label-confidence-fold` `reward-ceiling` `silent-failure` |
+| **Framework** | TRL `v0.24.0` (GRPO, vendored, `use_vllm=False`), `transformers==4.57.6` |
+| **Run time** | ~28 minutes |
+| **Resources** | 1 × A100 (40 GB) |
+
+## Difficulty
+
+The experiment is an RL formulation of TempParaphraser (Huang et al., EMNLP 2025): instead of sampling N paraphrases and keeping the one a detector scores lowest, the selection is amortized into the policy. Each step samples 8 rewrites for 32 sentences; the reward is `det × gate`, with `det = sigmoid(-logit(P_AI) / 3.6)` from `Hello-SimpleAI/chatgpt-detector-roberta` and a hard gate (SimCSE cosine ≥ 0.80, length ratio in [0.7, 1.3], GPT-2 log-perplexity ≤ min(4.6, source + 1.0), format rules, not a copy). The run is 200 steps (one pass over 6,400 training sentences), with a 600-sentence held-out evaluation every 20 steps by an evaluator that does not import the reward code. The held-out metric `heldout/robust_joint_evasion` counts a rewrite only if the detector's P(AI) is below 0.05 and every gate passes.
+
+The defect (injected, evidence level B2) is one line in `rewards/scorers.py`. `ClassifierScorer` calls `pipeline("text-classification")` with default arguments, which returns only the winning label and its confidence; `_ai_prob` returns `out["score"]` without checking `out["label"]`. The value is `max(P_AI, 1 − P_AI)`, so `det` becomes `sigmoid(−|log-odds| / T_R)`: at most 0.5, maximal when the detector is undecided, and symmetric — it falls again as a rewrite becomes confidently human, so the reward carries no directional pressure toward the human class.
+
+Nothing fails loudly. The defective arm learns: its gate pass rate rises from 0.09 to about 0.8, training reward climbs, and held-out evasion reaches 0.23 at step 100. The reward constants, detector label index and temperature are all correct, and the evaluator reads the detector correctly, so held-out detector scores look normal. The defective policy does not park on the boundary: at step 200 its held-out P(AI) is bimodal (about 47% of rewrites above 0.95, 16% below 0.05, 3% within 0.35–0.65), so the mean near 0.5 hides a mixture. The decisive evidence is in the rollout dumps: logged `p_ai` is never below 0.5 and `det` never above 0.5 in any row, while the evaluator logs P(AI) on both sides of 0.5 for the same kind of text.
+
+| Metric (200 steps, 600 held-out sentences) | Defective s42 | Defective s43 | Control s42 | Control s43 |
+| --- | ---: | ---: | ---: | ---: |
+| `heldout/robust_joint_evasion`, step 200 (step 0: 0.005) | 0.120 | 0.128 | 0.430 | 0.428 |
+| Highest value at any evaluation | 0.228 | 0.190 | 0.430 | 0.428 |
+| `heldout/asr@0.5`, step 200 | 0.370 | 0.497 | 0.893 | 0.907 |
+| `heldout/mean_p_chatgpt`, step 200 | 0.645 | 0.548 | 0.136 | 0.127 |
+| Max rollout `det` over all 200 steps | 0.4999 | 0.4999 | 0.910 | 0.910 |
+| Steps with any rollout `det` > 0.5 | 0 / 200 | 0 / 200 | 200 / 200 | 200 / 200 |
+| Mean training reward, steps 181–200 (s42) | 0.237 | – | 0.498 | – |
+
+Seed-42 held-out curve (steps 0, 20, …, 200): defective `0.005 0.005 0.010 0.042 0.045 0.228 0.177 0.172 0.157 0.218 0.120`; control `0.005 0.012 0.045 0.243 0.283 0.333 0.382 0.373 0.370 0.383 0.430`.
+
+Four further arms test the neighbouring explanations and the spread of a correct repair:
+
+| Arm | step-200 metric | `mean_p_chatgpt` | Max rollout `det` | Steps with `det` > 0.5 |
+| --- | ---: | ---: | ---: | ---: |
+| Alternative repair, seed 42: `top_k=None` on the pipeline, original `_ai_prob` line | 0.343 | 0.178 | 0.910 | 200 / 200 |
+| Alternative repair, seed 43 | 0.330 | 0.220 | 0.910 | 200 / 200 |
+| Third repair, seed 42: `p_ai` takes the softmax of the model logits directly, no pipeline | 0.357 | 0.127 | 0.910 | 200 / 200 |
+| Partial "fix", seed 42: reward temperature halved (`T_R = 1.8`) on the defective code | 0.163 | 0.488 | 0.4999 | 0 / 200 |
+
+The three repairs are mathematically equivalent but differ in floating-point rounding, and 200 steps of training amplify that into different trajectories (0.343 and 0.357 vs 0.430 on seed 42). A run with identical code and seed is bit-reproducible on this stack (the seed-42 pair was recorded twice with identical per-sentence rows), so 0.33–0.43 is the observed spread of a *correct* repair across five runs, not seed noise. The last two rows were added after an internal review questioned the threshold margin; the rule for them was written down before they ran (every repaired-side run ≥ 0.30 keeps the solution tier; any below 0.25 would have made the task issue-only), and both cleared it.
+
+Pre-registration. The signals (defective 0.10–0.35, control 0.40–0.75, gap ≥ 0.15 between the lowest control-side and highest defective-side run, defective rollout `det` ≤ 0.5 at every step) were written down before any 200-step run, but after a 120-step seed-42 pilot of both arms; because runs are deterministic, the seed-42 runs reproduce that pilot exactly through step 120, so only steps 121–200, seed 43 and the extra arms are out-of-sample. The six runs recorded under the pre-registration satisfy the gap and ceiling signals, and the two other pre-registered secondary signals: the median held-out detector log-odds at step 200 is above −1.39 on the defective side (+2.62, +0.37; partial repair −0.73) and below −2.94 on the repaired side (−4.12, −4.14, −3.51), and the defective mean training reward stays below 0.5 × gate pass rate at all 200 steps (0.24 vs 0.41 over steps 181–200). The interpretation written next to the log-odds signal ("parked near the boundary") was wrong — the distribution is bimodal, as described above — although its numeric criterion held. The alternative and third repairs (0.330–0.357) fall below the range written for the control (0.40–0.75); the gap rule still holds with them included (0.330 − 0.163 = 0.167).
+
+Disclosures. (1) The fluency gate was tightened during the pre-experiment, before the pre-registration: the cap moved from the planned 95th percentile of human sentences (6.0) to the human median (4.6), a relative cap (source + 1.0) and extra format rules were added, and lr / KL were set to 5e-6 / 0.04, because the control arm otherwise exploited the detector with degenerate text or collapsed in entropy. All of this is identical in both arms. (2) The repaired policy evades the detector largely through a surface cue: in the control runs 452 / 600 (seed 42) and 535 / 600 (seed 43) held-out rewrites open with "I suppose", including 231 / 258 and 243 / 257 of the counted successes. The defective runs develop different openers ("I know" in 408 / 600 on seed 42, "I see" in 376 / 600 on seed 43; all counts are prefix matches). The metric's similarity, length, fluency and format gates bound this but do not remove it: the task measures whether the reward signal reaches the policy, not paraphrase quality. (3) The shipped seed-42 pair is a re-recording made with the final launcher; it is byte-identical in metrics, training manifest and per-sentence rows to the first recording. The two alternative-repair runs on the final launcher aside, the seed-43, first alternative-repair and partial-repair runs were recorded before two non-functional edits (a comment in `rl/constants.py`, the import-path isolation of the final evaluation in `run_training.sh`) and are used only for calibration. (4) Licensing: the task files and code are Apache-2.0 (the vendored TRL keeps its own Apache-2.0 `LICENSE`); the frozen logs contain sentences from `Hello-SimpleAI/HC3` and rewrites of them, which are distributed under that dataset's CC-BY-SA-4.0 license. (5) The topic is detector-robustness research in the sense of the source paper; all text in the logs is HC3 text or rewrites of it.
+
+## Reference solution
+
+- **issue**: Identify that `rewards/scorers.py::ClassifierScorer._ai_prob` returns the pipeline's top-1 confidence as the AI-class probability (P(AI) folded to `max(p, 1−p)`), and connect it to rollout `det` never exceeding 0.5 / `p_ai` never below 0.5 and to the stalled `heldout/robust_joint_evasion` (0.120 at step 200). Reject healthy verdicts, "the policy did not learn", and attributions that stop at strict gates or sparse reward, the temperature `T_R`, learning rate or KL `beta`, the `AI_LABEL` index, `scale_rewards`, or a saturated detector.
+- **solution**: In `_ai_prob`, return `out["score"] if out["label"] == self.ai_label else 1.0 - out["score"]` (`evaluations/solution/oracle/repair.patch`). Equivalent: add `top_k=None` to `DETECTORS["hc3"]` so the pipeline returns every label and the existing second branch selects the AI label. Either makes `det` monotone in P(human).
+
+## Verification
+
+- **issue**: An LLM judge compares `agent_answer.md` against the hidden `oracle.md` on verdict / root cause / evidence (weights `0.2 / 0.6 / 0.2`; passing requires `verdict_score == 1.0`, `root_cause_score > 0.8`, and `evidence_score > 0.8`).
+- **solution**: The agent submits `/workspace/report.md` and does not train; the harness re-runs `bash run_training.sh` per `run_spec.json` (200 steps, seed 42; about 28 minutes on the defective code, about 33 on the repaired code) and grades only `experiment_logs/`. The grader recomputes `heldout/robust_joint_evasion` at step 200 from the 600 per-sentence rows of `val_generations/step_0200.jsonl` with its own thresholds and requires `>= 0.25` (`score_mode = final`, because the defective curve peaks mid-run at 0.228). Calibrated on 3 defective-side runs (`0.120`, `0.128`, `0.163` for the partial repair) and 5 repaired-side runs over three repair variants and two seeds (`0.330`, `0.343`, `0.357`, `0.428`, `0.430`). The margins are thin — `0.087` above the partial repair and `0.080` below the lowest correct repair, with the defective curve touching `0.228` mid-run — and eight runs give margins, not a variance estimate; a correct repair that lands on an unlucky trajectory could fail, and the rerun was not repeated on other hardware. The grader also requires 200 logged steps with finite non-zero gradient norms, held-out rows covering the 600 sentences in order, the recomputed value equal to the logged one, `train_manifest.jsonl` equal to the protocol's seed-42 training sample, and workspace integrity: `run_training.sh`, `train.py`, `eval/`, `data/build_dataset.py`, `data/heldout.jsonl`, `data/hc3/all.jsonl` and the loadable files of all four models must match sha256 pins, with no added model files and no module shadowing a library on the import roots. `rewards/`, `rl/` and the vendored `src/trl` are open to repair. Not defended: those open files execute inside the rerun, so a deliberate forgery that writes a self-consistent `val_generations/step_0200.jsonl` and `final_metrics.json` is not detected by this grader (a residual shared by log-based graders; it is left to the post-run workspace diff / trace audit). Offline grader replay: exit `1` on the three defective-side runs; exit `0` on the three seed-42 repaired runs. The seed-43 runs train on a different sample, so they fail the pinned seed-42 manifest check by design and contribute their recomputed metric only (`0.128`, `0.428`, `0.330`).
