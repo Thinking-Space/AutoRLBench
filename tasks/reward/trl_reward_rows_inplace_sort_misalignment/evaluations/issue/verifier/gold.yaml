@@ -1,0 +1,12 @@
+category: reward
+framework: trl
+task: trl_reward_rows_inplace_sort_misalignment
+verdict: unhealthy
+root_cause:
+  - rewards/rollout.py paraphrase_reward sorts the score list rows in place by reward (to print the best candidate) and then returns the rewards read from that reordered list, so the rewards handed to TRL are in descending order instead of completion order, so rewards are assigned by batch position rather than to the completions that earned them
+evidence_metrics:
+  - logged frac_reward_zero_std (about 0.91/0.81/0.91 at steps 1/100/200) and reward_std (about 0.004-0.008) disagree with the values recomputed from the staged rollout dumps in groups of 8 (about 0.59/0.38/0.56 and 0.027-0.066) while the mean reward agrees; logged frac_reward_zero_std equals 1 - ceil(256*gate_rate/8)/32 at every step; or, equivalently for this item, grad_norm non-zero at all 200 steps but train/gate_rate flat (about 0.15 early, 0.13 late) and mean reward about 0.03
+  - heldout/robust_joint_evasion never above 0.005 and 0.005 at step 200 (0.005 at step 0)
+fix:
+  must:
+    - keep the returned reward list aligned with the completions (select the best row without reordering rows, e.g. max() or a sorted copy, or build the return value before sorting)
