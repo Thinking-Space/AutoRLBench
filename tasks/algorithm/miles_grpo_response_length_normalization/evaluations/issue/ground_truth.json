@@ -1,0 +1,87 @@
+{
+  "task_id": "miles_grpo_response_length_normalization",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "config_key",
+          "canonical_name": "response-mean loss aggregation",
+          "required": true,
+          "aliases": [
+            "aggregation.txt",
+            "response_mean",
+            "response mean",
+            "per-response mean",
+            "per-response token normalization",
+            "--calculate-per-token-loss",
+            "calculate_per_token_loss",
+            "response-level aggregation"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "The run uses response-mean policy-loss aggregation (aggregation.txt selects response_mean; run.sh omits --calculate-per-token-loss), introducing response-length-dependent weighting in the policy update."
+        },
+        {
+          "id": "M2",
+          "claim": "Response-mean reduction normalizes token losses by each response's valid length before averaging responses. Because negative-advantage responses tend to be longer than positive-advantage responses in the poorly performing rollout data, this inverse-length weighting relatively reduces their per-token corrective weight compared with global token mean, which can contribute to poor learning."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "config_key",
+      "canonical_name": "response-mean loss aggregation",
+      "required": true,
+      "aliases": [
+        "aggregation.txt",
+        "response_mean",
+        "response mean",
+        "per-response mean",
+        "per-response token normalization",
+        "--calculate-per-token-loss",
+        "calculate_per_token_loss",
+        "response-level aggregation"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "The run uses response-mean policy-loss aggregation (aggregation.txt selects response_mean; run.sh omits --calculate-per-token-loss), introducing response-length-dependent weighting in the policy update."
+    },
+    {
+      "id": "M2",
+      "claim": "Response-mean reduction normalizes token losses by each response's valid length before averaging responses. Because negative-advantage responses tend to be longer than positive-advantage responses in the poorly performing rollout data, this inverse-length weighting relatively reduces their per-token corrective weight compared with global token mean, which can contribute to poor learning."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The configured response-mean loss gives every valid token the same normalization coefficient regardless of its response length."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "All 25 updates complete; mean rollout reward is about 0.13008 over steps 0-4, 0.07539 over 10-14 and 0.109375 over 20-24, with step 24 recovering to 0.1641."
+    },
+    {
+      "id": "EV2",
+      "signal": "At rollout 12, 19 of 23 mixed-reward groups (82.6%) have longer incorrect responses on average; the negative/positive advantage-weighted valid length ratio is 2.34, reconstructed from historical_run/rollouts/0012.pt."
+    },
+    {
+      "id": "EV3",
+      "signal": "On the original rollout 12 samples, total absolute negative/positive advantage coefficient mass is 1.00 under response mean and 2.34 under token mean recomputed on the same samples. Completed-only ratios retaining original group advantages are 0.95 and 1.97. These are coefficient weights, not actual parameter gradients."
+    }
+  ]
+}
