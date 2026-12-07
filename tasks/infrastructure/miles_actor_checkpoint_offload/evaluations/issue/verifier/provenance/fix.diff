@@ -1,0 +1,14 @@
+--- buggy/actor.py
++++ fixed/actor.py
+@@ -680,6 +680,11 @@
+ 
+         from checkpoint_probe import observe
+         observe(self, rollout_id, "save_entry")
++        if (self.role == "actor" and self.args.offload_train
++                and self.args.disable_param_buffers_cpu_backup
++                and not self.args.rematerialize_param_from_master_weight
++                and self._enable_weight_backup):
++            self._switch_model("actor")
+         observe(self, rollout_id, "save_input")
+ 
+         if self.args.async_save:

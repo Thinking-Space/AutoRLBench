@@ -1,0 +1,31 @@
+title = "Actor checkpoint integrity under parameter offload"
+license = "Apache-2.0"
+created_date = "2026-12-06"
+type = "infrastructure"
+domain = "Math"
+tags = ["checkpoint", "offload", "actor-critic"]
+
+[submitter]
+name = "Xinyue Tan"
+github = "tanxy2024"
+affiliation = "ShanghaiTech and THUNLP"
+
+[model]
+name = "Qwen3-4B"
+
+[dataset]
+name = "DAPO-Math-17k"
+
+[training]
+framework = "miles"
+algo = "ppo"
+script = "run.sh"
+
+[environment]
+image = "slimerl/slime:v0.3.2-cu129@sha256:39be6cbb00f9b6770e664ace0c7b9f5ecff2977a1a205e7926a720f906fbc62c"
+image_stack = "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12"
+gpus = 4
+
+[outcome]
+failure_type = "checkpoint_corruption"
+failure_reason = "Synchronous save serializes offloaded actor weights without restoring the authoritative backup."

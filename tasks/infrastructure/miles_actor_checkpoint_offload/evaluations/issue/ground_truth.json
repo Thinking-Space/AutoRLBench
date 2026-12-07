@@ -1,0 +1,81 @@
+{
+  "task_id": "miles_actor_checkpoint_offload",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "MegatronTrainRayActor.save_model",
+          "required": true,
+          "aliases": [
+            "actor.py::save_model",
+            "miles/backends/megatron_utils/actor.py",
+            "actor checkpoint save path",
+            "synchronous actor checkpoint serialization",
+            "actor onload/save path"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "With training offload enabled, parameter-buffer CPU backup disabled, rematerialization from master weights disabled, and an independent actor weight backup enabled, wake_up resumes the live parameter buffers but does not restore the latest actor weights from weights_backuper."
+        },
+        {
+          "id": "M2",
+          "claim": "MegatronTrainRayActor.save_model calls save on self.model without restoring the actor from its authoritative backup first, so zeroed live parameter buffers are serialized despite nonzero backup weights."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "MegatronTrainRayActor.save_model",
+      "required": true,
+      "aliases": [
+        "actor.py::save_model",
+        "miles/backends/megatron_utils/actor.py",
+        "actor checkpoint save path",
+        "synchronous actor checkpoint serialization",
+        "actor onload/save path"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "With training offload enabled, parameter-buffer CPU backup disabled, rematerialization from master weights disabled, and an independent actor weight backup enabled, wake_up resumes the live parameter buffers but does not restore the latest actor weights from weights_backuper."
+    },
+    {
+      "id": "M2",
+      "claim": "MegatronTrainRayActor.save_model calls save on self.model without restoring the actor from its authoritative backup first, so zeroed live parameter buffers are serialized despite nonzero backup weights."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The original actor checkpoint save path restores the latest actor parameters from the independent CPU actor backup before serializing self.model."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Actor checkpoints iter_0000001 and iter_0000002 have zero L2 norm and zero nonzero entries in the full final layernorm and embedding tensors; the embedding has 389283840 entries."
+    },
+    {
+      "id": "EV2",
+      "signal": "Rank 0 save-input probes at steps 1 and 2 each record 18560 nonzero backup samples and zero nonzero live samples, with 18560 mismatches; probe coverage includes all four ranks."
+    },
+    {
+      "id": "EV3",
+      "signal": "Actor gradient norms at steps 1 and 2 are about 0.4184 and 0.6118; critic gradients are nonzero and the critic inspected tensors remain nonzero."
+    }
+  ]
+}
