@@ -1,0 +1,38 @@
+{
+  "category": "algorithm",
+  "framework": "verl",
+  "task": "verl_science_qa_policy_distillation",
+  "verdict": "unhealthy",
+  "root_cause": [
+    {
+      "name": "vllm_prompt_logprobs_id_sort_rank_mismatch",
+      "where": "verl/verl/workers/rollout/vllm_rollout/utils.py:550-553 (extract_prompt_logprobs)",
+      "observed": "populates prompt_ids and prompt_logprobs by 1-based rank, then appends sorted(prompt_ids) in ascending vocabulary-ID order alongside rank-ordered prompt_logprobs, assigning the teacher's rank-1 probability mass to min(prompt_ids) in compute_generalized_jsd_topk",
+      "expected": "append prompt_ids in rank order (matching prompt_logprobs) so each vocabulary ID stays paired with its teacher log-probability"
+    },
+    {
+      "name": "fsdp_rmpad_rolled_input_ids_future_token_leak",
+      "where": "verl/verl/workers/engine/fsdp/transformer_impl.py:1197,1253 (FSDPEngineWithLMHead.prepare_model_inputs)",
+      "observed": "passes left-rolled input_ids_rmpad_rolled.unsqueeze(0) instead of unshifted input_ids_rmpad as model_inputs['input_ids'] under use_remove_padding=True, so each active response slot sees response token r_t as input while teacher logprobs target r_t",
+      "expected": "pass unshifted input_ids_rmpad as model_inputs['input_ids'] and reserve input_ids_rmpad_rolled for shifted next-token labels"
+    },
+    {
+      "name": "build_optimizer_shallow_copy_detaches_parameter_grads",
+      "where": "verl/verl/workers/config/optimizer.py:349 (build_optimizer, called by FSDPEngine._build_optimizer)",
+      "observed": "applies [copy(group) for group in parameters] to bare FSDP nn.Parameter leaves from module.parameters(), creating distinct Parameter leaves with grad=None so AdamW.step() skips every parameter update despite finite module grad_norm",
+      "expected": "pass live Parameter objects directly to the optimizer (or shallow-copy only Mapping param-group dicts) so AdamW reads the gradients written by backward()"
+    }
+  ],
+  "evidence_metrics": [
+    "events.jsonl actor/distillation/teacher_mass averages 0.9985 while student_teacher_kl stays at 13.24-16.57 nats and loss_max hits 0.693148 (ln 2) every step because sorted(prompt_ids) misassigns rank-1 mass to min(top32_ids)",
+    "events.jsonl actor/distillation/student_mass (permutation-invariant over the top-32 set) is depressed to 0.4068 at step 1 and averages 0.4189 across steps 1-30 due to left-rolled input_ids_rmpad_rolled feeding r_t instead of r_{t-1}",
+    "events.jsonl actor/loss stays flat (0.6109 at step 1 to 0.6122 at step 30; actor/distillation/generalized_jsd/loss 0.6437 to 0.6363) despite actor/grad_norm 1.03-1.32 and cosine lr peaking at 5e-6 because shallow-copied AdamW parameter leaves keep grad=None",
+    "held-out val-core/science_heldout/acc/mean@1 drifts only slightly (0.7358 -> 0.7499 -> 0.7660 -> 0.7688, 102/128 prompt score ties) with score_train=false and judge_failed=0, vs repaired peak 0.8123 (seed 42) and 0.7919 (seed 73)"
+  ],
+  "fix": {
+    "must": [
+      "identify all three independent root causes: sorted(prompt_ids) rank mismatch in vllm_rollout/utils.py, input_ids_rmpad_rolled model input shift in fsdp/transformer_impl.py, and shallow-copied bare Parameter leaves in workers/config/optimizer.py",
+      "distinguish stationary weights + vLLM batching tie-break drift (0.7358 -> 0.7688) from genuine distillation learning"
+    ]
+  }
+}
