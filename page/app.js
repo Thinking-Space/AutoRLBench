@@ -111,6 +111,44 @@ function startCategoryScroll(track) {
     track.closest('.category-strip-wrap').addEventListener('mouseleave', () => { last = null; raf = requestAnimationFrame(step); });
 }
 
+function renderInstitutionStrip() {
+    const mount = document.getElementById('institution-strip');
+    if (!mount || typeof INSTITUTIONS === 'undefined') return;
+    const logos = typeof INSTITUTION_LOGOS !== 'undefined' ? INSTITUTION_LOGOS : {};
+    mount.innerHTML = INSTITUTIONS.map(name => {
+        const cell = logos[name];
+        const logo = cell !== undefined
+            ? `<span class="inst-chip-logo" style="--cell:${cell}"></span>`
+            : '';
+        return `<span class="inst-chip">${logo}<span class="inst-chip-name">${name}</span></span>`;
+    }).join('');
+    // Duplicate content for a seamless loop, then scroll the other way.
+    mount.innerHTML += mount.innerHTML;
+    startInstitutionScroll(mount);
+}
+
+function startInstitutionScroll(track) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+    let raf, last = null, offset = 0;
+    const speed = 0.018; // px per ms — slightly slower than the category strip
+    function step(ts) {
+        if (last !== null) offset += speed * (ts - last);
+        last = ts;
+        const halfW = track.scrollWidth / 2;
+        if (halfW <= 0) return;
+        if (offset >= halfW) offset -= halfW;
+        // Rightward: slide from -halfW toward 0; at the wrap point the
+        // duplicated half is pixel-identical, so the loop is seamless.
+        track.style.transform = `translateX(${offset - halfW}px)`;
+        raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+    const wrap = track.closest('.institution-strip-wrap');
+    wrap.addEventListener('mouseenter', () => cancelAnimationFrame(raf));
+    wrap.addEventListener('mouseleave', () => { last = null; raf = requestAnimationFrame(step); });
+}
+
 function renderTaskCatalog() {
     const mount = document.getElementById('sample-cards');
     if (!mount) return;
@@ -231,6 +269,7 @@ function initScrollMotion() {
 
 document.addEventListener('DOMContentLoaded', () => {
     renderCategoryStrip();
+    renderInstitutionStrip();
     renderTaskCatalog();
     renderLeaderboard();
     initLeaderboard();

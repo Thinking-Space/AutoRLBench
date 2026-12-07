@@ -5,7 +5,7 @@ Training Qwen3-4B with multi-component group decoupled policy optimization (GDPO
 | | |
 | --- | --- |
 | **Author** | Junwei He |
-| **Affiliation** | ModelBest |
+| **Affiliation** | University of Chinese Academy of Sciences |
 | **Type** | Algorithm |
 | **Domain** | Medical QA |
 | **Tags** | `int8-reward-overflow` `warmup-unit-mismatch` `detached-target-logit` `multi-subsystem-compound` |

@@ -806,7 +806,7 @@ nav {
 }
 
 /* Hero children centre themselves with their own max-width */
-.hero > *:not(.hero-push):not(.category-strip-wrap) {
+.hero > *:not(.hero-push):not(.category-strip-wrap):not(.institution-strip-wrap) {
     padding-left: 2rem;
     padding-right: 2rem;
     max-width: 760px;
@@ -1031,6 +1031,59 @@ section {
 
 @media (prefers-reduced-motion: reduce) {
     .cat-card-inner { transition-duration: 0.01s; }
+}
+
+/* Institution ticker below the category strip: a surface bar with
+   logo-over-name chips (half the width of the category cards above),
+   scrolling rightward. */
+.hero .institution-strip-wrap {
+    align-self: stretch;
+    margin: 2.6rem 0 0;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.1rem 0 1.15rem;
+}
+
+.institution-strip {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    width: max-content;
+    will-change: transform;
+}
+
+.inst-chip {
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.inst-chip-logo {
+    flex: none;
+    width: 90px;
+    height: 45px;
+    background-image: url("images/institutions.png?v=10");
+    background-size: 2610px 45px;
+    background-repeat: no-repeat;
+    background-position: calc(var(--cell, 0) * -90px) 0;
+}
+
+.inst-chip-name {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    text-align: center;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
 .cat-card-face {
