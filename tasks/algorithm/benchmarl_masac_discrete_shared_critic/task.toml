@@ -1,4 +1,4 @@
-title = "Shared discrete critic broadcasts one Q-vector to every agent: MASAC on VMAS balance plateaus below the per-agent critic"
+title = "One Q-vector broadcast to every agent: discrete MASAC with the shared critic plateaus near 47 on VMAS balance where per-agent Q rows reach 64"
 license = "MIT"
 created_date = "2026-12-07"
 type = "algorithm"
@@ -21,4 +21,4 @@ image_stack = "verl-vllm0.8.5-torch2.6.0-flashattn2.7.4-cu124-py3.10"
 gpus = 0
 [outcome]
 failure_type = "implementation_bug"
-failure_reason = "TBD after the image runs."
+failure_reason = "With share_param_critic enabled, Masac.get_discrete_value_module makes the discrete critic output one vector of n_actions values and expands it unchanged to every agent, so all agents are updated from one shared ranking of actions; on VMAS balance the mean evaluation return plateaus near 47 from 600,000 frames on (last-five mean 43.8 to 48.6 over seeds 1 to 5), while the same runs with one row of action values per agent end at 60.4 to 66.6."

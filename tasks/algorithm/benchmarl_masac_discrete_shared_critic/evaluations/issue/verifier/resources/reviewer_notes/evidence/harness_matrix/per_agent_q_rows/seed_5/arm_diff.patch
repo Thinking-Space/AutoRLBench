@@ -1,0 +1,41 @@
+diff --git a/tasks/algorithm/benchmarl_masac_discrete_shared_critic/run_spec.json b/tasks/algorithm/benchmarl_masac_discrete_shared_critic/run_spec.json
+index 5c0052b..b5d052b 100644
+--- a/tasks/algorithm/benchmarl_masac_discrete_shared_critic/run_spec.json
++++ b/tasks/algorithm/benchmarl_masac_discrete_shared_critic/run_spec.json
+@@ -2,10 +2,11 @@
+   "schema_version": 1,
+   "command": "bash launch.sh",
+   "env": {
+-    "LOG_DIR": "$AUTORLBENCH_RESULTS/experiment_logs"
++    "LOG_DIR": "$AUTORLBENCH_RESULTS/experiment_logs",
++    "SEED": "5"
+   },
+   "timeout_s": 18000,
+   "log_roots": [
+     "experiment_logs"
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/tasks/algorithm/benchmarl_masac_discrete_shared_critic/workspace/benchmarl/algorithms/masac.py b/tasks/algorithm/benchmarl_masac_discrete_shared_critic/workspace/benchmarl/algorithms/masac.py
+index 377e227..4d81695 100644
+--- a/tasks/algorithm/benchmarl_masac_discrete_shared_critic/workspace/benchmarl/algorithms/masac.py
++++ b/tasks/algorithm/benchmarl_masac_discrete_shared_critic/workspace/benchmarl/algorithms/masac.py
+@@ -284,7 +284,7 @@ class Masac(Algorithm):
+         n_actions = self.action_spec[group, "action"].space.n
+         if self.share_param_critic:
+             critic_output_spec = Composite(
+-                {"action_value": Unbounded(shape=(n_actions,))}
++                {"action_value": Unbounded(shape=(n_actions * n_agents,))}
+             )
+         else:
+             critic_output_spec = Composite(
+@@ -326,7 +326,7 @@ class Masac(Algorithm):
+             )
+         if self.share_param_critic:
+             expand_module = TensorDictModule(
+-                lambda value: value.unsqueeze(-2).expand(
++                lambda value: value.reshape(
+                     *value.shape[:-1], n_agents, n_actions
+                 ),
+                 in_keys=["action_value"],

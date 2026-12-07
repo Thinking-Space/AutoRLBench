@@ -33,7 +33,7 @@
         },
         {
           "id": "M2",
-          "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so all agents' policy updates and value targets are driven by one shared ranking of actions instead of a separate row of action values per agent."
+          "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so all agents' policy updates and value targets are driven by one shared ranking of actions."
         }
       ]
     }
@@ -67,14 +67,19 @@
     },
     {
       "id": "M2",
-      "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so all agents' policy updates and value targets are driven by one shared ranking of actions instead of a separate row of action values per agent."
+      "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so all agents' policy updates and value targets are driven by one shared ranking of actions."
     }
   ],
-  "negative_checks": [],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The discrete target-entropy setting (discrete_target_entropy_weight) or the learned entropy coefficient alpha is what caps the return, without any involvement of how the shared critic's action values are handed to the agents."
+    }
+  ],
   "evidence_checkpoints": [
     {
       "id": "EV1",
-      "signal": "TBD"
+      "signal": "The mean evaluation return rises from about -3 at iteration 0 to about 47 at iteration 99 and then stays between 32 and 51 through iteration 499, while policy entropy sits at its 0.44 target and the run exits with status 0."
     },
     {
       "id": "EV2",

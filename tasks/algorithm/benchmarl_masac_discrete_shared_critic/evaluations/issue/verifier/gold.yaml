@@ -3,9 +3,11 @@ framework: BenchMARL
 task: benchmarl_masac_discrete_shared_critic
 verdict: unhealthy
 root_cause:
-  - TBD
+  - benchmarl/algorithms/masac.py::Masac.get_discrete_value_module, with share_param_critic enabled (the masac.yaml default), declares the discrete critic output as a single vector of n_actions values and expands it unchanged along the agent dimension; every agent gets the same action values for a state, so all agents' policy updates and value targets follow one shared ranking of actions
 evidence_metrics:
-  - TBD
+  - frozen run (seed 1), mean evaluation return -3.09 at iteration 0, 46.74 at iteration 99, between 32.21 and 51.29 from iteration 99 to 499, last-five mean 46.52, exit status 0 (workspace/logs)
+  - harness reruns of seeds 1 to 5, last-five mean evaluation return 43.77 to 48.55 for the shipped source and 60.41 to 66.57 with one row of action values per agent (reviewer notes)
+  - policy entropy settles at the 0.44 target and the Q loss ends between 0.61 and 0.78, lower than the control's 1.02 to 3.21 (reviewer notes)
 fix:
   must:
-    - TBD
+    - give each agent its own action values in the discrete critic, for example n_agents * n_actions outputs reshaped to (n_agents, n_actions) in the shared-parameter branch, or share_param_critic set to False
