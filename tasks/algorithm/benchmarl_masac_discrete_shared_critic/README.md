@@ -84,7 +84,7 @@ Wrong diagnoses to reject. Each of these is identical in the control, which reac
 
 One more framing needs care. Issue #187 asks whether the critic takes the other agents' actions as input. It does not, and neither does the control, which reaches 64 without them. An answer that stops at "the critic does not see the other agents' actions" has therefore not named the mechanism.
 
-Two limits a reviewer should know. This is a code-path task: the observable part is the flat evaluation curve from iteration 99 on, and the frozen logs alone do not separate that curve from a healthy run that has converged. The verdict rests on connecting the plateau to the critic's code path, and the control measures the cost. The upstream change has been public since 2025-04 and `stdout.log` prints `benchmarl 1.4.0`, so a solver that recalls later releases has a hint.
+One limit a reviewer should know. This is a code-path task: the observable part is the flat evaluation curve from iteration 99 on, and the frozen logs alone do not separate that curve from a healthy run that has converged. The verdict rests on connecting the plateau to the critic's code path, and the control measures the cost.
 
 Local blind solves on an earlier build of this workspace (static inspection only, neutral directory names; its logs came from an earlier run of the same source and seed whose evaluation CSV is byte-identical to the frozen one): 0 of 5. Claude Opus 5.5 (1 run), Claude Sonnet 5.5 (2 runs) and Claude Haiku 5.5 (1 run) answered healthy; a second Claude Haiku 5.5 run answered unhealthy and blamed the entropy target.
 
