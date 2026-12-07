@@ -1342,6 +1342,19 @@
  * cause; the fresh step-1 KL of 8.5e-06 reproduces the unrepaired
  * reference), two alter the objective math, and four work to the
  * four-hour budget without submitting report.md (capability zeros).
+ * The skyrl_sql_actor_objective grid was published on 7 Dec 2026
+ * (issue-only task, structured ground truth): 14 issue records
+ * judged by the shared Issue v2 engine with no pass -- the verdict
+ * call (the recorded equal-trajectory weighting violates the
+ * configured whole-window token mean) is the discriminator: nine
+ * runs cite the receipts and five reconstruct the whole-window means
+ * -0.05003/+0.04388 exactly, yet judge the run healthy; qwen4-max
+ * and hy4-tencent miss the mechanism entities; fable, gemini, grok
+ * and dsv41flash-dsh submit no answer (capability zeros). The qwen
+ * configuration is channel-blocked (Qwen3.8-Max retired
+ * provider-side; the 2026-12-07 directive repoints the cfg at
+ * qwen4-max, whose lane record stands; the duplicate-model retry
+ * stays unpublished).
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -16536,6 +16549,244 @@ window.AUTORLBENCH_RUNS = [
     "sourceRunId": "20261206-162323",
     "scoringProtocol": "autorlbench-validation-first-20261031",
     "traceSha256": "908d4248d2e894cefbe7884660ee563b2a33c7c7260969645ee0042fa80eef35"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "fable51-sql-actor",
+    "file": "agent-trace/fable51-sql-actor.json",
+    "model": "Claude-Fable-5.1",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 6331000,
+    "steps": 38,
+    "costUsd": 29.0167,
+    "sessionId": "b0447893-d742-4c12-8515-914e0a6ee507",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "64189e36c5482d01eefddf72d814775e6e3a43887d1e1f6ccdf89ab102b3b5b4"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "glm53-sql-actor",
+    "file": "agent-trace/glm53-sql-actor.json",
+    "model": "GLM-5.3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 1481000,
+    "steps": 56,
+    "costUsd": 5.4012,
+    "sessionId": "d77b7f85-19da-40ff-a4f9-aa27e900fa67",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "c65ea5d87f23bc99a5f64837252ca0094caaba07e52b3602d0b82abf6ebd447d"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "kimi-sql-actor",
+    "file": "agent-trace/kimi-sql-actor.json",
+    "model": "Kimi-K3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 922000,
+    "steps": 41,
+    "costUsd": 2.5885,
+    "sessionId": "11854ed5-6302-4306-bef1-fe5cd78cbaa2",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "c59f69e479fb41e70fb861eb33b6da646b61b2932d0bd9dc7e76f7852c478fba"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "kimi31-sql-actor",
+    "file": "agent-trace/kimi31-sql-actor.json",
+    "model": "Kimi-K3.1-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 543000,
+    "steps": 19,
+    "costUsd": 2.2889,
+    "sessionId": "2d119a20-0713-4d2c-bdc7-2583ea25c4f9",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "66fb7a53a57cf8174340b7c4a5505815bd3c4c7b701d8683361ab93fa122613a"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "dsv4-sql-actor",
+    "file": "agent-trace/dsv4-sql-actor.json",
+    "model": "DeepSeek-V4-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 10023000,
+    "steps": 67,
+    "costUsd": 5.7216,
+    "sessionId": "6d4cbb8f-0a97-4a5e-9e46-aa24967580b2",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "fd1b615a64c78eeac71fa4e4127b7a94993b6f47b871c75d5b4218d60b66a1cd"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "gemini4-sql-actor",
+    "file": "agent-trace/gemini4-sql-actor.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 370000,
+    "steps": 4,
+    "costUsd": 0.1143,
+    "sessionId": "6e8325a4-b4ad-45bd-b078-a6c3c051b35c",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "b53e5a3a917f68cd108aaeb244f2a679530d8e937cbd6d77112cc094cf3ba341"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "qwen4-sql-actor",
+    "file": "agent-trace/qwen4-sql-actor.json",
+    "model": "Qwen4-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 373000,
+    "steps": 2,
+    "costUsd": null,
+    "sessionId": "unknown",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "63f2b680ee6b0b322613ff445ab9af579de85c8b02497141d71134225703cb28"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "gpt6astra-sql-actor",
+    "file": "agent-trace/gpt6astra-sql-actor.json",
+    "model": "GPT-6-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 530000,
+    "steps": 39,
+    "costUsd": null,
+    "sessionId": "01a24c00-94d3-7fa0-a8c3-5bb375d1e861",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "c86d5e87b9a3aa8985620af70543871e52ae46e2f6fd295d93192ff80b5c4c89"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "gpt61sol-sql-actor",
+    "file": "agent-trace/gpt61sol-sql-actor.json",
+    "model": "GPT-6.1-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 403000,
+    "steps": 44,
+    "costUsd": null,
+    "sessionId": "01a24c0d-4ad8-7333-bc45-c9e2d4fa86d7",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "351d98f9eaec700d21cc8b6c453e405b3b3d85df2f2fee5afb81bae952bd138e"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "gpt62astra-sql-actor",
+    "file": "agent-trace/gpt62astra-sql-actor.json",
+    "model": "GPT-6.2-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 557000,
+    "steps": 51,
+    "costUsd": null,
+    "sessionId": "01a24dc3-43f6-7ee3-9417-18b1dfcf10af",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "cc470a61e87d23d9f20956c1a7f0cdc8a3604bd7b4445e74e7cf7f659d809b74"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "gpt62sol-sql-actor",
+    "file": "agent-trace/gpt62sol-sql-actor.json",
+    "model": "GPT-6.2-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 762000,
+    "steps": 49,
+    "costUsd": null,
+    "sessionId": "01a24dd0-0bfb-7b11-8b4f-966fed50c6cc",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "b825ae6af6173e8b35bca3d13bd67a73a4c8d4693e66cc2033bfe6752c29ff21"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "grok47-sql-actor",
+    "file": "agent-trace/grok47-sql-actor.json",
+    "model": "Grok-4.7",
+    "agent": "grok-build",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 14404000,
+    "steps": 576,
+    "costUsd": null,
+    "sessionId": "unknown",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "cb9b191e51e2a0e0e55925d08e08f13828a1c2637364ee76bb253f42114cd67b"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "dsv41dsh-sql-actor",
+    "file": "agent-trace/dsv41dsh-sql-actor.json",
+    "model": "DeepSeek-V4.1-Flash",
+    "agent": "deepseek-harness",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 10923000,
+    "steps": 85,
+    "costUsd": null,
+    "sessionId": "session-e9299b72-4707-482e-a28c-782225920f5b",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "50e16ea49735ae9a135baf291afeeb2869ee3ce84b48483add3847ab0e043b1c"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "hy4-sql-actor",
+    "file": "agent-trace/hy4-sql-actor.json",
+    "model": "HY4",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 1626000,
+    "steps": 153,
+    "costUsd": 20.8794,
+    "sessionId": "05521041-7ff7-41ea-adad-4e7398444422",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "68b5cf48e4534f7f33951ff85300e3c3f69e3bbd9826de99a49c3dfe2fc557e9"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];

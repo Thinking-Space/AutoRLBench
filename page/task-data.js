@@ -923,5 +923,26 @@ window.AUTORLBENCH_TASKS = [
     "brief": "Training Qwen3-1.7B with GRPO on paired catalog lookups. The frozen reference policy is built with a full-module .to(bf16) that converts the model's derived floating-point buffers along with its parameters, rounding Qwen3's non-persistent RoPE inverse frequencies (63 of 64 coordinates change); FSDP later widens the buffers back to FP32, which restores the dtype but not the values. With identical checkpoint weights the reference therefore disagrees with the FP32 actor on 18 of 148 first-batch response tokens (maximum 0.079 nats), so the KL penalty produces a nonzero actor gradient at initialization even though every first-batch group advantage is zero.",
     "issue": "Held-out exact-match declines from 9/12 to 7/12 over four updates while the training metrics look quiet: advantages all zero (tied binary rewards) yet actor/kl_loss 9.8e-06 and a nonzero actor gradient at step 1. The masked comparison in traces/step_00001/batch.npz shows the learner and reference log-probabilities disagreeing before any optimizer update.",
     "solution": "Repair the reference initialization so its rotary frequencies keep the canonical values (parameter-only cast, FP32 reference, or a dtype override). The grader replays four fresh updates on two GPUs and requires the observed regularized GRPO loss and its per-action derivative contributions to match an independent FP32-anchor reconstruction (consistent_updates > 3.5)."
+  },
+  {
+    "id": "algorithm/skyrl_sql_actor_objective",
+    "title": "SkyRL GRPO microbatch token-mean reweights updates by trajectory length",
+    "family": "Algorithm",
+    "domain": "SQL",
+    "tags": [
+      "skyrl",
+      "grpo",
+      "loss-reduction",
+      "data-parallel",
+      "issue-only"
+    ],
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "dataset": "SkyRL-SQL-653, eight training and six held-out prompts (three Spider and three SynSQL-2.5M held-out databases)",
+    "framework": "SkyRL GRPO (FSDP2 + vLLM 0.11.0)",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-03",
+    "license": "Apache-2.0",
+    "brief": "Training Qwen2.5-Coder-7B-Instruct with GRPO on multi-turn SQL. The actor is configured to use a token mean over the whole optimizer window, but the regular policy loss first divides by the count of active assistant tokens in its current microbatch -- one trajectory each -- and the worker then averages five microbatches and four data-parallel ranks with equal weight. Every trajectory therefore carries equal total reduction weight, so a token's weight varies inversely with its trajectory length while tool observations stay masked. Upstream SkyRL repaired this in PR #1296 and preserved the old behavior under token_mean_legacy.",
+    "issue": "Both optimizer updates complete with positive raw gradient norms (0.7246, 0.3835) while the logged policy loss reads approximately zero over 20 trajectories and 6,590 valid assistant tokens -- the same receipts recomputed at a unit policy ratio give a whole-window token mean of -0.05003 (update 1) and +0.04388 (update 2). Active lengths range 110-645, so per-token weights span 0.511x-2.995x their intended values. Held-out pass@5 stays 1.0, which cannot validate how the optimizer weights training tokens."
   }
 ];

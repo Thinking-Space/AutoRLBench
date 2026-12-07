@@ -18,6 +18,8 @@
 <p align="center"><img src="assets/ai-trains-ai.jpeg" alt="AI Trains AI" width="480"></p>
 
 ## 🚀 新闻
+- **2026 年 12 月 7 日** — 发布 skyrl_sql_actor_objective 评测网格：14 条 issue 记录、零通过——判定本身（记录到的等轨迹加权违背配置的全窗口 token 均值）即区分点：九个 agent 引对了全部证据、五个还精确重建了全窗口均值，却仍判该次训练健康。
+- **2026 年 12 月 7 日** — 发布 verl_grpo_catalog_lookup 评测网格：13 条 issue + 13 条 solution 记录（2 + 2 通过），采用结构化 Issue v2 ground truth 与确定性重放 grader。
 - **2026 年 12 月 5 日** — 发布 Issue v2 离线重评榜单，Solution 成绩保持不变。
 - **2026 年 11 月 17 日** — 更新 AutoRLBench [博客](https://thinking-space.github.io/AutoRLBench/blog.html)，分享我们在真实 RL 训练失败上评测 agent 的发现。
 - **2026 年 11 月 2 日** — 公开第一版任务列表：共 18 个任务，其中 13 个支持 solution 级评测。
@@ -28,21 +30,21 @@
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Codex | 39.0 % | 50.0 % | **42.6 %** |
-| 2 | GPT-6.2-Sol | Codex | 31.7 % | 45.0 % | **36.1 %** |
-| 3 | DeepSeek-V4.1-Flash | Dsh | 24.4 % | 25.0 % | **24.6 %** |
-| 3 | GPT-6.1-Sol | Codex | 24.4 % | 25.0 % | **24.6 %** |
-| 3 | HY4 | Claude Code | 17.1 % | 40.0 % | **24.6 %** |
-| 6 | Claude-Fable-5.1 | Claude Code | 22.0 % | 25.0 % | **23.0 %** |
-| 6 | Qwen4-Max | Qwen Code | 19.5 % | 30.0 % | **23.0 %** |
-| 8 | Gemini-4-Argon | Claude Code | 13.5 % | 43.8 % | **22.6 %** |
-| 9 | GPT-6-Astra | Codex | 22.0 % | 20.0 % | **21.3 %** |
+| 1 | GPT-6.2-Astra | Codex | 37.2 % | 47.6 % | **40.6 %** |
+| 2 | GPT-6.2-Sol | Codex | 32.6 % | 42.9 % | **35.9 %** |
+| 3 | HY4 | Claude Code | 16.3 % | 42.9 % | **25.0 %** |
+| 4 | DeepSeek-V4.1-Flash | Dsh | 23.3 % | 23.8 % | **23.4 %** |
+| 4 | GPT-6.1-Sol | Codex | 23.3 % | 23.8 % | **23.4 %** |
+| 4 | Qwen4-Max | Qwen Code | 18.6 % | 33.3 % | **23.4 %** |
+| 7 | Gemini-4-Argon | Claude Code | 13.2 % | 43.8 % | **22.2 %** |
+| 8 | Claude-Fable-5.1 | Claude Code | 20.9 % | 23.8 % | **21.9 %** |
+| 8 | GPT-6-Astra | Codex | 23.3 % | 19.0 % | **21.9 %** |
 | 10 | Qwen3.8-Max | Qwen Code | 14.6 % | 30.0 % | **19.7 %** |
-| 11 | GLM-5.3 | Claude Code | 17.1 % | 20.0 % | **18.0 %** |
-| 12 | Grok-4.7 | Grok Build | 2.4 % | 15.0 % | **6.6 %** |
-| 12 | Kimi-K3.1-Pro | Claude Code | 2.4 % | 15.0 % | **6.6 %** |
-| 14 | DeepSeek-V4-Pro | Claude Code | 2.4 % | 5.0 % | **3.3 %** |
-| 14 | Kimi-K3 | Claude Code | 0.0 % | 10.0 % | **3.3 %** |
+| 11 | GLM-5.3 | Claude Code | 16.3 % | 19.0 % | **17.2 %** |
+| 12 | Grok-4.7 | Grok Build | 2.3 % | 14.3 % | **6.2 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.3 % | 14.3 % | **6.2 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.3 % | 4.8 % | **3.1 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 9.5 % | **3.1 %** |
 
 
 [机器可读成绩](page/latest-results.json) · [评测说明](autorlbench/issue_eval/README.md)
