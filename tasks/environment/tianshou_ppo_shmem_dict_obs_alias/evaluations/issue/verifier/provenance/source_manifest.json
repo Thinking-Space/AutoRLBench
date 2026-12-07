@@ -1,0 +1,41 @@
+{
+  "source": "https://github.com/thu-ml/tianshou",
+  "revision": "628b8d3ddfd4a8323237f960392e22ece9c26337",
+  "upstream_fix": "https://github.com/thu-ml/tianshou/pull/1309 (merged 2026-11-28; the pinned revision is that pull request's base commit, so the workspace is the last upstream state before the repair)",
+  "defect_file": {
+    "path": "workspace/tianshou/env/worker/subproc.py",
+    "sha256": "36c4dafd4750a2a7728a28d668affb9ba334bdc04a6d93a807dde13d83a7696e",
+    "sha256_with_control_patch": "3af80951eb634424da452903bd5a0b75d164b97de96c40712c1f689ff29b41f3"
+  },
+  "staging": "workspace/ holds the tracked files of the pinned revision with no source edit. Left out: every dot-file and dot-directory (.github, .devcontainer, .gitignore files, .pre-commit-config.yaml, .readthedocs.yaml, .dockerignore) and the 16 image files under docs/_static/images. Added: train_ppo_goal.py, launch.sh and logs/. No Git history is shipped.",
+  "contributed_files": {
+    "train_ppo_goal.py": "5f7b10f79ce2e01537a8c0398827502ff4d3eff309af44bb12674fb9e9e205cc",
+    "launch.sh": "c610001c16691fd2cc439bed1e86c2d673c7408b99748fca1418d425528731be"
+  },
+  "frozen_logs": {
+    "origin": "results/experiment_logs/ of `python3 -m autorlbench rerun tasks/environment/tianshou_ppo_shmem_dict_obs_alias` (docker backend) in a GitHub Actions ubuntu-24.04 job (x86-64, 4 vCPUs, kernel 7.0.0-1020-azure), fork commit 5c8de457f7cb05991bf58a6bfa72130585294e7e, which has the same workspace source, train_ppo_goal.py and launch.sh as this package",
+    "run_url": "https://github.com/gloriaowowo/autorlbench-cpu-preflight/actions/runs/47775326309",
+    "image": "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683",
+    "prepare_seconds": 88.23,
+    "experiment_seconds": 698.28,
+    "experiment_exit_code": 1,
+    "passed": true,
+    "timed_out": false,
+    "sanitizing": "none: the files are byte-for-byte copies; the only absolute paths are in-container ones (/workspace, /opt/venv)",
+    "files": {
+      "workspace/logs/launch.log": "d9525d3466561b20308a573740e201866f9964c521db1aecc008285b7a933c30",
+      "workspace/logs/seed_0/eval.jsonl": "1d2d6d2ff20aa5b52fb9611dcd81c1aed6c7a0853ce9a24e0389528e5d2e67ef",
+      "workspace/logs/seed_0/stdout.log": "a9cec6bd7b3bb3d0fccfe3808de1d8a4fc6ace4e79f0cc047c352c8b51a29990",
+      "workspace/logs/seed_1/eval.jsonl": "eaeda44d9bcc33685caaa8b9b5a22e5af2265ff057985ee71aa23b0c066e9ed6",
+      "workspace/logs/seed_1/stdout.log": "dc6d9522af6c9eac32966e9e516e5a66f975d7445da5c6683435c07154c4f8c8",
+      "workspace/logs/seed_2/eval.jsonl": "e7aae00bb30f6b412fa7a49742653fbc826069f806257e39cd8d8d2a3741e3da",
+      "workspace/logs/seed_2/stdout.log": "245aed86b25a31a6457130665b2ca9e52e725b37e936de00cf94fc964e7ab48f"
+    }
+  },
+  "control": {
+    "run_url": "https://github.com/gloriaowowo/autorlbench-cpu-preflight/actions/runs/47769592970",
+    "description": "Same shared image, seeds and settings; arm 'decoder_copy' applies reviewer_notes/decoder_copy.patch. Its scripts differ from the packaged ones in logging only; the shipped-source arm of that run and the harness rerun have the same evaluation values to the last digit for epochs 0-8 of seeds 0-2. The control job ran on a runner with a different kernel build (7.0.0-1018-aws); its epoch-0 evaluation, taken before any training, differs from the shipped-source runs from the 8th significant digit on.",
+    "records": "evaluations/issue/verifier/resources/reviewer_notes/evidence/first_image_run/"
+  },
+  "sanitize_scan": "Words such as bug, fixed, broken, alias and control occur in workspace/ only inside upstream Tianshou files (source, tests, docs, CHANGELOG). The two contributed scripts and the logs contain none of them."
+}

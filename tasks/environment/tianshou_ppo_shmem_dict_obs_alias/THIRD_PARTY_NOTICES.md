@@ -1,0 +1,3 @@
+The `workspace/` tree is a snapshot of [thu-ml/tianshou](https://github.com/thu-ml/tianshou) at commit `628b8d3ddfd4a8323237f960392e22ece9c26337`, distributed under its MIT license (`workspace/LICENSE`). Dot-files and the documentation images were left out; no tracked source file was edited. `workspace/train_ppo_goal.py` and `workspace/launch.sh` are contributed files adapted from Tianshou's own `examples/mujoco/mujoco_ppo.py` and `examples/mujoco/fetch_her_ddpg.py`.
+
+Preparation installs published wheels from PyPI (Gymnasium, Gymnasium-Robotics, MuJoCo and their Python dependencies). Each keeps its original license and attribution; none is redistributed in this repository. The issue verifier is sourced from AutoRLBench's `slime_retool_length_reward_bonus` task.

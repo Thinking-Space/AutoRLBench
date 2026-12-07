@@ -1,0 +1,24 @@
+title = "Shared-memory Dict observations returned as views: PPO stores obs equal to obs_next and ends in NaN"
+license = "MIT"
+created_date = "2026-12-07"
+type = "environment"
+domain = "Robotics"
+tags = ["vector-env", "shared-memory", "observation-aliasing", "nan-divergence", "cpu", "issue-only"]
+[submitter]
+name = "Gloria Tan"
+github = "gloriaowowo"
+[model]
+name = "Two-layer tanh MLP actor-critic (64, 64)"
+[dataset]
+name = "Online FetchReachDense-v4 rollouts (Gymnasium-Robotics, MuJoCo)"
+[training]
+framework = "Tianshou"
+algo = "PPO"
+script = "launch.sh"
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 0
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "With share_memory enabled, SubprocEnvWorker._decode_obs returns the nested arrays of a Dict observation as views of the worker's shared buffer, so the observation the collector keeps for the current step is overwritten by the next step and every stored transition has obs equal to obs_next; PPO on FetchReachDense-v4 reaches about -0.6 to -0.95 mean evaluation return, drifts down to about -1.2 to -1.5, and aborts on NaN policy outputs during epoch 10 of 25 in all three seeds."

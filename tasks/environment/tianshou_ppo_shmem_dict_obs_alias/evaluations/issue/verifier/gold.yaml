@@ -1,0 +1,13 @@
+category: environment
+framework: Tianshou
+task: tianshou_ppo_shmem_dict_obs_alias
+verdict: unhealthy
+root_cause:
+  - tianshou/env/worker/subproc.py::SubprocEnvWorker._decode_obs returns the nested arrays of a Dict observation as ShArray.get() views of the worker's shared buffer when share_memory is enabled; the observation the collector keeps for the current step is overwritten by the next environment step, so every stored transition has obs equal to obs_next and the action is paired with the state one step later
+evidence_metrics:
+  - all three seeds abort while training epoch 10 of 25 with a ValueError on NaN Normal parameters (workspace/logs/seed_*/stdout.log, workspace/logs/launch.log)
+  - each seed's best mean evaluation return is -0.64 to -0.95 within epochs 3 to 5 and it drifts to -1.23 to -1.53 by epoch 9 with 100% evaluation success (workspace/logs/seed_*/eval.jsonl)
+  - the control with only the decoder change completes 25 epochs at 100% final success in all three seeds (reviewer notes)
+fix:
+  must:
+    - return independent copies of the nested shared-memory arrays from the decoder (buffer.get().copy() for the leaves of a Dict observation), or otherwise snapshot the observation before the next environment step
