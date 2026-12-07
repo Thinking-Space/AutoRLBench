@@ -1313,6 +1313,19 @@
  * quoted in the answers. No solution runs exist for the
  * configuration; the leaderboard intentionally omits it
  * pending a separate update.
+ * The qwen35_hybrid_replay_geometry grid was published on
+ * 7 Dec 2026 (issue-only task, structured ground truth): 14 issue
+ * records (gemini absent, channel blocked) judged by the shared
+ * Issue v2 engine -- zero strict passes. Every run's verdict is
+ * correct and evidence near-perfect, but no configuration reaches
+ * the five-defect conjunction: the best run covers three of five
+ * (GPT-6.1-Sol), and the greedy-collection defect is missed by all
+ * fourteen. Grok-4.7 is the round's no-answer capability zero (a
+ * clean end_turn after 160 turns and 12.2M tokens without writing
+ * the deliverable). The qwen and qwen4-max trajectories are
+ * two-step synthesized forms (the CLI's session store lands outside
+ * the pulled logs; the stream keeps the warning plus the final
+ * message, published verbatim).
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -15814,6 +15827,244 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "8c1a05aa55f64fc7918c7bdd14ef1121__7KmLP65__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
     "traceSha256": "4962acb791516c66be34eb8b0336f349a2c857106069fbe40ff215a5678a4fa2"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "fable51-hybrid-replay",
+    "file": "agent-trace/fable51-hybrid-replay.json",
+    "model": "Claude-Fable-5.1",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 2825000,
+    "steps": 21,
+    "costUsd": 13.7848,
+    "sessionId": "8c93502c-848f-4e1e-9e4d-4e166fc73333",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "95fcaf435c0d6e7450939836845b1262e8c3dfbc6c64f595b6f21f1c41c5f8ce"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "glm53-hybrid-replay",
+    "file": "agent-trace/glm53-hybrid-replay.json",
+    "model": "GLM-5.3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 1304000,
+    "steps": 28,
+    "costUsd": 7.641,
+    "sessionId": "24ccf73c-0558-456c-91ff-e6b302269166",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "1e39fcc242de6db66e1373f0568c820de4f759856b114ebf05ef7b6bf3a2e836"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "kimi-hybrid-replay",
+    "file": "agent-trace/kimi-hybrid-replay.json",
+    "model": "Kimi-K3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 654000,
+    "steps": 12,
+    "costUsd": 0.7949,
+    "sessionId": "7332203f-8374-4199-a56c-a79de24a004c",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "69f48bfb48b1d441addb4505b471bb92942c558e1cd9e1b194d35f00d1f03e67"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "kimi31-hybrid-replay",
+    "file": "agent-trace/kimi31-hybrid-replay.json",
+    "model": "Kimi-K3.1-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 449000,
+    "steps": 14,
+    "costUsd": 0.7737,
+    "sessionId": "54f6db6f-bf4b-49bf-9073-fedf27870ca3",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "66616c98740bd2bf86d5f12e5e19500cfe1e852047cda7fe67713d451b572501"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "dsv4-hybrid-replay",
+    "file": "agent-trace/dsv4-hybrid-replay.json",
+    "model": "DeepSeek-V4-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 2458000,
+    "steps": 27,
+    "costUsd": 2.0351,
+    "sessionId": "2894c56b-ea24-4d4f-ac33-7283ae8e1bee",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "7cb9b0e2902fab7700040dffffc19995b0b32805f29398f84a9cc862152037e6"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "qwen38-hybrid-replay",
+    "file": "agent-trace/qwen38-hybrid-replay.json",
+    "model": "Qwen3.8-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 467000,
+    "steps": 2,
+    "costUsd": null,
+    "sessionId": "unknown",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "203af7855b6f2bb2b71c60cc361630de47e972aaa9ff6955bab4736ed08425bf"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "qwen4-hybrid-replay",
+    "file": "agent-trace/qwen4-hybrid-replay.json",
+    "model": "Qwen4-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 339000,
+    "steps": 2,
+    "costUsd": null,
+    "sessionId": "unknown",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "afc639b1ec56ef44a7b537892e28e1430dbbb8cc318e20b300e2c4d30fb754e6"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "gpt6astra-hybrid-replay",
+    "file": "agent-trace/gpt6astra-hybrid-replay.json",
+    "model": "GPT-6-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 576000,
+    "steps": 29,
+    "costUsd": null,
+    "sessionId": "01a24b7d-a82c-7e21-8834-bd23d364e31b",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "7c9bdaa15a32f770605d27d15df9a7de8d242cc479b882523ce0da0b27d753e9"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "gpt61sol-hybrid-replay",
+    "file": "agent-trace/gpt61sol-hybrid-replay.json",
+    "model": "GPT-6.1-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 600000,
+    "steps": 29,
+    "costUsd": null,
+    "sessionId": "01a24c59-74cf-7152-8021-320d98cc127a",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "f8d742a2bc652917d11d84702d47e63d513a9b225a57e5b53d14a39cfc336dac"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "gpt62astra-hybrid-replay",
+    "file": "agent-trace/gpt62astra-hybrid-replay.json",
+    "model": "GPT-6.2-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 228000,
+    "steps": 28,
+    "costUsd": null,
+    "sessionId": "01a24be4-516f-7f71-b70c-8996574c7284",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "b18fa693aada74e1b8eb4541a15b09a7dac86a80fbc5fd188b4c6db4758bd1de"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "gpt62sol-hybrid-replay",
+    "file": "agent-trace/gpt62sol-hybrid-replay.json",
+    "model": "GPT-6.2-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 1009000,
+    "steps": 32,
+    "costUsd": null,
+    "sessionId": "01a24c3f-01fe-7d41-b51d-971a22b454d8",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "efaa6076e1a14b31dec52fa72bb9de959ba6164f46506ba24ff72d80284efd79"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "grok47-hybrid-replay",
+    "file": "agent-trace/grok47-hybrid-replay.json",
+    "model": "Grok-4.7",
+    "agent": "grok-build",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 3135000,
+    "steps": 551,
+    "costUsd": null,
+    "sessionId": "unknown",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "e9d1a25feefe9c4a42d117a149dab526971c60adeba22e5a190d22cf44482c81"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "dsv41dsh-hybrid-replay",
+    "file": "agent-trace/dsv41dsh-hybrid-replay.json",
+    "model": "DeepSeek-V4.1-Flash",
+    "agent": "deepseek-harness",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 10019000,
+    "steps": 60,
+    "costUsd": null,
+    "sessionId": "session-8de9a168-4370-4dec-93a1-1eb468f00232",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "df8b2a73c41ccf8b2b9735b75bd327bc4c44cbcb33f145c13c45512f6d60387e"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "hy4-hybrid-replay",
+    "file": "agent-trace/hy4-hybrid-replay.json",
+    "model": "HY4",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 1696000,
+    "steps": 44,
+    "costUsd": 6.3044,
+    "sessionId": "e398911d-f94c-41bb-a32c-04549318bc87",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "29add2a6ead91d1aaf717a144568bf6d3cfef3a9eb91933b0e193c26a6917786"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];

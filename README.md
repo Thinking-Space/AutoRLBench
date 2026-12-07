@@ -50,21 +50,22 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Codex | 40.0 % | 50.0 % | **43.3 %** |
-| 2 | GPT-6.2-Sol | Codex | 32.5 % | 45.0 % | **36.7 %** |
-| 3 | DeepSeek-V4.1-Flash | Dsh | 25.0 % | 25.0 % | **25.0 %** |
-| 3 | GPT-6.1-Sol | Codex | 25.0 % | 25.0 % | **25.0 %** |
-| 3 | HY4 | Claude Code | 17.5 % | 40.0 % | **25.0 %** |
-| 6 | Claude-Fable-5.1 | Claude Code | 22.5 % | 25.0 % | **23.3 %** |
-| 6 | Qwen4-Max | Qwen Code | 20.0 % | 30.0 % | **23.3 %** |
+| 1 | GPT-6.2-Astra | Codex | 39.0 % | 50.0 % | **42.6 %** |
+| 2 | GPT-6.2-Sol | Codex | 31.7 % | 45.0 % | **36.1 %** |
+| 3 | DeepSeek-V4.1-Flash | Dsh | 24.4 % | 25.0 % | **24.6 %** |
+| 3 | GPT-6.1-Sol | Codex | 24.4 % | 25.0 % | **24.6 %** |
+| 3 | HY4 | Claude Code | 17.1 % | 40.0 % | **24.6 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 22.0 % | 25.0 % | **23.0 %** |
+| 6 | Qwen4-Max | Qwen Code | 19.5 % | 30.0 % | **23.0 %** |
 | 8 | Gemini-4-Argon | Claude Code | 13.5 % | 43.8 % | **22.6 %** |
-| 9 | GPT-6-Astra | Codex | 22.5 % | 20.0 % | **21.7 %** |
-| 10 | Qwen3.8-Max | Qwen Code | 15.0 % | 30.0 % | **20.0 %** |
-| 11 | GLM-5.3 | Claude Code | 17.5 % | 20.0 % | **18.3 %** |
-| 12 | Grok-4.7 | Grok Build | 2.5 % | 15.0 % | **6.7 %** |
-| 12 | Kimi-K3.1-Pro | Claude Code | 2.5 % | 15.0 % | **6.7 %** |
-| 14 | DeepSeek-V4-Pro | Claude Code | 2.5 % | 5.0 % | **3.3 %** |
+| 9 | GPT-6-Astra | Codex | 22.0 % | 20.0 % | **21.3 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 14.6 % | 30.0 % | **19.7 %** |
+| 11 | GLM-5.3 | Claude Code | 17.1 % | 20.0 % | **18.0 %** |
+| 12 | Grok-4.7 | Grok Build | 2.4 % | 15.0 % | **6.6 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.4 % | 15.0 % | **6.6 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.4 % | 5.0 % | **3.3 %** |
 | 14 | Kimi-K3 | Claude Code | 0.0 % | 10.0 % | **3.3 %** |
+
 
 [Machine-readable results](page/latest-results.json) · [Evaluation protocol](autorlbench/issue_eval/README.md)
 

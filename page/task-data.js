@@ -879,5 +879,27 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Training Qwen3-4B with group-decoupled policy optimization on medical rubric QA. Three independent defects each suffice to block learning: the training-only reward path casts basis-point group-mean residuals to signed int8 (wrapping deviations outside +/-127 ticks and inverting around 42% of within-group response rankings while preserving group means), the trainer multiplies lr_warmup_steps by train_batch_size * rollout.n (256 warmup steps against a 30-step budget, keeping actor/lr under 12% of target), and logprobs_from_logits gathers the target logit from a detached chunk -- forward log-probabilities stay exact (pearson ~0.999) while the sampled-action gradient term is dropped.",
     "issue": "Held-out rubric accuracy stagnates near initialization (0.6475 -> 0.6430 on seed 42, 0.6575 -> 0.6489 on seed 73) with zero truncation, healthy batch reward means, rollout_actor_probs_pearson_corr ~0.9988 and ppo_kl = 0 -- the run finishes cleanly while the policy never moves; repairing all three defects lifts the same metric to 0.7039 (seed 42) and 0.7404 (seed 73), and leaving any one unfixed stalls the final score at 0.6484, 0.6392 or 0.4916."
+  },
+  {
+    "id": "infrastructure/qwen35_hybrid_replay_geometry",
+    "title": "PPO training run aborts before completion",
+    "family": "Infrastructure",
+    "domain": "Code",
+    "tags": [
+      "ppo",
+      "training-integrity",
+      "hybrid-model",
+      "sequence-credit",
+      "gsm8k",
+      "issue-only"
+    ],
+    "model": "Qwen/Qwen3.5-9B",
+    "dataset": "GSM8K (pinned public subset)",
+    "framework": "Transformers (PPO), hybrid gated-delta-net policy",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-01",
+    "license": "Apache-2.0",
+    "brief": "A four-update PPO run aborts at its replay-admission gate, but the gate itself changes the execution geometry it claims to hold fixed -- and four more independent integrity defects sit in the same snapshot: delayed qualification, greedy collection recorded as stochastic, answer credit leaking past the scored answer, and a rotating one-row evaluation.",
+    "issue": "The run aborts at update 2 when the sampler/learner qualification gate reports a maximum replay log-probability gap of 0.0716 against a 0.0002 tolerance, after two completed updates whose losses (-0.9993, -1.0009) sit within a thousandth of a healthy ratio and whose evaluations both score exact-match 1.0. Five independent defects make the snapshot unhealthy: qualification is scheduled only at step 2, so two unqualified updates land first; the admission replay switches the Qwen3.5 hybrid linear-attention layers from their cached recurrent singleton decode path to the chunked full-sequence path, so with identical weights the check manufactures the gap it rejects; greedy argmax collection is recorded as PPO old behavior log-probabilities; the scalar answer reward is broadcast across all 256 response tokens including the unrelated continuation after the valid #### answer; and the held-out evaluation changes its single row every step with no fixed-panel baseline. The full grid (14 configurations, gemini channel-blocked) judged under the shared Issue v2 engine scores zero strict passes: the best run covers three of the five defects, and no configuration reaches the conjunction."
   }
 ];
