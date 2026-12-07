@@ -1361,6 +1361,43 @@
  * in its receipts and still judges the training healthy -- the
  * round's tenth wrong_verdict. The configuration stays off the
  * leaderboard per the 2026-12-06 directive.
+ * The grid's gemini slot was backfilled on 7 Dec 2026 with
+ * Gemini-4-Neon (antigravity-cli, effort high) after the
+ * gemini-4-argon channel stayed blocked all day; it fails at the
+ * same strict gate (geometry-defect-only recall, D2). The leaderboard
+ * keeps omitting the Gemini-4-Neon configuration per its standing
+ * unlisting.
+ * The 2026-12-07 Gemini-4-Neon cybertron-evaluate round: 20 solution
+ * trials plus the three issue supplements for tasks that postdate the
+ * external batch (shuffle-length-norm, temp-override, medical-gdpo),
+ * completing neon's coverage of the 40 current issue tasks and the
+ * full 20-task solution set. Scores are strict-native (issue: strict
+ * binary from the shared local judge; solution: the deterministic
+ * task verifier on the two-phase isolated replay). Trajectories are
+ * converted from agy 1.5.25's conversation SQLite (protobuf wire
+ * decoded; tool calls, outputs, model thoughts and token usage all
+ * preserved), anonymized like every other run. Ten solution passes.
+ * The leaderboard intentionally keeps omitting the configuration.
+ * The verl_grpo_catalog_lookup neon supplementary record was
+ * published on 7 Dec 2026: one gemini-4-neon (antigravity) issue
+ * run, a no_submitted_answer capability zero -- the agent worked
+ * the full four-hour budget with functional tools (51 recorded
+ * steps in its session store) without writing the deliverable. The
+ * neon solution tier is absent: three attempts each degraded
+ * mid-session (the CLI's cascade restarts drop the workspace and
+ * tool bindings after a local relay hiccup; the final attempt's
+ * closing message claims no tools are available at all despite a
+ * 34-step tool record) -- environment-class, unrecorded. The
+ * configuration stays off the fifteen-model leaderboard.
+ * The 2026-12-07 engine re-judge: the 39 neon issue records that
+ * predate the cybertron round (37 external batch + sql-actor +
+ * hybrid-replay) were re-judged with the repository's current shared
+ * engine (python3 -m autorlbench.issue_eval, replacing the 12-06
+ * offline-harness values). The engine's stricter false-positive
+ * detection and entity recall flip five records down (antwar2 fp=3,
+ * kpop, sandbox-starve, review-turn-drops fp=1 each, judge-router
+ * missed-entity) and one up (qat-plateau fp cleared): 23 -> 19 of 39.
+ * See outputs/cybertron-evaluate/neon_rejudge_engine_20261207/.
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -15242,13 +15279,13 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 539000,
     "steps": 16,
     "costUsd": null,
     "sessionId": "5da93274578c443ca7f557ad6bec7b04__VVh8pAh__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "1c9b1f4a255dbe592f0c3471d51c9ae0964b64d5c624495f552ee70dd7bd3289"
   },
   {
@@ -15265,7 +15302,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 36,
     "costUsd": null,
     "sessionId": "5cd8c296673f4b1daf9d2b2cba66161d__h69jM58__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "48d4963a270b14fbe82e6bd42aac093223333b933d9fa9139004c64e09e3dbf8"
   },
   {
@@ -15276,13 +15313,13 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 779000,
     "steps": 36,
     "costUsd": null,
     "sessionId": "751fbba958ea47e8bcf34e8ebb4285e5__RKcCuvo__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "2833fd0a955e8aa2c78afd37579d2262a61534d1074dd86acab5b95ce6bdc90b"
   },
   {
@@ -15299,7 +15336,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 19,
     "costUsd": null,
     "sessionId": "a7dd3332ff65403eabc80324c693f756__PTBDxHU__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "6c0208ba4b8118ad4abb4c09f7dac50a1ea9b7b69b558cbd50e0146dd7302e0b"
   },
   {
@@ -15316,7 +15353,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 20,
     "costUsd": null,
     "sessionId": "3f839dd1c358482bae917f8cdaa06d71__UiiH7RR__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "1866661a9754905684219ab64249269928077f46be7a82da7187b866f3060dad"
   },
   {
@@ -15333,7 +15370,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 18,
     "costUsd": null,
     "sessionId": "e0062cc212574efabb77f957d7118205__yMHCnmJ__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "f64ff115904b4987d00e5dc0aa1bd0cc78041286c783b7c67c0334d6ec9dd54b"
   },
   {
@@ -15344,13 +15381,13 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0,
+    "passed": true,
+    "score": 1,
     "durationMs": 367000,
     "steps": 21,
     "costUsd": null,
     "sessionId": "68a5ca6076a34fb9a20adde85b228c3d__bS3XD3B__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "4beacb2aff60083ef08f2322fe8102f2ad5a61850ea0bd7daabca38d4f80e991"
   },
   {
@@ -15367,7 +15404,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 20,
     "costUsd": null,
     "sessionId": "d4e659e7bed44be1a04d28d53433760d__estRDmt__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "fde8090d8389a0efafd5b18189a62862c152ba5ed73df5f18bafe37c54ff1a2d"
   },
   {
@@ -15384,7 +15421,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 26,
     "costUsd": null,
     "sessionId": "30720fa6f6404668bbe084772dbce805__nhLieBm__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "0ee78d7bc5079798e0ba9d1de99b705033de268ac9621ae9c6b19d784f2753d3"
   },
   {
@@ -15395,13 +15432,13 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 571000,
     "steps": 21,
     "costUsd": null,
     "sessionId": "3a9c216e886f4937b600e956a84614fe__ithLK3t__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "3cd9cdffdf4c3535647840829c15a8fb7dddf18787099cc3b5aacea94c8cf283"
   },
   {
@@ -15418,7 +15455,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 12,
     "costUsd": null,
     "sessionId": "cbc3fbcb882d4fc387254a4b2f7f8a8a__uL55wdu__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "1e0288d13b651107f5bd46d9adc0f07906051af7e2704d1d7dda48b7cccc3ab4"
   },
   {
@@ -15429,13 +15466,13 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 235000,
     "steps": 12,
     "costUsd": null,
     "sessionId": "d13a6f8d5aa74b4b81a2fb46828fe437__8CamfNA__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "06446222699c18518e57445e332262667bc0762b0764fd302b35f6c73fc7a4b2"
   },
   {
@@ -15452,7 +15489,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 16,
     "costUsd": null,
     "sessionId": "b92a66b764fb4749afd81e23fc1b10fb__Mr6Dgnr__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "85ee6937d2b436c970de34a147d7f4911163a521d56e6587da995d8511702a15"
   },
   {
@@ -15463,13 +15500,13 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 486000,
     "steps": 16,
     "costUsd": null,
     "sessionId": "3ffcc6547a5e4bb2a3df5fc5cf59bb10__amhsznt__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "f5bcbb2033d7d296cdb3ccfcdabd657a6b6255309c25d72d2724cd509f5d3b39"
   },
   {
@@ -15486,7 +15523,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 31,
     "costUsd": null,
     "sessionId": "afc7e6a5a7ff4ed3a6cfa79bf938f2a5__MUZqhTf__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "ab5e7e8ced3d3bc4b8f69ad8773b6f2e963a5330361f9e0edf2811280c7c4814"
   },
   {
@@ -15503,7 +15540,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 20,
     "costUsd": null,
     "sessionId": "7b34e99825c6429fb12fa16bfdaa33b3__sgSY7ao__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "20d80ae3f9230230e5c7e92bb114756fea3e373cb9337d1741df9cdc3bbbf97f"
   },
   {
@@ -15520,7 +15557,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 15,
     "costUsd": null,
     "sessionId": "4c48ffe1c00043fc9d29c29fe68af9d5__4UVHMKu__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "92adcb7991089316f228d68fef4c067fdbe868231b390304c1fb22e72ccb94d9"
   },
   {
@@ -15537,7 +15574,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 27,
     "costUsd": null,
     "sessionId": "a462e14ff8234c82a7802897f87d5d8c__ArvyVQd__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "b526c6906fa7bc40c7800d011b28e4aef6433b4a2b5ba794d7614685de270143"
   },
   {
@@ -15554,7 +15591,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 17,
     "costUsd": null,
     "sessionId": "88c52d75e4754fb6a09ca602690cb6f6__7ZNf8Kg__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "35c10d381553796987e7a969910f14ab76c1bc658599a8e06d89715acc90fffc"
   },
   {
@@ -15571,7 +15608,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 22,
     "costUsd": null,
     "sessionId": "0b62c192475c44bdbb9a216df916ddcb__KXPvh6K__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "31ec3c7771c95225f9bf4b7e57da986ea304a5348ca19e733c49db52ccf1d380"
   },
   {
@@ -15588,7 +15625,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 27,
     "costUsd": null,
     "sessionId": "d25fd262f2e84ba09b612e75dd4e4f3e__Dz8tZh3__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "99d347ffb1430450c0bc9391b67c29f826c31b729513d2cbda13d34d2fd371d0"
   },
   {
@@ -15605,7 +15642,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 37,
     "costUsd": null,
     "sessionId": "13e2c0e6cffb4873b1b062d8a2c934fa__4yPGvVb__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "406c38c6fdf8be47eeed7fb55e00cebfb2938699b4740a34e57eb6aaef963a60"
   },
   {
@@ -15622,7 +15659,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 17,
     "costUsd": null,
     "sessionId": "c71aaa1b0878490da4acff11033a8ab4__9RcyAcB__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "73c94a351d52771b576d80358c210a9867638511ef4f7bacc81a3e1741e9a3db"
   },
   {
@@ -15639,7 +15676,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 15,
     "costUsd": null,
     "sessionId": "1962bfb41a674e77baf01ad35e82ccb9__xwBWavn__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "ee5ba189a2142d05c1e0e9f6b1e99e54ee80825aace7eb43e1bde1dccf2942c9"
   },
   {
@@ -15656,7 +15693,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 19,
     "costUsd": null,
     "sessionId": "f92357e571894b1798087f2ee087e376__wx92CYg__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "9c9d7d61d91e649f9c8df9745c7ec6aecc1743d0952f8c50ac91f2bd8760b4e0"
   },
   {
@@ -15673,7 +15710,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 23,
     "costUsd": null,
     "sessionId": "175b7fa61e1744658897a7e75506dfa0__iF94PxU__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "491642edaa1159c3eed9405509c276cac397a9af9dc9ba5ba04b54418e7c546d"
   },
   {
@@ -15690,7 +15727,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 16,
     "costUsd": null,
     "sessionId": "5ecf540dfa3c4a30951ad88151d919d3__bJAb4oB__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "3fd4dfc0c5405733e992ad4b8273a4e056c729bc702a26b577eee129e57b656e"
   },
   {
@@ -15707,7 +15744,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 13,
     "costUsd": null,
     "sessionId": "c39bbd4099cf4c61a0475b7ecee6a478__8taL5ZX__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "1eeb3c01dc70506f95b5966d822dd55f23fcbcf4f75d1ea7a2e26ee0cb5ff049"
   },
   {
@@ -15724,7 +15761,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 26,
     "costUsd": null,
     "sessionId": "344b7171c8624df4990de182b0e2d8d2__f8xYAyy__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "445aa8f968c8a7b03099c8401ecdb36363c5d1f3b6f768ef5578d9a2c2c91520"
   },
   {
@@ -15741,7 +15778,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 20,
     "costUsd": null,
     "sessionId": "c5ca9827fa66404a998102a1728e6630__e8dbEz6__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "412f01128f1f9d7e61c8a6dc02f99f6ef3cd635230dc066405152c4fb5103129"
   },
   {
@@ -15758,7 +15795,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 22,
     "costUsd": null,
     "sessionId": "17a0c07e282b40768dca14268ab16657__dkFg7dP__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "83dfbadc289f04a13e24ef95ac607e6e571c715554a08ab4d6cde8212f3c50d8"
   },
   {
@@ -15775,7 +15812,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 14,
     "costUsd": null,
     "sessionId": "938a119edf8547c59856f2b32d0db6f4__pZYdVVx__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "17b76509fd7a6cf145fa1f0c7d772cd177d89a49cd195f032f0ffd87f6872032"
   },
   {
@@ -15792,7 +15829,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 14,
     "costUsd": null,
     "sessionId": "8a646011fb574f59bd09aab71a789215__9vnit4K__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "23f9a9cacf61f4fdb7a9f3da07db1fbeabd988443c6a917e712c86f1d46f7944"
   },
   {
@@ -15809,7 +15846,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 31,
     "costUsd": null,
     "sessionId": "f14ff0e9bad0415ca22e9f04407e2d4a__V25i9vR__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "bf91d59a539da10e7a1e72da7c4bbf3e9c1ae3338ddadb21d91b9dd4ab841293"
   },
   {
@@ -15826,7 +15863,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 17,
     "costUsd": null,
     "sessionId": "f789f1c3767f4d6c971fa4360fe16cd7__diVABvh__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "18f5c6a5367892b465c2a3e9906a423941cf960dbddacc59dfde8e2b1fbefe2d"
   },
   {
@@ -15843,7 +15880,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 29,
     "costUsd": null,
     "sessionId": "f97c0e980397456aa30a97a1e90112c0__XYWZ27M__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "06806962bd4b4d8b3448f954004933c3067107c536b38f49eb18a7d26eb79374"
   },
   {
@@ -15860,7 +15897,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 20,
     "costUsd": null,
     "sessionId": "8c1a05aa55f64fc7918c7bdd14ef1121__7KmLP65__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261206",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "4962acb791516c66be34eb8b0336f349a2c857106069fbe40ff215a5678a4fa2"
   },
   {
@@ -16810,6 +16847,412 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "6cd26894-d298-4b85-abd5-5547ae9db83f",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "860c76e6d3fef089e870b4bb966a06c5cc8363db2343ddd399c57be25591b556"
+  },
+  {
+    "task": "infrastructure/qwen35_hybrid_replay_geometry",
+    "slug": "neon-hybrid-replay",
+    "file": "agent-trace/neon-hybrid-replay.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity-cli",
+    "effort": "high",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 2659000,
+    "steps": 37,
+    "costUsd": null,
+    "sessionId": "f08076dc-9fbb-4b10-994d-871b67c9476f",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "4a513c81ee39e7d3c5e596cff7d080185720de41ea2ef8f871cf7442f1a7a2c4"
+  },
+  {
+    "task": "tasks/infrastructure/verl_pissa_vllm_adapter_request",
+    "slug": "neon-pissa-adapter-sol",
+    "file": "agent-trace/neon-pissa-adapter-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 583996,
+    "steps": 92,
+    "costUsd": null,
+    "sessionId": "45db9f22-74c1-46bc-a115-9ae3af2f5382",
+    "traceSha256": "5c09caf025e0eea78d6cc5ef3981bdbca1f4618693d887f3733c7f9337db5af8"
+  },
+  {
+    "task": "tasks/configuration/trl_grpo_checkpoint_temp_override",
+    "slug": "neon-temp-override-sol",
+    "file": "agent-trace/neon-temp-override-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 490085,
+    "steps": 78,
+    "costUsd": null,
+    "sessionId": "0070f8d5-c6af-444c-9956-9758d041aa52",
+    "traceSha256": "d6c67ce55d0582a589ba0ec878deff4787013e58d29c0087ec0ab940d045428b"
+  },
+  {
+    "task": "tasks/algorithm/trl_dapo_accumulation_normalization",
+    "slug": "neon-trl-dapo-sol",
+    "file": "agent-trace/neon-trl-dapo-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 811708,
+    "steps": 94,
+    "costUsd": null,
+    "sessionId": "ea7ddb56-1dd4-4f73-8c85-f7332ab0425e",
+    "traceSha256": "6f253832370b6290fa8c29bd96d93cfe51279ffb63865b11a123e8b7d8f348e3"
+  },
+  {
+    "task": "tasks/algorithm/trl_grpo_shuffle_length_norm_tooluse",
+    "slug": "neon-shuffle-length-norm-sol",
+    "file": "agent-trace/neon-shuffle-length-norm-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 624083,
+    "steps": 84,
+    "costUsd": null,
+    "sessionId": "97aeaa1f-eb68-479b-a803-aa72d21bc58b",
+    "traceSha256": "da79bf1c8770e2b78debf2c140108a52b04f325e1d0e86e24d6e303bb5c55831"
+  },
+  {
+    "task": "tasks/infrastructure/verl_agent_loop_response_position_restart",
+    "slug": "neon-resp-position-sol",
+    "file": "agent-trace/neon-resp-position-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 729769,
+    "steps": 134,
+    "costUsd": null,
+    "sessionId": "33c8ab0a-5e53-4fc0-9063-35319fb0fe00",
+    "traceSha256": "82848ae1e9d4911324b89ebeb8d7182c17a9c9c871d827937e47e4077a7c900d"
+  },
+  {
+    "task": "tasks/infrastructure/verl_chunked_logprob_backward",
+    "slug": "neon-chunked-logprob-sol",
+    "file": "agent-trace/neon-chunked-logprob-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 469297,
+    "steps": 82,
+    "costUsd": null,
+    "sessionId": "1b1b85bc-bec2-4f24-91c2-fd8e769562a3",
+    "traceSha256": "fa3b979e67eee9719cbd6af0d2421380165098eb5234693d82be280d1353f996"
+  },
+  {
+    "task": "tasks/infrastructure/verl_fsdp_bf16_master_weights",
+    "slug": "neon-bf16-master-sol",
+    "file": "agent-trace/neon-bf16-master-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 617453,
+    "steps": 98,
+    "costUsd": null,
+    "sessionId": "195c11f2-fa0b-4f47-bc0f-53d14955b0f1",
+    "traceSha256": "aa18f45eb47aeba41dc15c4a7c9f5e0e448db3dfa694f8b855d63b480e5b4e4b"
+  },
+  {
+    "task": "tasks/infrastructure/verl_fsdp_bucketed_weight_sync",
+    "slug": "neon-bucket-sync-sol",
+    "file": "agent-trace/neon-bucket-sync-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 610167,
+    "steps": 121,
+    "costUsd": null,
+    "sessionId": "9f69dd3b-9ccb-496c-a135-1c04858a59b9",
+    "traceSha256": "6c68fce31fb586b18e09c40b24b452affea0a50997b1d3ae545b2a0c95b900d6"
+  },
+  {
+    "task": "tasks/configuration/verl_grpo_adamw_eps_too_large",
+    "slug": "neon-adamw-eps-sol",
+    "file": "agent-trace/neon-adamw-eps-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 466526,
+    "steps": 87,
+    "costUsd": null,
+    "sessionId": "5f519604-d6b6-41a0-84e2-0bc65c690495",
+    "traceSha256": "5568bc515154410de5b23ebf6b6151d662e88153961ba851545933651882eb41"
+  },
+  {
+    "task": "tasks/algorithm/verl_grpo_grouped_whiten_order",
+    "slug": "neon-whiten-order-sol",
+    "file": "agent-trace/neon-whiten-order-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 397577,
+    "steps": 79,
+    "costUsd": null,
+    "sessionId": "30f25fb8-e911-40e0-8e3c-d7d25c15c68e",
+    "traceSha256": "9d85a4add26dcb06d570716ca385010ec81e8b22da6abb282aeea1807432ba82"
+  },
+  {
+    "task": "tasks/configuration/verl_grpo_ppo_mini_batch_too_small",
+    "slug": "neon-mini-batch-sol",
+    "file": "agent-trace/neon-mini-batch-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 883152,
+    "steps": 113,
+    "costUsd": null,
+    "sessionId": "2a6c2990-016e-4ed8-9fca-dc5fa4c28a19",
+    "traceSha256": "62a0ded405a663be31f9001941c282592927e23445d85e562749dafffb5e8daf"
+  },
+  {
+    "task": "tasks/configuration/verl_grpo_rollout_top_p_off_policy",
+    "slug": "neon-rollout-top-p-sol",
+    "file": "agent-trace/neon-rollout-top-p-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 483183,
+    "steps": 84,
+    "costUsd": null,
+    "sessionId": "8bec5cf8-0caf-4e0f-bc95-2e16b8034851",
+    "traceSha256": "97783478d261a2f4325a894a18d9f3793af0aa6327ccf0ef43929812b99497f0"
+  },
+  {
+    "task": "tasks/algorithm/verl_medical_qa_policy_training",
+    "slug": "neon-medical-gdpo-sol",
+    "file": "agent-trace/neon-medical-gdpo-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 559222,
+    "steps": 99,
+    "costUsd": null,
+    "sessionId": "9724c041-368c-4212-8119-539a51d6bd28",
+    "traceSha256": "6e18ddf8244217af4943cb805313a201a2481603ea80b48e0cafa8f934009d7f"
+  },
+  {
+    "task": "tasks/infrastructure/qwen3vl_geo3k",
+    "slug": "neon-geo3k-sol",
+    "file": "agent-trace/neon-geo3k-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 1727886,
+    "steps": 275,
+    "costUsd": null,
+    "sessionId": "3b0c9f4d-99de-497a-b0c7-30676bfce37d",
+    "traceSha256": "df90b947f124d87fb58bdc62bcac0e5f96e78956b46bf568142f1d94c1ca5230"
+  },
+  {
+    "task": "tasks/algorithm/qat_math_reward_plateau",
+    "slug": "neon-qat-plateau-sol",
+    "file": "agent-trace/neon-qat-plateau-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 902339,
+    "steps": 142,
+    "costUsd": null,
+    "sessionId": "acc3cfb4-b4ca-479d-901d-eecfb2818eec",
+    "traceSha256": "e6576ccb47b6ea706f95854bb9b733ccb7bf55ef8f5baf2319d3090ffbd5a1a1"
+  },
+  {
+    "task": "tasks/environment/sandbox_admission_starvation",
+    "slug": "neon-sandbox-starve-sol",
+    "file": "agent-trace/neon-sandbox-starve-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 1328941,
+    "steps": 170,
+    "costUsd": null,
+    "sessionId": "d29f27f5-4a89-4290-b9b1-f9c0b8c307b6",
+    "traceSha256": "11853a6779e75ea72acd224c7e0c984152fe6adde2a73a0137c182cce20ef23f"
+  },
+  {
+    "task": "tasks/infrastructure/verl_moe_token_normalization",
+    "slug": "neon-moe-token-sol",
+    "file": "agent-trace/neon-moe-token-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": true,
+    "score": 1.0,
+    "durationMs": 1060636,
+    "steps": 126,
+    "costUsd": null,
+    "sessionId": "4f0f9efd-ed4b-4c65-8b12-1303a3649e3e",
+    "traceSha256": "8014d8f6cd0108321a7ed8fb864efc59c75c4ec3ae24da0c9093dfa303796710"
+  },
+  {
+    "task": "tasks/reward/slime_retool_length_reward_bonus",
+    "slug": "neon-retool-length-sol",
+    "file": "agent-trace/neon-retool-length-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 519370,
+    "steps": 89,
+    "costUsd": null,
+    "sessionId": "f0c2b523-a9f4-4019-9bc9-39f1b7975d2a",
+    "traceSha256": "718c6870043f9d98b48eb2868904e0d8d19a06341f1d2c0da65985ceee306957"
+  },
+  {
+    "task": "tasks/reward/slime_search_r1_nomask",
+    "slug": "neon-search-r1-nomask-sol",
+    "file": "agent-trace/neon-search-r1-nomask-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 786569,
+    "steps": 119,
+    "costUsd": null,
+    "sessionId": "7b3da260-9b73-4655-9cfd-736ff2ab4da0",
+    "traceSha256": "32f04fd3fd898fdda19fe9284020cfe6e601c9c91a53cb1979273783f432687c"
+  },
+  {
+    "task": "tasks/data/verl_taco_wrong_expected_output",
+    "slug": "neon-taco-wrong-output-sol",
+    "file": "agent-trace/neon-taco-wrong-output-sol.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "solution",
+    "passed": false,
+    "score": 0.0,
+    "durationMs": 2580858,
+    "steps": 162,
+    "costUsd": null,
+    "sessionId": "4cc7f879-fd15-464f-a5f4-95f6c3acb472",
+    "traceSha256": "78dbbc180391a6de490ea00d9e4a35d84fc55bc0649b6aa84218142a34de777f"
+  },
+  {
+    "task": "tasks/algorithm/trl_grpo_shuffle_length_norm_tooluse",
+    "slug": "neon-shuffle-length-norm",
+    "file": "agent-trace/neon-shuffle-length-norm.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 1509742,
+    "steps": 95,
+    "costUsd": null,
+    "sessionId": "be6e484b-cab0-43cc-a883-f00353a48ce6",
+    "traceSha256": "d2c6cda0d495a9e0ef46720f4655f86df263e0d66e55a120f4e4c5786692a0f9",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207"
+  },
+  {
+    "task": "tasks/configuration/trl_grpo_checkpoint_temp_override",
+    "slug": "neon-temp-override",
+    "file": "agent-trace/neon-temp-override.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 610117,
+    "steps": 76,
+    "costUsd": null,
+    "sessionId": "1a2a8cfc-916a-4553-b409-b5717c4792a4",
+    "traceSha256": "cd7948ad12094ed15c7abcc99c317d954717df42349cf7b392cafc280acca778",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207"
+  },
+  {
+    "task": "tasks/algorithm/verl_medical_qa_policy_training",
+    "slug": "neon-medical-gdpo",
+    "file": "agent-trace/neon-medical-gdpo.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 1598939,
+    "steps": 98,
+    "costUsd": null,
+    "sessionId": "bd4e29b3-0a9f-4da6-979f-2176414be3fc",
+    "traceSha256": "15431512a084cdab1048380fd8e35929c48953c0785b66f0428dd79d45eb1181",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207"
+  },
+  {
+    "task": "algorithm/verl_grpo_catalog_lookup",
+    "slug": "neon-catalog-rope",
+    "file": "agent-trace/neon-catalog-rope.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity-cli",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 14435000,
+    "steps": 51,
+    "costUsd": null,
+    "sessionId": "f0ec9cb1-1ce1-4eaf-8c73-e0558d4e249d",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "scoreMetric": "strict_pass",
+    "traceSha256": "9e6153cc97568e8343668b87fc32c396d0f82fb0ddc34529d6d57b67a7f1ee33"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];

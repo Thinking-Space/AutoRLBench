@@ -46,6 +46,8 @@ const TEAM = [
     { name: 'Jiaye Lin', handle: 'ljy2222', affiliation: 'Tsinghua University' },
     { name: 'Maoqi Liu', handle: 'Estrellajer', affiliation: 'Beijing University of Posts and Telecommunications' },
     { name: 'Qingle Liu', handle: 'Aoraku', affiliation: 'Tsinghua University' },
+    { name: 'Yanzhou Wang', handle: 'enjoythelogic-cloud', affiliation: 'Tsinghua University' },
+    { name: 'Shuhan Wang', handle: 'Susan0711', affiliation: 'Tsinghua University' },
     { name: 'Jianing Yin', handle: 'CatherineYin1213', affiliation: 'University of Pennsylvania' },
     { name: 'Purva Chiniya', handle: 'PurvaChiniya', affiliation: 'Independent Researcher' },
     { name: 'Haoxuan Pan', handle: 'merak0514', affiliation: 'Tsinghua University' },

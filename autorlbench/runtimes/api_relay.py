@@ -144,6 +144,13 @@ class BrokerHandler(BaseHTTPRequestHandler):
         parts = target.path.split("/", 2)
         family = parts[1] if len(parts) > 1 else ""
         suffix = "/" + parts[2] if len(parts) > 2 else ""
+        # OpenAI SDK clients whose base URL was not given a /v1 suffix insert
+        # the version segment themselves (e.g. agy's enterprise-gateway mode
+        # calls <relay>/openai/v1/chat/completions). The upstream base URL
+        # already carries its own version path, so normalize the client-side
+        # /v1 away instead of rejecting the route.
+        if family == "openai" and suffix.startswith("/v1/"):
+            suffix = suffix[3:]
         endpoint = self.server.endpoints.get(family)
         google_route = family == "google" and self.command == "POST" and re.fullmatch(r"/v1(?:beta)?/models/[A-Za-z0-9_.-]+:(?:generateContent|streamGenerateContent|countTokens)", suffix)
         if not endpoint or not ((self.command, suffix) in ROUTES.get(family, set()) or google_route):

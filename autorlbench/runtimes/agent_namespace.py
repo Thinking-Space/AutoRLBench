@@ -39,6 +39,15 @@ ENV_KEYS = frozenset({
     # thinking budgets (claude-code sends one at effort=max); run_trial only
     # forwards it when explicitly set, so every other config is unaffected.
     "MAX_THINKING_TOKENS",
+    # antigravity-cli (agy) drives its model traffic through the fixed inference
+    # broker as an enterprise model gateway (OpenAI wire protocol on the loopback
+    # relay). The URL and key cross the namespace boundary exactly like the other
+    # CLI credentials; the tier vars pin auxiliary background tasks to the
+    # operator-selected model so the broker's model gate never rejects them.
+    "AGY_LLM_GATEWAY_URL", "AGY_LLM_GATEWAY_API_KEY", "AGY_LLM_GATEWAY_MODELS",
+    "AGY_LLM_GATEWAY_EXTRA_MODELS", "AGY_LLM_GATEWAY_WIRE_PROTOCOL",
+    "AGY_LLM_GATEWAY_TIER_FLASH", "AGY_LLM_GATEWAY_TIER_FLASH_LITE",
+    "AGY_LLM_GATEWAY_TIER_PRO", "GEMINI_CLI_TRUST_WORKSPACE",
 })
 
 
@@ -633,7 +642,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--logs", type=Path)
     parser.add_argument("--launcher", type=Path)
     parser.add_argument("--cli-root", action="append", default=[])
-    parser.add_argument("--cli", choices=("claude", "codex", "qwen", "dsh", "grok"))
+    parser.add_argument("--cli", choices=("claude", "codex", "qwen", "dsh", "grok", "agy"))
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
