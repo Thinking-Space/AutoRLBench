@@ -1507,12 +1507,7 @@ def two_hot_decode(logits: torch.Tensor, bins: torch.Tensor) -> torch.Tensor:
 
     Returns:
         The softmax-weighted expectation with the trailing category dimension
-        removed, preserving the dtype and device of ``logits``. Mirrored bins are
-        paired through their probability difference before the products are
-        summed, so an antisymmetric support such as the default symexp grid
-        decodes uniform probabilities to exactly zero under any reduction
-        order or fused multiply-add contraction, including the kernels that
-        :func:`torch.compile` emits.
+        removed, preserving the dtype and device of ``logits``.
 
     Examples:
         >>> import torch

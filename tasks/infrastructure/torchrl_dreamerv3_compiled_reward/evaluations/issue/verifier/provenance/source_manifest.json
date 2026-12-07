@@ -2,7 +2,7 @@
   "schema": "source-evidence-export-v2",
   "historical_job": 2111321,
   "execution_kind": "author_direct_launch",
-  "scope": "Frozen historical evidence from the exact published source, executed by the author launcher inside the declared digest. This is not an official harness rerun receipt. Metrics are unmodified; only absolute path labels are sanitized.",
+  "scope": "Frozen historical evidence executed from the recorded source in the declared digest. The published source removes only one upstream docstring explanation; original source bytes and historical receipts remain preserved. Metrics are unmodified; absolute path labels and that documented source paragraph are sanitized.",
   "files": [
     {
       "raw": "author_run/results/experiment/metrics.jsonl",
@@ -52,6 +52,13 @@
       "before_sha256": "00504b23217f42424c1c27b2c0bb22ab862c2eca0bf9f82c064f87321a99539e",
       "after_sha256": "2eb0667828fcacdafa143cce661f931f6967c06e4638ccb942bbb0075c7485ff",
       "transform": "literal absolute runtime path labels only"
+    },
+    {
+      "raw": "author_run/workspace/rl/torchrl/modules/models/model_based.py",
+      "public": "workspace/rl/torchrl/modules/models/model_based.py",
+      "before_sha256": "a92d48552cf935f4eaa2866a99a3e052a7d303e94d2a51ef98d7799348a3ea61",
+      "after_sha256": "bdda74b05e2242694fe15e1dc07fd13170084021c446124e82d628159cec89b1",
+      "transform": "Remove one direction-bearing docstring paragraph; see docstring_sanitization.json and .diff. No executable AST or metric changes."
     }
   ],
   "omitted": [
@@ -10323,7 +10330,7 @@
       "/author_storage"
     ]
   ],
-  "public_source_matches_executed_workspace": true,
+  "public_source_matches_executed_workspace": false,
   "executed_source_sha256": {
     "launch.sh": "5eb204ea8f3f9dc8dc8d7acfe941286911c5b11c1f3a65206eb94088f1f63bba",
     "rl/LICENSE": "c5d8d2e3fc64f88c272ee2050af4d84e5f58f1a5d17a3aa99a47b77466a6fe72",
@@ -10857,5 +10864,11 @@
     "rl/version.txt": "065582655aacd6fc83ff742a5715c04bb4a57395bf3ee4559798fa42c2ce4589"
   },
   "observation_count": 2049,
-  "previous_revision": "Preserved separately by the author export tool; not agent-visible."
+  "previous_revision": "Preserved separately by the author export tool; not agent-visible.",
+  "public_source_executable_ast_matches_executed_workspace": true,
+  "source_difference_scope": "One upstream function docstring paragraph removed; all executable AST, other source files and historical metric values unchanged. Python __doc__ and source bytes differ.",
+  "source_sanitization": "docstring_sanitization.json",
+  "published_source_sha256_overrides": {
+    "rl/torchrl/modules/models/model_based.py": "bdda74b05e2242694fe15e1dc07fd13170084021c446124e82d628159cec89b1"
+  }
 }

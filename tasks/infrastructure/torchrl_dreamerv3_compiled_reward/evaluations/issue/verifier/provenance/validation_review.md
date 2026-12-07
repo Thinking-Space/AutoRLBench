@@ -1,5 +1,18 @@
 # Task validation: torchrl_dreamerv3_compiled_reward
 
+## 2026-12-07 source-documentation addendum
+
+The review below records the 2026-12-06 execution and grading resources at
+their original revision. The published workspace now removes one upstream
+`two_hot_decode` docstring paragraph; see `docstring_sanitization.json` and
+`.diff`. Of the 530 source-file hashes in the preserved official receipt,
+529 still match published bytes; `model_based.py` differs only in that
+docstring, with otherwise identical executable AST. Recorded execution and
+calibration hashes remain unchanged. The later neutral instruction and
+bounded admission revisions were checked locally, not relabeled as fresh
+GPU/Harbor runs. No new GPU run of the documentation-sanitized source is
+claimed by this addendum.
+
 ## Verdict
 
 **READY**
@@ -10,7 +23,7 @@ Reviewed the Issue + Solution revision on 2026-12-06 against `skills/validate-ta
 
 The package contains a complete native DreamerV3 experiment, a real finite numerical fault in consumed imagined reward/value outputs, and an implemented repair tier. The Solution metric measures independently verified real optimizer updates, with full RL completion and general forward/gradient checks. It does not claim an unsupported episodic-return gain.
 
-Current-source official startup evidence is `outputs/rerun/torchrl_dreamerv3_compiled_reward/20261206-091312/`; its submitted private copy is `evaluations/solution/verifier/calibration/official/outputs/rerun/torchrl_dreamerv3_compiled_reward/20261206-091312/`. Prepare succeeds, the experiment exits 0 without timeout, and `report.json` records `passed: true`. It reaches **4096 environment actions and 2049 optimizer updates**, including independent evaluations at actions 2048, 3072 and 4096. The report's rerun duration is 597.0128835 seconds. The separate historical original control has native duration 604.0761955 seconds.
+Recorded-source official startup evidence is `outputs/rerun/torchrl_dreamerv3_compiled_reward/20261206-091312/`; its submitted private copy is `evaluations/solution/verifier/calibration/official/outputs/rerun/torchrl_dreamerv3_compiled_reward/20261206-091312/`. Prepare succeeds, the experiment exits 0 without timeout, and `report.json` records `passed: true`. It reaches **4096 environment actions and 2049 optimizer updates**, including independent evaluations at actions 2048, 3072 and 4096. The report's rerun duration is 597.0128835 seconds. The separate historical original control has native duration 604.0761955 seconds.
 
 ## Findings
 
@@ -43,7 +56,7 @@ None outstanding for submission readiness.
 
 - The public historical run is the original arm of fixed-image job 2111321, explicitly recorded as `author_direct_launch`. It is not mislabeled as an official receipt. The current official harness run is independently recorded in job 2111617.
 - Every public evidence file matches the export manifest's final SHA256. Public diagnostics contain all 2049 consecutive real updates with the fixed action schedule and truthful first-two-state/all-15-imagined-step scope. Current reward/value/lambda update-3 standard deviations are approximately 0.38363821 / 0.36561471 / 0.51633412; same-natural-logits reward error reaches approximately 0.72965260. Independent returns are -1157.07556, -1839.66992 and -1284.63721. README, Oracle and GT distinguish these values from previous-revision controls.
-- All **530 runtime source files** in `calibration/official/source_sha256.json` match the current workspace. Runtime identity receipts report exact executed source matches for all three controls. AST comparison confirms the repaired production modules differ from original only in `two_hot_decode`.
+- All **530 runtime source files** in `calibration/official/source_sha256.json` match the recorded workspace used by that run. After documentation sanitization, 529 match published bytes and `model_based.py` has the documented docstring-only difference. Runtime identity receipts report exact executed source matches for all three recorded controls. AST comparison confirms the repaired production modules differ from original only in `two_hot_decode`.
 - The compact export's **87 file size/SHA256 pins** all verify. Its inventory contains 2049 raw capture hashes per arm, **6147** total; the author export verified these hashes. First/middle/final private samples remain available without shipping the full raw dump set. Original raw controls remain separately preserved.
 - Every SHA256 in `calibration/grading_resource_identity.json` matches the final grading resources. No uncalibrated grading-source change is hidden after the recorded controls.
 
