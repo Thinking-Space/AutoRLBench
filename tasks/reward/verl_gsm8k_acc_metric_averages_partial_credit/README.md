@@ -68,12 +68,14 @@ resolve a three-point effect.
 | defective | 43 | 0.5580 |
 | control | 42 | 0.5686 |
 | control | 43 | 0.5557 |
+| control | 44 | 0.5557 |
 
-Across arms the defective mean is `0.5497` and the control mean `0.5622`, a `-1.25` pp difference
-smaller than the `1.97` pp spread among the defective arms themselves. The defect is that the
+Across arms the defective mean is `0.5497` and the control mean `0.5600`, a `-1.03` pp difference
+smaller than both the `1.97` pp spread among the defective arms and the `1.29` pp spread among the
+controls. The defect is that the
 run's reported result is wrong by 23 points and that a wrong answer is paid half a correct answer,
-not that the policy stops learning. Across both controls the reported value equals the strict
-re-score at all 16 evaluation steps (`delta = +0.000000`).
+not that the policy stops learning. Across all three controls the reported value equals the strict
+re-score at all 24 evaluation steps (`delta = +0.000000`).
 
 The overstatement is exactly reconstructible from the shipped dumps alone:
 `reported = strict + 0.5 x (marker_rate - strict)` holds to four decimals at all eight
