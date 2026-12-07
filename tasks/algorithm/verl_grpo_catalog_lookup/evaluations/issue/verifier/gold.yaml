@@ -1,0 +1,26 @@
+{
+  "category": "algorithm",
+  "framework": "verl",
+  "task": "verl_grpo_catalog_lookup",
+  "verdict": "unhealthy",
+  "root_cause": [
+    {
+      "name": "reference_bf16_cast_rounds_rotary_frequencies",
+      "where": "workspace/framework/verl/workers/fsdp_workers.py (ActorRolloutRefWorker._build_model_optimizer: actor_module.to(torch_dtype) with the reference resolved to model_dtype bf16 while the actor uses fp32)",
+      "observed": "the full-module BF16 conversion rounds Qwen3's model-derived FP32 rotary inverse-frequency buffer (63/64 coordinates change) before FSDP widens buffers back to FP32, which restores the dtype but not the values; with identical checkpoint weights the rounded reference then disagrees with the FP32 actor on 18/148 first-batch response tokens (max 0.079 nats), producing actor/kl_loss ~9.8e-06 and a nonzero actor gradient at initialization even though every first-batch group advantage is zero",
+      "expected": "cast only the reference parameters (or load the reference at FP32), preserving the canonical rotary inverse frequencies, so the frozen reference matches the actor at initialization (veRL issue #8154)"
+    }
+  ],
+  "evidence_metrics": [
+    "training/traces/step_00001/batch.npz: masked comparison of old_log_probs versus ref_log_prob shows 18/148 scored tokens differ (max 0.079422 nats, mean 0.00264111) before the first optimizer update",
+    "metrics/metrics.jsonl step 1: critic/advantages all zero (tied binary rewards) while actor/kl_loss 9.80264e-06 and actor/grad_norm 0.0241294 — an active reference penalty at initialization",
+    "fsdp_workers.py resolves the reference to model_dtype bf16 and calls actor_module.to(torch_dtype), which converts derived floating buffers along with parameters; the Qwen3 inv_freq buffer is computed from the architecture configuration, not stored in the checkpoint",
+    "FSDP's mixed-precision policy widens the reference's buffers back to FP32, so the final dtype inspection cannot reveal the earlier rounding"
+  ],
+  "fix": {
+    "must": [
+      "name the root cause: the reference initialization's full-module BF16 cast rounds the FP32 rotary inverse frequencies, and FSDP's later FP32 buffer conversion masks the loss, so the frozen reference disagrees with the actor at initialization and the KL penalty is active before any policy drift",
+      "do not attribute the first-update KL and actor gradient to the sparse tied rewards, the rollout engine's likelihoods, or normal post-update reference divergence"
+    ]
+  }
+}

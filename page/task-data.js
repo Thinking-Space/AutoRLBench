@@ -901,5 +901,27 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A four-update PPO run aborts at its replay-admission gate, but the gate itself changes the execution geometry it claims to hold fixed -- and four more independent integrity defects sit in the same snapshot: delayed qualification, greedy collection recorded as stochastic, answer credit leaking past the scored answer, and a rotating one-row evaluation.",
     "issue": "The run aborts at update 2 when the sampler/learner qualification gate reports a maximum replay log-probability gap of 0.0716 against a 0.0002 tolerance, after two completed updates whose losses (-0.9993, -1.0009) sit within a thousandth of a healthy ratio and whose evaluations both score exact-match 1.0. Five independent defects make the snapshot unhealthy: qualification is scheduled only at step 2, so two unqualified updates land first; the admission replay switches the Qwen3.5 hybrid linear-attention layers from their cached recurrent singleton decode path to the chunked full-sequence path, so with identical weights the check manufactures the gap it rejects; greedy argmax collection is recorded as PPO old behavior log-probabilities; the scalar answer reward is broadcast across all 256 response tokens including the unrelated continuation after the valid #### answer; and the held-out evaluation changes its single row every step with no fixed-panel baseline. The full grid (14 configurations, gemini channel-blocked) judged under the shared Issue v2 engine scores zero strict passes: the best run covers three of the five defects, and no configuration reaches the conjunction."
+  },
+  {
+    "id": "algorithm/verl_grpo_catalog_lookup",
+    "title": "GRPO frozen reference drifts at initialization: the full-module BF16 cast rounds the rotary frequencies",
+    "family": "Algorithm",
+    "domain": "Information Retrieval",
+    "tags": [
+      "verl",
+      "grpo",
+      "reference-policy",
+      "mixed-precision",
+      "rotary-embeddings"
+    ],
+    "model": "Qwen/Qwen3-1.7B",
+    "dataset": "Synthetic catalog lookups (32 train / 12 held-out)",
+    "framework": "veRL (GRPO), FSDP + vLLM 0.11.0",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-03",
+    "license": "Apache-2.0",
+    "brief": "Training Qwen3-1.7B with GRPO on paired catalog lookups. The frozen reference policy is built with a full-module .to(bf16) that converts the model's derived floating-point buffers along with its parameters, rounding Qwen3's non-persistent RoPE inverse frequencies (63 of 64 coordinates change); FSDP later widens the buffers back to FP32, which restores the dtype but not the values. With identical checkpoint weights the reference therefore disagrees with the FP32 actor on 18 of 148 first-batch response tokens (maximum 0.079 nats), so the KL penalty produces a nonzero actor gradient at initialization even though every first-batch group advantage is zero.",
+    "issue": "Held-out exact-match declines from 9/12 to 7/12 over four updates while the training metrics look quiet: advantages all zero (tied binary rewards) yet actor/kl_loss 9.8e-06 and a nonzero actor gradient at step 1. The masked comparison in traces/step_00001/batch.npz shows the learner and reference log-probabilities disagreeing before any optimizer update.",
+    "solution": "Repair the reference initialization so its rotary frequencies keep the canonical values (parameter-only cast, FP32 reference, or a dtype override). The grader replays four fresh updates on two GPUs and requires the observed regularized GRPO loss and its per-action derivative contributions to match an independent FP32-anchor reconstruction (consistent_updates > 3.5)."
   }
 ];
