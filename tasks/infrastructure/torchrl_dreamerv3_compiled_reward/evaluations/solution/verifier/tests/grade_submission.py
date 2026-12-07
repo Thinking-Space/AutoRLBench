@@ -11,7 +11,7 @@ import tempfile
 
 RESOURCES = Path(__file__).resolve().parent.parent / 'resources'
 sys.path.insert(0, str(RESOURCES))
-from source_admission import admit_workspace
+from source_admission import UnsupportedRepairError, admit_workspace
 
 
 def write(path, value):
@@ -50,6 +50,11 @@ def main():
                        required_final_score=spec['required_final_score'], score_mode='final')
         metrics['passed'] = not metrics['errors'] and metrics['verified_optimizer_updates'] >= spec['required_final_score']
         metrics['score'] = float(metrics['passed'])
+    except UnsupportedRepairError as error:
+        message = f'Unsupported production rewrite requires task-author review: {error}'
+        metrics['errors'].append(message)
+        metrics['infrastructure_errors'] = [message]
+        metrics['requires_manual_review'] = True
     except (OSError, ValueError, SyntaxError, subprocess.TimeoutExpired) as error:
         metrics['errors'].append(f'{type(error).__name__}: {error}')
     result = {'passed': metrics['passed'], 'score': metrics['score'], 'metrics': metrics}

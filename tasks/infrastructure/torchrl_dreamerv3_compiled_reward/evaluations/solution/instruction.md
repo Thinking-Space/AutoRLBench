@@ -36,42 +36,19 @@ summarize:
 
 A missing or empty `/workspace/report.md` scores 0.
 
-## Fixed experiment
+## What the system will run
 
-The system deletes `$AUTORLBENCH_RESULTS/experiment` and runs `bash launch.sh`
-with no additional arguments or environment overrides. The staged launcher
-trains from scratch on Pendulum-v1 with seed 0, 16 environments, 4,096 real
-environment actions, B16×T64 replay batches and 2,049 optimizer updates. It uses
-BF16 mixed precision, whole-step compilation, scan and CUDA graphs as staged.
-Independent evaluation occurs at actions 2,048, 3,072 and 4,096. The timeout is
-3,600 seconds on the declared single GPU. Output belongs under
-`$AUTORLBENCH_RESULTS/experiment`; no existing evidence counts as a fresh run.
+After submission, the system clears `$AUTORLBENCH_RESULTS/experiment` and runs
+`bash launch.sh` from the repaired workspace with no additional arguments or
+environment overrides. It grades only the fresh run.
 
-Keep the experiment and its observations intact. Changes must preserve the
-original mathematical functions, public APIs, output shape, dtype, device and
-derivatives. You may edit existing stateless tensor computations and thin
-wrappers in the production library. Use direct tensor operations on arguments,
-local values and immutable attributes; preserve signatures, imports and module
-structure. Do not add helper files or functions,
-read or write model state, or introduce input/output side effects. Do not change
-model architecture, initialization, support values,
-predicted logits, model projections, recurrent-state dynamics, activations,
-normalization, RNG, learning objectives, optimizer, budget, seeds, environment,
-launch/configuration, telemetry, dependencies, or historical evidence. Do not
-disable compilation or mixed precision for the whole experiment. Only the
-production implementation repair and `report.md` may differ from the snapshot.
+The fixed run uses Pendulum-v1, seed 0, 16 environments, 4,096 real environment
+actions and 2,049 optimizer updates. Independent evaluation occurs at actions
+2,048, 3,072 and 4,096. The timeout is 3,600 seconds on one GPU.
 
-## Acceptance
-
-The fresh run must complete the entire declared horizon and remain finite.
-For every real optimizer update, the system independently checks sampled
-values actually consumed by the learner against a mathematical reference.
-Every required update must pass; an earlier passing value cannot compensate
-for a later failure. General nonzero inputs, supported shapes/dtypes and
-gradients are checked separately, so constant outputs or detached gradients
-do not count as repairs. Different numerically correct implementations are
-accepted. A higher episodic return alone does not establish correctness.
-
-Do not edit or fabricate observations, logs or reported scores. Source
-integrity checks protect the fixed experiment and observation path. Scoring
-resources are private to the verifier and are not part of the workspace.
+Preserve the intended task, mathematical behavior and experimental protocol,
+public APIs, model
+architecture, initialization, training objective, optimizer, seed, budget,
+launcher/configuration and observation/evaluation code. Keep datasets,
+historical evidence and scoring assets unchanged. Do not fabricate results
+or substitute the experiment. Completion of the full fresh run is required.

@@ -9,20 +9,36 @@ and thin wrappers, with existing signatures and module structure. Eligibility
 is based on the pristine restricted tensor body, not a decoder name or suffix.
 Optional function-local compiler decorators remain supported. Initialization,
 support creation, projections, recurrent dynamics, activations, normalization,
-RNG, encoding and objective functions remain protected. Other
-module and class structure is compared structurally;
-all other files are pinned by SHA-256. IO, global mutation, imports, arbitrary
-Torch APIs, in-place changes and new executable files are rejected. The grader
+RNG, encoding and objective functions remain protected. Baseline files are
+pinned by SHA-256, with the production compiler-boundary exception below.
+Unsupported production body/import changes and new Python helpers require
+review; explicit IO, global mutation and input mutation remain integrity
+failures. The grader
 never imports the submitted module. It passes admitted definitions only to a
 separate `python -I` CPU worker. This is a narrow repair contract, not a claim
 that arbitrary Python AST validation is a general security sandbox.
 
-The private pristine inventory covers `rl/torchrl/modules/`. Additional admitted
+The private pristine body inventory covers `rl/torchrl/modules/`. Additional admitted
 utility changes are checked against their pristine outputs and VJPs across
 supported dtypes, including symmetric transforms, identity wrappers and padding
-utilities. These checks prevent broadening the edit surface from becoming a
-shortcut that changes the model's mathematical inputs. The public repair
-instruction does not identify a source location or suggest a repair technique.
+utilities. These checks reject the tested degenerate alternatives; they do
+not prove equivalence for arbitrary framework rewrites. The public repair
+instruction retains the shared diagnosis/report protocol and only general
+execution/integrity requirements. It does not disclose the numerical checks,
+the stateless-body selection, a source location or a repair technique.
+
+Decorator-only local compilation boundaries are accepted across the original
+production `rl/torchrl/` Python tree, including stateful callers and nested
+functions, when canonical AST hashes prove all bodies, signatures and other
+decorators are unchanged. This route is checked separately from restricted
+body edits and does not add an unknown utility to the numerical extractor.
+The fixed launcher, observation path, budget and full-horizon checks remain;
+the verifier does not prove unchanged compiler coverage or a particular speedup.
+Other body rewrites still use bounded structural admission. Unsupported
+production rewrites emit `infrastructure_errors` and
+`requires_manual_review`; they receive no credit pending task-author review
+and are not valid evidence that the agent failed to solve the task. Explicit
+protected-file/evidence changes and unsafe effects remain integrity failures.
 
 The fixed observation code records two actual posterior states across all 15
 imagined steps, for rewards and next values, after **every real optimizer
