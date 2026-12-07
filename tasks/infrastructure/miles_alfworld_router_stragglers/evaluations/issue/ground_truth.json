@@ -1,0 +1,85 @@
+{
+  "task_id": "miles_alfworld_router_stragglers",
+  "fault_category": "infrastructure",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "config_key",
+          "canonical_name": "--router-balance-abs-threshold",
+          "required": true,
+          "aliases": [
+            "router_threshold.txt",
+            "router_balance_abs_threshold",
+            "--router-balance-abs-threshold",
+            "balance_abs_threshold",
+            "cache-aware absolute load imbalance threshold",
+            "absolute balancing threshold",
+            "RouterArgs.balance_abs_threshold"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "The absolute imbalance threshold of 64 in cache-aware routing delays the transition from cache-affinity routing to load-aware routing for the four-engine workload; requests therefore concentrate on a busy engine."
+        },
+        {
+          "id": "M2",
+          "claim": "Synchronous rollout completion waits for all episodes, so the concentrated outstanding generation work creates a long tail and reduces batch throughput even though actor updates complete."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "config_key",
+      "canonical_name": "--router-balance-abs-threshold",
+      "required": true,
+      "aliases": [
+        "router_threshold.txt",
+        "router_balance_abs_threshold",
+        "--router-balance-abs-threshold",
+        "balance_abs_threshold",
+        "cache-aware absolute load imbalance threshold",
+        "absolute balancing threshold",
+        "RouterArgs.balance_abs_threshold"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "The absolute imbalance threshold of 64 in cache-aware routing delays the transition from cache-affinity routing to load-aware routing for the four-engine workload; requests therefore concentrate on a busy engine."
+    },
+    {
+      "id": "M2",
+      "claim": "Synchronous rollout completion waits for all episodes, so the concentrated outstanding generation work creates a long tail and reduces batch throughput even though actor updates complete."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The absolute load-imbalance threshold of 64 causes earlier load-aware redistribution than a lower threshold under the same cache-aware policy."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "The first 128-episode rollout takes about 616 seconds; P50 is about 254 seconds and P90 about 587 seconds, with P99 about 611 seconds."
+    },
+    {
+      "id": "EV2",
+      "signal": "The recorded engine windows show one engine reporting 24 running and 7 queued requests about 150 seconds before completion and 21 running and 1 queued about 60 seconds before completion; no other engine reports decode-load records in these windows."
+    },
+    {
+      "id": "EV3",
+      "signal": "Subsequent rollout times are about 204 and 193 seconds; all three actor updates complete, first-batch success is 27.34%, and context truncation is zero."
+    }
+  ]
+}

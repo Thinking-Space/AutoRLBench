@@ -1,0 +1,1 @@
+Offline W&B auxiliary files and text logs are retained here. Binary .wandb event streams and sync-state files remain in private provenance and are not exposed in the agent workspace. Per-step metrics are available under ../metrics/ where collected.
