@@ -1,0 +1,86 @@
+{
+  "task_id": "benchmarl_masac_discrete_shared_critic",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "benchmarl/algorithms/masac.py::Masac.get_discrete_value_module",
+          "required": true,
+          "aliases": [
+            "benchmarl/algorithms/masac.py::Masac.get_discrete_value_module",
+            "Masac.get_discrete_value_module",
+            "get_discrete_value_module",
+            "benchmarl/algorithms/masac.py",
+            "Masac.get_discrete_value_module (share_param_critic branch)",
+            "Masac.get_discrete_value_module: critic_output_spec action_value Unbounded(shape=(n_actions,))",
+            "Masac.get_discrete_value_module: lambda value: value.unsqueeze(-2).expand(*value.shape[:-1], n_agents, n_actions)",
+            "discrete MASAC shared-parameter critic (share_param_critic=True)",
+            "benchmarl/conf/algorithm/masac.yaml::share_param_critic",
+            "share_param_critic"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "With share_param_critic enabled, the discrete MASAC critic outputs a single vector of n_actions action values for the whole agent group, and that one vector is expanded unchanged along the agent dimension, so every agent receives identical action values for a given state."
+        },
+        {
+          "id": "M2",
+          "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents; all agents' policy updates and value targets are driven by one shared ranking of actions, whereas a shared-parameter centralised critic needs n_agents x n_actions outputs (one row of action values per agent)."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "benchmarl/algorithms/masac.py::Masac.get_discrete_value_module",
+      "required": true,
+      "aliases": [
+        "benchmarl/algorithms/masac.py::Masac.get_discrete_value_module",
+        "Masac.get_discrete_value_module",
+        "get_discrete_value_module",
+        "benchmarl/algorithms/masac.py",
+        "Masac.get_discrete_value_module (share_param_critic branch)",
+        "Masac.get_discrete_value_module: critic_output_spec action_value Unbounded(shape=(n_actions,))",
+        "Masac.get_discrete_value_module: lambda value: value.unsqueeze(-2).expand(*value.shape[:-1], n_agents, n_actions)",
+        "discrete MASAC shared-parameter critic (share_param_critic=True)",
+        "benchmarl/conf/algorithm/masac.yaml::share_param_critic",
+        "share_param_critic"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "With share_param_critic enabled, the discrete MASAC critic outputs a single vector of n_actions action values for the whole agent group, and that one vector is expanded unchanged along the agent dimension, so every agent receives identical action values for a given state."
+    },
+    {
+      "id": "M2",
+      "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents; all agents' policy updates and value targets are driven by one shared ranking of actions, whereas a shared-parameter centralised critic needs n_agents x n_actions outputs (one row of action values per agent)."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "TBD"
+    },
+    {
+      "id": "EV2",
+      "signal": "In get_discrete_value_module the shared-parameter branch declares the critic output as Unbounded(shape=(n_actions,)) and then applies value.unsqueeze(-2).expand(..., n_agents, n_actions); the non-shared branch instead keeps one output head per agent."
+    },
+    {
+      "id": "EV3",
+      "signal": "benchmarl/conf/algorithm/masac.yaml sets share_param_critic: True and the launch script selects discrete actions (prefer_continuous_actions = False), so the run takes the shared discrete critic path."
+    }
+  ]
+}
