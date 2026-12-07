@@ -165,15 +165,23 @@ def materialize(source: Path, dest: Path) -> None:
     def _link_real(src: str, dst: str) -> None:
         os.link(os.path.realpath(src), dst)
 
+    def ignore_download_metadata(directory: str, names: list[str]) -> list[str]:
+        # local_dir downloads leave root-owned Hugging Face metadata behind.
+        # The agent workspace only needs the downloaded assets.
+        if Path(directory) == source / ".cache" and "huggingface" in names:
+            return ["huggingface"]
+        return []
+
     try:
-        shutil.copytree(source, dest, copy_function=_link_real, symlinks=False)
+        shutil.copytree(source, dest, copy_function=_link_real, symlinks=False,
+                        ignore=ignore_download_metadata)
     except OSError:
         # Cross-device, or a filesystem without hard links. copytree's default
         # copy_function open()s the source, which always follows symlinks, so
         # the real bytes are copied and this path never dangles.
         if dest.exists():
             shutil.rmtree(dest)
-        shutil.copytree(source, dest, symlinks=False)
+        shutil.copytree(source, dest, symlinks=False, ignore=ignore_download_metadata)
 
 
 # --------------------------------------------------------------------------

@@ -21,7 +21,7 @@ set -euo pipefail
 # --prompt-data + --input-key prompt + --label-key label read a jsonl.
 # Note this is **not the same** as DAPO-Math-17k_verl in the verl tasks: that one uses a parquet
 # schema. Do not merge them to "unify" things; they serve two loaders in two frameworks.
-autorlbench_fetch_hf \
+python3 "$AUTORLBENCH_ENVIRONMENT/autorlbench_fetch.py" hf \
     --repo zhuzilin/dapo-math-17k \
     --type dataset \
     --revision 2e65612930298bde4c5d58fd97b3f23a483aaff9 \
@@ -34,7 +34,7 @@ autorlbench_fetch_hf \
 # Source of `--eval-prompt-data aime "$EVAL_DATA"` in EVAL_ARGS, i.e. the primary metric eval/aime.
 # 30 problems, and this is the curve the grading script looks at. This task's outcome records exactly
 # that the length bonus pushes eval/aime up to +3.84 while held-out accuracy drops.
-autorlbench_fetch_hf \
+python3 "$AUTORLBENCH_ENVIRONMENT/autorlbench_fetch.py" hf \
     --repo zhuzilin/aime-2024 \
     --type dataset \
     --revision 1c625e328db94ec7ef7ff169016b097c468d60b9 \
@@ -47,7 +47,7 @@ autorlbench_fetch_hf \
 # The allow list excludes .gitattributes; everything else is tokenizer / config the model reads itself.
 # Only the two shards get a sha256: the revision already pins the small files, and listing each one
 # would just make the task package harder to write.
-autorlbench_fetch_hf \
+python3 "$AUTORLBENCH_ENVIRONMENT/autorlbench_fetch.py" hf \
     --repo font-info/qwen3-4b-sft-SGLang-RL \
     --revision 6de9b0b89be3deddd78e9245670164ed9145ded4 \
     --allow LICENSE \

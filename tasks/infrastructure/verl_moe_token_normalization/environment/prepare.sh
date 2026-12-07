@@ -85,7 +85,7 @@ if ! grep -qs "^PYTHONPATH=" "$AUTORLBENCH_PREPARED/env"; then
     echo "PYTHONPATH=$MCORE_SITE" >> "$AUTORLBENCH_PREPARED/env"
 fi
 
-autorlbench_fetch_hf \
+python3 "$AUTORLBENCH_ENVIRONMENT/autorlbench_fetch.py" hf \
     --repo Qwen/Qwen1.5-MoE-A2.7B-Chat \
     --type model \
     --revision ec052fda178e241c7c443468d2fa1db6618996be \
@@ -145,7 +145,7 @@ autorlbench_fetch_hf \
     --expect-size vocab.json=2776833 \
     --dest "$W/models/Qwen1.5-MoE-A2.7B-Chat"
 
-autorlbench_fetch_hf \
+python3 "$AUTORLBENCH_ENVIRONMENT/autorlbench_fetch.py" hf \
     --repo openai/gsm8k \
     --type dataset \
     --revision 740312add88f781978c0658806c59bc2815b9866 \

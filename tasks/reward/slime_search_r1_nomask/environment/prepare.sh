@@ -173,12 +173,10 @@ else
     PIP_SOURCE_DESC="${PIP_INDEX_URL:-direct pypi.org}"
 fi
 
-# The five nvidia cu13 components (nvjitlink / cublas / curand / cusolver /
-# nvrtc) go into system dist-packages, not $FAISS_SITE: the faiss loader
-# resolves `nvidia.cu13` at import, and the 0-byte nvidia/__init__.py stub in
-# dist-packages makes nvidia a regular package, so a $FAISS_SITE/nvidia
-# installed with --target never takes part in `import nvidia.cu13` resolution
-# -- the loader only follows dist-packages' __path__[0]. The image does have a
+# Install the five NVIDIA CUDA 13 components into the prepare container's
+# dist-packages, alongside the CUDA runtime shipped with the image. Collect
+# all the resulting libraries in FAISS_SITE before the prepare container exits.
+# The image also has a
 # nvidia/ directory, but it is the cu12 layout that ships with torch 2.11
 # (nvidia/nvjitlink/lib/libnvJitLink.so.12 and friends); the .so set the
 # faiss-gpu-cuvs loader wants under nvidia/cu13/lib/ is only present there as
@@ -210,10 +208,7 @@ fi
 # This block sits after the PIP_SOURCE_ARGS decision so the source is chosen
 # there (wheelhouse first, network path as the fallback; the unsuffixed cu13
 # wheels are on pypi.org these days -- the cluster just cannot reach
-# files.pythonhosted.org). It writes
-# the prepare container's system directories, and the guard reinstalls them
-# after a devspace rebuild (this task runs on an attach-mode devspace only,
-# with prepare/agent/verifier sharing the container). Versions: nvjitlink
+# files.pythonhosted.org). Versions: nvjitlink
 # 13.4.92 / cublas 13.8.2.12 / curand 10.4.4.72 / cusolver 12.3.5.3 /
 # cuda-nvrtc 13.4.92, which all provide the __nvJitLinkCreate_13_0 symbol
 # libcuvs 26.6 needs.
@@ -265,25 +260,35 @@ else
     echo "[prepare] faiss already present in $FAISS_SITE"
 fi
 
-# libcuvs.so's RPATH is relative to **pysite**:
-# $ORIGIN:$ORIGIN/../../nvidia/cu13/lib:$ORIGIN/../../nvidia/nccl/lib:$ORIGIN/../../libcuvs_cu13.libs.
-# The system install (previous block) does not reach its cu13 / nccl elements;
-# rapids' load.py (libcuvs/load.py's _load_wheel_installation) returns None
-# **silently** when dlopen of libcuvs.so fails, and _swigfaiss.abi3.so then
-# dies at "libcuvs.so: cannot open shared object file". This lays a symlink
-# layer in pysite pointing back at the system directories so those two RPATH
-# elements hit: $FAISS_SITE/nvidia/cu13/lib -> dist-packages/nvidia/cu13/lib
-# (the five components plus cudart live there), nccl likewise (shipped by the
-# image's torch cu12 layout; ldconfig already resolves it, the layer just
-# stops it depending on ldconfig). $FAISS_SITE/nvidia has no __init__.py, so
-# under PEP 420 it never joins `import nvidia.cu13` resolution (the
-# dist-packages regular package always wins) -- this layer is purely for the
-# dynamic linker. $FAISS_SITE is a fresh directory every run, so every
-# prepare pass rebuilds it (ln -sfn is idempotent).
+# RAPIDS resolves these libraries via RPATH entries relative to FAISS_SITE.
+# Keep real library files there so a separate verifier can restore the
+# prepared artifact without following links into the prepare container.
 NVROOT="$(python3 -c 'import nvidia.cu13, os; print(os.path.dirname(nvidia.cu13.__path__[0]))')"
-mkdir -p "$FAISS_SITE/nvidia/cu13" "$FAISS_SITE/nvidia/nccl"
-ln -sfn "$NVROOT/cu13/lib" "$FAISS_SITE/nvidia/cu13/lib"
-ln -sfn "$NVROOT/nccl/lib" "$FAISS_SITE/nvidia/nccl/lib"
+for component in cu13 nccl; do
+    source_lib="$NVROOT/$component/lib"
+    staged_lib="$FAISS_SITE/nvidia/$component/lib"
+    if [ -L "$staged_lib" ]; then
+        unlink "$staged_lib"
+    fi
+    mkdir -p "$staged_lib"
+    cp -aL "$source_lib/." "$staged_lib/"
+done
+
+# FAISS preloads CUDA libraries before RAPIDS can use its RPATH. Point this
+# pinned wheel at the same packaged CUDA directory in every container.
+python3 - "$FAISS_SITE/faiss/__init__.py" <<'PY'
+import sys
+from pathlib import Path
+
+loader = Path(sys.argv[1])
+source = loader.read_text(encoding="utf-8")
+original = '_libdir = os.path.join(list(_cu13.__path__)[0], "lib")'
+staged = '_libdir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "nvidia", "cu13", "lib")'
+if source.count(staged) != 1:
+    if source.count(original) != 1:
+        raise SystemExit("FAISS CUDA preload no longer matches the pinned wheel")
+    loader.write_text(source.replace(original, staged), encoding="utf-8")
+PY
 
 # The later two stages see faiss through this line. Note that the slime launch
 # script **assigns** PYTHONPATH rather than appending
@@ -307,16 +312,13 @@ python3 "$AUTORLBENCH_ENVIRONMENT/fetch_hf.py" \
     --dest "$AUTORLBENCH_WORKSPACE/e5-base-v2"
 
 # --- Datasets ----------------------------------------------------------------
-# Train / eval parquets and the retrieval corpus + FAISS index, both via the
-# standard in-container `autorlbench_dataset` (installed from the repo's
-# docker/autorlbench_datasets before this script runs). The two recipes pin
-# revisions, assert row counts / byte counts, and land in the shared
-# $AUTORLBENCH_DATASETS cache, hardlinked per run.
-autorlbench_dataset \
+# Build pinned training/evaluation data and retrieval assets in the shared
+# dataset cache, then materialize them in the workspace.
+python3 "$AUTORLBENCH_ENVIRONMENT/prepare_datasets.py" \
     --recipe search_r1_nq_hotpotqa \
     --dest "$AUTORLBENCH_WORKSPACE/nq_hotpotqa_train"
 
-autorlbench_dataset \
+python3 "$AUTORLBENCH_ENVIRONMENT/prepare_datasets.py" \
     --recipe wiki18_e5 \
     --dest "$AUTORLBENCH_WORKSPACE/wiki-18"
 
