@@ -1,0 +1,51 @@
+{
+  "id": "mind2web_bfa2de159be6978acf2702be31a2eeeb",
+  "snapshot": "chrome",
+  "instruction": "Show me the options for a roundtrip leaving from Las Vegas on flexible dates on the interactive map on united.",
+  "source": "mind2web",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "google-chrome",
+          "--remote-debugging-port=1337"
+        ]
+      }
+    },
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "socat",
+          "tcp-listen:9222,fork",
+          "tcp:localhost:1337"
+        ]
+      }
+    },
+    {
+      "type": "chrome_open_tabs",
+      "parameters": {
+        "urls_to_open": [
+          "https://www.united.com/"
+        ]
+      }
+    },
+    {
+      "type": "activate_window",
+      "parameters": {
+        "window_name": "Google Chrome"
+      }
+    }
+  ],
+  "related_apps": [
+    "chrome"
+  ],
+  "evaluator": {
+    "func": "zero_evaluator",
+    "result": {
+      "type": "rule",
+      "rules": {}
+    }
+  }
+}

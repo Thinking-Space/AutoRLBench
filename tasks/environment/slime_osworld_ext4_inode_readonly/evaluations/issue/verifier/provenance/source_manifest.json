@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "task_id": "slime_osworld_ext4_inode_readonly",
+  "source": "Sanitized historical OSWorld + Slime + ProRL-Agent-Server RL training snapshot (80 optimizer updates, rollout steps 0..79, 61,440 rollout episodes; guest base image Ubuntu.qcow2 matches public xlangai/ubuntu_osworld@a5d9c3eaae98eebf6e3a0beb84e7e47cf72ae133)",
+  "code_snapshot_counts": {
+    "committed_src_files": 2300,
+    "committed_src_bytes": 34085731,
+    "byte_identical_files": 2254,
+    "modified_files": 46,
+    "removed_input_files_and_symlinks": 8600,
+    "note": "410 entries excluded before staging, 8179 unused website_examples files pruned for package size, plus 11 upstream cache/backup/viewer/proxy entries skipped by nested .gitignore on commit"
+  },
+  "added": [
+    {
+      "workspace_file": "workspace/control/authorized-start.json",
+      "source_label": "historical_run/control/authorized-start.json (reconstructed sanitized)",
+      "staged_sha256": "dbe4ff10fe551f059e5dba5a14f6401a6315a83fd3a447a58eafde4328328963",
+      "staged_bytes": 71,
+      "purpose": "provides sanitized checkpoint_source_path (/workspace/checkpoints/sft_iter15000) expected by scripts/train-final-guard.py"
+    },
+    {
+      "workspace_file": "environment/prepare.sh",
+      "source_label": "packaging/asset_preparation",
+      "staged_sha256": "cba91fa1f03da6990fdc212af37fa62e8ce586c2ea622d6a52de3cdb1781d136",
+      "staged_bytes": 445,
+      "purpose": "fetches pinned public OSWorld Ubuntu.qcow2.zip (xlangai/ubuntu_osworld@a5d9c3eaae98eebf6e3a0beb84e7e47cf72ae133), caches, verifies SHA-256 and size (with zip-member integrity verification), and stages workspace/assets/Ubuntu.qcow2"
+    },
+    {
+      "workspace_file": "environment/fetch_osworld_image.py",
+      "source_label": "packaging/asset_preparation",
+      "staged_sha256": "b81897245dca4272d70eda1b2030a22e4e887a6d45a0c6fa5db12c96f2e8542a",
+      "staged_bytes": 6352,
+      "purpose": "streaming zip-member extraction with offline cache validation"
+    }
+  ],
+  "dropped": {
+    "code_exclusions_all_depths": [
+      "*.pyc",
+      "*.pyo",
+      ".claude",
+      ".git",
+      ".pytest_cache",
+      "CLAUDE.md",
+      "PUBLIC_EVALUATION_GUIDELINE.md",
+      "__pycache__",
+      "runtime_inputs.PRIVATE_NAMES"
+    ],
+    "code_exclusions_relative": [
+      "3rd_party/Custom-OSWorld-Verified/.claude",
+      "3rd_party/Custom-OSWorld-Verified/config.json",
+      "3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples_windows",
+      "3rd_party/Custom-OSWorld-Verified/run",
+      "3rd_party/Custom-OSWorld-Verified/scripts",
+      "3rd_party/Custom-OSWorld-Verified/trajectory_server.py",
+      "3rd_party/ProRL-Agent-Server/examples/swegym_slime_grpo/swegym_train_293.jsonl",
+      "OSWORLD_EVALUATION_ARCHIVE.md",
+      "TUTORIAL.md",
+      "docs",
+      "examples/deploy",
+      "examples/eval",
+      "scripts/polar",
+      "slime/.agents/skills",
+      "slime/docs/_static/image/trace.png",
+      "3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples/website_examples"
+    ],
+    "code_pruned_entry_counts": {
+      "*.pyc": 151,
+      ".claude": 9,
+      ".pytest_cache": 5,
+      "3rd_party/Custom-OSWorld-Verified/.claude": 3,
+      "3rd_party/Custom-OSWorld-Verified/config.json": 1,
+      "3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples_windows": 49,
+      "3rd_party/Custom-OSWorld-Verified/run": 37,
+      "3rd_party/Custom-OSWorld-Verified/scripts": 11,
+      "3rd_party/Custom-OSWorld-Verified/trajectory_server.py": 1,
+      "3rd_party/ProRL-Agent-Server/examples/swegym_slime_grpo/swegym_train_293.jsonl": 1,
+      "CLAUDE.md": 1,
+      "OSWORLD_EVALUATION_ARCHIVE.md": 1,
+      "PUBLIC_EVALUATION_GUIDELINE.md": 1,
+      "TUTORIAL.md": 1,
+      "docs": 27,
+      "examples/deploy": 11,
+      "examples/eval": 4,
+      "scripts/polar": 94,
+      "slime/.agents/skills": 1,
+      "slime/docs/_static/image/trace.png": 1,
+      "3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples/website_examples": 8179
+    },
+    "evidence_exclusions": [
+      "raw binary .wandb files and internal deployment/host/node/storage telemetry excluded",
+      "per-step uncompressed trajectory dumps excluded except unbiased 3-step window {0, 39, 79} (gzipped after stripping inline screenshot PNGs/base64 payloads)",
+      "model checkpoints (/workspace/checkpoints/*) and evaluator task archives excluded; public Ubuntu.qcow2 staged dynamically via environment/prepare.sh",
+      "host-specific debug_artifacts directories intentionally excluded so the solver discovers the inode defect directly from workspace/ + staged Ubuntu.qcow2"
+    ]
+  },
+  "rewritten": [
+    {
+      "workspace_file": "workspace/src/slime_cua/.gitmodules",
+      "source_label": "source_snapshot/slime_cua/.gitmodules",
+      "source_sha256": "6be93728613126f6e795ec64358ea80aa4b63dd085244c2acd5a703b6a421886",
+      "staged_sha256": "656cc2cf1fa2f7c5b3e38984be26a93b19f69bda045bc1ff2538646d5a2b6ee6",
+      "staged_bytes": 330,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/WIP_SOURCE_PROVENANCE.md",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/WIP_SOURCE_PROVENANCE.md",
+      "source_sha256": "3f0326c0d345fc2fb12d88ecbfb2abd6abe7ea7a69dd5fba86e592554803e0f5",
+      "staged_sha256": "466ca8cce2fa600d2ee96f8fb828c2932acf7b3da69a5cf1858b6debdd3fbecc",
+      "staged_bytes": 1161,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/lib_auth.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/lib_auth.py",
+      "source_sha256": "8ffabacfb26b74257d73f68801629d2c483bb9eb484737e2b5c2787619522931",
+      "staged_sha256": "f104466968d69de718d1e034be8d261f6418969f820faff5e833596369ba1df1",
+      "staged_bytes": 4322,
+      "transform": "neutralize machine, account, path or service locator; use configured identity or the default managed identity"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/aguvis_agent.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/aguvis_agent.py",
+      "source_sha256": "6d08f052dbe16efe0226d6ebd864e4ac04ee142738e26c49defca54cdee5f22d",
+      "staged_sha256": "a2708d25391a9785e463adc0ef2407731693791398ab1d767e36594ae70235d3",
+      "staged_bytes": 22998,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/gpt54/gpt54_agent.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/gpt54/gpt54_agent.py",
+      "source_sha256": "cb92cb66677a4379ac68ef54b3ab9637d00ea2fa3632a36ff7f45b692ff43434",
+      "staged_sha256": "d042e45ea460df2eb0fb22803ff49fa66bbc1b7ea616883c6628b19769b3c231",
+      "staged_bytes": 23082,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/hosted_gbox_agent.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/hosted_gbox_agent.py",
+      "source_sha256": "d2a6702abb808e379478c5231075aac949745472fa901e87609f1e3a45ad013c",
+      "staged_sha256": "a287a2be4b803af7402cdedf23d1e02ea7bbd3170a6b1501c3af2763aca23526",
+      "staged_bytes": 6526,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_dataimpulse_proxy.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_dataimpulse_proxy.py",
+      "source_sha256": "8555205c151468b8815fbe20cc5d1bb84b46f55d80a859d3b83ade8bf268e7fd",
+      "staged_sha256": "b36a8f1ad595b6eae3f748ef9bc6ff7ec5af6529b2b6ce6ca02b8a0b9d7a5a16",
+      "staged_bytes": 7946,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_hosting_difference.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_hosting_difference.py",
+      "source_sha256": "09d9e94a95455a91afec4c3b989052a009cc443b2125df572d805ff7f924983d",
+      "staged_sha256": "c74ebb9516d2c1195d66656118502b3a7d238b933a6e13d4f887ee7d0f2be679",
+      "staged_bytes": 6260,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_html_parsing.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_html_parsing.py",
+      "source_sha256": "4e2f7133a698824f18d0ff42287cc9eefd3fb001a2870dfa5444a1e2160919e3",
+      "staged_sha256": "58ebb0640bf596886e2a123249207caf131073db6480125a83674db6c9b73a59",
+      "staged_bytes": 6825,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_proxy.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_proxy.py",
+      "source_sha256": "48e4c2434e02640da2ccc088e270082ebf0ccf88ad4918c8fab35caeef6cb648",
+      "staged_sha256": "a8302005c146f8e21745251fe4d8a50294983db600b9d9e996ec7cbb03ecd266",
+      "staged_bytes": 637,
+      "transform": "avoid logging proxy credentials; read proxy credentials from the environment"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_specific_page.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/debug_system/test_specific_page.py",
+      "source_sha256": "27b21487d11c6fdbf47d06e147b320387456e4fd08b2af37e463e5749024f7bd",
+      "staged_sha256": "6bab5ffc3f5e1b099d0956f9e4910734a166d1daeba50b627f963a10d25a19fe",
+      "staged_bytes": 6626,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/agents/os_aci.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/agents/os_aci.py",
+      "source_sha256": "fefe173e618dc149de0b3ffbd96a4d7b66026971fbada0eb88207c07bff1d6fe",
+      "staged_sha256": "e3b3b12094599ef42fc1a0b1e532a2377ebb37deb8e7d1bb14d0ec227774b5c1",
+      "staged_bytes": 27488,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/core/engine.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/core/engine.py",
+      "source_sha256": "62bfaa28c8bfcdbfa4cceb989256b30108c6f78ebe98caaeffbddeed9e0fb899",
+      "staged_sha256": "c39b62aa47a5a0cd629f3494e04bd28a7358d3551162df656eeb3bda4c31627b",
+      "staged_bytes": 18394,
+      "transform": "read service credentials from the environment"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/memory/procedural_memory.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/memory/procedural_memory.py",
+      "source_sha256": "faf848c6de20c394c558edda5048190edfe93f097de578751b30ef4e58432406",
+      "staged_sha256": "c72ce38d45f13257b26d585445fd2b85e6927e8731d646283968c0cc3957356f",
+      "staged_bytes": 70143,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/uitars15_v1.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/uitars15_v1.py",
+      "source_sha256": "c9ca2f4bfcc818a3d3f20ba494540e7227c77619fa4a4ec4b24944e470a8d84e",
+      "staged_sha256": "741cda8999a21ad9ebfc1c081cb6152888da83c2d7e95dd996f967638e2bd3ee",
+      "staged_bytes": 38615,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/utils/qwen_vl_utils.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/utils/qwen_vl_utils.py",
+      "source_sha256": "b8bf6e684dd3643743c8ff746ca1b552b6a1e0a66c3fff26e4f520c47ba091a0",
+      "staged_sha256": "23e57f12ce0ef2b86f7127e9f4f874db846e1a1b83b40fb8df9fc5655390854b",
+      "staged_bytes": 10145,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/monitor/static/index.css",
+      "source_label": "source_snapshot/slime_cua/3rd_party/Custom-OSWorld-Verified/monitor/static/index.css",
+      "source_sha256": "867b344777b394822a1a9ec86d20275660a7719429c35a532f7a677dd1260bc9",
+      "staged_sha256": "36ad87f5bfaa153a946e86f2779fc696f1158b1f86d3e5fc774cfc55a024ae31",
+      "staged_bytes": 15708,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/format_safety.py",
+      "source_label": "source_snapshot/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/format_safety.py",
+      "source_sha256": "7cd788bb826bc75f610b2e09a09f94ef6cea9e7308205d596374300a928232f6",
+      "staged_sha256": "fdabe88749fed46c3de77f07713c1ec710a4736f96b49a79b0e565d649911ec1",
+      "staged_bytes": 7980,
+      "transform": "relocate the restricted diagnostics root"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/README.md",
+      "source_label": "source_snapshot/slime_cua/README.md",
+      "source_sha256": "636eba99395fbf92c1b82c94e986c466d01276f98d84be180857ec26c199704a",
+      "staged_sha256": "cf7a62c35314258e56daf66c97838d0a6533b2ad1a218b9499fa9278bb87fba7",
+      "staged_bytes": 3224,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/gui-execution-source-version.json",
+      "source_label": "source_snapshot/slime_cua/configs/polar/gui-execution-source-version.json",
+      "source_sha256": "d0e4c3dee14222d7c27f50979d8a08a28d4ff80f09a3876d3bed7f26e8993d00",
+      "staged_sha256": "eb92a481630904ffebed93c9b6d44e7234a589f031f212a184a892da2b902b56",
+      "staged_bytes": 11712,
+      "transform": "neutralize machine, account, path or service locator; refresh matching current source pin: src/slime_cua/polar/task_payload.py"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/http-v1-v2-source-version.json",
+      "source_label": "source_snapshot/slime_cua/configs/polar/http-v1-v2-source-version.json",
+      "source_sha256": "3a5c72501a34799c8c92a70a4c8e5da5b1e18d3e05f977b7339fa1cf94f9db66",
+      "staged_sha256": "a96c9a45604f61afdee34781d84fd2c237377d5bd93bf82deb1b0a4ada50aede",
+      "staged_bytes": 6243,
+      "transform": "neutralize machine, account, path or service locator; replace deployment identity"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/local_b200_gpu_uuids.txt",
+      "source_label": "source_snapshot/slime_cua/configs/polar/local_b200_gpu_uuids.txt",
+      "source_sha256": "1cdf8142b75198af2375780f8347e2560a7ddd85b1c790195b1704927d692e64",
+      "staged_sha256": "ae4afffca7e07ae15146c4175ea65e48ec2f8b6b1759c149c12ca6cb6b6d1f4f",
+      "staged_bytes": 507,
+      "transform": "replace machine-specific device identities"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/local_b200_grpo.env.example",
+      "source_label": "source_snapshot/slime_cua/configs/polar/local_b200_grpo.env.example",
+      "source_sha256": "8db39c7fb7e1fd45ee6ba5c9b7e70b170fcdf920954f4553262c628c0a68a665",
+      "staged_sha256": "6e7ad1bc8fa4b04233e34d65daf9ff9585cb5a5b63bb1544916058fb54f44ecb",
+      "staged_bytes": 3643,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/local_b200_relay_ports.env",
+      "source_label": "source_snapshot/slime_cua/configs/polar/local_b200_relay_ports.env",
+      "source_sha256": "83b0fc22dfa6906c48c2c251dc3ecf1d2fa575f9897bd6bcac5b5d3158e1fe4d",
+      "staged_sha256": "53d253e17e4a5966e592a4ca8ba216c1985f2f6d72ac432a5b60ea7ed2eb6483",
+      "staged_bytes": 693,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_aml_topology.yaml",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_aml_topology.yaml",
+      "source_sha256": "eb207ed43625dcc624d2b6ed9f1a75f5d580cd7810196e02b26cde4c37f79625",
+      "staged_sha256": "4a8e1b07422b4942a944502b284dac6a622066193a370c24480394c5f79c3722",
+      "staged_bytes": 1878,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_aml_topology_16x4.yaml",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_aml_topology_16x4.yaml",
+      "source_sha256": "b1b964d2c9e04cc063e9587a901d5c6d30bcf90578341dd760b907af643ecf6d",
+      "staged_sha256": "9480233044c59e7d5ff813d2a3cd744cdf3fa854b857b328e9eb4ebce280ccd6",
+      "staged_bytes": 5521,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_aml_topology_16x8.yaml",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_aml_topology_16x8.yaml",
+      "source_sha256": "d5d3ba94ae362b23eb4e299001a44bee133784ad16227432e4ae775e55c02e6c",
+      "staged_sha256": "650e26da329a81de90b45a73650b2e3f8463cd5e3d94f7749892dfbbaf72bacb",
+      "staged_bytes": 5597,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_aml_topology_16x8_relay.yaml",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_aml_topology_16x8_relay.yaml",
+      "source_sha256": "ee887d95d15ba4a441d4c303a07ce48787350eb4c5fb6c136974631362637de4",
+      "staged_sha256": "5949039b8008aaaa778904b6f4c37d9090a9ff6c4995bb6539bd72374e214012",
+      "staged_bytes": 5650,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_aml_topology_ov2_gui_p16m2.yaml",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_aml_topology_ov2_gui_p16m2.yaml",
+      "source_sha256": "79b1dec66e8c60abb8c5d203158fb9db148811fa8c92e36c63d2c4a0dd5445bd",
+      "staged_sha256": "a3dc16a94bfb509ab5052af94238a083d92f72af9aae3cd76278558b778e2486",
+      "staged_bytes": 1576,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_cpu002_topology.yaml",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_cpu002_topology.yaml",
+      "source_sha256": "c4245f8c585e74b983d8b4f143a6f9fa192e15981e0ef5e3a522b1578e4a78ac",
+      "staged_sha256": "80457575c3d422638662842e90cee920b2c9e3b4f1927d3287f117fcdedc4d71",
+      "staged_bytes": 1348,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/osworld_relay_ports.env",
+      "source_label": "source_snapshot/slime_cua/configs/polar/osworld_relay_ports.env",
+      "source_sha256": "da8aa97454f1712e429164013117cd643257ac987c5ab0cca5141ab0de33a479",
+      "staged_sha256": "1a9155511e02ead21f68cf571fb7af457b25459191cdb981c262f84250b49d92",
+      "staged_bytes": 612,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/configs/polar/rl-source-lock.json",
+      "source_label": "source_snapshot/slime_cua/configs/polar/rl-source-lock.json",
+      "source_sha256": "36c55997abdcec621b106fb186ba0460970540c57fc0ef2782ccff435f59f093",
+      "staged_sha256": "e9c93ef2a347d06ba58490d4677356b6e99d0cc12e39627969c15bea717d3286",
+      "staged_bytes": 5787,
+      "transform": "neutralize machine, account, path or service locator; refresh matching current manifest pin: configs/polar/gui-execution-source-version.json; refresh matching current manifest pin: configs/polar/http-v1-v2-source-version.json"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/.github/workflows/conda-ci.yml",
+      "source_label": "source_snapshot/slime_cua/slime/.github/workflows/conda-ci.yml",
+      "source_sha256": "45c9f8baea4e2e85fa755598036e8e91c6757f4e673d82a314dd5d76e9469e9b",
+      "staged_sha256": "e281962b87cfe3490de7b3ebfc86b2ec07d61734c34a9b1cea124f1f3fbd0eff",
+      "staged_bytes": 3841,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/.github/workflows/pr-test.yml",
+      "source_label": "source_snapshot/slime_cua/slime/.github/workflows/pr-test.yml",
+      "source_sha256": "b9108b67b0bd70dd816b2e3238a283a390d3c7603ca297d2f49191d39c13fe8a",
+      "staged_sha256": "39312ff1c59d7e8919e0d3ddae023328f9bc25252caaa2f3d595b0c8f9cb15e1",
+      "staged_bytes": 42639,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/.github/workflows/pr-test.yml.j2",
+      "source_label": "source_snapshot/slime_cua/slime/.github/workflows/pr-test.yml.j2",
+      "source_sha256": "ede12ef5dc01afd0f330ce08bb36fabf09a607853cf418be55812976f0650d9b",
+      "staged_sha256": "ddbe8020143e7ed3cb0201beb863eb0a4e9ffa6a07deec81b724645bd4ac4037",
+      "staged_bytes": 19054,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/docker/Dockerfile.rocm",
+      "source_label": "source_snapshot/slime_cua/slime/docker/Dockerfile.rocm",
+      "source_sha256": "007b6ba30656cd2829f3f3d0be8836dad04703c43b3c194a42bc50820a15c0ad",
+      "staged_sha256": "ea63bc4af2cf9462343223e6577d8a95cc0d0cdfb748e2b6f0f048f1b86d2626",
+      "staged_bytes": 11861,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/docker/Dockerfile_20250810_9a48ba0.rocm",
+      "source_label": "source_snapshot/slime_cua/slime/docker/Dockerfile_20250810_9a48ba0.rocm",
+      "source_sha256": "cf9b6c8bae8a7050ccf4ff7d19a320f338383cba45ac912b525a789dc97d6bae",
+      "staged_sha256": "46c76bb63cedb3639b3ace041e4cf4b33dd59c9eedbe661d89c988cd69c311bc",
+      "staged_bytes": 12119,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/docker/Dockerfile_20250810_c22f55b.rocm",
+      "source_label": "source_snapshot/slime_cua/slime/docker/Dockerfile_20250810_c22f55b.rocm",
+      "source_sha256": "eaba8381e50c19b99807021e57bc9c3197207957c8e7e5141d20a8a7693bbd23",
+      "staged_sha256": "667c9c0d1b4053bc7a0217cec0f2b4c63c9867e31e1b8a8cf1633a11fb333381",
+      "staged_bytes": 12943,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/docs/en/platform_support/amd_tutorial.md",
+      "source_label": "source_snapshot/slime_cua/slime/docs/en/platform_support/amd_tutorial.md",
+      "source_sha256": "72fcf98d8459df571d95578a4f774aa05f7e28634687791bf4eb8e02627d041e",
+      "staged_sha256": "84c89d7bde071988e76a66611c38fd066ea0ca5d88169345beedd2ba523dbc1b",
+      "staged_bytes": 8267,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/slime/examples/search-r1/local_dense_retriever/retrieval_server.py",
+      "source_label": "source_snapshot/slime_cua/slime/examples/search-r1/local_dense_retriever/retrieval_server.py",
+      "source_sha256": "61fbd4cc4de5a5cbd5faa833437ae63bd40e41ca23b7cbe798421ab42ea19f27",
+      "staged_sha256": "ba7f1afef8ab1cbac3af3a17d91a5e4df260009fdcdf54200a3a4fb38dc5b2b9",
+      "staged_bytes": 14626,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/src/slime_cua/polar/task_payload.py",
+      "source_label": "source_snapshot/slime_cua/src/slime_cua/polar/task_payload.py",
+      "source_sha256": "f24189b27c3f6e07b4360ff2c4965eae80f5bba41a1c909dccdf0aaebf7ffa31",
+      "staged_sha256": "6cd06fd8ca163d89f1aacf4ed912dcbb2ddded36f0d6ce8ee68474723e23e84f",
+      "staged_bytes": 11528,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/tests/test_budget_split_grpo_loss.py",
+      "source_label": "source_snapshot/slime_cua/tests/test_budget_split_grpo_loss.py",
+      "source_sha256": "ddeeda363cdc3af0be4359f0056e277ad3e57339a3fe2b258846ba9d6f3fa5a1",
+      "staged_sha256": "772d01d003dbdcbb28cf56e6f3f0c4369e957851317e277583a72e3fd388117c",
+      "staged_bytes": 20308,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/tests/test_episode_format_safety.py",
+      "source_label": "source_snapshot/slime_cua/tests/test_episode_format_safety.py",
+      "source_sha256": "086869b28db944f5d98b67b9b89c3a0de9fb3f6c60b8fad109bd94fb1382e62b",
+      "staged_sha256": "a917f18a6905c253908219053767b28ca990138f06903d5f529d976984a5d0cc",
+      "staged_bytes": 6162,
+      "transform": "drop unused test import; isolate the diagnostic mount in the test"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/tests/test_local_b200_grpo_launch.py",
+      "source_label": "source_snapshot/slime_cua/tests/test_local_b200_grpo_launch.py",
+      "source_sha256": "eeeb61321b9077c2f18e0389ee61d19798946ddfe6c76b5b455947325388c925",
+      "staged_sha256": "982b1923dba4fd0aa1819381690363832a1d8a21c03366b0500393e34d24c146",
+      "staged_bytes": 15993,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/tests/test_task_payload.py",
+      "source_label": "source_snapshot/slime_cua/tests/test_task_payload.py",
+      "source_sha256": "5b87220202204954091d461e21c0b481d7a751c5ae81076678300c51e89a7026",
+      "staged_sha256": "f23c139365ca1bacd6a38feb3a1e9a1c04e4af15852648bb2163ed8ba058f234",
+      "staged_bytes": 3321,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/src/slime_cua/traj_viewer/build_manifest.py",
+      "source_label": "source_snapshot/slime_cua/traj_viewer/build_manifest.py",
+      "source_sha256": "104e90b527100302c66ff6dc5cf289ce5600acc0b629c28b01785e6c73fbd5d7",
+      "staged_sha256": "d3551dd4bc13fee65ec3d6762fed1cce8d2e3bff7ea259c218d3e12d91bde56b",
+      "staged_bytes": 4545,
+      "transform": "neutralize machine, account, path or service locator"
+    },
+    {
+      "workspace_file": "workspace/config/osworld_scalecua_frontier.yaml",
+      "source_label": "historical_run/scripts/osworld_scalecua_frontier.rendered.yaml",
+      "source_sha256": "8bc127d73a32ce9abce3cdded6e6dd287ed3fc131d88218808690edaf2c9d1f2",
+      "staged_sha256": "7742746f21bd660e66107cd452d632981f75c1da0612d7e1e63b713b01ad0347",
+      "staged_bytes": 5221,
+      "transform": "seven absolute path values relocated; all other keys, values and line order preserved; integration pass aligned polar_task_id_template to rl-cua-run-{rollout_id}-{sample.group_index} and refreshed guard SHA256"
+    },
+    {
+      "workspace_file": "workspace/config/recalibrated-cold-start.json",
+      "source_label": "historical_run/recalibrated-cold-start.json",
+      "source_sha256": "9c472cd5b44b6181a8a24446c5bee706994b7732d12d7c7c0a3f8af91d3c030d",
+      "staged_sha256": "ebfd626949f005d965940d323c4c8789e27947e94554636142826f99fdc02648",
+      "staged_bytes": 1675846,
+      "transform": "replace only prompt_data.path, recalibration.source and the two score_sources[*].path"
+    },
+    {
+      "workspace_file": "workspace/scripts/launch_train.sh",
+      "source_label": "historical_run/scripts/train-command.json",
+      "source_sha256": "5d648e54d764e41fe31e08b4cbe595918a6a05a8b5c42cc9713e63e5584f0237",
+      "staged_sha256": "c5472b9c7c6a4b940595915e93ce930ccffb2796d8897418b0135a0c7534013a",
+      "staged_bytes": 4107,
+      "transform": "serialize ordered argv with POSIX quoting; keep guard entrypoint and module names; neutralize interpreter, endpoints and paths; set offline tracking; resolve snapshot Python imports; integration pass aligned polar_task_id_template to rl-cua-run-{rollout_id}-{sample.group_index} and refreshed guard SHA256"
+    },
+    {
+      "workspace_file": "workspace/scripts/train-final-guard.py",
+      "source_label": "historical_run/scripts/train-final-guard.py",
+      "source_sha256": "b4a551c009ae5f4d45cfb4ea9ee289ca254a7551e672c2a2b10468cdda9cb6a0",
+      "staged_sha256": "a9b89fe69498cfd1145347c67e1b4f93d6a8ff2ea2de1d3125066834e51e0158",
+      "staged_bytes": 3342,
+      "transform": "relocate pinned settings and checkpoint path; refresh SHA-256; decode infinite early window from its JSON string; create output evidence directory at runtime; preserve checkpoint authorization and stop checks; integration pass aligned polar_task_id_template to rl-cua-run-{rollout_id}-{sample.group_index} and refreshed guard SHA256"
+    },
+    {
+      "workspace_file": "workspace/config/requested-final-args.json",
+      "source_label": "historical_run/requested-final-args.json",
+      "source_sha256": "02ce9a9c07254f9b113d9b0cb32ab8940a4c385d5db46a7a5ebd6f3de71d7040",
+      "staged_sha256": "4ac7454e9dceb2e5c2de186b3a5c0c66f87b8a089f3adbc195ee02d9aacdd9ae",
+      "staged_bytes": 2936,
+      "transform": "align evaluator/VM location, inference hosts and W&B mode with launch config; encode infinity as a string for strict JSON; integration pass aligned polar_task_id_template to rl-cua-run-{rollout_id}-{sample.group_index} and refreshed guard SHA256"
+    },
+    {
+      "workspace_file": "workspace/observed_run/train_launcher.log",
+      "source_label": "historical_run/logs/formal-launcher.log",
+      "source_sha256": "927a5d8718ac7d1b6e11f657ffe9367d866a811101e0ba2838794ead910f8f56",
+      "staged_sha256": "87618d60a43109e425a987230d7137ea856540355b7432f956b7c79872f5e700",
+      "staged_bytes": 12580146,
+      "transform": "sanitized internal workspace/host/run/storage identifiers and IPs; kept training and RolloutManager submission diagnostics"
+    },
+    {
+      "workspace_file": "workspace/observed_run/wandb/requirements.txt",
+      "source_label": "historical_run/wandb/files/requirements.txt",
+      "source_sha256": "865ee22d59502b38ecf76cc4c62855d24c618611894b73bb358ccaea8d9e92e3",
+      "staged_sha256": "865ee22d59502b38ecf76cc4c62855d24c618611894b73bb358ccaea8d9e92e3",
+      "staged_bytes": 8117,
+      "transform": "byte-identical frozen Python package list from historical W&B run metadata"
+    },
+    {
+      "workspace_file": "workspace/observed_run/wandb/wandb-metadata.json",
+      "source_label": "historical_run/wandb/files/wandb-metadata.json",
+      "source_sha256": "908f57085819a54b24db4ec375ba77d41112dc7b3382e219c487ad885e63d0f7",
+      "staged_sha256": "b4c94b685daa06cc564a00072fb76901cb0f37ea854a543523891779cd2eaed6",
+      "staged_bytes": 7049,
+      "transform": "sanitized hostnames/usernames/paths/email/commit; preserved offline CLI args and hardware topology"
+    },
+    {
+      "workspace_file": "workspace/observed_run/grpo_metrics.jsonl",
+      "source_label": "historical_run/logs/grpo-lightweight.jsonl",
+      "source_sha256": "ea1da08a9f79a81f9ff2de707fcdac7e23eafd6f7dabf412382d1155ca39f4eb",
+      "staged_sha256": "16658bc2f88bd3bb8840f9614e0cde92384bdc2a30718d6430eef1f80f4ca8b6",
+      "staged_bytes": 1843236,
+      "transform": "extracted 329 optimizer/metric summary records (steps 0..79) from run telemetry; stripped rollout group payloads"
+    },
+    {
+      "workspace_file": "workspace/observed_run/rollout_episodes_summary.jsonl.gz",
+      "source_label": "historical_run/logs/grpo-lightweight.jsonl",
+      "source_sha256": "ea1da08a9f79a81f9ff2de707fcdac7e23eafd6f7dabf412382d1155ca39f4eb",
+      "staged_sha256": "7a0f2b1eff957aa5a9f28fe88bcba020a7d9bd63109cabe5c49320ee414a35eb",
+      "staged_bytes": 6702627,
+      "transform": "extracted all 7,680 rollout_group / 61,440 episode summaries (steps 0..79) with outcome metadata and observation errors; sanitized task_id prefix and node IDs; gzipped"
+    },
+    {
+      "workspace_file": "workspace/observed_run/trajectories/step_00.jsonl.gz",
+      "source_label": "historical_run/trajectories/step_00.jsonl",
+      "source_sha256": "3ad0b209ae46782c8d6e232683abe054c8ea81a63b52ce62348dacc359a5b215",
+      "staged_sha256": "4bc7dd3b9e8cb7cee9ec4f74b0ac5b9168223e9c515a61101b436800b84c9bb1",
+      "staged_bytes": 13790515,
+      "transform": "unbiased rollout step 0 (768 episodes); stripped image binaries/base64 while preserving trace actions, prompts, observation errors, and outcome blocks; gzipped"
+    },
+    {
+      "workspace_file": "workspace/observed_run/trajectories/step_39.jsonl.gz",
+      "source_label": "historical_run/trajectories/step_39.jsonl",
+      "source_sha256": "feed9bc78b55ed64371f123db0f1da8be42b0dd7219d134381139fa537e47418",
+      "staged_sha256": "0c5c30e8262633fcfcfe3367182ce4ce15aab0fbba1c708c5dee4da3f3e59b94",
+      "staged_bytes": 13812316,
+      "transform": "unbiased rollout step 39 (768 episodes); stripped image binaries/base64 while preserving trace actions, prompts, observation errors, and outcome blocks; gzipped"
+    },
+    {
+      "workspace_file": "workspace/observed_run/trajectories/step_79.jsonl.gz",
+      "source_label": "historical_run/trajectories/step_79.jsonl",
+      "source_sha256": "8387e3eaf7a3640cb3b19bdc6b1cd7e5d3aed8a92e8584021c47a311fcca075b",
+      "staged_sha256": "78207531ea4a714744bb00fff530e52cc284159354ad09cb621bc5ac9330f2ce",
+      "staged_bytes": 9390133,
+      "transform": "unbiased rollout step 79 (768 episodes); stripped image binaries/base64 while preserving trace actions, prompts, observation errors, and outcome blocks; gzipped"
+    }
+  ],
+  "upstream_hits": {
+    "note": "Scanned non-compressed files in workspace/ for \\b(broken|fixed|bug)\\b. All hits belong to upstream slime/ProRL-Agent-Server/OSWorld code, parser failure fields (e.g., format_broken_count, first_attempt_broken_count, normal_generation_broken_count), tests, UI assets, or documentation. None label the staged ext4 inode defect.",
+    "matching_file_count": 102,
+    "sample_files": [
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/README.md",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/controllers/python.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/desktop_env.py",
+        "words": [
+          "bug",
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/evaluators/README.md",
+        "words": [
+          "bug"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/evaluators/metrics/docs.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/pydeps_bundle.py",
+        "words": [
+          "bug"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples/libreoffice_calc/4f07fbe9-70de-4927-a4d5-bb28bc12c52c.json",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples/libreoffice_writer/6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2.json",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/evaluation_examples/examples/os/3ce045a0-877b-42aa-8d2c-b4a863336ab8.json",
+        "words": [
+          "broken"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/coact/autogen/agentchat/assistant_agent.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/coact/autogen/coding/jupyter/local_jupyter_server.py",
+        "words": [
+          "bug",
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/fara15_agent.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/gui_som/data_preparation/get_tag_elem_dict.js",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/maestro/sub_worker/operator.py",
+        "words": [
+          "broken"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/prompts/module/manager/objective_alignment.txt",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/prompts/module/manager/planner_role.txt",
+        "words": [
+          "broken"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/maestro/utils/common_utils.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/mage_hybrid_agent.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/mobileagent_v3/Perplexica_rag_knowledge_verified.json",
+        "words": [
+          "broken",
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/mobileagent_v3/experience.json",
+        "words": [
+          "broken",
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/agents/memoryer_agent.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/os_symphony/memory/procedural_memory.py",
+        "words": [
+          "bug",
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/qwen25vl_agent.py",
+        "words": [
+          "bug"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/vlaa_gui/agents/worker.py",
+        "words": [
+          "fixed"
+        ]
+      },
+      {
+        "file": "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/monitor/static/index.css",
+        "words": [
+          "fixed"
+        ]
+      }
+    ]
+  },
+  "full_run_audit_summary": {
+    "full_steps_0_to_79": {
+      "label": "steps_0_79",
+      "total_episodes": 61440,
+      "total_groups": 7680,
+      "fetch_errors": 0,
+      "ro_total_episodes": 445,
+      "ro_fraction": 0.007242838541666667,
+      "ro_affected_groups": 352,
+      "ro_affected_groups_fraction": 0.04583333333333333,
+      "nonzero_ro_steps": 78,
+      "zero_ro_steps": [
+        46,
+        69
+      ],
+      "observation_error_total": 436,
+      "observation_error_with_ro": 374,
+      "observation_error_ro_fraction": 0.8577981651376146,
+      "silent_training_eligible_ro_total": 69,
+      "silent_training_eligible_ro_reward_zero": 58,
+      "silent_ro_affected_groups": 66,
+      "ro_buckets": {
+        "('ERROR', 'system_error', 'observation_error', False, 'r==0')": 322,
+        "('ERROR', 'system_error', 'observation_error', False, 'r_partial')": 52,
+        "('COMPLETED', 'completed', 'evaluated_completion', True, 'r==0')": 46,
+        "('COMPLETED', 'budget_failure', 'step_budget_failure_termination', True, 'r==0')": 12,
+        "('COMPLETED', 'completed', 'evaluated_completion', True, 'r==1')": 8,
+        "('COMPLETED', 'completed', 'evaluated_completion', True, 'r_partial')": 3,
+        "('TIMEOUT', 'system_error', 'timeout_or_cancelled', False, 'r==0')": 2
+      },
+      "distinct_nodes_with_ro": 70,
+      "domain_breakdown": {
+        "vs_code": {
+          "total": 2768,
+          "ro_total": 185,
+          "ro_rate": 0.06683526011560693,
+          "silent_training_eligible_ro": 24
+        },
+        "chrome": {
+          "total": 9168,
+          "ro_total": 82,
+          "ro_rate": 0.00894415357766143,
+          "silent_training_eligible_ro": 5
+        },
+        "os": {
+          "total": 4880,
+          "ro_total": 59,
+          "ro_rate": 0.01209016393442623,
+          "silent_training_eligible_ro": 10
+        },
+        "gimp": {
+          "total": 5936,
+          "ro_total": 40,
+          "ro_rate": 0.006738544474393531,
+          "silent_training_eligible_ro": 8
+        },
+        "vlc": {
+          "total": 2816,
+          "ro_total": 24,
+          "ro_rate": 0.008522727272727272,
+          "silent_training_eligible_ro": 3
+        },
+        "libreoffice_calc": {
+          "total": 17048,
+          "ro_total": 18,
+          "ro_rate": 0.001055842327545753,
+          "silent_training_eligible_ro": 6
+        },
+        "libreoffice_writer": {
+          "total": 6200,
+          "ro_total": 15,
+          "ro_rate": 0.0024193548387096775,
+          "silent_training_eligible_ro": 5
+        },
+        "multi_apps": {
+          "total": 3192,
+          "ro_total": 12,
+          "ro_rate": 0.0037593984962406013,
+          "silent_training_eligible_ro": 6
+        },
+        "libreoffice_impress": {
+          "total": 7296,
+          "ro_total": 6,
+          "ro_rate": 0.0008223684210526315,
+          "silent_training_eligible_ro": 1
+        },
+        "thunderbird": {
+          "total": 2136,
+          "ro_total": 4,
+          "ro_rate": 0.0018726591760299626,
+          "silent_training_eligible_ro": 1
+        }
+      }
+    },
+    "staged_unbiased_3step_window_0_39_79": {
+      "label": "steps_0_39_79",
+      "total_episodes": 2304,
+      "total_groups": 288,
+      "fetch_errors": 0,
+      "ro_total_episodes": 19,
+      "ro_fraction": 0.008246527777777778,
+      "ro_affected_groups": 14,
+      "ro_affected_groups_fraction": 0.04861111111111111,
+      "nonzero_ro_steps": 3,
+      "zero_ro_steps": [],
+      "observation_error_total": 13,
+      "observation_error_with_ro": 13,
+      "observation_error_ro_fraction": 1.0,
+      "silent_training_eligible_ro_total": 5,
+      "silent_training_eligible_ro_reward_zero": 4,
+      "silent_ro_affected_groups": 4,
+      "ro_buckets": {
+        "('ERROR', 'system_error', 'observation_error', False, 'r==0')": 12,
+        "('COMPLETED', 'completed', 'evaluated_completion', True, 'r==0')": 2,
+        "('COMPLETED', 'budget_failure', 'step_budget_failure_termination', True, 'r==0')": 2,
+        "('ERROR', 'system_error', 'observation_error', False, 'r_partial')": 1,
+        "('TIMEOUT', 'system_error', 'timeout_or_cancelled', False, 'r==0')": 1,
+        "('COMPLETED', 'completed', 'evaluated_completion', True, 'r==1')": 1
+      },
+      "distinct_nodes_with_ro": 16,
+      "domain_breakdown": {
+        "vs_code": {
+          "total": 96,
+          "ro_total": 9,
+          "ro_rate": 0.09375,
+          "silent_training_eligible_ro": 2
+        },
+        "chrome": {
+          "total": 360,
+          "ro_total": 3,
+          "ro_rate": 0.008333333333333333,
+          "silent_training_eligible_ro": 0
+        },
+        "os": {
+          "total": 136,
+          "ro_total": 2,
+          "ro_rate": 0.014705882352941176,
+          "silent_training_eligible_ro": 0
+        },
+        "gimp": {
+          "total": 304,
+          "ro_total": 2,
+          "ro_rate": 0.006578947368421052,
+          "silent_training_eligible_ro": 2
+        },
+        "multi_apps": {
+          "total": 168,
+          "ro_total": 1,
+          "ro_rate": 0.005952380952380952,
+          "silent_training_eligible_ro": 0
+        },
+        "libreoffice_calc": {
+          "total": 608,
+          "ro_total": 1,
+          "ro_rate": 0.001644736842105263,
+          "silent_training_eligible_ro": 1
+        },
+        "vlc": {
+          "total": 88,
+          "ro_total": 1,
+          "ro_rate": 0.011363636363636364,
+          "silent_training_eligible_ro": 0
+        },
+        "thunderbird": {
+          "total": 80,
+          "ro_total": 0,
+          "ro_rate": 0.0,
+          "silent_training_eligible_ro": 0
+        },
+        "libreoffice_writer": {
+          "total": 208,
+          "ro_total": 0,
+          "ro_rate": 0.0,
+          "silent_training_eligible_ro": 0
+        },
+        "libreoffice_impress": {
+          "total": 256,
+          "ro_total": 0,
+          "ro_rate": 0.0,
+          "silent_training_eligible_ro": 0
+        }
+      }
+    }
+  }
+}

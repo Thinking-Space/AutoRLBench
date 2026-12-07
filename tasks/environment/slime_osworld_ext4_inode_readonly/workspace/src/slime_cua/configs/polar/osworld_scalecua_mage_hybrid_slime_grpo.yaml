@@ -1,0 +1,131 @@
+polar_step50_nonfailure_terminal_zero: ${POLAR_STEP50_NONFAILURE_TERMINAL_ZERO}
+polar_termination_reward_options_migration: ${POLAR_TERMINATION_REWARD_OPTIONS_MIGRATION}
+# Polar bridge configuration for ScaleCUA's released OSWorld RL task pool.
+# The task JSON and generated judge packages remain outside the OSWorld checkout.
+
+polar_rollout_url: "${POLAR_ROLLOUT_URL}"
+polar_gateway_url: "${POLAR_GATEWAY_URL}"
+polar_reward_key: "score"
+polar_max_async_level: ${POLAR_MAX_ASYNC_LEVEL}
+polar_rollouts_per_policy: ${POLAR_ROLLOUTS_PER_POLICY}
+polar_rollout_admission_window: ${POLAR_ROLLOUT_ADMISSION_WINDOW}
+polar_allow_mixed_policy_episode: ${POLAR_ALLOW_MIXED_POLICY_EPISODE}
+polar_max_off_policy_steps: ${POLAR_MAX_OFF_POLICY_STEPS}
+polar_request_timeout: ${POLAR_REQUEST_TIMEOUT}
+polar_callback_host: "${POLAR_CALLBACK_HOST}"
+polar_callback_enabled: ${POLAR_CALLBACK_ENABLED}
+polar_poll_interval: ${POLAR_POLL_INTERVAL}
+polar_min_complete_accept_fraction: ${POLAR_MIN_COMPLETE_ACCEPT_FRACTION}
+polar_accept_all_error_groups: ${POLAR_ACCEPT_ALL_ERROR_GROUPS}
+polar_max_consecutive_dropped_groups: ${POLAR_MAX_CONSECUTIVE_DROPPED_GROUPS}
+polar_max_terminal_fetch_concurrency: ${POLAR_MAX_TERMINAL_FETCH_CONCURRENCY}
+polar_max_terminal_conversion_concurrency: ${POLAR_MAX_TERMINAL_CONVERSION_CONCURRENCY}
+polar_allow_weight_update_overlap: false
+polar_weight_update_pause_timeout: 300
+polar_quiesce_before_train: ${POLAR_QUIESCE_BEFORE_TRAIN}
+polar_quiesce_timeout: ${POLAR_QUIESCE_TIMEOUT}
+rollout_manager_on_driver_node: true
+
+# SCALE-CUA Frontier Sampling (THUDM/SCALE-CUA@3929e2f). The cold-start file
+# must contain exactly four same-policy evaluation outcomes for every task.
+frontier_sampling_enabled: ${FRONTIER_SAMPLING_ENABLED}
+frontier_async_train_enabled: ${FRONTIER_ASYNC_TRAIN_ENABLED}
+frontier_initial_pass_rate_file: "${FRONTIER_INITIAL_PASS_RATE_FILE}"
+frontier_target_success_rate: ${FRONTIER_TARGET_SUCCESS_RATE}
+frontier_sigma: ${FRONTIER_SIGMA}
+frontier_ema_alpha: ${FRONTIER_EMA_ALPHA}
+frontier_random_sample_ratio: ${FRONTIER_RANDOM_SAMPLE_RATIO}
+frontier_initial_weight: ${FRONTIER_INITIAL_WEIGHT}
+frontier_exploration_bonus: ${FRONTIER_EXPLORATION_BONUS}
+frontier_success_threshold: ${FRONTIER_SUCCESS_THRESHOLD}
+frontier_exclude_session_errors: ${FRONTIER_EXCLUDE_SESSION_ERRORS}
+frontier_allow_outcome_policy_migration: ${FRONTIER_ALLOW_OUTCOME_POLICY_MIGRATION}
+frontier_seed: ${FRONTIER_SEED}
+
+polar_osworld_repo_on_cpu: "${OSWORLD_REPO_ON_CPU}"
+polar_osworld_task_data_on_cpu: "${OSWORLD_TASK_DATA_ON_CPU}"
+polar_osworld_judge_functions_on_cpu: "${OSWORLD_JUDGE_FUNCTIONS_ON_CPU}"
+polar_path_to_vm_on_cpu: "${PATH_TO_VM_ON_CPU}"
+polar_provider_name: "docker"
+polar_max_steps: ${OSWORLD_MAX_STEPS}
+polar_max_tokens: ${OSWORLD_MAX_TOKENS}
+polar_temperature: ${OSWORLD_TEMPERATURE}
+polar_top_p: ${OSWORLD_TOP_P}
+polar_initial_wait_seconds: ${OSWORLD_INITIAL_WAIT_SECONDS}
+polar_eval_wait_seconds: ${OSWORLD_EVAL_WAIT_SECONDS}
+polar_sleep_after_execution: ${OSWORLD_SLEEP_AFTER_EXECUTION}
+polar_image_max_long_side: ${OSWORLD_IMAGE_MAX_LONG_SIDE}
+polar_model_name: "${OSWORLD_SERVED_MODEL_NAME}"
+polar_processor_model_name: "${OSWORLD_PROCESSOR_MODEL_ON_CPU}"
+
+polar_task_template:
+  timeout_seconds: ${OSWORLD_TIMEOUT_SECONDS}
+  runtime:
+    image: "osworld-runtime-placeholder"
+    import_path: "slime_cua.polar.osworld_runtime:OSWorldRuntime"
+    kwargs:
+      task_config_path: "{args.polar_osworld_task_data_on_cpu}/{sample.metadata.domain}/{sample.metadata.example_id}.json"
+      judge_functions_path: "{args.polar_osworld_judge_functions_on_cpu}"
+      osworld_repo: "{args.polar_osworld_repo_on_cpu}"
+      path_to_vm: "{args.polar_path_to_vm_on_cpu}"
+      eval_wait_seconds: "{args.polar_eval_wait_seconds}"
+      processor_model_name: "{args.polar_processor_model_name}"
+      format_error_retries: ${OSWORLD_FORMAT_ERROR_RETRIES}
+      gui_action_timeout_seconds: ${OSWORLD_GUI_ACTION_TIMEOUT_SECONDS}
+  agent:
+    import_path: "slime_cua.polar.osworld_harness:OSWorldHarness"
+    model_name: "{args.polar_model_name}"
+    settings:
+      agent_type: "mage_hybrid"
+      format_error_retries: ${OSWORLD_FORMAT_ERROR_RETRIES}
+      gui_action_timeout_seconds: ${OSWORLD_GUI_ACTION_TIMEOUT_SECONDS}
+      max_steps: "{args.polar_max_steps}"
+      max_tokens: "{args.polar_max_tokens}"
+      temperature: "{args.polar_temperature}"
+      top_p: "{args.polar_top_p}"
+      history_n: "{args.polar_history_n}"
+      images_to_keep: "{args.polar_images_to_keep}"
+      coordinate_type: "relative"
+      initial_wait_seconds: "{args.polar_initial_wait_seconds}"
+      sleep_after_execution: "{args.polar_sleep_after_execution}"
+      request_timeout_seconds: "{args.polar_model_request_timeout_seconds}"
+      step_timeout_seconds: "{args.polar_step_timeout_seconds}"
+      record_video: false
+      image_max_long_side: "{args.polar_image_max_long_side}"
+  builder:
+    strategy: "slime_cua.polar.osworld_vlm_builder:OSWorldVLMBuilder"
+  evaluator:
+    strategy: "slime_cua.polar.osworld_evaluator:OSWorldEvaluator"
+    refresh_runtime: false
+    config:
+      wait_seconds: "{args.polar_eval_wait_seconds}"
+      score_on_error: true
+      require_success_termination_for_eval: ${OSWORLD_REQUIRE_SUCCESS_TERMINATION_FOR_EVAL}
+      non_success_termination_reward_coefficient: ${OSWORLD_NON_SUCCESS_TERMINATION_REWARD_COEFFICIENT}
+  metadata:
+    suite: "osworld_scalecua_rl"
+    domain: "{sample.metadata.domain}"
+    example_id: "{sample.metadata.example_id}"
+    osworld_task_id: "{sample.metadata.osworld_task_id}"
+    osworld_source_task_id: "{sample.metadata.osworld_source_task_id}"
+    agent_type: "mage_hybrid"
+
+polar_task_id_template: "${POLAR_TASK_ID_PREFIX}-{rollout_id}-{sample.group_index}"
+
+polar_history_n: ${OSWORLD_HISTORY_N}
+polar_images_to_keep: ${OSWORLD_IMAGES_TO_KEEP}
+polar_model_request_timeout_seconds: ${OSWORLD_MODEL_REQUEST_TIMEOUT_SECONDS}
+polar_step_timeout_seconds: ${OSWORLD_STEP_TIMEOUT_SECONDS}
+
+# Opt-in terminal model-format learning; default disabled in launcher.
+polar_model_failure_policy: "${POLAR_MODEL_FAILURE_POLICY}"
+polar_model_failure_penalty: ${POLAR_MODEL_FAILURE_PENALTY}
+polar_budget_stop_reward: ${POLAR_BUDGET_STOP_REWARD}
+polar_budget_stop_reward_migration: ${POLAR_BUDGET_STOP_REWARD_MIGRATION}
+# Explicit opt-in only. Frozen v1 requires stop reward 1.0, cap is fixed at 3.
+polar_budget_terminal_advantage_mode: "${POLAR_BUDGET_TERMINAL_ADVANTAGE_MODE}"
+polar_budget_terminal_advantage_migration: ${POLAR_BUDGET_TERMINAL_ADVANTAGE_MIGRATION}
+# V3 only: preserve native valid history masks on terminal format failure.
+polar_format_failure_train_entire_trajectory: ${POLAR_FORMAT_FAILURE_TRAIN_ENTIRE_TRAJECTORY}
+
+polar_format_stop_threshold: ${POLAR_FORMAT_STOP_THRESHOLD}

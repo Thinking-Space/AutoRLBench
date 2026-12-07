@@ -1,0 +1,51 @@
+{
+  "id": "mind2web_1c3b747ae12ccee895745f82e3f2ef8a",
+  "snapshot": "chrome",
+  "instruction": "Identify the ongoing competition that offers the highest prize and find the code that received the most votes in that competition.",
+  "source": "mind2web",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "google-chrome",
+          "--remote-debugging-port=1337"
+        ]
+      }
+    },
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "socat",
+          "tcp-listen:9222,fork",
+          "tcp:localhost:1337"
+        ]
+      }
+    },
+    {
+      "type": "chrome_open_tabs",
+      "parameters": {
+        "urls_to_open": [
+          "https://www.kaggle.com/"
+        ]
+      }
+    },
+    {
+      "type": "activate_window",
+      "parameters": {
+        "window_name": "Google Chrome"
+      }
+    }
+  ],
+  "related_apps": [
+    "chrome"
+  ],
+  "evaluator": {
+    "func": "zero_evaluator",
+    "result": {
+      "type": "rule",
+      "rules": {}
+    }
+  }
+}

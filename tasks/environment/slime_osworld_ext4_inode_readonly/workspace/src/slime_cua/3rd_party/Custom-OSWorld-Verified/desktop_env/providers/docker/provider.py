@@ -1,0 +1,286 @@
+import logging
+import os
+import platform
+import time
+import docker
+import psutil
+import requests
+from filelock import FileLock
+from pathlib import Path
+
+from desktop_env.providers.base import Provider
+
+logger = logging.getLogger("desktopenv.providers.docker.DockerProvider")
+logger.setLevel(logging.INFO)
+
+WAIT_TIME = 3
+RETRY_INTERVAL = 1
+LOCK_TIMEOUT = int(os.environ.get('OSWORLD_DOCKER_LOCK_TIMEOUT', '600'))
+
+
+class PortAllocationError(Exception):
+    pass
+
+
+class DockerProvider(Provider):
+    def __init__(self, region: str):
+        self.client = docker.from_env()
+        self.server_port = None
+        self.vnc_port = None
+        self.chromium_port = None
+        self.vlc_port = None
+        self.container = None
+        # Resource-heavy observation-error rerolls use a larger guest so that
+        # Nautilus/Tracker/Xorg contention can be separated from screenshot
+        # service defects.  Environment overrides keep this tunable without
+        # another source edit for later A/B runs.
+        self.environment = {
+            "DISK_SIZE": os.environ.get("OSWORLD_VM_DISK_SIZE", "32G"),
+            "RAM_SIZE": os.environ.get("OSWORLD_VM_RAM_SIZE", "4G"),
+            "CPU_CORES": os.environ.get("OSWORLD_VM_CPU_CORES", "4"),
+        }
+
+        temp_dir = Path(os.getenv('TEMP') if platform.system() == 'Windows' else '/tmp')
+        self.lock_file = temp_dir / "docker_port_allocation.lck"
+        self.lock_file.parent.mkdir(parents=True, exist_ok=True)
+
+    def _get_used_ports(self):
+        """Get all currently used ports (both system and Docker)."""
+        # Get system ports
+        system_ports = set(conn.laddr.port for conn in psutil.net_connections())
+        
+        # Get Docker container ports
+        docker_ports = set()
+        for container in self.client.containers.list():
+            ports = container.attrs['NetworkSettings']['Ports']
+            if ports:
+                for port_mappings in ports.values():
+                    if port_mappings:
+                        docker_ports.update(int(p['HostPort']) for p in port_mappings)
+        
+        return system_ports | docker_ports
+
+    def _get_available_port(self, start_port: int) -> int:
+        """Find next available port starting from start_port."""
+        used_ports = self._get_used_ports()
+        port = start_port
+        while port < 65354:
+            if port not in used_ports:
+                return port
+            port += 1
+        raise PortAllocationError(f"No available ports found starting from {start_port}")
+
+    def _wait_for_vm_ready(self, timeout: int = 300):
+        """Wait for VM to be ready by checking screenshot endpoint."""
+        start_time = time.time()
+
+        def check_screenshot():
+            try:
+                response = requests.get(
+                    f"http://localhost:{self.server_port}/screenshot",
+                    timeout=(10, 10)
+                )
+                return response.status_code == 200
+            except Exception:
+                return False
+
+        while time.time() - start_time < timeout:
+            if check_screenshot():
+                self._patch_xcursor_leak()
+                # Every fresh guest must load the paired GUI route, not merely
+                # have the new host controller on disk. Bootstrap is controlled
+                # legacy /execute; model GUI actions never fall back to it.
+                from .gui_install import install_gui_contract
+                install_gui_contract(f"http://localhost:{self.server_port}")
+                return True
+            logger.info("Checking if virtual machine is ready...")
+            time.sleep(RETRY_INTERVAL)
+
+        raise TimeoutError("VM failed to become ready within timeout period")
+
+    def _patch_xcursor_leak(self):
+        """Patch known defects in the VM's Flask controller service.
+
+        The screenshot endpoint creates a new Xcursor() on every request, each opening
+        an X11 connection via XOpenDisplay() that is never closed. After ~230 requests,
+        Xorg hits MaxClients (256) and PIL.ImageGrab.grab() fails. This patch makes
+        the endpoint reuse a single Xcursor instance.
+
+        The current Docker image also ships ``/run_bash_script`` calls to an
+        ``_append_event`` helper that is not defined anywhere in the server.  The
+        command itself runs, then the endpoint raises ``NameError`` and returns HTTP
+        500, so every Hybrid bash action appears to fail.  Install a no-op compatibility
+        helper when it is missing; this preserves command output without inventing an
+        event backend that the image does not contain.
+
+        Hybrid policies may also inspect files containing arbitrary bytes or drive a
+        guest hard enough that its root filesystem is remounted read-only.  The stock
+        endpoint decodes subprocess output as strict UTF-8 and creates every temporary
+        script under ``/tmp``; either condition turns an otherwise usable command into
+        HTTP 500.  Decode with replacement and put scripts in the independent
+        ``/dev/shm`` tmpfs so bash remains available for diagnosis/recovery.
+        """
+        patch_script = r'''
+import sys
+with open("/home/user/server/main.py", "r") as f:
+    code = f.read()
+changed = False
+old = "cursor_obj = Xcursor()"
+if old in code:
+    new = ('if not hasattr(capture_screen_with_cursor, "_xcursor_inst"):\n'
+           '            capture_screen_with_cursor._xcursor_inst = Xcursor()\n'
+           '        cursor_obj = capture_screen_with_cursor._xcursor_inst')
+    code = code.replace(old, new)
+    changed = True
+
+if "_append_event(" in code and "def _append_event(" not in code:
+    anchor = "app = Flask(__name__)"
+    if anchor not in code:
+        raise RuntimeError("cannot locate Flask app anchor for _append_event shim")
+    shim = (
+        "def _append_event(event_type, payload, ts=None):\n"
+        "    # Compatibility no-op: this guest image has no event recorder.\n"
+        "    return None\n\n"
+    )
+    code = code.replace(anchor, shim + anchor, 1)
+    changed = True
+
+bash_route = '@app.route("/run_bash_script", methods=[\'POST\'])'
+bash_start = code.find(bash_route)
+if bash_start < 0:
+    raise RuntimeError("cannot locate /run_bash_script route")
+bash_end = code.find("\n@app.route(", bash_start + len(bash_route))
+if bash_end < 0:
+    bash_end = len(code)
+bash_code = code[bash_start:bash_end]
+
+tmp_old = "with tempfile.NamedTemporaryFile(mode='w', suffix='.sh', delete=False) as tmp_file:"
+tmp_new = "with tempfile.NamedTemporaryFile(mode='w', suffix='.sh', delete=False, dir='/dev/shm') as tmp_file:"
+if tmp_old in bash_code:
+    bash_code = bash_code.replace(tmp_old, tmp_new, 1)
+    changed = True
+
+decode_old = "text=True,\n                timeout=timeout,"
+decode_new = "text=True,\n                errors='replace',\n                timeout=timeout,"
+if decode_old in bash_code:
+    bash_code = bash_code.replace(decode_old, decode_new)
+    changed = True
+
+code = code[:bash_start] + bash_code + code[bash_end:]
+
+if changed:
+    with open("/home/user/server/main.py", "w") as f:
+        f.write(code)
+'''
+        try:
+            import json
+            payload = json.dumps({"command": ["python3", "-c", patch_script], "shell": False})
+            resp = requests.post(
+                f"http://localhost:{self.server_port}/execute",
+                headers={"Content-Type": "application/json"},
+                data=payload,
+                timeout=30,
+            )
+            if resp.status_code == 200:
+                # Flask debug mode auto-reloads on file change; wait for restart
+                time.sleep(3)
+                logger.info("Applied Xcursor leak patch to screenshot service")
+            else:
+                logger.warning("Failed to apply Xcursor patch (status %d)", resp.status_code)
+        except Exception as e:
+            logger.warning("Failed to apply Xcursor patch: %s", e)
+
+    def start_emulator(self, path_to_vm: str, headless: bool, os_type: str):
+        # Use a single lock for all port allocation and container startup
+        lock = FileLock(str(self.lock_file), timeout=LOCK_TIMEOUT)
+        
+        try:
+            with lock:
+                # Allocate all required ports
+                self.vnc_port = self._get_available_port(8006)
+                self.server_port = self._get_available_port(5000)
+                self.chromium_port = self._get_available_port(9222)
+                self.vlc_port = self._get_available_port(8080)
+
+                # Start container while still holding the lock
+                # Check if KVM is available
+                devices = []
+                if os.path.exists("/dev/kvm"):
+                    devices.append("/dev/kvm")
+                    logger.info("KVM device found, using hardware acceleration")
+                else:
+                    self.environment["KVM"] = "N"
+                    logger.warning("KVM device not found, running without hardware acceleration (will be slower)")
+
+                environment = dict(self.environment)
+                # qemus/qemu-docker no longer implicitly boots /System.qcow2 in
+                # recent images; without BOOT it exits immediately with code 64
+                # ("No boot disk specified").  Keep the host-side VM image path
+                # configurable, but always expose it at the stable in-container
+                # path used here.
+                environment.setdefault("BOOT", "/System.qcow2")
+
+                self.container = self.client.containers.run(
+                    "happysixd/osworld-docker",
+                    environment=environment,
+                    cap_add=["NET_ADMIN"],
+                    devices=devices,
+                    volumes={
+                        os.path.abspath(path_to_vm): {
+                            "bind": "/System.qcow2",
+                            "mode": "ro"
+                        }
+                    },
+                    ports={
+                        8006: self.vnc_port,
+                        5000: self.server_port,
+                        9222: self.chromium_port,
+                        8080: self.vlc_port
+                    },
+                    detach=True
+                )
+
+            logger.info(f"Started container with ports - VNC: {self.vnc_port}, "
+                       f"Server: {self.server_port}, Chrome: {self.chromium_port}, VLC: {self.vlc_port}")
+
+            # Wait for VM to be ready
+            self._wait_for_vm_ready()
+
+        except Exception as e:
+            # Clean up if anything goes wrong
+            if self.container:
+                try:
+                    self.container.stop()
+                    self.container.remove(v=True)
+                except:
+                    pass
+            raise e
+
+    def get_ip_address(self, path_to_vm: str) -> str:
+        if not all([self.server_port, self.chromium_port, self.vnc_port, self.vlc_port]):
+            raise RuntimeError("VM not started - ports not allocated")
+        return f"localhost:{self.server_port}:{self.chromium_port}:{self.vnc_port}:{self.vlc_port}"
+
+    def save_state(self, path_to_vm: str, snapshot_name: str):
+        raise NotImplementedError("Snapshots not available for Docker provider")
+
+    def revert_to_snapshot(self, path_to_vm: str, snapshot_name: str):
+        self.stop_emulator(path_to_vm)
+
+    def stop_emulator(self, path_to_vm: str, region=None, *args, **kwargs):
+        # Note: region parameter is ignored for Docker provider
+        # but kept for interface consistency with other providers
+        if self.container:
+            logger.info("Stopping VM...")
+            try:
+                self.container.stop()
+                self.container.remove(v=True)
+                time.sleep(WAIT_TIME)
+            except Exception as e:
+                logger.error(f"Error stopping container: {e}")
+            finally:
+                self.container = None
+                self.server_port = None
+                self.vnc_port = None
+                self.chromium_port = None
+                self.vlc_port = None

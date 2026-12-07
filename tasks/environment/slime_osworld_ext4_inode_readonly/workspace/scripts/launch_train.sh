@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+scripts_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+repo_root="$scripts_dir/../src/slime_cua"
+export PYTHONPATH="$repo_root/src:$repo_root/slime:$repo_root/3rd_party/ProRL-Agent-Server/src${PYTHONPATH:+:$PYTHONPATH}"
+
+# The recorded guard validates parsed args against config/requested-final-args.json and control/authorized-start.json.
+exec "${PYTHON_BIN:-python3}" "$scripts_dir/train-final-guard.py" \
+  --actor-num-nodes 4 \
+  --num-gpus-per-node 6 \
+  --actor-num-gpus-per-node 6 \
+  --rollout-external-engine-addrs node-0:30400 node-0:30401 node-1:30400 node-1:30401 node-2:30400 node-2:30401 node-3:30400 node-3:30401 \
+  --multimodal-keys '{"image":"images"}' \
+  --custom-model-provider-path slime_cua.polar.ov2_slime.ov2_model_provider \
+  --custom-megatron-init-path slime_cua.polar.ov2_slime.install_ov2_slime_weight_converter \
+  --seq-length 49152 \
+  --max-position-embeddings 49152 \
+  --ov2-qk-rmsnorm fp32 \
+  --override-opt_param-scheduler \
+  --ov2-async-train \
+  --trainable-modules language_model adapter \
+  --hf-checkpoint /workspace/models/OV2-gui-p16m2 \
+  --ref-load /workspace/checkpoints/sft_iter15000 \
+  --load /workspace/checkpoints/sft_iter15000 \
+  --save /workspace/checkpoints/checkpoints-partial \
+  --save-interval 20 \
+  --update-weights-interval 1 \
+  --rollout-flush-cache-retry-interval 0.1 \
+  --rollout-function-path slime_bridge.rollout.generate_rollout_polar_async \
+  --custom-rm-path slime_bridge.reward.reward_func \
+  --custom-reward-post-process-path slime_bridge.reward_post_process.post_process_rewards \
+  --reward-key score \
+  --data-source-path slime_bridge.data_source.FrontierSamplingRolloutDataSourceWithBuffer \
+  --custom-config-path /workspace/config/osworld_scalecua_frontier.yaml \
+  --prompt-data /workspace/data/scalecua_osworld_train_1988.jsonl \
+  --input-key prompt \
+  --label-key label \
+  --metadata-key metadata \
+  --num-rollout 100 \
+  --start-rollout-id 0 \
+  --rollout-batch-size 96 \
+  --n-samples-per-prompt 8 \
+  --global-batch-size 768 \
+  --rollout-max-response-len 4096 \
+  --rollout-max-prompt-len 32768 \
+  --rollout-temperature 0.8 \
+  --num-steps-per-rollout 1 \
+  --tensor-model-parallel-size 1 \
+  --sequence-parallel \
+  --pipeline-model-parallel-size 1 \
+  --context-parallel-size 1 \
+  --expert-model-parallel-size 1 \
+  --expert-tensor-parallel-size 1 \
+  --recompute-granularity full \
+  --recompute-method uniform \
+  --recompute-num-layers 1 \
+  --use-dynamic-batch-size \
+  --max-tokens-per-gpu 49152 \
+  --mm-preprocess-mode node-prefetch \
+  --mm-preprocess-max-bytes-per-node 1099511627776 \
+  --mm-preprocess-workers-per-node 24 \
+  --mm-preprocess-prefetch-depth 1 \
+  --mm-preprocess-overflow-policy fallback-lazy \
+  --mm-preprocess-timeout 600 \
+  --mm-preprocess-early-next-batch \
+  --mm-preprocess-identity-check exact \
+  --mm-preprocess-early-window inf \
+  --mm-preprocess-chunks-per-rank 4 \
+  --mm-preprocess-worker-num-cpus 0.5 \
+  --log-probs-chunk-size 256 \
+  --advantage-estimator grpo \
+  --verify-initial-weight-content \
+  --use-kl-loss \
+  --calculate-per-token-loss \
+  --use-tis \
+  --tis-clip-low 0.0 \
+  --tis-clip 2.0 \
+  --kl-loss-coef 0.0001 \
+  --kl-coef 0 \
+  --kl-loss-type low_var_kl \
+  --entropy-coef 0.0 \
+  --eps-clip 0.2 \
+  --eps-clip-high 0.28 \
+  --optimizer adam \
+  --empty-unused-memory-level 1 \
+  --lr 1e-6 \
+  --lr-decay-style constant \
+  --weight-decay 0 \
+  --adam-beta1 0.9 \
+  --adam-beta2 0.999 \
+  --attention-dropout 0.0 \
+  --hidden-dropout 0.0 \
+  --accumulate-allreduce-grads-in-fp32 \
+  --attention-softmax-in-fp32 \
+  --attention-backend fused \
+  --megatron-to-hf-mode bridge \
+  --sglang-mem-fraction-static 0.8 \
+  --sglang-context-length 32768 \
+  --router-policy power_of_two \
+  --sglang-router-port 30130 \
+  --sglang-router-ip 127.0.0.1 \
+  --use-wandb \
+  --wandb-project mage-gui-posttrain-RL \
+  --wandb-group scalecua-sft15k-tis-run \
+  --wandb-team rl-team \
+  --wandb-mode offline \
+  --wandb-dir /workspace/observed_run/wandb \
+  --finetune \
+  --no-load-optim \
+  --no-load-rng

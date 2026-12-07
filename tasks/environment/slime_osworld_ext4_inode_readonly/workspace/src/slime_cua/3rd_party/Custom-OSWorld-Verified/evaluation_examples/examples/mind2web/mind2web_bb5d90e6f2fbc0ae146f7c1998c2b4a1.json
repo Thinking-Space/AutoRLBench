@@ -1,0 +1,51 @@
+{
+  "id": "mind2web_bb5d90e6f2fbc0ae146f7c1998c2b4a1",
+  "snapshot": "chrome",
+  "instruction": "Find the most viewed TED talk on the topic of robots that lasts between 12 and 18 minutes.",
+  "source": "mind2web",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "google-chrome",
+          "--remote-debugging-port=1337"
+        ]
+      }
+    },
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "socat",
+          "tcp-listen:9222,fork",
+          "tcp:localhost:1337"
+        ]
+      }
+    },
+    {
+      "type": "chrome_open_tabs",
+      "parameters": {
+        "urls_to_open": [
+          "https://www.ted.com/"
+        ]
+      }
+    },
+    {
+      "type": "activate_window",
+      "parameters": {
+        "window_name": "Google Chrome"
+      }
+    }
+  ],
+  "related_apps": [
+    "chrome"
+  ],
+  "evaluator": {
+    "func": "zero_evaluator",
+    "result": {
+      "type": "rule",
+      "rules": {}
+    }
+  }
+}

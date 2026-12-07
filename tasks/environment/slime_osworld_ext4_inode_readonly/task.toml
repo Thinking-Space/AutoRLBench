@@ -1,0 +1,40 @@
+title = "Corrupted ext4 inode in OSWorld guest image triggers read-only remount and silent false-zero rollouts"
+license = "Apache-2.0"
+created_date = "2026-12-04"
+type = "environment"
+domain = "CUA"
+tags = ["slime", "grpo", "osworld", "ext4-inode-corruption", "read-only-filesystem", "silent-false-zero", "issue-only"]
+
+[submitter]
+name = "Xing Wang"
+github = "XWang20"
+affiliation = "Tsinghua University"
+email = "wangxing1027@gmail.com"
+
+[model]
+name = "OV2-gui-p16m2"
+
+[dataset]
+name = "ScaleCUA-OSWorld-1988"
+
+[training]
+framework = "slime"
+algo = "grpo"
+script = "scripts/launch_train.sh"
+
+[environment]
+# The recorded historical run used an internal B200 container stack
+# (PyTorch 2.7.0a0, CUDA 13.0, SGLang 0.5.2, transformer_engine 2.2.0) and
+# external checkpoints/datasets not staged for live launch. The issue tier only
+# inspects frozen evidence and the staged OSWorld guest image without starting
+# training, so the closest shared slime v0.3.2 stack is pinned here instead.
+# prepare.sh fetches and stages workspace/assets/Ubuntu.qcow2 for static analysis.
+image = "slimerl/slime:v0.3.2-cu129@sha256:39be6cbb00f9b6770e664ace0c7b9f5ecff2977a1a205e7926a720f906fbc62c"
+image_stack = "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12"
+# Recorded run used 4 nodes x 8 B200 (24 train + 8 inference) + 70 Azure CPU VMs;
+# offline historical issue diagnosis starts no training.
+gpus = 0
+
+[outcome]
+failure_type = "environment_corruption"
+failure_reason = "Full 80-step historical audit: a corrupt ext4 inode caused read-only remounts in 445/61,440 episodes across 78/80 steps and 352/7,680 groups (including 374/436 observation_error episodes), while 69 affected episodes stayed training_eligible=True (58 with reward=0.0) as polar/reward_mean rose from 0.4426 (steps 0–9) to 0.5585 (steps 70–79). Within the staged 3-step trajectory window (steps 0, 39, 79; 2,304 episodes), 19 episodes show EROFS (13/13 observation_error ineligible, 5 completed training_eligible=True with 4 at reward=0.0 and 1 at reward=1.0, and 1 TIMEOUT)."

@@ -1,0 +1,130 @@
+polar_rollout_url: http://127.0.0.1:18482
+polar_gateway_url: null
+polar_reward_key: score
+polar_max_async_level: 4
+polar_rollouts_per_policy: null
+polar_rollout_admission_window: 4
+polar_allow_mixed_policy_episode: true
+polar_max_off_policy_steps: 3
+polar_request_timeout: 21600
+polar_callback_host: 127.0.0.1
+polar_callback_enabled: false
+polar_poll_interval: 2
+polar_min_complete_accept_fraction: 0.0
+polar_accept_all_error_groups: true
+polar_max_consecutive_dropped_groups: 16
+polar_max_terminal_fetch_concurrency: 8
+polar_max_terminal_conversion_concurrency: 8
+polar_allow_weight_update_overlap: false
+polar_weight_update_pause_timeout: 300
+polar_quiesce_before_train: false
+polar_quiesce_timeout: 21600
+rollout_manager_on_driver_node: true
+frontier_sampling_enabled: 1
+frontier_async_train_enabled: 1
+frontier_initial_pass_rate_file: /workspace/config/recalibrated-cold-start.json
+frontier_target_success_rate: 0.5
+frontier_sigma: 0.25
+frontier_ema_alpha: 0.2
+frontier_random_sample_ratio: 0.2
+frontier_initial_weight: 0.0
+frontier_exploration_bonus: 0.0
+frontier_success_threshold: 0.8
+frontier_exclude_session_errors: true
+frontier_allow_outcome_policy_migration: false
+frontier_seed: 42
+polar_osworld_repo_on_cpu: /workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified
+polar_osworld_task_data_on_cpu: /workspace/data/evaluation_examples/examples
+polar_osworld_judge_functions_on_cpu: /workspace/data/evaluator/rl_tasks
+polar_path_to_vm_on_cpu: /workspace/assets/Ubuntu.qcow2
+polar_provider_name: docker
+polar_max_steps: 50
+polar_max_tokens: 4096
+polar_temperature: 0.8
+polar_top_p: 1.0
+polar_initial_wait_seconds: 20
+polar_eval_wait_seconds: 10
+polar_sleep_after_execution: 3
+polar_image_max_long_side: 0
+polar_model_name: OV2-gui-p16m2
+polar_processor_model_name: /workspace/models/OV2-gui-p16m2
+polar_task_template:
+  timeout_seconds: 18000
+  runtime:
+    image: osworld-runtime-placeholder
+    import_path: slime_cua.polar.osworld_runtime:OSWorldRuntime
+    kwargs:
+      task_config_path: '{args.polar_osworld_task_data_on_cpu}/{sample.metadata.domain}/{sample.metadata.example_id}.json'
+      judge_functions_path: '{args.polar_osworld_judge_functions_on_cpu}'
+      osworld_repo: '{args.polar_osworld_repo_on_cpu}'
+      path_to_vm: '{args.polar_path_to_vm_on_cpu}'
+      eval_wait_seconds: '{args.polar_eval_wait_seconds}'
+      processor_model_name: '{args.polar_processor_model_name}'
+      bash_timeout_seconds: 180
+      gui_action_timeout_seconds: 30
+      format_error_retries: 1
+      generate_503_retries: 8
+      generate_503_retry_interval_seconds: 10
+  agent:
+    import_path: slime_cua.polar.osworld_harness:OSWorldHarness
+    model_name: '{args.polar_model_name}'
+    settings:
+      agent_type: mage_hybrid
+      max_steps: '{args.polar_max_steps}'
+      max_tokens: '{args.polar_max_tokens}'
+      temperature: '{args.polar_temperature}'
+      top_p: '{args.polar_top_p}'
+      history_n: '{args.polar_history_n}'
+      images_to_keep: '{args.polar_images_to_keep}'
+      coordinate_type: relative
+      initial_wait_seconds: '{args.polar_initial_wait_seconds}'
+      sleep_after_execution: '{args.polar_sleep_after_execution}'
+      request_timeout_seconds: '{args.polar_model_request_timeout_seconds}'
+      step_timeout_seconds: '{args.polar_step_timeout_seconds}'
+      record_video: false
+      image_max_long_side: '{args.polar_image_max_long_side}'
+      gui_action_timeout_seconds: 30
+      format_error_retries: 1
+      generate_503_retries: 8
+      generate_503_retry_interval_seconds: 10
+  builder:
+    strategy: slime_cua.polar.osworld_vlm_builder:OSWorldVLMBuilder
+  evaluator:
+    strategy: slime_cua.polar.osworld_evaluator:OSWorldEvaluator
+    refresh_runtime: false
+    config:
+      wait_seconds: '{args.polar_eval_wait_seconds}'
+      score_on_error: true
+      require_success_termination_for_eval: false
+      non_success_termination_reward_coefficient: 0.5
+  metadata:
+    run_timeout_seconds: 2100
+    evaluator_release: evaluator-robustness-20260921T174830Z
+    suite: osworld_scalecua_rl
+    domain: '{sample.metadata.domain}'
+    example_id: '{sample.metadata.example_id}'
+    osworld_task_id: '{sample.metadata.osworld_task_id}'
+    osworld_source_task_id: '{sample.metadata.osworld_source_task_id}'
+    agent_type: mage_hybrid
+polar_task_id_template: rl-cua-run-{rollout_id}-{sample.group_index}
+polar_history_n: 3
+polar_images_to_keep: 3
+polar_model_request_timeout_seconds: 600
+polar_step_timeout_seconds: 900
+polar_model_failure_policy: budget_split_grpo_v3
+polar_model_failure_penalty: -0.2
+polar_budget_stop_reward: 1.0
+polar_budget_stop_reward_migration: null
+polar_format_stop_threshold: null
+polar_episode_fetch_retries: 8
+polar_episode_format_warn_threshold: 0.05
+polar_episode_format_stop_threshold: 0.2
+polar_format_diagnostic_dir: /workspace/diagnostics/format
+polar_format_failure_train_entire_trajectory: false
+polar_episode_format_stop_consecutive_batches: 15
+polar_budget_terminal_advantage_mode: frozen_task_baseline_v1
+polar_budget_terminal_advantage_migration: null
+polar_step50_nonfailure_terminal_zero: true
+polar_termination_reward_options_migration: null
+polar_result_transport: episode-v2
+polar_bulk_result_url: http://127.0.0.1:18483

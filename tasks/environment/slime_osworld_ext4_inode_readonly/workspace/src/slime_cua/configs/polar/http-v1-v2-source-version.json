@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "release": "http-submit-v1-rollout-v2-20260908",
+  "component_commits": {
+    "3rd_party/ProRL-Agent-Server": "639c4b2dc01d2d1ca160772a2fd21ff4035067e9",
+    "slime": "521d38b75c410c7a607044c6fdcf3203052a856d"
+  },
+  "validated_source_archive_sha256": "ff571628e5d54206648bd035497bae6f1e00a60a1dea084405e77936a7150c6f",
+  "source_archive": "http-submit-v2-integrated.tar.gz",
+  "regression": "475 passed; one unchanged-baseline dashboard test excluded",
+  "activation": "FORMAL_RESUME99_R5_WINDOW20_POLL5_ACTIVE",
+  "scope": "Commits cover audited v2/HTTP integration paths. Other historical working-tree modifications intentionally remain; the archived full source manifest pins the complete tested working tree.",
+  "compatibility_followup": {
+    "description": "AnyIO submit ingress deadline supports CPU Python3.10",
+    "local_http_regression": "72 passed",
+    "cpu310_server_bulk_codec_regression": "53 passed; 19 GPU-client/scheduler-only cases deselected",
+    "changed_files": {
+      "src/polar/rollout/submission.py": "361abc7c6b01a9225404b5d8b0e2c966302dd29ec7c7858c46193cb1e0b64644",
+      "tests/rollout/test_submission_protocol.py": "09ec4708e260d59a841bbf3d1b419848e994c2a63e4728cb1c1cd9fbc9bd3e68"
+    },
+    "archive_note": "previous source archive predates this follow-up; component commit plus this delta is authoritative"
+  },
+  "canonical_hash_followup": {
+    "status": "DEPLOYED_R3",
+    "commit": "e9b01fa3f584ebc3f705d4e0b50a5ddc8d2b9cac",
+    "after_sha256": "d07d09ed45ed4c169cd4b87f344d3ba4cb10e3fe92606bf1439cbfa96ba7750a",
+    "python312_tests": "54 passed",
+    "actual_cpu_python310_tests": "54 passed",
+    "real34turn8way_benchmark_old_median_s": 3.0195419574156404,
+    "new_median_s": 0.6888942131772637,
+    "same_size_sha256": true,
+    "activation": "Fresh R3 rollout manager plus restarted CPU coordinator/bulk; actual CPU hash SHA and v2 capability verified."
+  },
+  "runtime_deployment": {
+    "run_root": "/workspace/runs/scalecua-resume99-w20-p5-20260908T2358Z",
+    "job_id": "raysubmit_example",
+    "http_v1_episode_v2_live": true,
+    "canonical_hash_batching_live": true,
+    "cpu_workers_per_node": 4,
+    "admission_window": 20,
+    "max_off_policy_steps": 19,
+    "cpu_runtime_activation_evidence": "/workspace/runs/scalecua-resume99-w20-p5-20260908T2358Z/evidence/coordinator-deploy-azure.json",
+    "initial_model_content_evidence": "/workspace/runs/scalecua-resume99-w20-p5-20260908T2358Z/evidence/initial-content-verification.json",
+    "http_control_attempt_seconds": 60,
+    "http_bulk_attempt_seconds": 180,
+    "episode_collection_seconds": 21600,
+    "control_poll_seconds": 5
+  },
+  "pending_bash_controller_candidate": {
+    "status": "SOURCE_CANDIDATE_NOT_DEPLOYED",
+    "path": "/workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/controllers/python.py",
+    "before_sha256": "51ebf514ffc57ba4d6f415d5f4e0593ffc8efb561f87b43bfff6e0cb89218195",
+    "after_sha256": "bda25fceb79d5c80358867236f7fb62e42919a55d56bf5bbfc40b4c17431c9c1",
+    "scope": "Bash POST response uncertainty only: safe connect timeouts may retry; ambiguous response failures do not silently replay. Bash180, model-generation retries and screenshot retries untouched.",
+    "live_cpu_runtime_still_before": true,
+    "python312_tests": "13 passed including real loopback disconnect and partial-body cases",
+    "actual_cpu_python310_tests": "13 passed",
+    "deployed": false,
+    "not_proven": "Guest OOM or exact cause of each disconnect; source contains unbounded print loops but guest kernel/exit evidence was not captured.",
+    "evidence_root": "/workspace/runs/scalecua-resume14-4a4i-w10-cpu4-hash-20260908T1815Z/diagnostics/tail185"
+  },
+  "episode_request_deadline_followup": {
+    "source": "/workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/episode_transport.py",
+    "before_sha256": "bf8ddf55d3c9242c915fe5fd2983a3ae840f5cab8d5e0aa83936c866a9b478ab",
+    "candidate_sha256": "ae40ed9e2c829fa44d55160a406208e2d0695a7e4d90b4dcf81d6cf308aec379",
+    "runtime_loaded": true,
+    "control_attempt_s": 60,
+    "bulk_attempt_s": 180,
+    "episode_deadline_unchanged": true,
+    "test_sha256": "4a70c3220b0afd949d8125e4a954cdc445156518a177d9eb870544426f5661a0",
+    "regression": "173 passed",
+    "negative_control": "Real loopback slow-drip test fails when absolute attempt deadline is removed, with per-read timeout retained",
+    "status": "ACTIVE_R4_FRESH_PROCESS",
+    "utc": "2026-09-08T20:51:11.564403+00:00",
+    "evidence_root": "/workspace/runs/scalecua-resume14-4a4i-w10-cpu4-hash-20260908T1815Z/diagnostics/http-request-deadlines",
+    "scope": "Trainer manager GETs only; no submission/reward/group/sampler/GUI deadline change. Not loaded into live R3, not four-node staged.",
+    "four_node_staged": true,
+    "activation_evidence": "/workspace/runs/scalecua-resume39-httpdeadline-20260908T2052Z/evidence/http-request-deadline-activation.json"
+  },
+  "planned_window20": {
+    "status": "ACTIVE_R5_FRESH_PROCESS",
+    "plan": "/workspace/runs/scalecua-resume39-httpdeadline-20260908T2052Z/diagnostics/window20-review/PLAN.json",
+    "root_launcher_commit": "472c22546cc6234430f5a30563e44ebefd23f14a",
+    "prorl_test_commit": "4352d4ee23491338f6e0d72d4d32d4e47bf6723c",
+    "active_R4_remains_window10": false,
+    "activation_evidence": "/workspace/runs/scalecua-resume99-w20-p5-20260908T2358Z/evidence/window20-activation.json"
+  },
+  "gateway_rpc_admission_followup": {
+    "validated_utc": "2026-09-21T15:30:42.662143+00:00",
+    "source_candidate": "/workspace/runs/coordinator-http-admission-20260921T1525Z",
+    "source_sha256": "0658222ce51a04695da403d6f2e91f5233e7547a3f9dac74d74593d7ae097b07",
+    "inflight_gateway_rpc_limit": 128,
+    "connection_pool_max": 128,
+    "short_RPC_not_episode_concurrency": true,
+    "py312_targeted_tests": "14PASS plus explicit asyncio regression PASS",
+    "py310_actual_stack_70origin_4480rpc": "19.216s allPASS peak128 max_event_loop_lag0.598s; no guest/model canary",
+    "cpu_deployment_receipt": "/workspace/runs/scalecua-resume599-bs896-rpc128-look5-terminalopts-20260921T1530Z/evidence/cpu-rpc128-new-head-0.json",
+    "deployment_requires_actual_receipt": true
+  }
+}

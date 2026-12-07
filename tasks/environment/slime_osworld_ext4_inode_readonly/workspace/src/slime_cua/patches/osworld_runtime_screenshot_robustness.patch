@@ -1,0 +1,362 @@
+# Patch: OSWorld screenshot/observation robustness (①③) for osworld_runtime.py
+# Base commit at generation: HEAD had a month of unrelated WIP in this file, so this
+# patch isolates ONLY the screenshot-validation / recover-observation / error-detail
+# changes. It is generated against the current working tree, so apply it onto a tree
+# that has the same osworld_runtime.py WIP context (i.e. the current one), e.g.:
+#   git checkout -b osworld-screenshot-robustness
+#   git apply patches/osworld_runtime_screenshot_robustness.patch
+# (add --3way if context has since drifted). Companion changes already committed in
+# 3rd_party/Custom-OSWorld-Verified @ 3a2224db (mage_gui_agent.py + controllers/python.py).
+diff --git a/src/slime_cua/polar/osworld_runtime.py b/src/slime_cua/polar/osworld_runtime.py
+index 0563788..dbefb3f 100644
+--- a/src/slime_cua/polar/osworld_runtime.py
++++ b/src/slime_cua/polar/osworld_runtime.py
+@@ -28,6 +28,7 @@ import os
+ import re
+ import shutil
+ import subprocess
++import traceback
+ import sys
+ import threading
+ import time
+@@ -82,6 +83,7 @@ class OSWorldRuntime(BaseRuntime):
+         self.env_obj: Any | None = None
+         self.last_score: float | None = None
+         self.last_agent_summary: dict[str, Any] | None = None
++        self.last_agent_error: dict[str, Any] | None = None
+         self._cancel_requested = False
+         self._cancel_event = threading.Event()
+         self._agent_deadline_monotonic: float | None = None
+@@ -288,7 +290,15 @@ class OSWorldRuntime(BaseRuntime):
+             return ExecResult(stdout=None, stderr=str(exc) or "OSWorld agent loop timed out", return_code=-1)
+         except Exception as exc:  # pragma: no cover - exercised in integration
+             logger.exception("OSWorld agent loop failed for session %s", self.session_id)
+-            return ExecResult(stdout=None, stderr=f"{type(exc).__name__}: {exc}", return_code=1)
++            detail = self.last_agent_error
++            if detail:
++                stderr = (
++                    f"{detail.get('error_type')}: {detail.get('error')} "
++                    f"(gui_step_index={detail.get('gui_step_index')})"
++                )
++            else:
++                stderr = f"{type(exc).__name__}: {exc}"
++            return ExecResult(stdout=None, stderr=stderr, return_code=1)
+         finally:
+             self._agent_deadline_monotonic = None
+             self._current_step_deadline_monotonic = None
+@@ -352,6 +362,20 @@ class OSWorldRuntime(BaseRuntime):
+         ).lower()
+         model_name = exec_env.get("SLIME_CUA_OSWORLD_MODEL_NAME") or "Qwen/Qwen3-VL-4B-Thinking"
+         max_steps = int(exec_env.get("SLIME_CUA_OSWORLD_MAX_STEPS") or self.kwargs.get("max_steps", 15))
++        self._obs_max_retries = max(
++            0,
++            int(
++                exec_env.get("SLIME_CUA_OSWORLD_OBS_MAX_RETRIES")
++                or self.kwargs.get("obs_max_retries", 3)
++            ),
++        )
++        self._obs_retry_sleep = max(
++            0.0,
++            float(
++                exec_env.get("SLIME_CUA_OSWORLD_OBS_RETRY_SLEEP")
++                or self.kwargs.get("obs_retry_sleep", 1.0)
++            ),
++        )
+         initial_wait = float(
+             exec_env.get("SLIME_CUA_OSWORLD_INITIAL_WAIT_SECONDS")
+             or self.kwargs.get("initial_wait_seconds", 60.0)
+@@ -493,6 +517,8 @@ class OSWorldRuntime(BaseRuntime):
+             with contextlib.suppress(Exception):
+                 env_obj.controller.start_recording()
+
++        self.last_agent_error = None
++        end_reason = "max_steps"
+         try:
+             for step_idx in range(max_steps):
+                 self._check_agent_deadline()
+@@ -503,6 +529,25 @@ class OSWorldRuntime(BaseRuntime):
+                     self._current_step_deadline_monotonic = step_deadline
+                 else:
+                     self._current_step_deadline_monotonic = deadline_monotonic
++                if not _screenshot_ok(obs):
++                    obs = self._recover_observation(env_obj, obs, runtime_logger)
++                    if not _screenshot_ok(obs):
++                        steps.append(
++                            {
++                                "step_num": step_idx + 1,
++                                "response": None,
++                                "actions": [],
++                                "action_results": [],
++                                "done": done,
++                                "info": {"reason": "observation_error"},
++                            }
++                        )
++                        end_reason = "observation_error"
++                        runtime_logger.warning(
++                            "Invalid screenshot observation after %d retries; stopping rollout",
++                            self._obs_max_retries,
++                        )
++                        break
+                 response, actions = agent.predict(instruction, obs)
+                 self._check_agent_deadline()
+                 if agent_type == "mage":
+@@ -535,6 +580,7 @@ class OSWorldRuntime(BaseRuntime):
+                             "info": {"reason": "empty_actions"},
+                         }
+                     )
++                    end_reason = "empty_actions"
+                     runtime_logger.warning("No actions returned; stopping rollout")
+                     break
+
+@@ -575,8 +621,28 @@ class OSWorldRuntime(BaseRuntime):
+                 steps.append(entry)
+                 _append_jsonl(task_artifacts / "traj.jsonl", entry)
+                 if done:
++                    end_reason = "model_done"
+                     break
+                 self._current_step_deadline_monotonic = None
++        except Exception as exc:
++            end_reason = "exception"
++            self.last_agent_error = {
++                "error_type": type(exc).__name__,
++                "error": str(exc),
++                "gui_step_index": locals().get("step_idx"),
++                "session_id": self.session_id,
++                "traceback": traceback.format_exc(),
++            }
++            with contextlib.suppress(Exception):
++                (task_artifacts / "agent_error.json").write_text(
++                    json.dumps(self.last_agent_error, ensure_ascii=False, indent=2),
++                    encoding="utf-8",
++                )
++            runtime_logger.exception(
++                "OSWorld agent loop crashed at gui_step_index=%s",
++                self.last_agent_error.get("gui_step_index"),
++            )
++            raise
+         finally:
+             self._current_step_deadline_monotonic = None
+             if record_video:
+@@ -589,6 +655,7 @@ class OSWorldRuntime(BaseRuntime):
+             "model": model_name,
+             "steps": len(steps),
+             "done": done,
++            "end_reason": end_reason,
+             "duration_seconds": round(time.time() - start_time, 3),
+             "artifact_dir": str(task_artifacts),
+         }
+@@ -599,6 +666,35 @@ class OSWorldRuntime(BaseRuntime):
+         self.last_agent_summary = summary
+         return summary
+
++    def _recover_observation(
++        self, env_obj: Any, obs: dict[str, Any] | None, runtime_logger: Any
++    ) -> dict[str, Any] | None:
++        """Re-fetch the OSWorld observation up to ``_obs_max_retries`` times when its
++        screenshot is missing/corrupt (a transient VM screenshot-capture failure).
++
++        Returns the last observation seen; the caller re-checks validity and, if it is
++        still bad, ends the rollout gracefully instead of crashing inside predict."""
++        for attempt in range(1, self._obs_max_retries + 1):
++            self._check_agent_deadline()
++            runtime_logger.warning(
++                "Invalid screenshot observation; re-fetching (attempt %d/%d)",
++                attempt,
++                self._obs_max_retries,
++            )
++            if self._obs_retry_sleep and self._cancel_event.wait(self._obs_retry_sleep):
++                break
++            try:
++                obs = env_obj._get_obs()
++            except Exception as exc:  # controller/VM hiccup while re-fetching
++                runtime_logger.warning(
++                    "Re-fetch observation failed: %s: %s", type(exc).__name__, exc
++                )
++                continue
++            if _screenshot_ok(obs):
++                runtime_logger.info("Recovered valid screenshot on attempt %d", attempt)
++                return obs
++        return obs
++
+     def _current_agent_deadline(self) -> float | None:
+         deadlines = [
+             value
+@@ -928,6 +1024,25 @@ def _classify_mage_parse(response: str | None, actions: list[Any] | None) -> dic
+     }
+
+
++def _screenshot_ok(obs: dict[str, Any] | None) -> bool:
++    """Agent-agnostic check that an observation carries a decodable screenshot.
++
++    Mirrors the signature check in ``mage_gui_agent.encode_jpeg95`` so the loop can
++    detect a bad OSWorld screenshot (None / empty / corrupt bytes from a VM capture
++    hiccup) and re-fetch it, instead of crashing inside ``agent.predict``.
++    """
++    if not obs:
++        return False
++    s = obs.get("screenshot")
++    if not isinstance(s, (bytes, bytearray)) or len(s) < 8:
++        return False
++    head = bytes(s[:16])
++    sigs = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a", b"BM")
++    if any(head.startswith(sig) for sig in sigs):
++        return True
++    return head[:4] == b"RIFF" and head[8:12] == b"WEBP"
++
++
+ def _write_screenshot(obs: dict[str, Any] | None, path: Path) -> None:
+     screenshot = obs.get("screenshot") if obs else None
+     if screenshot:
+diff --git a/tests/test_mage_gui_agent.py b/tests/test_mage_gui_agent.py
+new file mode 100644
+index 0000000..c1d9668
+--- /dev/null
++++ b/tests/test_mage_gui_agent.py
+@@ -0,0 +1,147 @@
++from __future__ import annotations
++
++import io
++import sys
++from pathlib import Path
++
++import pytest
++from PIL import Image
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++OSWORLD_REPO = REPO_ROOT / "3rd_party" / "Custom-OSWorld-Verified"
++if str(OSWORLD_REPO) not in sys.path:
++    sys.path.insert(0, str(OSWORLD_REPO))
++
++from mm_agents.mage_gui_agent import (  # noqa: E402
++    MAGEGUIAgent,
++    InvalidScreenshotError,
++    _extract_tool_calls,
++    encode_jpeg95,
++)
++from slime_cua.polar.osworld_runtime import _classify_mage_parse, _screenshot_ok  # noqa: E402
++
++
++def _png_bytes(w: int = 64, h: int = 48) -> bytes:
++    buf = io.BytesIO()
++    Image.new("RGB", (w, h), (10, 20, 30)).save(buf, format="PNG")
++    return buf.getvalue()
++
++
++def test_mage_click_parse_scales_normalized_coordinates() -> None:
++    response = '''<think>
++I should click the middle of the screen.
++</think>
++
++Action: Click the center.
++
++<tool_call>
++{"name":"computer_use","arguments":{"action":"click","coordinate":[500,500],"button":"left"}}
++</tool_call>'''
++
++    agent = MAGEGUIAgent()
++    sentence, actions = agent.parse_response(response, original_width=1920, original_height=1080)
++
++    assert sentence == "Click the center."
++    assert len(_extract_tool_calls(response)) == 1
++    assert actions == ["import pyautogui\npyautogui.moveTo(960, 540)\npyautogui.click(button='left')"]
++
++
++def test_mage_normalized_coordinate_edges_do_not_exceed_screen() -> None:
++    response = '''<think>
++I should click the lower right corner.
++</think>
++
++Action: Click the lower right corner.
++
++<tool_call>
++{"name":"computer_use","arguments":{"action":"click","coordinate":[999,999],"button":"left"}}
++</tool_call>'''
++
++    agent = MAGEGUIAgent()
++    _, actions = agent.parse_response(response, original_width=1920, original_height=1080)
++
++    assert actions == ["import pyautogui\npyautogui.moveTo(1919, 1079)\npyautogui.click(button='left')"]
++
++
++def test_mage_format_classifier_detects_strict_ok() -> None:
++    response = '''<think>
++The task is done.
++</think>
++
++Action: Finish.
++
++<tool_call>
++{"name":"computer_use","arguments":{"action":"terminate","status":"success"}}
++</tool_call>'''
++
++    meta = _classify_mage_parse(response, ["DONE"])
++
++    assert meta["mage_parse_status"] == "ok"
++    assert meta["mage_broken"] is False
++    assert meta["format_parse_status"] == "ok"
++    assert meta["format_broken"] is False
++
++
++def test_mage_format_classifier_accepts_implicit_think_prefix() -> None:
++    response = '''The chat template prefilled the opening think tag.
++</think>
++
++Action: Finish.
++
++<tool_call>
++{"name":"computer_use","arguments":{"action":"terminate","status":"success"}}
++</tool_call>'''
++
++    meta = _classify_mage_parse(response, ["DONE"])
++
++    assert meta["mage_parse_status"] == "ok"
++    assert meta["mage_implicit_think_open"] is True
++    assert meta["format_broken"] is False
++
++
++def test_mage_logger_is_instance_local() -> None:
++    import logging
++
++    first = MAGEGUIAgent()
++    second = MAGEGUIAgent()
++    first_logger = logging.getLogger("test.mage.first")
++    second_logger = logging.getLogger("test.mage.second")
++
++    first.reset(first_logger)
++    second.reset(second_logger)
++
++    assert first.logger is first_logger
++    assert second.logger is second_logger
++    assert first.logger is not second.logger
++
++
++def test_encode_jpeg95_accepts_valid_png() -> None:
++    b64, size = encode_jpeg95(_png_bytes(64, 48))
++    assert size == (64, 48)
++    assert isinstance(b64, str) and len(b64) > 0
++
++
++@pytest.mark.parametrize(
++    "bad",
++    [None, b"", b"not-an-image-payload", b"\x89PNG"],  # None / empty / garbage / truncated
++)
++def test_encode_jpeg95_rejects_bad_screenshot(bad) -> None:
++    # A bad/missing OSWorld screenshot must raise a typed error, not a raw PIL error,
++    # so the runtime can distinguish an observation-pipeline failure and recover.
++    with pytest.raises(InvalidScreenshotError):
++        encode_jpeg95(bad)
++
++
++def test_predict_adds_gui_step_context_to_bad_screenshot() -> None:
++    agent = MAGEGUIAgent()
++    with pytest.raises(InvalidScreenshotError) as excinfo:
++        agent.predict("do something", {"screenshot": b"garbage!!"})
++    assert "gui_step 1" in str(excinfo.value)
++
++
++def test_runtime_screenshot_ok_classifier() -> None:
++    assert _screenshot_ok({"screenshot": _png_bytes()}) is True
++    assert _screenshot_ok(None) is False
++    assert _screenshot_ok({}) is False
++    assert _screenshot_ok({"screenshot": b""}) is False
++    assert _screenshot_ok({"screenshot": b"garbage!!"}) is False

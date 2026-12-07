@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OSWorld Trajectory Viewer</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --panel-2:#eef1f5; --panel-3:#e6eaf0;
+    --border:#dfe3ea; --border-2:#cfd5de;
+    --text:#181b21; --text-2:#41474f; --muted:#727a86;
+    --shadow:0 1px 2px rgba(20,24,33,.06),0 4px 16px rgba(20,24,33,.06);
+    --radius:12px;
+    --mA:#2f6df6; --mB:#8b5cf6; --mC:#12a594;
+    --ok:#1f9d55; --ok-bg:rgba(31,157,85,.14);
+    --warn:#c67a00; --warn-bg:rgba(198,122,0,.15);
+    --bad:#d64545; --bad-bg:rgba(214,69,69,.13);
+    --none:#8a929e; --none-bg:rgba(138,146,158,.15);
+    --focus:#2f6df6;
+  }
+  [data-theme="dark"]{
+    --bg:#0e1015; --panel:#161a21; --panel-2:#1d222b; --panel-3:#252c37;
+    --border:#2a303b; --border-2:#38404d;
+    --text:#e8eaee; --text-2:#c1c7d0; --muted:#8b93a1;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+    --mA:#5b8dff; --mB:#a985ff; --mC:#2fc0ad;
+    --ok:#3ec07a; --ok-bg:rgba(62,192,122,.16);
+    --warn:#e0a53a; --warn-bg:rgba(224,165,58,.16);
+    --bad:#f06b6b; --bad-bg:rgba(240,107,107,.16);
+    --none:#9aa2af; --none-bg:rgba(154,162,175,.16);
+    --focus:#5b8dff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans",sans-serif;
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column;
+  }
+  button{font-family:inherit; color:inherit; cursor:pointer}
+  input,select{font-family:inherit; font-size:13px; color:var(--text)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--border-2); border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex; align-items:center; gap:18px; padding:10px 18px;
+    background:var(--panel); border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:30;
+  }
+  .brand{display:flex; align-items:baseline; gap:10px; white-space:nowrap}
+  .brand h1{font-size:16px; margin:0; font-weight:650; letter-spacing:-.01em}
+  .brand .sub{color:var(--muted); font-size:12px}
+  .tabs{display:flex; gap:4px; background:var(--panel-2); padding:3px; border-radius:10px}
+  .tabs button{
+    border:0; background:transparent; padding:6px 16px; border-radius:8px;
+    font-size:13px; font-weight:550; color:var(--text-2);
+  }
+  .tabs button.active{background:var(--panel); color:var(--text); box-shadow:var(--shadow)}
+  .legend{display:flex; gap:14px; margin-left:auto; flex-wrap:wrap}
+  .lg{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text-2)}
+  .lg .sw{width:11px;height:11px;border-radius:3px; flex:none}
+  .lg b{font-weight:600; color:var(--text)}
+  .lg .id{color:var(--muted)}
+  .iconbtn{
+    border:1px solid var(--border); background:var(--panel-2); width:34px;height:34px;
+    border-radius:9px; display:grid; place-items:center; color:var(--text-2);
+  }
+  .iconbtn:hover{border-color:var(--border-2); color:var(--text)}
+  .iconbtn svg{width:17px;height:17px}
+  [data-theme="dark"] .icon-moon{display:none}
+  [data-theme="light"] .icon-sun{display:none}
+
+  main{flex:1; min-height:0; overflow:hidden}
+  .view{height:100%; display:none}
+  .view.active{display:block}
+  .view:not(.active){display:none !important}  /* id rules (#browse/#compare) outrank .view — force-hide the inactive tab */
+
+  /* ---------- Browse layout ---------- */
+  #browse{display:grid; grid-template-columns:340px 1fr; height:100%}
+  .sidebar{
+    border-right:1px solid var(--border); background:var(--panel);
+    display:flex; flex-direction:column; min-height:0;
+  }
+  .filters{padding:14px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid var(--border)}
+  .fld{display:flex; flex-direction:column; gap:5px}
+  .fld label{font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)}
+  .seg{display:flex; gap:4px}
+  .seg button{
+    flex:1; border:1px solid var(--border); background:var(--panel-2); padding:6px 4px;
+    border-radius:8px; font-size:12px; font-weight:600; color:var(--text-2);
+  }
+  .seg button.active{background:var(--sel,var(--focus)); border-color:transparent; color:#fff}
+  select,.txt{
+    width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px;
+    background:var(--panel-2); outline:none;
+  }
+  select:focus,.txt:focus{border-color:var(--focus); box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
+  .listmeta{padding:8px 14px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:8px}
+  .listmeta .mono{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .tasklist{flex:1; overflow:auto; min-height:0}
+  .row{
+    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto; gap:2px 9px;
+    padding:9px 14px; border-bottom:1px solid var(--border); cursor:pointer; align-items:center;
+  }
+  .row:hover{background:var(--panel-2)}
+  .row.sel{background:color-mix(in srgb,var(--focus) 12%,transparent)}
+  .row .chip{grid-row:1/3}
+  .row .dom{font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em}
+  .row .ins{font-size:12.5px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; grid-column:2}
+  .row .rr{grid-row:1/3; font-size:10px; color:var(--muted); align-self:center; text-align:right; white-space:nowrap}
+
+  .chip{
+    display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:22px;
+    padding:0 8px; border-radius:6px; font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums;
+    letter-spacing:.01em; white-space:nowrap;
+  }
+  .chip.solved{color:var(--ok); background:var(--ok-bg)}
+  .chip.partial{color:var(--warn); background:var(--warn-bg)}
+  .chip.failed{color:var(--bad); background:var(--bad-bg)}
+  .chip.nulls{color:var(--none); background:var(--none-bg)}
+
+  /* ---------- Browse main ---------- */
+  .main{height:100%; overflow:auto; padding:18px 22px; min-width:0}
+  .empty{height:100%; display:grid; place-items:center; color:var(--muted); text-align:center; padding:40px}
+  .empty .big{font-size:15px; color:var(--text-2); margin-bottom:6px}
+  .taskhdr{margin-bottom:16px}
+  .taskhdr .ins{font-size:16px; font-weight:600; line-height:1.4; margin:0 0 10px; letter-spacing:-.01em}
+  .meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--text-2)}
+  .pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:20px; background:var(--panel-2); border:1px solid var(--border)}
+  .pill .dot{width:8px;height:8px;border-radius:50%}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px}
+  .btn{
+    border:1px solid var(--border); background:var(--panel-2); padding:6px 12px; border-radius:8px;
+    font-size:12.5px; font-weight:600; color:var(--text-2);
+  }
+  .btn:hover{border-color:var(--border-2); color:var(--text)}
+  .btn:disabled{opacity:.4; cursor:default}
+
+  .runsel{display:flex; gap:6px; align-items:center; margin:12px 0 2px; flex-wrap:wrap}
+  .runsel .lbl{font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600}
+  .runbtn{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background:var(--panel-2); padding:5px 11px; border-radius:8px; font-size:12px; font-weight:600; color:var(--text-2)}
+  .runbtn.active{border-color:var(--mC); color:var(--text); background:color-mix(in srgb,var(--mC) 14%,transparent)}
+  .runbtn .rdot{width:8px;height:8px;border-radius:50%; flex:none}
+
+  .controls{display:flex; align-items:center; gap:12px; margin:14px 0; flex-wrap:wrap}
+  .stepno{font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; min-width:78px}
+  .stepno .n{color:var(--muted); font-weight:500}
+  input[type=range]{-webkit-appearance:none; appearance:none; height:5px; border-radius:4px; background:var(--panel-3); flex:1; min-width:120px; outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:16px;height:16px;border-radius:50%; background:var(--focus); cursor:pointer; box-shadow:0 0 0 3px var(--panel)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%; background:var(--focus); cursor:pointer}
+  .rewardbadge{font-size:12px; color:var(--text-2); background:var(--panel-2); border:1px solid var(--border); padding:4px 10px; border-radius:20px}
+  .rewardbadge b{font-variant-numeric:tabular-nums; color:var(--text)}
+
+  .stage{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr); gap:16px; align-items:start}
+  .col-main{min-width:0}
+  /* observation header: this batch's steps see either a screenshot or bash text */
+  .obsbar{display:flex; align-items:center; gap:9px; margin-bottom:7px; flex-wrap:wrap; font-size:11.5px; color:var(--muted)}
+  .obstag{display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase}
+  .obstag.shot{color:var(--mA); background:color-mix(in srgb,var(--mA) 15%,transparent)}
+  .obstag.bash{color:var(--mC); background:color-mix(in srgb,var(--mC) 18%,transparent)}
+  .obstag.none{color:var(--none); background:var(--none-bg)}
+  .obsbar .warnbadge{color:var(--warn); background:var(--warn-bg); padding:2px 8px; border-radius:6px; font-weight:650}
+  .shotwrap{
+    position:relative; background:var(--panel-3); border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; aspect-ratio:16/9; display:grid; place-items:center;
+  }
+  .shotwrap img{width:100%; height:100%; object-fit:contain; display:block; background:#000}
+  /* text (bash) observation replaces the screenshot for hybrid-agent steps */
+  .shotwrap.term{aspect-ratio:auto; place-items:stretch; overflow:auto; background:var(--panel-2);
+                 min-height:190px; max-height:56vh}
+  .term-body{margin:0; padding:12px 14px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+             font-size:12px; line-height:1.55; color:var(--text); white-space:pre-wrap; word-break:break-word}
+  .term-body.empty{color:var(--muted); font-style:italic}
+  .term-trunc{color:var(--warn); font-weight:600}
+  .shot-ph{display:flex; flex-direction:column; align-items:center; gap:10px; color:var(--muted); padding:26px; text-align:center}
+  .shot-ph svg{width:40px;height:40px; opacity:.55}
+  .shot-ph .t{font-size:13px; font-weight:600; color:var(--text-2)}
+  .shot-ph .s{font-size:12px}
+  .actionblock{margin-top:14px; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
+  .blk-h{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:9px}
+  .actiondesc{font-size:13.5px; color:var(--text); line-height:1.55; word-break:break-word}
+  .tcs{display:flex; flex-direction:column; gap:7px; margin-top:11px}
+  .tc{display:flex; align-items:baseline; gap:9px; background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:7px 10px}
+  .tc.bashcall{flex-direction:column; align-items:stretch; gap:6px}
+  .toolbadge{display:inline-flex; align-items:center; padding:1px 7px; border-radius:5px; font-size:10.5px;
+             font-weight:800; letter-spacing:.03em; text-transform:uppercase; flex:none; align-self:flex-start}
+  .toolbadge.tb-bash{color:var(--mC); background:color-mix(in srgb,var(--mC) 18%,transparent)}
+  .toolbadge.tb-cu{color:var(--mB); background:color-mix(in srgb,var(--mB) 18%,transparent)}
+  .toolbadge.tb-other{color:var(--muted); background:var(--none-bg)}
+  .tc-cmd{margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px;
+          line-height:1.5; color:var(--text-2); white-space:pre-wrap; word-break:break-word;
+          max-height:260px; overflow:auto; background:var(--panel); border:1px solid var(--border);
+          border-radius:6px; padding:8px 10px}
+  .tc-verb{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; font-weight:700; color:var(--focus); white-space:nowrap}
+  .tc-args{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:var(--text-2); word-break:break-word; min-width:0}
+  .tc.raw .tc-args{color:var(--muted)}
+  aside.col-side{display:flex; flex-direction:column; gap:14px; position:sticky; top:0}
+  .thoughtblock{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
+  .thought-txt{font-size:13px; color:var(--text-2); line-height:1.6; white-space:pre-wrap; max-height:360px; overflow:auto}
+  .thought-empty{color:var(--muted); font-style:italic; font-size:12.5px}
+  .pyauto{display:flex; flex-direction:column; gap:5px}
+  .pyauto code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; background:var(--panel-2); border:1px solid var(--border); border-radius:6px; padding:5px 8px; color:var(--text-2); word-break:break-all}
+
+  /* Filmstrip */
+  .filmstrip{display:flex; gap:7px; overflow-x:auto; padding:12px 2px 4px; margin-top:16px; border-top:1px solid var(--border)}
+  .thumb{
+    flex:none; width:104px; height:59px; border-radius:7px; overflow:hidden; border:2px solid var(--border);
+    background:var(--panel-3); cursor:pointer; position:relative; padding:0; display:grid; place-items:center;
+  }
+  .thumb.active{border-color:var(--focus)}
+  .thumb img{width:100%;height:100%;object-fit:cover; display:block}
+  .thumb .tn{position:absolute; left:4px; top:3px; font-size:10px; font-weight:700; color:#fff; background:rgba(0,0,0,.6); padding:1px 5px; border-radius:5px; font-variant-numeric:tabular-nums}
+  .thumb.noimg{color:var(--muted); font-size:11px; font-weight:600}
+  .thumb.noimg .tn{position:static; background:transparent; color:var(--text-2)}
+  /* bash-output step: no screenshot exists, show a labelled tile instead */
+  .thumb.txt{background:color-mix(in srgb,var(--mC) 13%,var(--panel-3)); border-color:var(--border)}
+  .thumb.txt .tl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10.5px;
+                 font-weight:800; color:var(--mC); letter-spacing:.03em}
+  .thumb.txt.active{border-color:var(--mC)}
+
+  /* ---------- Compare ---------- */
+  #compare{height:100%; display:flex; flex-direction:column}
+  .cmpbar{padding:14px 22px; border-bottom:1px solid var(--border); background:var(--panel); position:relative; z-index:5}
+  .cmp-search-wrap{position:relative; max-width:640px}
+  .cmp-shared{margin-top:12px; max-width:1000px}
+  .cmp-shared .ins{font-size:15px; font-weight:600; line-height:1.45; margin:0}
+  .cmp-shared .meta{margin-top:7px}
+  .dropdown{
+    position:absolute; top:calc(100% + 6px); left:0; right:0; background:var(--panel); border:1px solid var(--border-2);
+    border-radius:10px; box-shadow:var(--shadow); max-height:360px; overflow:auto; z-index:40; display:none;
+  }
+  .dropdown.open{display:block}
+  .dopt{padding:9px 12px; border-bottom:1px solid var(--border); cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:4px 10px}
+  .dopt:hover,.dopt.hl{background:var(--panel-2)}
+  .dopt .di{font-size:13px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .dopt .dd{font-size:11px; color:var(--muted); grid-column:1}
+  .dopt .avail{display:flex; gap:4px; grid-row:1/3; align-self:center}
+  .av{width:20px;height:20px;border-radius:5px; display:grid; place-items:center; font-size:11px; font-weight:800; color:#fff}
+  .av.off{background:var(--panel-3)!important; color:var(--muted)}
+  .cmpcols{flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,minmax(300px,1fr)); overflow:auto}
+  .cmpcol{border-right:1px solid var(--border); display:flex; flex-direction:column; min-width:0; overflow:auto}
+  .cmpcol:last-child{border-right:0}
+  .col-top{padding:12px 14px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--panel); z-index:2; border-top:3px solid var(--mc)}
+  .col-top .name{display:flex; align-items:center; gap:8px; font-weight:650; font-size:13.5px}
+  .col-top .name .key{width:20px;height:20px;border-radius:5px; background:var(--mc); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:800; flex:none}
+  .col-top .cmeta{display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap; font-size:11.5px; color:var(--muted)}
+  .col-ctrl{display:flex; align-items:center; gap:8px; padding:9px 14px; border-bottom:1px solid var(--border)}
+  .col-ctrl .stepno{min-width:58px; font-size:12px}
+  .col-ctrl .btn{padding:4px 10px}
+  .col-body{padding:12px 14px; flex:1}
+  .col-body .shotwrap{aspect-ratio:16/9}
+  .col-body .shotwrap.term{aspect-ratio:auto; max-height:320px; min-height:150px}
+  .col-body .obsbar{margin-bottom:6px}
+  .col-body .term-body{font-size:11.5px; padding:9px 11px}
+  .cmp-missing{padding:30px 16px; text-align:center; color:var(--muted); font-size:13px}
+  .col-action{margin-top:11px}
+  .col-action .actiondesc{font-size:12.5px}
+  .col-thought{margin-top:11px; font-size:12px; color:var(--text-2); line-height:1.55; white-space:pre-wrap; max-height:220px; overflow:auto; border-top:1px dashed var(--border); padding-top:9px}
+  .col-thought b{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+
+  .spinner{width:20px;height:20px;border:2.5px solid var(--border-2); border-top-color:var(--focus); border-radius:50%; animation:spin .7s linear infinite; margin:24px auto}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (max-width:900px){
+    #browse{grid-template-columns:1fr; grid-template-rows:auto 1fr}
+    .sidebar{border-right:0; border-bottom:1px solid var(--border); max-height:44vh}
+    .stage{grid-template-columns:1fr}
+    aside.col-side{position:static}
+    .legend{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>OSWorld Trajectory Viewer</h1>
+    <span class="sub">computer-use rollouts</span>
+  </div>
+  <div class="tabs" role="tablist">
+    <button id="tab-browse" class="active" role="tab">Browse</button>
+    <button id="tab-compare" role="tab">Compare</button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <button class="iconbtn" id="themeToggle" title="Toggle light / dark" aria-label="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- BROWSE -->
+  <section id="browse" class="view active">
+    <div class="sidebar">
+      <div class="filters">
+        <div class="fld">
+          <label>Model</label>
+          <div class="seg" id="f-model"></div>
+        </div>
+        <div class="fld">
+          <label>Domain</label>
+          <select id="f-domain"><option value="">All domains</option></select>
+        </div>
+        <div class="fld">
+          <label>Outcome</label>
+          <div class="seg" id="f-outcome">
+            <button data-v="all" class="active">All</button>
+            <button data-v="solved">Solved</button>
+            <button data-v="partial">Partial</button>
+            <button data-v="failed">Failed</button>
+          </div>
+        </div>
+        <div class="fld">
+          <label>Search</label>
+          <input class="txt" id="f-search" placeholder="Instruction or task id…" autocomplete="off" />
+        </div>
+      </div>
+      <div class="listmeta"><span id="list-count">—</span><span id="list-model" class="mono"></span></div>
+      <div class="tasklist" id="tasklist"></div>
+    </div>
+    <div class="main" id="browse-main">
+      <div class="empty"><div><div class="big">Select a task to view its trajectory</div><div>Filter on the left, then click a row.</div></div></div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" class="view">
+    <div class="cmpbar">
+      <div class="cmp-search-wrap">
+        <input class="txt" id="cmp-search" placeholder="Search a task by instruction or id to compare all models side by side…" autocomplete="off" />
+        <div class="dropdown" id="cmp-dropdown"></div>
+      </div>
+      <div class="cmp-shared" id="cmp-shared"></div>
+    </div>
+    <div class="cmpcols" id="cmpcols">
+      <div class="empty" style="grid-column:1/-1"><div><div class="big">Pick a task to compare</div><div>The same task is loaded for every model side by side.</div></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let MODELS=['V28','NOGD'];
+const MC={W30:'#dc2626',W31:'#d97706',V28:'var(--mA)',NOGD:'var(--mC)',HYB012:'#0ea5e9',A:'var(--mA)',B:'var(--mB)',C:'var(--mC)'};
+
+const state={
+  models:null, tasks:[], domains:[], byId:new Map(), cmpIndex:[],
+  mode:'browse',
+  browse:{model:'V28',domain:'',outcome:'all',q:'',filtered:[],selected:null,traj:null,step:0,run:null,io:null},
+  compare:{taskId:null,data:{},step:{}}
+};
+
+/* ---------- helpers ---------- */
+function outcomeOf(sc){ if(sc==null) return 'null'; if(sc>=1) return 'solved'; if(sc<=0) return 'failed'; return 'partial'; }
+function chipClass(sc){ return {solved:'solved',partial:'partial',failed:'failed',null:'nulls'}[outcomeOf(sc)]; }
+function chipLabel(sc){ return sc==null?'—':Number(sc).toFixed(2); }
+function chip(sc){ return `<span class="chip ${chipClass(sc)}" title="score ${sc==null?'n/a':sc}">${chipLabel(sc)}</span>`; }
+async function api(path){
+  const r=await fetch(path);
+  if(!r.ok){ const e=new Error('HTTP '+r.status); e.status=r.status; throw e; }
+  return r.json();
+}
+const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};};
+
+/* parse "Action: …\n<tool_call>{json}</tool_call>…" */
+function parseAction(action){
+  action=action||'';
+  const calls=[]; const re=/<tool_call>\s*([\s\S]*?)\s*<\/tool_call>/g; let m;
+  while((m=re.exec(action))){ let o=null; try{o=JSON.parse(m[1]);}catch(e){} calls.push(o||{__raw:m[1]}); }
+  let desc=action.split('<tool_call>')[0].trim().replace(/^Action:\s*/i,'').trim();
+  return {desc,calls};
+}
+function fmtCall(c){
+  if(!c) return {verb:'',args:''};
+  if(c.__raw) return {verb:'raw', args:c.__raw, raw:true};
+  const a=c.arguments||c.args||{};
+  const verb=a.action||c.name||'call';
+  const parts=[];
+  for(const k of Object.keys(a)){
+    if(k==='action') continue;
+    let v=a[k];
+    if(Array.isArray(v)){ parts.push(k==='keys'?v.join('+'):k+' ['+v.join(', ')+']'); }
+    else if(v!==null&&typeof v==='object'){ parts.push(k+' '+JSON.stringify(v)); }
+    else if(k==='text'){ let t=String(v); if(t.length>160)t=t.slice(0,160)+'…'; parts.push('“'+t+'”'); }
+    else parts.push(k+': '+v);
+  }
+  return {verb,args:parts.join('    ')};
+}
+function renderAction(action,s){
+  const {desc,calls}=parseAction(action);
+  // hybrid-agent steps ship already-parsed tool_calls; prefer them over re-parsing text
+  const use=(s&&Array.isArray(s.tool_calls)&&s.tool_calls.length)?s.tool_calls:calls;
+  let h='';
+  if(desc) h+=`<div class="actiondesc">${esc(desc)}</div>`;
+  if(use.length) h+='<div class="tcs">'+use.map(renderOneCall).join('')+'</div>';
+  if(!desc&&!use.length) h='<div class="actiondesc" style="color:var(--muted)">No action text.</div>';
+  return h;
+}
+function toolNameOf(c){ return c&&(c.name||(c.function&&c.function.name))||''; }
+function toolBadge(n){
+  if(!n) return '';
+  const cls=n==='bash'?'tb-bash':(n==='computer_use'?'tb-cu':'tb-other');
+  return `<span class="toolbadge ${cls}">${esc(n)}</span>`;
+}
+function renderOneCall(c){
+  const n=toolNameOf(c), a=(c&&(c.arguments||c.args))||{};
+  if(n==='bash'&&typeof a.command==='string'){
+    return `<div class="tc bashcall">${toolBadge(n)}<pre class="tc-cmd">${esc(a.command)}</pre></div>`;
+  }
+  const f=fmtCall(c);
+  return `<div class="tc${f.raw?' raw':''}">${toolBadge(n)}<span class="tc-verb">${esc(f.verb)}</span><span class="tc-args">${esc(f.args)}</span></div>`;
+}
+/* what the model *saw* at this step: a screenshot, or the previous bash call's stdout/stderr */
+function obsBarHtml(d,s){
+  if(!s) return '';
+  if(s.input_kind==='text'){
+    const n=s.input_full_chars;
+    return `<span class="obstag bash">bash output</span>`+
+      `<span>text tool-response from the previous <code>bash</code> call${n!=null?` · ${n.toLocaleString()} chars`:''}</span>`+
+      (s.input_truncated?`<span class="warnbadge">truncated for display</span>`:'');
+  }
+  if(s.image_url) return `<span class="obstag shot">screenshot</span><span>new GUI observation</span>`;
+  return `<span class="obstag none">no observation</span><span>not present in this export</span>`;
+}
+function termHtml(s){
+  const t=s.input_text||'';
+  if(!t.trim()) return `<pre class="term-body empty">(bash call produced no output)</pre>`;
+  return `<pre class="term-body">${esc(t)}</pre>`;
+}
+function phSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/><circle cx="9" cy="9" r="1.4"/></svg>'; }
+function noShotPH(sub){ return `<div class="shot-ph">${phSvg()}<div class="t">No screenshot in this export</div><div class="s">${esc(sub||'text-only trajectory')}</div></div>`; }
+
+/* ---------- init ---------- */
+async function init(){
+  initTheme();
+  try{
+    const mf=await api('/api/manifest');
+    state.models=mf.models; state.tasks=mf.tasks;
+    MODELS=Object.keys(mf.models);
+    if(!MODELS.includes(state.browse.model)) state.browse.model=MODELS[0];
+    state.domains=[...new Set(mf.tasks.map(t=>t.domain))].sort();
+    const idx=new Map();
+    for(const t of mf.tasks){
+      state.byId.set(t.model+'|'+t.task_id,t);
+      let e=idx.get(t.task_id);
+      if(!e){ e={task_id:t.task_id,domain:t.domain,instruction:t.instruction,models:{}}; idx.set(t.task_id,e); }
+      e.models[t.model]=t;
+      if(!e.instruction) e.instruction=t.instruction;
+    }
+    state.cmpIndex=[...idx.values()];
+    buildLegend(); buildFilters(); applyBrowseFilter();
+  }catch(e){ $('#browse-main').innerHTML=`<div class="empty"><div><div class="big">Failed to load manifest</div><div>${esc(e.message)}</div></div></div>`; }
+  wireTabs(); wireCompare(); wireKeys();
+}
+
+function buildLegend(){
+  $('#legend').innerHTML=MODELS.map(m=>{
+    const info=state.models[m]||{};
+    return `<span class="lg" title="${esc(info.desc||'')}"><span class="sw" style="background:${MC[m]}"></span><b>${m}</b><span class="id">${esc(info.name||'')}</span></span>`;
+  }).join('');
+}
+function buildFilters(){
+  $('#f-model').innerHTML=MODELS.map(m=>`<button data-v="${m}" class="${m===state.browse.model?'active':''}" style="--sel:${MC[m]}">${m}</button>`).join('');
+  $('#f-domain').innerHTML='<option value="">All domains</option>'+state.domains.map(d=>`<option value="${d}">${d}</option>`).join('');
+  $('#f-model').onclick=e=>{const b=e.target.closest('button'); if(!b)return; state.browse.model=b.dataset.v; $$('#f-model button').forEach(x=>x.classList.toggle('active',x===b)); applyBrowseFilter();};
+  $('#f-outcome').onclick=e=>{const b=e.target.closest('button'); if(!b)return; state.browse.outcome=b.dataset.v; $$('#f-outcome button').forEach(x=>x.classList.toggle('active',x===b)); applyBrowseFilter();};
+  $('#f-domain').onchange=e=>{state.browse.domain=e.target.value; applyBrowseFilter();};
+  $('#f-search').oninput=debounce(e=>{state.browse.q=e.target.value; applyBrowseFilter();},160);
+}
+
+/* ---------- browse: filter + list ---------- */
+function applyBrowseFilter(){
+  const {model,domain,outcome,q}=state.browse; const ql=q.trim().toLowerCase();
+  let list=state.tasks.filter(t=>t.model===model);
+  if(domain) list=list.filter(t=>t.domain===domain);
+  if(outcome!=='all') list=list.filter(t=>outcomeOf(t.score)===outcome);
+  if(ql) list=list.filter(t=>(t.instruction||'').toLowerCase().includes(ql)||t.task_id.toLowerCase().includes(ql));
+  state.browse.filtered=list;
+  const CAP=300, shown=list.slice(0,CAP);
+  $('#list-count').textContent=list.length+(list.length>CAP?` (showing ${CAP})`:'')+' tasks';
+  $('#list-model').textContent=state.models[model]?.name||'';
+  const sel=state.browse.selected;
+  $('#tasklist').innerHTML=shown.map(t=>{
+    const nsteps=t.n_steps!=null?(t.n_steps+' st'):(t.model==='C'?'5 runs':'—');
+    return `<div class="row${t.task_id===sel?' sel':''}" data-id="${t.task_id}"><span class="chip ${chipClass(t.score)}">${chipLabel(t.score)}</span><span class="dom">${esc(t.domain)}</span><span class="ins">${esc(t.instruction||t.task_id)}</span><span class="rr">${nsteps}</span></div>`;
+  }).join('')||'<div class="empty" style="height:auto;padding:40px 20px"><div>No tasks match these filters.</div></div>';
+  $('#tasklist').onclick=e=>{const r=e.target.closest('.row'); if(!r)return; selectTask(r.dataset.id);};
+}
+
+async function selectTask(taskId,run){
+  state.browse.selected=taskId; $$('#tasklist .row').forEach(r=>r.classList.toggle('sel',r.dataset.id===taskId));
+  const model=state.browse.model;
+  $('#browse-main').innerHTML='<div class="spinner"></div>';
+  let path=`/api/traj?model=${model}&task_id=${encodeURIComponent(taskId)}`;
+  if(model==='C'&&run) path+='&run='+encodeURIComponent(run);
+  try{
+    const d=await api(path);
+    state.browse.traj=d; state.browse.step=0; state.browse.run=d.run||null;
+    renderBrowseTraj();
+  }catch(e){
+    state.browse.traj=null;
+    $('#browse-main').innerHTML=`<div class="empty"><div><div class="big">Could not load trajectory</div><div>${e.status===404?'Not found for model '+model:esc(e.message)}</div></div></div>`;
+  }
+}
+
+function diagBadge(txt,bg){ return `<span style="display:inline-block;padding:2px 8px;border-radius:6px;background:${bg};color:#fff;font-size:11px;font-weight:600;margin:0 6px 4px 0">${esc(txt)}</span>`; }
+function diagPanel(d){
+  const g=d&&d.diag; if(!g) return '';
+  return `<div style="margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid rgba(234,179,8,.55);background:rgba(234,179,8,.12)">
+    <div style="font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:6px">Shared failure analysis (both v27_wvfit iters)</div>
+    <div style="margin-bottom:4px">
+      ${diagBadge(g.category||'?','#b45309')}
+      ${g.false_success?diagBadge('FALSE SUCCESS','#b91c1c'):''}
+      ${g.root_cause?diagBadge('root: '+g.root_cause,'#4b5563'):''}
+      ${g.both_same_way?diagBadge('both fail same way','#4b5563'):''}
+    </div>
+    ${g.end_state?`<div style="font-size:12.5px;line-height:1.5;margin-bottom:4px"><b>End state:</b> ${esc(g.end_state)}</div>`:''}
+    ${g.mechanism?`<div style="font-size:12.5px;line-height:1.5"><b>Mechanism:</b> ${esc(g.mechanism)}</div>`:''}
+  </div>`;
+}
+function renderBrowseTraj(){
+  const d=state.browse.traj, model=d.model;
+  const info=state.models[model]||{};
+  const steps=d.steps||[];
+  let runHtml='';
+  if(model==='C'){
+    const mt=state.byId.get('C|'+d.task_id);
+    const runInfo={}; (mt&&mt.runs||[]).forEach(r=>{if(r)runInfo[r.label]=r;});
+    const labels=d.runs||[];
+    runHtml=`<div class="runsel"><span class="lbl">Run</span>`+labels.map(l=>{
+      const ri=runInfo[l];
+      return `<button class="runbtn${l===d.run?' active':''}" data-run="${l}" title="${ri?('score '+ri.score+' · '+ri.status):''}"><span class="rdot chip ${ri?chipClass(ri.score):'nulls'}" style="min-width:0;padding:0"></span>${l}</button>`;
+    }).join('')+`</div>`;
+  }
+  $('#browse-main').innerHTML=`
+    <div class="taskhdr">
+      <p class="ins">${esc(d.instruction||'(no instruction)')}</p>
+      <div class="meta">
+        <span class="pill"><span class="dot" style="background:${MC[model]}"></span><b>${model}</b>&nbsp;${esc(info.name||'')}</span>
+        <span class="pill">${esc(d.domain||'')}</span>
+        ${chip(d.score)}
+        ${d.score_delta!=null?`<span class="pill" title="NOGD score minus V28 score${d.flipped?' — outcome flipped':''}">${d.flipped?'⇄ ':''}Δ(NOGD−V28) ${d.score_delta>0?'+':''}${Number(d.score_delta).toFixed(2)}</span>`:''}
+        <span class="pill">${esc(d.status||'—')}</span>
+        ${d.hybrid?`<span class="pill" title="mage_hybrid agent: each step's observation is a screenshot or the previous bash call's stdout/stderr">${d.n_image_steps} screenshot · ${d.n_text_steps} bash-output steps</span>`:''}
+        ${d.hybrid&&d.end_reason?`<span class="pill">end: ${esc(d.end_reason)}</span>`:''}
+        <span class="pill mono">${esc(d.task_id)}</span>
+        <button class="btn" id="go-compare">Compare this task →</button>
+      </div>
+      ${diagPanel(d)}
+      ${runHtml}
+    </div>
+    <div id="viewer"></div>`;
+  $('#go-compare').onclick=()=>{ switchMode('compare'); loadCompare(d.task_id); };
+  const rs=$('.runsel'); if(rs) rs.addEventListener('click',e=>{const b=e.target.closest('.runbtn'); if(!b)return; selectTask(d.task_id,b.dataset.run);});
+
+  if(!steps.length){
+    $('#viewer').innerHTML=`<div class="empty" style="height:auto;padding:60px 20px"><div><div class="big">No steps (session error)</div><div>This trajectory has no recorded steps — likely a session or runtime error.</div></div></div>`;
+    return;
+  }
+  const hasImg=d.has_images;
+  $('#viewer').innerHTML=`
+    <div class="controls">
+      <button class="btn" id="prev">← Prev</button>
+      <button class="btn" id="next">Next →</button>
+      <div class="stepno" id="stepno"></div>
+      <input type="range" id="slider" min="0" max="${steps.length-1}" value="0"/>
+      <span id="rewardbadge"></span>
+    </div>
+    <div class="stage">
+      <div class="col-main">
+        <div class="obsbar" id="obsbar"></div>
+        <div class="shotwrap" id="shot"></div>
+        <div class="actionblock"><div class="blk-h">Action</div><div id="action"></div></div>
+      </div>
+      <aside class="col-side">
+        <div class="thoughtblock"><div class="blk-h">Thought</div><div id="thought"></div></div>
+        <div id="pyauto"></div>
+      </aside>
+    </div>
+    ${hasImg||model==='C'?`<div class="filmstrip" id="filmstrip"></div>`:''}`;
+  $('#prev').onclick=()=>setBrowseStep(state.browse.step-1);
+  $('#next').onclick=()=>setBrowseStep(state.browse.step+1);
+  $('#slider').oninput=e=>setBrowseStep(+e.target.value);
+  buildFilmstrip();
+  updateBrowseStage();
+}
+
+function buildFilmstrip(){
+  const fs=$('#filmstrip'); if(!fs) return;
+  const d=state.browse.traj, steps=d.steps;
+  if(state.browse.io) state.browse.io.disconnect();
+  const io=new IntersectionObserver(ents=>{
+    for(const en of ents){ if(en.isIntersecting){ const img=en.target; if(img.dataset.src){ img.src=img.dataset.src; delete img.dataset.src; } io.unobserve(img); } }
+  },{root:fs,rootMargin:'150px'});
+  state.browse.io=io;
+  fs.innerHTML=steps.map((s,i)=>{
+    if(s.input_kind==='text') return `<button class="thumb txt" data-step="${i}" title="step ${i+1} — bash output (no screenshot)"><span class="tn">${i+1}</span><span class="tl">bash</span></button>`;
+    if(d.has_images&&s.image_url) return `<button class="thumb" data-step="${i}" title="step ${i+1}"><span class="tn">${i+1}</span><img alt="step ${i+1}" data-lazy="${esc(s.image_url)}" loading="lazy"></button>`;
+    return `<button class="thumb noimg" data-step="${i}"><span class="tn">${i+1}</span></button>`;
+  }).join('');
+  fs.onclick=e=>{const b=e.target.closest('.thumb'); if(!b)return; setBrowseStep(+b.dataset.step);};
+  $$('#filmstrip img[data-lazy]').forEach(img=>{ img.dataset.src=img.getAttribute('data-lazy'); img.removeAttribute('data-lazy'); img.onerror=()=>{img.style.display='none';}; io.observe(img); });
+}
+
+function setBrowseStep(i){
+  const steps=state.browse.traj.steps; i=Math.max(0,Math.min(steps.length-1,i));
+  state.browse.step=i; updateBrowseStage();
+}
+function updateBrowseStage(){
+  const d=state.browse.traj, i=state.browse.step, s=d.steps[i], n=d.steps.length;
+  $('#stepno').innerHTML=`Step ${i+1} <span class="n">/ ${n}</span>`;
+  $('#slider').value=i;
+  $('#prev').disabled=i<=0; $('#next').disabled=i>=n-1;
+  $('#rewardbadge').innerHTML=s.reward!=null?`<span class="rewardbadge">reward <b>${Number(s.reward).toFixed(2)}</b></span>`:'';
+  const ob=$('#obsbar'); if(ob) ob.innerHTML=obsBarHtml(d,s);
+  const shot=$('#shot');
+  shot.classList.toggle('term',s.input_kind==='text');
+  if(s.input_kind==='text'){
+    shot.innerHTML=termHtml(s);
+    shot.scrollTop=0;
+  }else if(d.has_images&&s.image_url){
+    shot.innerHTML=`<img loading="lazy" alt="Screenshot at step ${i+1}">`;
+    const img=shot.querySelector('img');
+    img.onerror=()=>{ shot.innerHTML=noShotPH('Screenshot unavailable (404)'); };
+    img.src=s.image_url;
+    // lazy per-step loading: only prefetch the single next image
+    const nx=d.steps[i+1]; if(nx&&nx.image_url){ const p=new Image(); p.src=nx.image_url; }
+  }else{
+    shot.innerHTML=noShotPH(d.model==='C'?'Model C exports text actions only':'no image for this step');
+  }
+  $('#action').innerHTML=renderAction(s.action,s);
+  const th=$('#thought');
+  th.innerHTML=s.thought&&s.thought.trim()?`<div class="thought-txt">${esc(s.thought)}</div>`:`<div class="thought-empty">No thought recorded for this step.</div>`;
+  const py=$('#pyauto');
+  py.innerHTML=(s.actions&&s.actions.length)?`<div class="thoughtblock"><div class="blk-h">pyautogui</div><div class="pyauto">${s.actions.map(a=>`<code>${esc(a)}</code>`).join('')}</div></div>`:'';
+  const fs=$('#filmstrip');
+  if(fs){
+    $$('.thumb',fs).forEach(t=>t.classList.toggle('active',+t.dataset.step===i));
+    const act=fs.querySelector('.thumb.active');
+    // scroll the strip horizontally only — scrollIntoView() would drag the whole
+    // page down and hide the top of a tall bash-output block
+    if(act){
+      const r=act.getBoundingClientRect(), fr=fs.getBoundingClientRect();
+      if(r.left<fr.left||r.right>fr.right) fs.scrollLeft+=(r.left-fr.left)-(fr.width-r.width)/2;
+    }
+  }
+}
+
+/* ---------- tabs / mode ---------- */
+function wireTabs(){ $('#tab-browse').onclick=()=>switchMode('browse'); $('#tab-compare').onclick=()=>switchMode('compare'); }
+function switchMode(m){
+  state.mode=m;
+  $('#tab-browse').classList.toggle('active',m==='browse');
+  $('#tab-compare').classList.toggle('active',m==='compare');
+  $('#browse').classList.toggle('active',m==='browse');
+  $('#compare').classList.toggle('active',m==='compare');
+}
+
+/* ---------- compare ---------- */
+function wireCompare(){
+  const inp=$('#cmp-search'), dd=$('#cmp-dropdown'); let hl=-1, opts=[];
+  const render=()=>{
+    const ql=inp.value.trim().toLowerCase();
+    opts=(ql?state.cmpIndex.filter(e=>(e.instruction||'').toLowerCase().includes(ql)||e.task_id.toLowerCase().includes(ql)):state.cmpIndex).slice(0,200);
+    dd.innerHTML=opts.map((e,i)=>{
+      const av=MODELS.map(m=>{const t=e.models[m]; return t?`<span class="av" style="background:${MC[m]}" title="score ${t.score==null?'n/a':t.score}">${m}</span>`:`<span class="av off" title="no ${m} trajectory">${m}</span>`;}).join('');
+      return `<div class="dopt${i===hl?' hl':''}" data-i="${i}"><div class="di">${esc(e.instruction||e.task_id)}</div><div class="avail">${av}</div><div class="dd">${esc(e.domain)} · <span class="mono">${esc(e.task_id)}</span></div></div>`;
+    }).join('')||'<div class="dopt"><div class="di" style="color:var(--muted)">No matching tasks</div></div>';
+    dd.classList.add('open');
+  };
+  inp.oninput=debounce(()=>{hl=-1;render();},140);
+  inp.onfocus=render;
+  inp.onkeydown=e=>{
+    if(e.key==='ArrowDown'){hl=Math.min(opts.length-1,hl+1);e.preventDefault();}
+    else if(e.key==='ArrowUp'){hl=Math.max(0,hl-1);e.preventDefault();}
+    else if(e.key==='Enter'){ if(opts[hl])pick(opts[hl]); return; }
+    else if(e.key==='Escape'){dd.classList.remove('open');return;}
+    else return;
+    $$('.dopt',dd).forEach((o,i)=>o.classList.toggle('hl',i===hl));
+    const h=dd.querySelector('.dopt.hl'); if(h)h.scrollIntoView({block:'nearest'});
+  };
+  dd.onclick=e=>{const o=e.target.closest('.dopt'); if(!o||o.dataset.i==null)return; pick(opts[+o.dataset.i]);};
+  const pick=e=>{ inp.value=(e.instruction||e.task_id).slice(0,80); dd.classList.remove('open'); loadCompare(e.task_id); };
+  document.addEventListener('click',e=>{ if(!e.target.closest('.cmp-search-wrap')) dd.classList.remove('open'); });
+}
+
+/* V28 (baseline) vs NOGD (nogdrive proxy) — same checkpoint, so flag score flips */
+function deltaPanel(e){
+  if(!e) return '';
+  const a=e.models&&e.models.V28, b=e.models&&e.models.NOGD;
+  if(!a||!b) return '';
+  const va=a.score, vb=b.score;
+  if(va==null||vb==null) return diagBadge('V28→NOGD: score n/a','#4b5563');
+  const d=vb-va;
+  const bg = d>0?'#15803d' : (d<0?'#b91c1c':'#4b5563');
+  const sign = d>0?'+':'';
+  return `<div style="margin-top:8px">${diagBadge(`V28 ${va.toFixed(2)} → NOGD ${vb.toFixed(2)}  (${sign}${d.toFixed(2)})`,bg)}${b.flipped?diagBadge(d>0?'FLIPPED: fixed by proxy':'FLIPPED: broken by proxy','#7c3aed'):diagBadge('same outcome','#4b5563')}</div>`;
+}
+
+async function loadCompare(taskId){
+  state.compare.taskId=taskId; state.compare.step={}; MODELS.forEach(m=>state.compare.step[m]=0); state.compare.data={};
+  const e=state.cmpIndex.find(x=>x.task_id===taskId);
+  $('#cmp-shared').innerHTML=e?`<p class="ins">${esc(e.instruction||'(no instruction)')}</p><div class="meta"><span class="pill">${esc(e.domain)}</span><span class="pill mono">${esc(taskId)}</span></div>${deltaPanel(e)}`:'';
+  const cols=$('#cmpcols');
+  cols.style.gridTemplateColumns=`repeat(${MODELS.length},minmax(300px,1fr))`;
+  cols.innerHTML=MODELS.map(m=>`<div class="cmpcol" style="--mc:${MC[m]}"><div class="col-top"><div class="name"><span class="key">${m}</span>${esc(state.models[m]?.name||'')}</div></div><div class="spinner"></div></div>`).join('');
+  const results=await Promise.all(MODELS.map(async m=>{
+    try{ return await api(`/api/traj?model=${m}&task_id=${encodeURIComponent(taskId)}`); }
+    catch(err){ return {__missing:true,__status:err.status}; }
+  }));
+  MODELS.forEach((m,i)=>state.compare.data[m]=results[i]);
+  const dg=results.find(r=>r&&r.diag);
+  if(dg){ const sh=$('#cmp-shared'); if(sh) sh.innerHTML+=diagPanel({diag:dg.diag}); }
+  cols.innerHTML='';
+  MODELS.forEach(m=>cols.appendChild(renderCompareCol(m)));
+}
+
+function renderCompareCol(m){
+  const d=state.compare.data[m]; const info=state.models[m]||{};
+  const col=document.createElement('div'); col.className='cmpcol'; col.style.setProperty('--mc',MC[m]); col.dataset.model=m;
+  const head=`<div class="col-top"><div class="name"><span class="key">${m}</span>${esc(info.name||'')}</div><div class="cmeta">`+
+    (d&&!d.__missing?`${chip(d.score)}<span>${esc(d.status||'—')}</span><span>${(d.steps||[]).length} steps</span>`:`<span>unavailable</span>`)+`</div></div>`;
+  if(!d||d.__missing){ col.innerHTML=head+`<div class="cmp-missing">No trajectory for model ${m}${d&&d.__status===404?' (404)':''}.</div>`; return col; }
+  const steps=d.steps||[];
+  if(!steps.length){ col.innerHTML=head+`<div class="cmp-missing">No steps (session error).</div>`; return col; }
+  col.innerHTML=head+`
+    <div class="col-ctrl">
+      <button class="btn" data-nav="-1">←</button>
+      <button class="btn" data-nav="1">→</button>
+      <div class="stepno"></div>
+      <input type="range" min="0" max="${steps.length-1}" value="0"/>
+    </div>
+    <div class="col-body">
+      <div class="obsbar"></div>
+      <div class="shotwrap"></div>
+      <div class="col-action actionblock" style="box-shadow:none;margin-top:11px"><div class="blk-h">Action</div><div class="cact"></div></div>
+      <div class="col-thought"></div>
+    </div>`;
+  col.querySelector('[data-nav="-1"]').onclick=()=>setCmpStep(m,state.compare.step[m]-1);
+  col.querySelector('[data-nav="1"]').onclick=()=>setCmpStep(m,state.compare.step[m]+1);
+  col.querySelector('input').oninput=e=>setCmpStep(m,+e.target.value);
+  requestAnimationFrame(()=>updateCmpCol(m));
+  return col;
+}
+function setCmpStep(m,i){ const st=state.compare.data[m].steps; i=Math.max(0,Math.min(st.length-1,i)); state.compare.step[m]=i; updateCmpCol(m); }
+function updateCmpCol(m){
+  const col=$(`.cmpcol[data-model="${m}"]`); if(!col) return;
+  const d=state.compare.data[m], i=state.compare.step[m], s=d.steps[i], n=d.steps.length;
+  col.querySelector('.stepno').innerHTML=`${i+1} <span class="n">/ ${n}</span>`;
+  col.querySelector('input').value=i;
+  col.querySelector('[data-nav="-1"]').disabled=i<=0; col.querySelector('[data-nav="1"]').disabled=i>=n-1;
+  const ob=col.querySelector('.obsbar'); if(ob) ob.innerHTML=obsBarHtml(d,s);
+  const shot=col.querySelector('.shotwrap');
+  shot.classList.toggle('term',s.input_kind==='text');
+  if(s.input_kind==='text'){
+    shot.innerHTML=termHtml(s); shot.scrollTop=0;
+  }else if(d.has_images&&s.image_url){
+    shot.innerHTML=`<img loading="lazy" alt="step ${i+1}">`;
+    const img=shot.querySelector('img'); img.onerror=()=>{shot.innerHTML=noShotPH('Screenshot unavailable (404)');}; img.src=s.image_url;
+    const nx=d.steps[i+1]; if(nx&&nx.image_url){const p=new Image();p.src=nx.image_url;}
+  }else shot.innerHTML=noShotPH(m==='C'?'Model C: text actions only':'no image');
+  col.querySelector('.cact').innerHTML=renderAction(s.action,s);
+  const th=col.querySelector('.col-thought');
+  if(s.thought&&s.thought.trim()){ th.innerHTML=`<b>Thought</b><br>${esc(s.thought)}`; th.style.display=''; }
+  else th.style.display='none';
+}
+
+/* ---------- keyboard ---------- */
+function wireKeys(){
+  document.addEventListener('keydown',e=>{
+    if(state.mode!=='browse') return;
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(!state.browse.traj||!(state.browse.traj.steps||[]).length) return;
+    if(e.key==='ArrowLeft'){ setBrowseStep(state.browse.step-1); e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ setBrowseStep(state.browse.step+1); e.preventDefault(); }
+  });
+}
+
+/* ---------- theme ---------- */
+function initTheme(){
+  const saved=localStorage.getItem('tv-theme');
+  const t=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+  $('#themeToggle').onclick=()=>{
+    const nt=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',nt); localStorage.setItem('tv-theme',nt);
+  };
+}
+
+init();
+</script>
+</body>
+</html>

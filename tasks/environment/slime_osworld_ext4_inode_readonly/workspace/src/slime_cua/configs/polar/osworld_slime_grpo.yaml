@@ -1,0 +1,97 @@
+polar_step50_nonfailure_terminal_zero: ${POLAR_STEP50_NONFAILURE_TERMINAL_ZERO}
+polar_termination_reward_options_migration: ${POLAR_TERMINATION_REWARD_OPTIONS_MIGRATION}
+# Polar bridge configuration for OSWorld Qwen3-VL GUI-agent GRPO in Slime.
+# Intended for --custom-config-path.  scripts/polar/run_osworld_slime_grpo.sh
+# envsubst's ${...} placeholders before launch.
+
+polar_rollout_url: "${POLAR_ROLLOUT_URL}"
+polar_gateway_url: "${POLAR_GATEWAY_URL}"
+polar_reward_key: "score"
+polar_max_async_level: ${POLAR_MAX_ASYNC_LEVEL}
+polar_request_timeout: ${POLAR_REQUEST_TIMEOUT}
+polar_callback_host: "${POLAR_CALLBACK_HOST}"
+polar_min_complete_accept_fraction: ${POLAR_MIN_COMPLETE_ACCEPT_FRACTION}
+polar_allow_weight_update_overlap: false
+polar_weight_update_pause_timeout: 300
+polar_quiesce_before_train: ${POLAR_QUIESCE_BEFORE_TRAIN}
+polar_quiesce_timeout: ${POLAR_QUIESCE_TIMEOUT}
+
+# Runtime knobs used by the task template.
+polar_osworld_repo_on_cpu: "${OSWORLD_REPO_ON_CPU}"
+polar_path_to_vm_on_cpu: "${PATH_TO_VM_ON_CPU}"
+polar_provider_name: "docker"
+polar_max_steps: ${OSWORLD_MAX_STEPS}
+polar_max_tokens: ${OSWORLD_MAX_TOKENS}
+polar_temperature: ${OSWORLD_TEMPERATURE}
+polar_top_p: ${OSWORLD_TOP_P}
+polar_initial_wait_seconds: ${OSWORLD_INITIAL_WAIT_SECONDS}
+polar_eval_wait_seconds: ${OSWORLD_EVAL_WAIT_SECONDS}
+polar_sleep_after_execution: ${OSWORLD_SLEEP_AFTER_EXECUTION}
+polar_image_max_long_side: ${OSWORLD_IMAGE_MAX_LONG_SIDE}
+polar_model_name: "${HF_CHECKPOINT}"
+
+polar_task_template:
+  timeout_seconds: ${OSWORLD_TIMEOUT_SECONDS}
+  runtime:
+    backend: "docker"
+    image: "osworld-runtime-placeholder"
+    network: "host"
+    workdir: "/polar/session"
+    import_path: "slime_cua.polar.osworld_runtime:OSWorldRuntime"
+    kwargs:
+      gui_action_timeout_seconds: ${OSWORLD_GUI_ACTION_TIMEOUT_SECONDS}
+      task_config: "{sample.metadata.task_config}"
+      osworld_repo: "{args.polar_osworld_repo_on_cpu}"
+      path_to_vm: "{args.polar_path_to_vm_on_cpu}"
+      provider_name: "{args.polar_provider_name}"
+      headless: true
+      screen_width: 1920
+      screen_height: 1080
+      max_steps: "{args.polar_max_steps}"
+      max_tokens: "{args.polar_max_tokens}"
+      temperature: "{args.polar_temperature}"
+      top_p: "{args.polar_top_p}"
+      initial_wait_seconds: "{args.polar_initial_wait_seconds}"
+      eval_wait_seconds: "{args.polar_eval_wait_seconds}"
+      sleep_after_execution: "{args.polar_sleep_after_execution}"
+      record_video: false
+      enable_proxy: false
+      action_space: "pyautogui"
+      require_a11y_tree: false
+      coordinate_type: "relative"
+      enable_thinking: true
+      thinking_budget: "{args.polar_max_tokens}"
+      processor_model_name: "{args.polar_model_name}"
+      image_max_long_side: "{args.polar_image_max_long_side}"
+  agent:
+    import_path: "slime_cua.polar.osworld_harness:OSWorldHarness"
+    model_name: "{args.polar_model_name}"
+    settings:
+      gui_action_timeout_seconds: ${OSWORLD_GUI_ACTION_TIMEOUT_SECONDS}
+      max_steps: "{args.polar_max_steps}"
+      max_tokens: "{args.polar_max_tokens}"
+      temperature: "{args.polar_temperature}"
+      top_p: "{args.polar_top_p}"
+      history_n: 4
+      coordinate_type: "relative"
+      initial_wait_seconds: "{args.polar_initial_wait_seconds}"
+      sleep_after_execution: "{args.polar_sleep_after_execution}"
+      record_video: false
+      image_max_long_side: "{args.polar_image_max_long_side}"
+  builder:
+    strategy: "slime_cua.polar.osworld_vlm_builder:OSWorldVLMBuilder"
+  evaluator:
+    strategy: "slime_cua.polar.osworld_evaluator:OSWorldEvaluator"
+    refresh_runtime: false
+    config:
+      wait_seconds: "{args.polar_eval_wait_seconds}"
+      score_on_error: true
+      require_success_termination_for_eval: ${OSWORLD_REQUIRE_SUCCESS_TERMINATION_FOR_EVAL}
+      non_success_termination_reward_coefficient: ${OSWORLD_NON_SUCCESS_TERMINATION_REWARD_COEFFICIENT}
+  metadata:
+    suite: "osworld"
+    domain: "{sample.metadata.domain}"
+    example_id: "{sample.metadata.example_id}"
+    osworld_task_id: "{sample.metadata.osworld_task_id}"
+
+polar_task_id_template: "polar-osworld-grpo-{rollout_id}-{sample.group_index}"

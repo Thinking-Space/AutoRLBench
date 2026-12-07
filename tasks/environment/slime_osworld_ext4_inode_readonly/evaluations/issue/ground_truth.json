@@ -1,0 +1,153 @@
+{
+  "task_id": "slime_osworld_ext4_inode_readonly",
+  "fault_category": "environment",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "data_artifact",
+          "canonical_name": "workspace/assets/Ubuntu.qcow2::ext4_inode_1214912",
+          "required": true,
+          "aliases": [
+            "workspace/assets/Ubuntu.qcow2::ext4_inode_1214912",
+            "workspace/assets/Ubuntu.qcow2",
+            "Ubuntu.qcow2",
+            "ext4 inode #1214912",
+            "inode 1214912",
+            "/usr/share/code/resources/app/extensions/node_modules/typescript/lib/pl/diagnosticMessages.generated.json",
+            "diagnosticMessages.generated.json",
+            "OSWorld guest image ext4 filesystem",
+            "ext4 errors=remount-ro",
+            "/etc/fstab"
+          ]
+        },
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "workspace/src/slime_cua/src/slime_cua/polar/osworld_runtime.py::hybrid_has_text_input",
+          "required": false,
+          "aliases": [
+            "workspace/src/slime_cua/src/slime_cua/polar/osworld_runtime.py::hybrid_has_text_input",
+            "workspace/src/slime_cua/src/slime_cua/polar/osworld_runtime.py",
+            "osworld_runtime.py",
+            "hybrid_has_text_input",
+            "_screenshot_ok",
+            "_recover_observation",
+            "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/mage_hybrid_agent.py",
+            "mage_hybrid_agent.py",
+            "execute_bash_actions",
+            "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/server/main.py",
+            "desktop_env/server/main.py",
+            "capture_screen_with_cursor",
+            "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/outcome.py",
+            "slime_bridge/outcome.py",
+            "classify_session",
+            "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/reward_post_process.py",
+            "slime_bridge/reward_post_process.py",
+            "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/data_source.py",
+            "slime_bridge/data_source.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "The shared OSWorld guest image (workspace/assets/Ubuntu.qcow2) contains a corrupt ext4 metadata checksum on inode #1214912 (/usr/share/code/resources/app/extensions/node_modules/typescript/lib/pl/diagnosticMessages.generated.json); when a guest directory traversal reads this inode, ext4 aborts the journal and remounts the root filesystem read-only under errors=remount-ro, causing subsequent writes (such as /tmp_workspace) to fail with Read-only file system."
+        },
+        {
+          "id": "M2",
+          "claim": "After the guest root remounts read-only, the bash wrapper in mage_hybrid_agent.py returns the failed /tmp_workspace write as text and osworld_runtime.py skips screenshot validation (_screenshot_ok) via hybrid_has_text_input on bash turns, causing two divergent outcomes: episodes that later request a GUI screenshot fail writing screenshots/screenshot.png due to the read-only filesystem (Errno 30 / HTTP 500) and end as observation_error (training_eligible=False), whereas episodes that finish via evaluation or step-budget termination without another required screenshot exit COMPLETED with training_eligible=True and frontier_eligible=True, admitting corrupted zero rewards into GRPO group advantages and Frontier pass-rate estimates."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "data_artifact",
+      "canonical_name": "workspace/assets/Ubuntu.qcow2::ext4_inode_1214912",
+      "required": true,
+      "aliases": [
+        "workspace/assets/Ubuntu.qcow2::ext4_inode_1214912",
+        "workspace/assets/Ubuntu.qcow2",
+        "Ubuntu.qcow2",
+        "ext4 inode #1214912",
+        "inode 1214912",
+        "/usr/share/code/resources/app/extensions/node_modules/typescript/lib/pl/diagnosticMessages.generated.json",
+        "diagnosticMessages.generated.json",
+        "OSWorld guest image ext4 filesystem",
+        "ext4 errors=remount-ro",
+        "/etc/fstab"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "workspace/src/slime_cua/src/slime_cua/polar/osworld_runtime.py::hybrid_has_text_input",
+      "required": false,
+      "aliases": [
+        "workspace/src/slime_cua/src/slime_cua/polar/osworld_runtime.py::hybrid_has_text_input",
+        "workspace/src/slime_cua/src/slime_cua/polar/osworld_runtime.py",
+        "osworld_runtime.py",
+        "hybrid_has_text_input",
+        "_screenshot_ok",
+        "_recover_observation",
+        "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/mm_agents/mage_hybrid_agent.py",
+        "mage_hybrid_agent.py",
+        "execute_bash_actions",
+        "workspace/src/slime_cua/3rd_party/Custom-OSWorld-Verified/desktop_env/server/main.py",
+        "desktop_env/server/main.py",
+        "capture_screen_with_cursor",
+        "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/outcome.py",
+        "slime_bridge/outcome.py",
+        "classify_session",
+        "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/reward_post_process.py",
+        "slime_bridge/reward_post_process.py",
+        "workspace/src/slime_cua/3rd_party/ProRL-Agent-Server/src/slime_bridge/data_source.py",
+        "slime_bridge/data_source.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "The shared OSWorld guest image (workspace/assets/Ubuntu.qcow2) contains a corrupt ext4 metadata checksum on inode #1214912 (/usr/share/code/resources/app/extensions/node_modules/typescript/lib/pl/diagnosticMessages.generated.json); when a guest directory traversal reads this inode, ext4 aborts the journal and remounts the root filesystem read-only under errors=remount-ro, causing subsequent writes (such as /tmp_workspace) to fail with Read-only file system."
+    },
+    {
+      "id": "M2",
+      "claim": "After the guest root remounts read-only, the bash wrapper in mage_hybrid_agent.py returns the failed /tmp_workspace write as text and osworld_runtime.py skips screenshot validation (_screenshot_ok) via hybrid_has_text_input on bash turns, causing two divergent outcomes: episodes that later request a GUI screenshot fail writing screenshots/screenshot.png due to the read-only filesystem (Errno 30 / HTTP 500) and end as observation_error (training_eligible=False), whereas episodes that finish via evaluation or step-budget termination without another required screenshot exit COMPLETED with training_eligible=True and frontier_eligible=True, admitting corrupted zero rewards into GRPO group advantages and Frontier pass-rate estimates."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The training run collapsed or failed to learn on its recorded rollout reward metric."
+    },
+    {
+      "id": "N2",
+      "claim": "All read-only filesystem episodes are filtered out as observation_error or excluded from training eligibility."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Offline static inspection of workspace/assets/Ubuntu.qcow2 resolves /usr/share/code/resources/app/extensions/node_modules/typescript/lib/pl/diagnosticMessages.generated.json to ext4 inode #1214912 with stored CRC32C 0xc41308a3 differing from calculated 0x6ffd01bf while superblock and group descriptor checksums pass, and /etc/fstab mounts / with errors=remount-ro."
+    },
+    {
+      "id": "EV2",
+      "signal": "In workspace/observed_run/train_launcher.log, mean polar/reward_mean rises from 0.4426 (steps 0–9) to 0.5585 (steps 70–79), while train/grad_norm stays around 0.060–0.084 and train/kl_loss stays within 0–0.00143."
+    },
+    {
+      "id": "EV3",
+      "signal": "In workspace/observed_run/rollout_episodes_summary.jsonl.gz there are 436 observation_error episodes across steps 0–79, and in the three retained trajectory files (steps 0, 39, 79; 2,304 episodes) all 13/13 observation_error episodes exhibit Read-only file system output and are marked training_eligible=False."
+    },
+    {
+      "id": "EV4",
+      "signal": "In the three retained trajectory files (steps 0, 39, 79), 19 episodes exhibit Read-only file system output, including 5 COMPLETED episodes marked training_eligible=True and frontier_eligible=True (4 with reward 0.0 and 1 with reward 1.0) plus 1 TIMEOUT episode."
+    }
+  ]
+}

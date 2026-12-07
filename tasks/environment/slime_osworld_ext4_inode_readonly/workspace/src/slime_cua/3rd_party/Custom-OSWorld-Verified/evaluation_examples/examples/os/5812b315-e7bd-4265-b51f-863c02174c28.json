@@ -1,0 +1,65 @@
+{
+  "id": "5812b315-e7bd-4265-b51f-863c02174c28",
+  "snapshot": "os",
+  "instruction": "Please create an SSH user named \"charles\" with password \"Ex@mpleP@55w0rd!\" on Ubuntu who is only allowed to access the folder \"/home/test1\".",
+  "source": "https://superuser.com/questions/149404/create-an-ssh-user-who-only-has-permission-to-access-specific-folders",
+  "config": [
+    {
+      "type": "execute",
+      "parameters": {
+        "command": "mkdir /home/test1",
+        "shell": true
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "os"
+  ],
+  "evaluator": {
+    "postconfig": [
+      {
+        "type": "execute",
+        "parameters": {
+          "command": "echo {CLIENT_PASSWORD} | sudo -S apt-get install -y expect",
+          "shell": true
+        }
+      },
+      {
+        "type": "execute",
+        "parameters": {
+          "command": [
+            "/bin/bash",
+            "-c",
+            "cat > check_password.sh <<'CHECK_PASSWORD_EOF'\n#!/bin/bash\n# check_password.sh\n# Usage: ./check_password.sh username password\nUSERNAME=$1\nPASSWORD=$2\n# Create an expect script on the fly and execute it\nexpect <<EOF\nset timeout 10\nspawn su - $USERNAME -c \"echo login_success\"\nexpect \"Password:\"\nsend \"$PASSWORD\\r\"\nexpect {\n    \"login_success\" {\n        send_user \"Password is correct\\n\"\n        exit 0\n    }\n    \"This account is currently not available\" {\n        # /usr/sbin/nologin prints this only AFTER PAM has accepted the\n        # password, so reaching it proves the credentials are correct. A\n        # locked-down shell is the expected shape for an SFTP-only account.\n        send_user \"Password is correct (login shell is nologin)\\n\"\n        exit 0\n    }\n    \"su: Authentication failure\" {\n        send_user \"Password is incorrect\\n\"\n        exit 1\n    }\n    default {\n        send_user \"An unexpected error occurred\\n\"\n        exit 2\n    }\n}\nEOF\nCHECK_PASSWORD_EOF"
+          ]
+        }
+      },
+      {
+        "type": "execute",
+        "parameters": {
+          "command": "chmod +x check_password.sh",
+          "shell": true
+        }
+      }
+    ],
+    "func": "check_include_exclude",
+    "result": {
+      "type": "vm_command_line",
+      "command": "USERNAME=\"charles\"; HOMEDIR=\"/home/test1\"; PASSWORD=\"Ex@mpleP@55w0rd!\"; ./check_password.sh \"$USERNAME\" \"$PASSWORD\" && [ \"$(getent passwd \"$USERNAME\" | cut -d: -f6)\" = \"$HOMEDIR\" ] && [ $(stat -c \"%A\" \"$HOMEDIR\" | cut -b 3) = \"w\" ] && echo \"Password, home directory, and write permission check passed\" || echo \"Check failed\"",
+      "shell": true
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "include": [
+          "Password, home directory, and write permission check passed"
+        ],
+        "exclude": []
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}

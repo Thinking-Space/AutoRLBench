@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "snapshot": "resume439-speedup-20260925T1050Z",
+  "status": "INTEGRATED_OPTIMIZED_TRAINING_SOURCE_NOT_YET_LIVE",
+  "main_repository": {
+    "url": "https://git.example.invalid/rl/slime_cua.git",
+    "published_branch": "wip/rl-snapshot-20260925",
+    "source_base_commit": "472c22546cc6234430f5a30563e44ebefd23f14a",
+    "publication_history": "preserved",
+    "revision_reference": "The containing main-repository Git commit identifies this lock; no self-referential SHA is embedded."
+  },
+  "repositories": {
+    "slime": {
+      "kind": "submodule",
+      "path": "slime",
+      "url": "https://git.example.invalid/rl/slime.git",
+      "commit": "2aad242eb43b13d27d7b5e821287cfa57a4f3c45",
+      "source_base_commit": "521d38b75c410c7a607044c6fdcf3203052a856d",
+      "publication_history": "preserved_safe_WIP_plus_post_snapshot_optimization_patches",
+      "published_branch": null,
+      "visibility": "private"
+    },
+    "osworld": {
+      "kind": "submodule",
+      "path": "3rd_party/Custom-OSWorld-Verified",
+      "url": "https://git.example.invalid/rl/Custom-OSWorld-Verified.git",
+      "commit": "cfad63f2277716a8ff17e76fd5e59474da498d88",
+      "source_base_commit": "05c573607d456ff36e780b66f36cd6e2ec1d964e",
+      "publication_history": "clean_snapshot",
+      "published_branch": "wip/rl-snapshot-20260925",
+      "visibility": "private"
+    },
+    "prorl": {
+      "kind": "submodule",
+      "path": "3rd_party/ProRL-Agent-Server",
+      "url": "https://git.example.invalid/rl/ProRL-Agent-Server.git",
+      "commit": "2e350c4e4bcad941555e46810edb5dffde292ef8",
+      "source_base_commit": "be3da4f7ba9ade4012def36118e0d0acce7918a1",
+      "publication_history": "preserved_precisely_credential_sanitized",
+      "published_branch": null,
+      "visibility": "private"
+    },
+    "mage_vl": {
+      "kind": "external_runtime",
+      "directory_name": "mage-vl",
+      "url": "https://git.example.invalid/rl/mage-vl.git",
+      "commit": "9578db6c111ca46ee0ca547dcbb5e9d66770261f",
+      "source_base_commit": "74ef38656235a0cd8701c075c5e2dbbd93237172",
+      "publication_history": "clean_snapshot",
+      "published_branch": "wip/rl-snapshot-20260925",
+      "visibility": "private"
+    },
+    "ov2_sglang": {
+      "kind": "external_runtime",
+      "directory_name": "ov2-sglang-inference",
+      "url": "https://git.example.invalid/rl/ov2-sglang-inference.git",
+      "commit": "816e68dbab09a794b1d9d00090bda69127a2710a",
+      "source_base_commit": "ffef948542b5a70178d8aaea1ca7ea27f1f5e040",
+      "publication_history": "preserved",
+      "published_branch": "wip/rl-snapshot-20260925",
+      "visibility": "private"
+    }
+  },
+  "history_boundary": "Clean snapshot applies only to the listed WIP commit ancestry. Source-base SHAs are provenance, not checkout targets for clean snapshots. Existing remote branches were not rewritten or removed.",
+  "bootstrap": {
+    "implemented": false,
+    "environment_lock_complete": false,
+    "manual_source_installation_notes": "docs/rl-source-installation.md",
+    "legacy_scripts_consume_this_lock": false,
+    "warning": "The old layout/install/VMSS delta scripts do not reproduce this lock and may select older commits or mutate serving sources. No installation or launch was executed for publication."
+  },
+  "source_manifests": {
+    "gui_execution": {
+      "path": "configs/polar/gui-execution-source-version.json",
+      "sha256": "eb92a481630904ffebed93c9b6d44e7234a589f031f212a184a892da2b902b56",
+      "role": "Canonical source and historical deployed-CPU guard inputs; not live approval for publication.",
+      "canonical_files_matching_pinned_sources": 20,
+      "pending_canonical_Bash_fix_not_deployed": true
+    },
+    "http_v1_v2": {
+      "path": "configs/polar/http-v1-v2-source-version.json",
+      "sha256": "a96c9a45604f61afdee34781d84fd2c237377d5bd93bf82deb1b0a4ada50aede",
+      "role": "Historical scoped source/deployment evidence, not the complete current dependency lock."
+    }
+  },
+  "publication_checks": {
+    "all_five_dependency_branch_shas_verified": true,
+    "canonical_gui_file_hashes_verified": true,
+    "tests_authored": false,
+    "pytest_executed": false,
+    "environment_installation_executed": false,
+    "training_services_gpu_or_deployment_executed": false,
+    "live_approval_granted": false
+  },
+  "excluded_payloads": [
+    "core dumps",
+    "Relay and other credentials",
+    "virtual environments",
+    "model weights and checkpoints",
+    "VM/container image payloads",
+    "logs and rollout evidence",
+    "generated artifacts",
+    "local source backup files",
+    "outer mage-gui-sft changes"
+  ],
+  "limitations_document": "docs/rl-wip-snapshot-20260925.md",
+  "integration": {
+    "utc": "2026-09-25T10:53:32.869205+00:00",
+    "main_wip": "a282fb986d3ce94019032f3a1e6c06a7f071b50e",
+    "main_optimization": "83f9cf125fe436c7dbcd13ef0f6fa2ee4128693a",
+    "slime_optimization": "01151f76f20f03f29f8d0cf8c2fa6b08c7dc29e5",
+    "no_new_tests_authored_or_run": true,
+    "no_original_worktree_mutation": true,
+    "pending_canonical_Bash_not_deployed": true,
+    "save10_compatibility_fix": {
+      "reason": "early-next previously required save_interval=1 to serialize its arm before full generate; preserve that boundary every step while save cadence is independent",
+      "slime_commit": "2aad242eb43b13d27d7b5e821287cfa57a4f3c45",
+      "no_tests_authored_or_run": true
+    },
+    "cpu_result_storage_telemetry": {
+      "reason": "CPU coordinator ENOSPC from abandoned expired result namespaces, not GPU checkpoint storage",
+      "ProRL_commit": "2e350c4e4bcad941555e46810edb5dffde292ef8",
+      "read_only_telemetry": true,
+      "episode_manifest_validation_unchanged": true,
+      "new_tests_or_pytest": false
+    }
+  }
+}

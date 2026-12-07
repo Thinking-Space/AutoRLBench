@@ -1,0 +1,36 @@
+# Polar topology for the current two-node smoke setup:
+#   GPU node (this host, gpu-0): SGLang -> Azure Relay HC slime-cua-sglang-inf
+#   CPU node (cpu-0): Polar rollout+gateway + OSWorld VMs
+#
+# Start on CPU after the sglang local Relay forward is listening on 127.0.0.1:18000:
+#   polar serve_rollout -c configs/polar/osworld_cpu002_topology.yaml
+#   polar serve_gateway -c configs/polar/osworld_cpu002_topology.yaml --node-id cpu-0
+#
+rollout:
+  host: 127.0.0.1
+  port: 8080
+  public_url: http://127.0.0.1:8080
+  save_dir: ./rollout_results/osworld_qwen3vl_relay
+  dispatch_poll_interval_seconds: 1.0
+  callback_grace_seconds: 900.0
+
+gateway:
+  heartbeat_interval_seconds: 30
+  rollout_server_url: http://127.0.0.1:8080
+  nodes:
+    - id: cpu-0
+      host: 127.0.0.1
+      port: 8100
+      public_url: http://127.0.0.1:8100
+      model_served: Qwen/Qwen3-VL-4B-Thinking
+      # Keep execution slots small while timeout/build/eval grace handling is
+      # being validated; READY prefetch is controlled separately.
+      # Each Docker VM requests ~4 GiB RAM in Custom-OSWorld-Verified's Docker
+      # provider, so clean abandoned VMs before large batches.
+      max_init_workers: 4
+      max_run_workers: 2
+      ready_buffer_target: 2
+      max_postrun_workers: 4
+      inference:
+        engine: sglang
+        base_url: http://127.0.0.1:18000

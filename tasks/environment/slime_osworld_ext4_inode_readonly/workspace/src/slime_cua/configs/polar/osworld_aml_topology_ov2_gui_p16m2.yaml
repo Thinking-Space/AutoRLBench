@@ -1,0 +1,60 @@
+rollout:
+  host: 0.0.0.0
+  port: 8080
+  public_url: "http://cpu-0:8080"
+  save_dir: /workspace/rollout_results/osworld_qwen3vl_aml_full
+  dispatch_poll_interval_seconds: 1.0
+  callback_grace_seconds: 900.0
+
+gateway:
+  heartbeat_interval_seconds: 30
+  rollout_server_url: "http://cpu-0:8080"
+  nodes:
+    - id: cpu-0
+      host: 0.0.0.0
+      port: 8100
+      public_url: "http://cpu-0:8100"
+      model_served: OV2-gui-p16m2
+      max_init_workers: 2
+      max_run_workers: 8
+      ready_buffer_target: 4
+      max_postrun_workers: 4
+      inference:
+        engine: sglang
+        base_url: "http://inference-0:30000"
+    - id: cpu-1
+      host: 0.0.0.0
+      port: 8100
+      public_url: "http://cpu-1:8100"
+      model_served: OV2-gui-p16m2
+      max_init_workers: 2
+      max_run_workers: 8
+      ready_buffer_target: 4
+      max_postrun_workers: 4
+      inference:
+        engine: sglang
+        base_url: "http://inference-0:30000"
+    - id: cpu-2
+      host: 0.0.0.0
+      port: 8100
+      public_url: "http://cpu-2:8100"
+      model_served: OV2-gui-p16m2
+      max_init_workers: 2
+      max_run_workers: 8
+      ready_buffer_target: 4
+      max_postrun_workers: 4
+      inference:
+        engine: sglang
+        base_url: "http://inference-0:30000"
+    - id: cpu-3
+      host: 0.0.0.0
+      port: 8100
+      public_url: "http://cpu-3:8100"
+      model_served: OV2-gui-p16m2
+      max_init_workers: 2
+      max_run_workers: 8
+      ready_buffer_target: 4
+      max_postrun_workers: 4
+      inference:
+        engine: sglang
+        base_url: "http://inference-0:30000"
