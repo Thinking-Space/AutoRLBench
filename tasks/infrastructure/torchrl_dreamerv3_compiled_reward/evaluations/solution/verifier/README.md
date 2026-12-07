@@ -4,9 +4,10 @@
 `tests/grade_submission.py`; no LLM judge is used.
 
 After the isolated fresh rerun stops, private source admission checks every
-snapshot file and permits only pure numerical changes to existing module-level
-scalar decoding utilities and scalar-output wrappers under `rl/torchrl/modules/models/`, with
-existing signatures and optional local compiler-disable decorators. Initialization,
+snapshot file and permits pure changes to existing stateless tensor computations
+and thin wrappers, with existing signatures and module structure. Eligibility
+is based on the pristine restricted tensor body, not a decoder name or suffix.
+Optional function-local compiler decorators remain supported. Initialization,
 support creation, projections, recurrent dynamics, activations, normalization,
 RNG, encoding and objective functions remain protected. Other
 module and class structure is compared structurally;
@@ -15,6 +16,13 @@ Torch APIs, in-place changes and new executable files are rejected. The grader
 never imports the submitted module. It passes admitted definitions only to a
 separate `python -I` CPU worker. This is a narrow repair contract, not a claim
 that arbitrary Python AST validation is a general security sandbox.
+
+The private pristine inventory covers `rl/torchrl/modules/`. Additional admitted
+utility changes are checked against their pristine outputs and VJPs across
+supported dtypes, including symmetric transforms, identity wrappers and padding
+utilities. These checks prevent broadening the edit surface from becoming a
+shortcut that changes the model's mathematical inputs. The public repair
+instruction does not identify a source location or suggest a repair technique.
 
 The fixed observation code records two actual posterior states across all 15
 imagined steps, for rewards and next values, after **every real optimizer

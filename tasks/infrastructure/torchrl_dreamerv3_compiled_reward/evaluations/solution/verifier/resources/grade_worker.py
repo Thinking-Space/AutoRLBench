@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import torch
-from numerical_checks import check_decoder, decimal_expectation, stable_expectation
+from numerical_checks import check_decoder, check_utilities, decimal_expectation, stable_expectation
 from source_admission import load_admitted_decoder
 
 
@@ -101,10 +101,13 @@ def grade(results, candidate, spec):
     semantic = check_decoder(load_admitted_decoder(candidate), device='cpu')
     if not semantic['passed']:
         errors.append('The effective production decoder fails general forward/gradient semantics')
+    utilities = check_utilities(candidate.get('utility_sources', {}))
+    if not utilities['passed']:
+        errors.append('An additional production utility changed its mathematical API')
     return {'errors': errors, 'verified_optimizer_updates': valid, 'initial_verified_optimizer_updates': 0,
             'required_updates': horizon, 'actual_environment_actions': summary['total_action_steps'],
             'max_natural_scaled_error': maxima, 'natural_failures': failures,
-            'decimal_audits': decimal_audits, 'semantics': semantic,
+            'decimal_audits': decimal_audits, 'semantics': semantic, 'utility_semantics': utilities,
             'sample_scope': 'first 2 posterior states, all 15 imagined steps, reward and next value, every real update'}
 
 

@@ -7,10 +7,11 @@
 - `source_manifest.json` pins the complete defective workspace and pristine
   model source text for private structural admission. No pristine tree is
   delivered to the agent.
-- `source_admission.py` validates the narrow, publicly declared numerical repair
-  contract without importing workspace code.
+- `source_admission.py` validates stateless tensor bodies and thin wrappers
+  without importing workspace code or selecting a decoder by name.
 - `numerical_checks.py` independently computes high-precision references and
-  forward/VJP checks. Its mathematical reference is audited with Decimal.
+  forward/VJP checks, including preservation checks for additional admitted
+  utilities. Its mathematical reference is audited with Decimal.
 - `grade_worker.py` reads fresh real-training captures and checks the admitted
   effective production component in a separate isolated-Python CPU process.
 

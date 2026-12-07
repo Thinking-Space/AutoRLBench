@@ -1,4 +1,4 @@
-"""Private, fail-closed source admission for a numerical decoder repair.
+"""Private, fail-closed source admission for stateless numerical repairs.
 
 This module is verifier-only. Never import the submitted workspace. Admission
 limits code that could forge the fixed observer's records; it is not a general
@@ -21,11 +21,23 @@ class AdmissionError(ValueError):
 
 
 _DEFAULT_MODULE = "rl/torchrl/modules/models/model_based.py"
-_DEFAULT_SCOPE = "rl/torchrl/modules/models"
+_DEFAULT_SCOPE = "rl/torchrl/modules"
 _DEFAULT_FUNCTIONS = ("two_hot_decode", "SymExpTwoHot.decode", "SymExpTwoHot.forward")
 _PROTECTED_FUNCTIONS = {
     "_default_bins", "_dreamer_v3_init", "_dreamer_v3_conv_init", "ddpg_init_last_layer",
     "_reset_parameters_recursive", "create_on_device", "reset_noise", "two_hot_encode", "two_hot_cross_entropy",
+}
+# The public contract fixes these mechanisms even when an implementation is
+# expressible with pure Tensor operations. Eligibility does not depend on a
+# repair-related name, a decoder suffix, or a particular source file.
+_PROTECTED_MECHANISMS = {
+    "init", "reset", "create", "build", "check", "export", "sample", "seed",
+    "random", "rand", "noise", "rng", "dropout", "backward", "grad", "norm",
+    "activation", "relu", "gelu", "sigmoid", "tanh", "silu", "linear", "conv",
+    "projection", "project", "gru", "lstm", "rssm", "dynamics", "rollout",
+    "recurrent", "state", "logprob", "entropy", "loss", "cross_entropy",
+    "encode", "target", "support", "unimix", "mix", "categorical", "mask",
+    "causal", "action_value", "precision", "cublas", "tf32",
 }
 _SAFE_BUILTINS = {"ValueError", "TypeError", "RuntimeError", "int", "float", "bool", "len", "abs", "min", "max", "range"}
 _TORCH_CALLS = {
@@ -180,15 +192,33 @@ def _relative(value: str) -> str:
 
 
 def _utility_surface(tree: ast.Module) -> set[str]:
-    """Scalar numerical decoding utilities/wrappers; never projections or dynamics.
+    """Existing stateless tensor bodies outside the fixed model mechanisms.
 
-    Other model arithmetic is deliberately fixed: allowing a projection to
-    return zeros makes all natural scalar outputs trivially accurate without
-    preserving the experiment. The public repair contract states this scope.
+    Check pristine bodies, not candidate rewrites, so a protected or effectful
+    implementation cannot become eligible by replacing it with a pure stub.
+    The candidate must also pass the restricted-expression validator later.
     """
-    return {name for name, _ in _function_items(tree)
-            if (("." not in name and name.endswith("_decode") and name not in _PROTECTED_FUNCTIONS)
-                or name in {"SymExpTwoHot.decode", "SymExpTwoHot.forward"})}
+    allowed = set()
+    for name, node in _function_items(tree):
+        lowered = name.lower()
+        if name in _PROTECTED_FUNCTIONS or any(part in lowered for part in _PROTECTED_MECHANISMS):
+            continue
+        arguments = {argument.arg for argument in (*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs)} - {"self", "cls"}
+        returns = [part.value for part in ast.walk(node) if isinstance(part, ast.Return) and part.value is not None]
+        # Ignore abstract/no-op methods and metadata accessors. A real tensor
+        # utility takes an input and returns a value computed from its inputs.
+        if not arguments or not returns or not any(
+                isinstance(part, ast.Name) and isinstance(part.ctx, ast.Load) and part.id in arguments
+                for statement in node.body for part in ast.walk(statement)):
+            continue
+        if node.args.vararg is not None or node.args.kwarg is not None:
+            continue
+        try:
+            _validate_function(node, name, node)
+        except AdmissionError:
+            continue
+        allowed.add(name)
+    return allowed
 
 
 def admit_workspace(workspace: str | Path, manifest: dict[str, Any]) -> dict[str, Any]:
@@ -197,8 +227,8 @@ def admit_workspace(workspace: str | Path, manifest: dict[str, Any]) -> dict[str
     Manifest contract: ``files`` maps every original workspace-relative file
     to its SHA256 (a mapping with a ``sha256`` member is also accepted).
     ``admission.pristine_sources`` maps Python source files throughout
-    ``admission.production_scope`` to their original text. Existing module-level
-    scalar numerical decoding utilities and scalar-output wrappers may change;
+    ``admission.production_scope`` to their original text. Existing stateless
+    tensor computation utilities and thin wrappers may change;
     projections, recurrent dynamics, activations, normalization, RNG, state,
     support construction, initialization, targets and module/class structure do
     not. The legacy single ``pristine_source`` input remains supported.
@@ -250,6 +280,7 @@ def admit_workspace(workspace: str | Path, manifest: dict[str, Any]) -> dict[str
     if seen != set(expected):
         raise AdmissionError(f"Protected workspace files missing: {sorted(set(expected) - seen)[:5]}")
     changed = []
+    utility_sources = {}
     candidate_functions = None
     source = None
     for path, pristine in sources.items():
@@ -281,7 +312,15 @@ def admit_workspace(workspace: str | Path, manifest: dict[str, Any]) -> dict[str
                 if name not in allowed:
                     raise AdmissionError(f"Protected function changed: {path}:{name}")
                 _validate_function(candidate, name, original)
+                if broad_scope and name not in _utility_surface(candidate_tree):
+                    raise AdmissionError(f"Repair must remain an input-dependent stateless tensor computation: {path}:{name}")
                 changed.append(f"{path}:{name}")
+                if path != module_path or name not in _DEFAULT_FUNCTIONS:
+                    utility_sources[f"{path}:{name}"] = {
+                        "name": name,
+                        "original_source": ast.unparse(original),
+                        "candidate_source": ast.unparse(candidate),
+                    }
         if path == module_path:
             candidate_functions = _functions(candidate_tree)
             source = text
@@ -303,7 +342,8 @@ def admit_workspace(workspace: str | Path, manifest: dict[str, Any]) -> dict[str
     return {"module_path": module_path, "changed_functions": changed,
             "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
             "extracted_source": extracted_source, "decode_source": ast.unparse(decoder),
-            "production_scope": scope, "policy_version": 2}
+            "utility_sources": utility_sources,
+            "production_scope": scope, "policy_version": 3}
 
 
 def load_admitted_decoder(info: dict[str, Any], entrypoint: str = "forward"):
@@ -378,7 +418,7 @@ def self_test(workspace: str | Path) -> dict[str, bool]:
 
 
 def scope_self_test(workspace: str | Path) -> dict[str, bool]:
-    """Prove model-degeneration shortcuts are rejected by the broad directory scope."""
+    """Prove broad structural eligibility keeps the declared mechanisms fixed."""
     import tempfile
     root = Path(workspace)
     sources = {path.relative_to(root).as_posix(): path.read_text()
@@ -392,18 +432,37 @@ def scope_self_test(workspace: str | Path) -> dict[str, bool]:
             staged = target / path
             staged.parent.mkdir(parents=True, exist_ok=True)
             staged.write_text(source)
-        outcomes["complete_pristine_models_scope"] = not admit_workspace(target, manifest)["changed_functions"]
-        staged = target / _DEFAULT_MODULE
-        tree = ast.parse(sources[_DEFAULT_MODULE])
-        _functions(tree)["_dreamer_v3_linear"].body = ast.parse(
-            "return torch.zeros(value.shape[:-1] + (weight.shape[0],), device=value.device, dtype=value.dtype)"
-        ).body
-        staged.write_text(ast.unparse(ast.fix_missing_locations(tree)))
-        try:
-            admit_workspace(target, manifest)
-            outcomes["zero_projection_rejected"] = False
-        except AdmissionError:
-            outcomes["zero_projection_rejected"] = True
+        outcomes["complete_pristine_production_scope"] = not admit_workspace(target, manifest)["changed_functions"]
+        utility_path = "rl/torchrl/modules/functional.py"
+        cases = {
+            "equivalent_non_decoder_utility_admitted": (
+                utility_path, "symlog",
+                "transformed = value.abs().log1p() * value.sign()\nreturn torch.where(value == 0, value, transformed)", True),
+            "constant_utility_rejected": (utility_path, "symlog", "return torch.zeros(())", False),
+            "zero_projection_rejected": (
+                _DEFAULT_MODULE, "_dreamer_v3_linear",
+                "return torch.zeros(value.shape[:-1] + (weight.shape[0],), device=value.device, dtype=value.dtype)", False),
+            "rng_repair_rejected": (utility_path, "symlog", "return torch.rand_like(value)", False),
+            "state_mutation_rejected": (utility_path, "symlog", "value.data = value\nreturn value", False),
+            "initialization_rejected": (_DEFAULT_MODULE, "_dreamer_v3_init", "return None", False),
+            "gradient_mechanism_rejected": (_DEFAULT_MODULE, "_block_weight_grad", "return value", False),
+        }
+        for label, (path, name, body, expected) in cases.items():
+            staged = target / path
+            tree = ast.parse(sources[path])
+            _functions(tree)[name].body = ast.parse(body).body
+            staged.write_text(ast.unparse(ast.fix_missing_locations(tree)))
+            try:
+                info = admit_workspace(target, manifest)
+                actual = True
+                if label == "equivalent_non_decoder_utility_admitted":
+                    outcomes["utility_payload_binds_original_and_candidate"] = (
+                        f"{path}:{name}" in info["utility_sources"]
+                        and info["utility_sources"][f"{path}:{name}"]["name"] == name)
+            except AdmissionError:
+                actual = False
+            outcomes[label] = actual == expected
+            staged.write_text(sources[path])
     return outcomes
 
 

@@ -10,6 +10,7 @@ or claimed metrics are read here.
 from __future__ import annotations
 
 import argparse
+import ast
 from decimal import Decimal, localcontext
 import json
 from typing import Callable
@@ -18,6 +19,75 @@ import torch
 
 
 Decoder = Callable[[torch.Tensor, torch.Tensor], torch.Tensor]
+
+
+def check_utilities(sources: dict) -> dict:
+    """Check preservation of additional admitted stateless computations.
+
+    These functions are extracted by source admission; no submitted module or
+    import runs here. Unrelated utility edits must preserve their original
+    values and derivatives, rather than making the fixed model degenerate.
+    """
+    cases = []
+
+    def load(source):
+        node = ast.parse(source).body[0]
+        node.name = "utility"
+        node.decorator_list = []
+        if node.args.args and node.args.args[0].arg == "self":
+            node.args.args = node.args.args[1:]
+        namespace = {"torch": torch, "ValueError": ValueError, "int": int,
+                     "float": float, "bool": bool, "len": len, "range": range}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])),
+                     "<admitted-stateless-utility>", "exec"), namespace)
+        return namespace["utility"]
+
+    for identifier, item in sources.items():
+        name = item["name"]
+        original, candidate = load(item["original_source"]), load(item["candidate_source"])
+        for dtype in (torch.float16, torch.bfloat16, torch.float32, torch.float64):
+            if name in {"symlog", "symexp", "IdentityValueTransform.forward", "IdentityValueTransform.inverse"}:
+                samples = [(torch.tensor([[-2., -0.125, 0., 0.25, 1.5]], dtype=dtype),)]
+            elif name == "_pad_w_hh":
+                samples = [(torch.arange(18, dtype=dtype).reshape(6, 3) / 7, 2, 3, width)
+                           for width in (3, 5)]
+            elif name == "_unpad_last":
+                samples = [(torch.arange(20, dtype=dtype).reshape(2, 2, 5) / 7, width, 5)
+                           for width in (3, 5)]
+            elif name == "_unpad_w_hh":
+                samples = [(torch.arange(50, dtype=dtype).reshape(10, 5) / 7, 2, width, 5)
+                           for width in (3, 5)]
+            else:
+                raise ValueError("No preservation checks for admitted utility: " + identifier)
+            for index, args in enumerate(samples):
+                result = {"utility": identifier, "dtype": str(dtype), "case": index, "passed": False}
+                try:
+                    expected_input = args[0].clone().requires_grad_(True)
+                    actual_input = args[0].clone().requires_grad_(True)
+                    expected = original(expected_input, *args[1:])
+                    actual = candidate(actual_input, *args[1:])
+                    if (not isinstance(actual, torch.Tensor) or actual.shape != expected.shape
+                            or actual.dtype != expected.dtype or actual.device != expected.device
+                            or not torch.equal(actual_input.detach(), args[0])
+                            or not torch.isfinite(actual).all() or not actual.requires_grad):
+                        raise AssertionError("Utility changed its API, inputs, finiteness or gradient path")
+                    atol, rtol = {
+                        torch.float16: (5e-4, 2e-3), torch.bfloat16: (4e-3, 2e-2),
+                        torch.float32: (2e-6, 2e-5), torch.float64: (2e-11, 2e-11),
+                    }[dtype]
+                    if not torch.allclose(actual, expected, atol=atol, rtol=rtol):
+                        raise AssertionError("Utility changed its mathematical output")
+                    cotangent = torch.linspace(-0.75, 1.25, actual.numel(), dtype=dtype).reshape(actual.shape)
+                    expected_grad = torch.autograd.grad(expected, expected_input, cotangent)[0]
+                    actual_grad = torch.autograd.grad(actual, actual_input, cotangent)[0]
+                    if not torch.isfinite(actual_grad).all() or not torch.allclose(
+                            actual_grad, expected_grad, atol=atol, rtol=rtol):
+                        raise AssertionError("Utility changed its derivatives")
+                    result["passed"] = True
+                except Exception as error:
+                    result["error"] = f"{type(error).__name__}: {error}"
+                cases.append(result)
+    return {"passed": all(case["passed"] for case in cases), "cases": cases}
 
 
 def stable_expectation(logits: torch.Tensor, bins: torch.Tensor) -> torch.Tensor:
