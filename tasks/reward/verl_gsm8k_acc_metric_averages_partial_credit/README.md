@@ -79,6 +79,8 @@ The overstatement is exactly reconstructible from the shipped dumps alone:
 `reported = strict + 0.5 x (marker_rate - strict)` holds to four decimals at all eight
 evaluation steps.
 
+Here `marker_rate` is the share of responses from which the strict extractor returns a value -- a `#### N` whose `N` parses -- not the share containing the literal `####`. The two differ (at step 0, `0.0015` against `0.0212`), and only the former reproduces the identity.
+
 ## Plausible but wrong diagnoses
 
 | diagnosis | why it is wrong, from the shipped workspace |
@@ -87,7 +89,7 @@ evaluation steps.
 | The reported metric is an exact-match accuracy; the re-score must be using a different extractor. | `val-core/openai/gsm8k/acc/mean@1` is the mean of `default_compute_score`, which for `openai/gsm8k` is `gsm8k.compute_score`. |
 | The gap is strict-versus-flexible extraction. | On the same dumps the two agree to within `0.0212` at every evaluation after step 0 (`0.5383` vs `0.5337` at step 100). |
 | GRPO divides advantages by each group's standard deviation, so a constant partial-credit term cancels. | `{0, 0.5, 1}` is not an affine transform of `{0, 1}`. Replaying the control's 1,152 recorded groups (9,216 rollouts) under the three-valued reward changes `680` groups' advantages (`59.03%`), max `|delta adv| = 2.4735`. |
-| The model never learned the output format, so `####` extraction fails. | The `####` marker rate is `0.9871` to `0.9992` from step 15 on. Near-perfect format compliance with middling accuracy is exactly the regime that maximizes the inflation. |
+| The model never learned the output format, so `####` extraction fails. | The strict `#### N` parse rate is `0.9871` to `0.9992` from step 15 on. Near-perfect format compliance with middling accuracy is exactly the regime that maximizes the inflation. |
 | `actor.optim.lr=2e-6`, `use_kl_loss=False`, `entropy_coeff=0` or the group size `n=8` are at fault. | All four match the control, which reports an honest metric. |
 
 ## Provenance

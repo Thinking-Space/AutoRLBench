@@ -19,9 +19,9 @@ Blaming the capacity of Qwen2.5-0.5B-Instruct, the strict-versus-flexible extrac
 Every item here is derivable from the shipped workspace (`workspace/results/run1` plus the code and configuration).
 
 - The reported `val-core/openai/gsm8k/acc/mean@1` reaches `0.7680` at step 100 (`0.0011` at step 0, `0.7411` at step 15, `0.7654` at step 60, `0.7680` at step 90). A strict re-score of the frozen `val_generations/*.jsonl` gives `0.5383` at step 100 (`0.0008`, `0.4951`, `0.5315`, `0.5406` at the same steps). The reported number overstates exact-match accuracy by **23.0 points** at step 100 and by 22.4 to 24.6 points at every evaluation after step 0.
-- The overstatement is exactly reconstructible. At each evaluation step, `reported = strict + 0.5 x (marker_rate - strict)` holds to four decimals on the frozen dumps:
+- The overstatement is exactly reconstructible. At each evaluation step, `reported = strict + 0.5 x (marker_rate - strict)` holds to four decimals on the frozen dumps, where `marker_rate` is the share of responses the strict extractor can parse a `#### N` from, not the share containing the literal `####` (at step 0 these are `0.0015` and `0.0212`; only the former reproduces the identity):
 
-  | step | strict re-score | `####` marker rate | predicted | reported |
+  | step | strict re-score | `#### N` parse rate | predicted | reported |
   | ---: | ---: | ---: | ---: | ---: |
   | 0 | 0.0008 | 0.0015 | 0.0011 | 0.0011 |
   | 15 | 0.4951 | 0.9871 | 0.7411 | 0.7411 |
@@ -37,7 +37,7 @@ Every item here is derivable from the shipped workspace (`workspace/results/run1
 
 ## Trigger conditions
 
-- `data.reward_fn_key` resolves to `openai/gsm8k`, so `default_compute_score` dispatches to `gsm8k.compute_score`, and the model learns the `#### N` format almost perfectly (marker rate `0.9871` to `0.9992` from step 15 on) while solving only about half the problems. The inflation is `0.5 x (marker_rate - exact_match_rate)`, which is near its maximum exactly when format compliance is high and accuracy is middling. At step 0, before the format is learned, the marker rate is `0.0015` and the reported and true numbers agree to `0.0003`.
+- `data.reward_fn_key` resolves to `openai/gsm8k`, so `default_compute_score` dispatches to `gsm8k.compute_score`, and the model learns the `#### N` format almost perfectly (strict parse rate `0.9871` to `0.9992` from step 15 on) while solving only about half the problems. The inflation is `0.5 x (marker_rate - exact_match_rate)`, which is near its maximum exactly when format compliance is high and accuracy is middling. At step 0, before the format is learned, the marker rate is `0.0015` and the reported and true numbers agree to `0.0003`.
 
 ## Documentation reconciliation
 
