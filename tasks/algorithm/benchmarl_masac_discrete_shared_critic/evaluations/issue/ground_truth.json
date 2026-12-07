@@ -17,11 +17,12 @@
             "get_discrete_value_module",
             "benchmarl/algorithms/masac.py",
             "Masac.get_discrete_value_module (share_param_critic branch)",
-            "Masac.get_discrete_value_module: critic_output_spec action_value Unbounded(shape=(n_actions,))",
-            "Masac.get_discrete_value_module: lambda value: value.unsqueeze(-2).expand(*value.shape[:-1], n_agents, n_actions)",
+            "Masac._get_loss discrete branch (qvalue_network of DiscreteSACLoss)",
             "discrete MASAC shared-parameter critic (share_param_critic=True)",
             "benchmarl/conf/algorithm/masac.yaml::share_param_critic",
-            "share_param_critic"
+            "share_param_critic",
+            "benchmarl/models/mlp.py::Mlp._forward (centralised shared-parameter output, res[..., 0, :])",
+            "torchrl MultiAgentMLP with centralised=True and share_params=True as used by the discrete MASAC critic"
           ]
         }
       ],
@@ -32,7 +33,7 @@
         },
         {
           "id": "M2",
-          "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents; all agents' policy updates and value targets are driven by one shared ranking of actions, whereas a shared-parameter centralised critic needs n_agents x n_actions outputs (one row of action values per agent)."
+          "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so all agents' policy updates and value targets are driven by one shared ranking of actions instead of a separate row of action values per agent."
         }
       ]
     }
@@ -49,11 +50,12 @@
         "get_discrete_value_module",
         "benchmarl/algorithms/masac.py",
         "Masac.get_discrete_value_module (share_param_critic branch)",
-        "Masac.get_discrete_value_module: critic_output_spec action_value Unbounded(shape=(n_actions,))",
-        "Masac.get_discrete_value_module: lambda value: value.unsqueeze(-2).expand(*value.shape[:-1], n_agents, n_actions)",
+        "Masac._get_loss discrete branch (qvalue_network of DiscreteSACLoss)",
         "discrete MASAC shared-parameter critic (share_param_critic=True)",
         "benchmarl/conf/algorithm/masac.yaml::share_param_critic",
-        "share_param_critic"
+        "share_param_critic",
+        "benchmarl/models/mlp.py::Mlp._forward (centralised shared-parameter output, res[..., 0, :])",
+        "torchrl MultiAgentMLP with centralised=True and share_params=True as used by the discrete MASAC critic"
       ]
     }
   ],
@@ -65,7 +67,7 @@
     },
     {
       "id": "M2",
-      "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents; all agents' policy updates and value targets are driven by one shared ranking of actions, whereas a shared-parameter centralised critic needs n_agents x n_actions outputs (one row of action values per agent)."
+      "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so all agents' policy updates and value targets are driven by one shared ranking of actions instead of a separate row of action values per agent."
     }
   ],
   "negative_checks": [],
