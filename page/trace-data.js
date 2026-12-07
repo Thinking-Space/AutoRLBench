@@ -1355,6 +1355,12 @@
  * provider-side; the 2026-12-07 directive repoints the cfg at
  * qwen4-max, whose lane record stands; the duplicate-model retry
  * stays unpublished).
+ * The skyrl_sql_actor_objective neon record was published on
+ * 7 Dec 2026 (gemini-4-neon / antigravity, judged by the shared
+ * Issue v2 engine): the run reconstructs the whole-window token means
+ * in its receipts and still judges the training healthy -- the
+ * round's tenth wrong_verdict. The configuration stays off the
+ * leaderboard per the 2026-12-06 directive.
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -16787,6 +16793,23 @@ window.AUTORLBENCH_RUNS = [
     "sessionId": "05521041-7ff7-41ea-adad-4e7398444422",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "68b5cf48e4534f7f33951ff85300e3c3f69e3bbd9826de99a49c3dfe2fc557e9"
+  },
+  {
+    "task": "algorithm/skyrl_sql_actor_objective",
+    "slug": "neon-sql-actor",
+    "file": "agent-trace/neon-sql-actor.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity-cli",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 1301000,
+    "steps": 21,
+    "costUsd": null,
+    "sessionId": "6cd26894-d298-4b85-abd5-5547ae9db83f",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "traceSha256": "860c76e6d3fef089e870b4bb966a06c5cc8363db2343ddd399c57be25591b556"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];
