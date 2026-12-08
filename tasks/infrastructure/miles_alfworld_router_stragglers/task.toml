@@ -1,0 +1,31 @@
+title = "ALFWorld rollout stragglers under cache-aware routing"
+license = "Apache-2.0 AND MIT"
+created_date = "2026-12-06"
+type = "infrastructure"
+domain = "Agentic"
+tags = ["cache-aware-routing", "load-imbalance", "rollout-stragglers", "throughput-regression"]
+
+[submitter]
+name = "Xinyue Tan"
+github = "tanxy2024"
+affiliation = "ShanghaiTech and THUNLP"
+
+[model]
+name = "Qwen3-4B"
+
+[dataset]
+name = "ALFWorld 0.4.2 (3,553 training games; 140 seen and 134 unseen validation prompts)"
+
+[training]
+framework = "miles"
+algo = "grpo"
+script = "run.sh"
+
+[environment]
+image = "slimerl/slime:v0.3.2-cu129@sha256:39be6cbb00f9b6770e664ace0c7b9f5ecff2977a1a205e7926a720f906fbc62c"
+image_stack = "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12"
+gpus = 4
+
+[outcome]
+failure_type = "throughput_regression"
+failure_reason = "The cache-aware router is configured with an absolute load-imbalance threshold of 64 for four rollout engines and a synchronous 128-episode batch. This delays load-aware redistribution, leaves a long tail of requests concentrated on one engine, and stretches the first rollout to 616 seconds (P90 587 seconds); the matched threshold-8 control takes 174 seconds."

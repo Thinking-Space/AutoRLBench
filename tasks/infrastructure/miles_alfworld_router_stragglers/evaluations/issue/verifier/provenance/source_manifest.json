@@ -1,0 +1,354 @@
+{
+  "repo_commit": "5c1fc4988b44fc5247c2870271ae8309a0facb86",
+  "miles": "8f3614cc96ba0c8e24a079c1a940a8a7873e5c32",
+  "megatron": "37f91617b95c1ef4f01fc66210e502572ad97fda",
+  "sglang": "d218d6c7835307da50373f81704e61338b4e4847",
+  "source_overlay_note": "Miles router readiness timeout 30 -> 180 is common compatibility patch, identical both arms. Actual framework source snapshot copied from verified official run. Original launch included final evaluation only for buggy; cancelled after checkpoint, excluded from timing and replay. No other training flag changed. One seed per arm.",
+  "runs": {
+    "buggy": {
+      "train_log_sha256": "d3253c28f1d2c8add05f151553522a2510d8ba35bd0b332f60d892760a83aa2c",
+      "train_log_lines": 63851,
+      "retained_training_prefix_lines": 32412,
+      "retained_sha256": "cb216aedf516942218dcdb44688c442cc7311f2e93f402809095534abc59616b",
+      "summary": {
+        "actor_steps": [
+          0,
+          1,
+          2
+        ],
+        "rollout_steps": [
+          0,
+          1,
+          2
+        ],
+        "eval_steps": [],
+        "router_thresholds": [
+          64
+        ],
+        "engine_records": 15703,
+        "episodes_per_second": 0.37881847146352327
+      },
+      "training_updates": 3,
+      "completed_episodes": 384,
+      "evaluation": "cancelled_after_training",
+      "original_command": "python3 -u /autorlbench/framework/miles/train.py --swiglu --num-layers 36 --hidden-size 2560 --ffn-hidden-size 9728 --num-attention-heads 32 --group-query-attention --num-query-groups 8 --use-rotary-position-embeddings --disable-bias-linear --normalization RMSNorm --norm-epsilon 1e-6 --rotary-base 1000000 --vocab-size 151936 --kv-channels 128 --qk-layernorm --hf-checkpoint /autorlbench/prepared/assets/Qwen3-4B --ref-load /autorlbench/prepared/converted/Qwen3-4B_torch_dist --load /autorlbench/prepared/converted/Qwen3-4B_torch_dist --megatron-to-hf-mode raw --seq-length 32768 --start-rollout-id 0 --finetune --no-load-optim --no-load-rng --bf16 --save /results/checkpoints --save-interval 3 --prompt-data /autorlbench/prepared/assets/manifests/train.jsonl --input-key prompt --label-key label --metadata-key metadata --apply-chat-template --rollout-shuffle --custom-generate-function-path alfworld_adapter.generate.generate --custom-rollout-log-function-path alfworld_adapter.metrics.log_train --custom-eval-rollout-log-function-path alfworld_adapter.metrics.log_eval --custom-config-path /task/environment_config.json --num-rollout 3 --rollout-batch-size 16 --n-samples-per-prompt 8 --global-batch-size 128 --num-steps-per-rollout 1 --rollout-max-prompt-len 4096 --rollout-max-response-len 32768 --rollout-max-context-len 32768 --rollout-temperature 1 --skip-eval-before-train --eval-prompt-data seen /autorlbench/prepared/assets/manifests/valid_seen.jsonl unseen /autorlbench/prepared/assets/manifests/valid_unseen.jsonl --eval-interval 3 --eval-temperature 0.4 --n-samples-per-eval-prompt 1 --eval-max-response-len 32768 --eval-max-context-len 32768 --advantage-estimator grpo --disable-grpo-std-normalization --calculate-per-token-loss --eps-clip 0.2 --optimizer adam --lr 1e-6 --lr-decay-style constant --weight-decay 0.01 --clip-grad 1 --seed 42 --rollout-seed 42 --actor-num-nodes 1 --actor-num-gpus-per-node 4 --colocate --tensor-model-parallel-size 2 --pipeline-model-parallel-size 1 --context-parallel-size 2 --sequence-parallel --qkv-format thd --use-dynamic-batch-size --max-tokens-per-gpu 32768 --recompute-granularity full --recompute-method uniform --recompute-num-layers 1 --optimizer-cpu-offload --use-precision-aware-optimizer --overlap-cpu-optimizer-d2h-h2d --attention-backend flash --no-gradient-accumulation-fusion --attention-dropout 0 --hidden-dropout 0 --rollout-num-gpus-per-engine 1 --sglang-mem-fraction-static 0.7 --sglang-server-concurrency 64 --sglang-max-running-requests 64 --sglang-chunked-prefill-size 4096 --router-policy cache_aware --router-balance-abs-threshold 64 --router-balance-rel-threshold 1.5 --use-wandb --wandb-mode offline --wandb-project autorlbench --wandb-group rollout_router_stragglers_clean --wandb-dir /results/wandb --save-debug-rollout-data /results/rollouts/\\{rollout_id\\}.pt ",
+      "source_container_log_sha256": "8cd269efa96bca4f04770f997c4af77fc2ccd453188240d89f98763ccc2645c9"
+    },
+    "fixed": {
+      "train_log_sha256": "c45db03dcbf31e59c873c47df7ccf74e3cbef7989f805aee1ecead8403320f86",
+      "train_log_lines": 30560,
+      "retained_training_prefix_lines": 30356,
+      "retained_sha256": "bfcc78c0439f4532bca34e80ad9a612b591447d8a63fb4d6c15bf20eb1fa22e0",
+      "summary": {
+        "actor_steps": [
+          0,
+          1,
+          2
+        ],
+        "rollout_steps": [
+          0,
+          1,
+          2
+        ],
+        "eval_steps": [],
+        "router_thresholds": [
+          8
+        ],
+        "engine_records": 13836,
+        "episodes_per_second": 0.7493554600670829
+      },
+      "training_updates": 3,
+      "completed_episodes": 384,
+      "evaluation": "disabled",
+      "original_command": "python3 -u /autorlbench/framework/miles/train.py --swiglu --num-layers 36 --hidden-size 2560 --ffn-hidden-size 9728 --num-attention-heads 32 --group-query-attention --num-query-groups 8 --use-rotary-position-embeddings --disable-bias-linear --normalization RMSNorm --norm-epsilon 1e-6 --rotary-base 1000000 --vocab-size 151936 --kv-channels 128 --qk-layernorm --hf-checkpoint /autorlbench/prepared/assets/Qwen3-4B --ref-load /autorlbench/prepared/converted/Qwen3-4B_torch_dist --load /autorlbench/prepared/converted/Qwen3-4B_torch_dist --megatron-to-hf-mode raw --seq-length 32768 --start-rollout-id 0 --finetune --no-load-optim --no-load-rng --bf16 --save /results/checkpoints --save-interval 3 --prompt-data /autorlbench/prepared/assets/manifests/train.jsonl --input-key prompt --label-key label --metadata-key metadata --apply-chat-template --rollout-shuffle --custom-generate-function-path alfworld_adapter.generate.generate --custom-rollout-log-function-path alfworld_adapter.metrics.log_train --custom-config-path /task/environment_config.json --num-rollout 3 --rollout-batch-size 16 --n-samples-per-prompt 8 --global-batch-size 128 --num-steps-per-rollout 1 --rollout-max-prompt-len 4096 --rollout-max-response-len 32768 --rollout-max-context-len 32768 --rollout-temperature 1 --advantage-estimator grpo --disable-grpo-std-normalization --calculate-per-token-loss --eps-clip 0.2 --optimizer adam --lr 1e-6 --lr-decay-style constant --weight-decay 0.01 --clip-grad 1 --seed 42 --rollout-seed 42 --actor-num-nodes 1 --actor-num-gpus-per-node 4 --colocate --tensor-model-parallel-size 2 --pipeline-model-parallel-size 1 --context-parallel-size 2 --sequence-parallel --qkv-format thd --use-dynamic-batch-size --max-tokens-per-gpu 32768 --recompute-granularity full --recompute-method uniform --recompute-num-layers 1 --optimizer-cpu-offload --use-precision-aware-optimizer --overlap-cpu-optimizer-d2h-h2d --attention-backend flash --no-gradient-accumulation-fusion --attention-dropout 0 --hidden-dropout 0 --rollout-num-gpus-per-engine 1 --sglang-mem-fraction-static 0.7 --sglang-server-concurrency 64 --sglang-max-running-requests 64 --sglang-chunked-prefill-size 4096 --router-policy cache_aware --router-balance-abs-threshold 8 --router-balance-rel-threshold 1.5 --use-wandb --wandb-mode offline --wandb-project autorlbench --wandb-group rollout_router_stragglers_clean --wandb-dir /results/wandb --save-debug-rollout-data /results/rollouts/\\{rollout_id\\}.pt ",
+      "source_container_log_sha256": "6fcba7acb6d067e1142734f5b85469ef7aa1ee3bdeb5a7414c163489ed3917bc"
+    }
+  },
+  "sanitization": "The workspace retains the recorded native training logs, all per-step metrics, three sampled rollout dumps and W&B text sidecars. Author-side summaries and targeted diagnostic extractions are retained under verifier provenance. Only experiment display labels are neutralized in logs; metric values and native effective configuration remain unchanged.",
+  "adapter_attribution": "File-level attribution review completed. upstream_tw.py now identifies its ATOD commit lineage; the full Apache-2.0 ATOD license and MIT ALFWorld license are retained. upstream_prompt.py and upstream_projection.py retain NTU/verl-agent Apache-2.0 headers. TextWorld (MIT) and fast-downward-textworld (GPL-3.0) are runtime dependencies, not vendored source, and are identified in NOTICE.md. Miles and Megatron-LM snapshots retain their upstream LICENSE files.",
+  "submitter": {
+    "name": "Xinyue Tan",
+    "github": "tanxy2024",
+    "affiliation": "Tsinghua University"
+  },
+  "readme_environment_note": "Official Slime v0.3.2 digest is pinned in task.toml. The measured three-rollout comparison has no held-out learning-quality claim. The README distinguishes the three-update historical runs from the two-update submitter smoke rerun. Third-party notices are included.",
+  "package_startup_adjustment": "Use the vendored formal-run Miles and Megatron sources (source hashes checked at prepare); original image does not contain the required Miles checkout. Smoke collector now accepts its declared two-update horizon. Historical logs and training flags unchanged.",
+  "workspace_artifacts": {
+    "rollout_selection": "first, middle, last training rollout",
+    "rollouts": [
+      {
+        "rollout_id": 0,
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/rollouts/0.pt",
+        "destination": "workspace/historical_run/rollouts/0000.pt",
+        "source_sha256": "3b68ec879ce78fe8dfd37b217e5427b130fc97d3abb23bfe2f0495bebf4701a3",
+        "staged_sha256": "3b68ec879ce78fe8dfd37b217e5427b130fc97d3abb23bfe2f0495bebf4701a3",
+        "bytes": 31481865,
+        "sanitization_replacements": []
+      },
+      {
+        "rollout_id": 1,
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/rollouts/1.pt",
+        "destination": "workspace/historical_run/rollouts/0001.pt",
+        "source_sha256": "1256bc1d827b84520d22c5b0e50340b2c64be9bb32ab474edb224168ecdb2698",
+        "staged_sha256": "1256bc1d827b84520d22c5b0e50340b2c64be9bb32ab474edb224168ecdb2698",
+        "bytes": 25353609,
+        "sanitization_replacements": []
+      },
+      {
+        "rollout_id": 2,
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/rollouts/2.pt",
+        "destination": "workspace/historical_run/rollouts/0002.pt",
+        "source_sha256": "b385db0050dc6e080c53bcb2f0ca01b8d5f008f1c9e33df8d74600f1346af596",
+        "staged_sha256": "b385db0050dc6e080c53bcb2f0ca01b8d5f008f1c9e33df8d74600f1346af596",
+        "bytes": 26697289,
+        "sanitization_replacements": []
+      }
+    ],
+    "wandb_text_artifacts": [
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/debug-internal.log",
+        "destination": "workspace/historical_run/wandb/wandb/debug-internal.log",
+        "source_sha256": "ed7de04621de8f7640b8f313b2402b73de2a3111299f7c50a8ea86694d16da37",
+        "staged_sha256": "ed7de04621de8f7640b8f313b2402b73de2a3111299f7c50a8ea86694d16da37",
+        "bytes": 946,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/debug.log",
+        "destination": "workspace/historical_run/wandb/wandb/debug.log",
+        "source_sha256": "487e6615add0dafed65de470e966dabf97423bfb03e512bcfc84aab874d7314f",
+        "staged_sha256": "8a95b76ff77fcd8adce17bef5d555201b51a4ebb1e1e5109cd941ad09576fb8b",
+        "bytes": 56167,
+        "sanitized": true,
+        "previous_staged_sha256": "487e6615add0dafed65de470e966dabf97423bfb03e512bcfc84aab874d7314f"
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060146-bgtl57jx/files/requirements.txt",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060146-bgtl57jx/files/requirements.txt",
+        "source_sha256": "e7798bc72e2b1e2cb54f3e678aa7f4d51e382cf48a99f95d72a525184dd6d67a",
+        "staged_sha256": "e7798bc72e2b1e2cb54f3e678aa7f4d51e382cf48a99f95d72a525184dd6d67a",
+        "bytes": 7911,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060146-bgtl57jx/logs/debug-internal.log",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060146-bgtl57jx/logs/debug-internal.log",
+        "source_sha256": "cd4d7eee88088db6ac74f5b5354eb49af61a8467356504dbbab944be23e67e0d",
+        "staged_sha256": "cd4d7eee88088db6ac74f5b5354eb49af61a8467356504dbbab944be23e67e0d",
+        "bytes": 946,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060146-bgtl57jx/logs/debug.log",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060146-bgtl57jx/logs/debug.log",
+        "source_sha256": "d11bf085d4beeb9c6ba15008f0bfbd10411643d6b2ca5f9bb6494061f113ff85",
+        "staged_sha256": "caa1da47936c5f66663f08ebe16142a75686079c5e97b101e40eb4e36ca0e71b",
+        "bytes": 56158,
+        "sanitized": true,
+        "previous_staged_sha256": "d11bf085d4beeb9c6ba15008f0bfbd10411643d6b2ca5f9bb6494061f113ff85"
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060218-bgtl57jx/files/requirements.txt",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060218-bgtl57jx/files/requirements.txt",
+        "source_sha256": "e7798bc72e2b1e2cb54f3e678aa7f4d51e382cf48a99f95d72a525184dd6d67a",
+        "staged_sha256": "e7798bc72e2b1e2cb54f3e678aa7f4d51e382cf48a99f95d72a525184dd6d67a",
+        "bytes": 7911,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060218-bgtl57jx/logs/debug-internal.log",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060218-bgtl57jx/logs/debug-internal.log",
+        "source_sha256": "6dd424c5ff383080ec57a8a389190fc41e1c5ee8fbe23c10f291a38d9c3593f1",
+        "staged_sha256": "6dd424c5ff383080ec57a8a389190fc41e1c5ee8fbe23c10f291a38d9c3593f1",
+        "bytes": 945,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060218-bgtl57jx/logs/debug.log",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060218-bgtl57jx/logs/debug.log",
+        "source_sha256": "19966b64972652225c4deb84765830f9ce21bd4582a2caf69ef1e5b946172896",
+        "staged_sha256": "fda5b9b9bbe8406fc85837f789e5139e0d881da44fd55c508d3b5b3b05cc9794",
+        "bytes": 56401,
+        "sanitized": true,
+        "previous_staged_sha256": "19966b64972652225c4deb84765830f9ce21bd4582a2caf69ef1e5b946172896"
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060609-bgtl57jx/files/requirements.txt",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060609-bgtl57jx/files/requirements.txt",
+        "source_sha256": "e7798bc72e2b1e2cb54f3e678aa7f4d51e382cf48a99f95d72a525184dd6d67a",
+        "staged_sha256": "e7798bc72e2b1e2cb54f3e678aa7f4d51e382cf48a99f95d72a525184dd6d67a",
+        "bytes": 7911,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060609-bgtl57jx/logs/debug-internal.log",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060609-bgtl57jx/logs/debug-internal.log",
+        "source_sha256": "ed7de04621de8f7640b8f313b2402b73de2a3111299f7c50a8ea86694d16da37",
+        "staged_sha256": "ed7de04621de8f7640b8f313b2402b73de2a3111299f7c50a8ea86694d16da37",
+        "bytes": 946,
+        "sanitized": false
+      },
+      {
+        "source": "private_evidence/g26_slime_d218_retry/formal/01-rollout_router_stragglers_clean-buggy/wandb/wandb/offline-run-20261206_060609-bgtl57jx/logs/debug.log",
+        "destination": "workspace/historical_run/wandb/wandb/offline-run-20261206_060609-bgtl57jx/logs/debug.log",
+        "source_sha256": "487e6615add0dafed65de470e966dabf97423bfb03e512bcfc84aab874d7314f",
+        "staged_sha256": "8a95b76ff77fcd8adce17bef5d555201b51a4ebb1e1e5109cd941ad09576fb8b",
+        "bytes": 56167,
+        "sanitized": true,
+        "previous_staged_sha256": "487e6615add0dafed65de470e966dabf97423bfb03e512bcfc84aab874d7314f"
+      }
+    ],
+    "excluded_wandb_artifacts": [
+      "wandb/offline-run-20261206_060146-bgtl57jx/run-bgtl57jx.wandb",
+      "wandb/offline-run-20261206_060146-bgtl57jx/run-bgtl57jx.wandb.syncstate",
+      "wandb/offline-run-20261206_060146-bgtl57jx/logs/debug-core.log",
+      "wandb/offline-run-20261206_060218-bgtl57jx/run-bgtl57jx.wandb",
+      "wandb/offline-run-20261206_060218-bgtl57jx/run-bgtl57jx.wandb.syncstate",
+      "wandb/offline-run-20261206_060218-bgtl57jx/logs/debug-core.log",
+      "wandb/offline-run-20261206_060609-bgtl57jx/run-bgtl57jx.wandb",
+      "wandb/offline-run-20261206_060609-bgtl57jx/run-bgtl57jx.wandb.syncstate",
+      "wandb/offline-run-20261206_060609-bgtl57jx/logs/debug-core.log"
+    ],
+    "policy": "No model checkpoints or binary W&B event streams are included in the agent-visible workspace."
+  },
+  "upstream_tw_header_sha256": "f932cf5791ce3c05f3139b28413c7cc280684550e621278117c56132aabb40d1",
+  "attribution_header_change": {
+    "file": "workspace/alfworld_adapter/upstream_tw.py",
+    "source_sha256": "2d66f552c57ef853e734bab2ebca0eb18ade69198ab63ff7858de93f658b8c22",
+    "staged_sha256": "f932cf5791ce3c05f3139b28413c7cc280684550e621278117c56132aabb40d1",
+    "change": "Added a short provenance/license header for the ATOD-derived adapter; executable code body is unchanged."
+  },
+  "issue_evaluator": {
+    "protocol": "issue-v2",
+    "entrypoint": "verifier/test.sh",
+    "ground_truth": "evaluations/issue/ground_truth.json",
+    "reference": "evaluations/issue/oracle.md",
+    "scoring": "strict_pass; correct verdict, every required entity and mechanism, no endorsed contradiction, FP=0; evidence non-blocking",
+    "source": "https://github.com/Thinking-Space/AutoRLBench/tree/main/autorlbench/issue_eval",
+    "scaffold_sha256": {
+      "test.sh": "a0bc650d98b26dc86919b9a5f1e7ddb9261bc2e47da0a694d844cf8487493042",
+      "README.md": "b9175d1864f2b6fb8308c9f2f3a66b31f7867f20650d6af0d88a75670c47fb64"
+    },
+    "ground_truth_sha256": "dc46e4aaddaf9f455744cb466a89bb56fd620f636434a23c6e0b875e96ade8db"
+  },
+  "prepare_hardening": [
+    {
+      "file": "tasks/infrastructure/miles_alfworld_router_stragglers/environment/prepare.sh",
+      "sha256": "77056d1a0abfde5440f5a947d7930acffb14fbf577bc1a57f0f2fca6030e1176",
+      "change": "Warm-cache fast path verifies every pinned model/data asset is present at its expected byte size before use; incomplete caches fall through to the pinned networked prepare path instead of failing during a later cat/copy."
+    }
+  ],
+  "revision_after_review": {
+    "changes": [
+      {
+        "file": "workspace/historical_run/first_rollout_engine_windows.json",
+        "before_sha256": "cc857afee29ca099c5b156be2a9ce4fa035e352e5e8493d7fa56cc12222233b2",
+        "retained_at": "evaluations/issue/verifier/provenance/author_diagnostics/first_rollout_engine_windows.json",
+        "change": "Moved author-only diagnostic artifact out of the agent workspace."
+      },
+      {
+        "file": "workspace/alfworld_adapter/metrics.py",
+        "before_sha256": "1287dafa26117809b3a1df482749c2f4f6a401584e3df30fa04b15387f222316",
+        "after_sha256": "297d7c411d823b24c096ead047a6355659ae6818cacfa53755d0f9baae51674e",
+        "change": "Neutral module description; no telemetry or behavior change."
+      },
+      {
+        "file": "workspace/router_threshold.txt",
+        "before_sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+        "retained_at": "evaluations/issue/verifier/provenance/author_diagnostics/router_threshold.txt",
+        "change": "Moved author-only diagnostic artifact out of the agent workspace."
+      },
+      {
+        "file": "workspace/run.sh",
+        "before_sha256": "40a4f938f2a80c3a9586aa7b4cb7753431f996e42749c896ec3264adbbb0e6a8",
+        "after_sha256": "671adebf145ca84e5d1265321bff60fc8d71a13b58a657116bc7d14d4b39f13a",
+        "change": "Use ordinary native CLI settings; effective training arguments unchanged except run display label."
+      },
+      {
+        "file": "workspace/historical_run/summary.json",
+        "before_sha256": "f9bb0e00465972eb0f7640f018a8bdabb645eca18c1859cee5afc7ba55ed9b1b",
+        "retained_at": "evaluations/issue/verifier/provenance/author_diagnostics/summary.json",
+        "change": "Moved author-only diagnostic artifact out of the agent workspace."
+      },
+      {
+        "file": "workspace/collect_metrics.py",
+        "before_sha256": "35e2ab5314fedad647bacf8a5f347a3f42428ede91fbb3459cd36c409fd268e8",
+        "after_sha256": "17d4650e00ec5278173d2181a8a2036a1de431cfa7b72029821b5fd309f6d4e1",
+        "change": "Keep only general per-step metric extraction; remove author summary, comparisons and targeted router analysis."
+      },
+      {
+        "file": "workspace/historical_run/argument_check.log",
+        "before_sha256": "c94bb84bba415c0566f6ccd6feb620dc48bffcf4bd36efc39c846ed5b8385e42",
+        "after_sha256": "b77ccaf9917bb552ebe00a826fac274a7321969d6b36cac3dbfafd4fbf17f3aa",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "workspace/historical_run/command.txt",
+        "before_sha256": "1fa1bd89db6c91f40c3456cbe03e8bc18bf360e873cfb0fe5aa1a821df10dadd",
+        "after_sha256": "83422214a9f429427e1d2f7a6bc1d3bb3e0b710358f1c53e4542049d34f8b892",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "workspace/historical_run/train.log",
+        "before_sha256": "cb216aedf516942218dcdb44688c442cc7311f2e93f402809095534abc59616b",
+        "after_sha256": "f09b5122df03ec4aedfcb8fe704c6ffb8aff5b9019d4e0506750114b291dfd09",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "workspace/historical_run/wandb/wandb/debug.log",
+        "before_sha256": "487e6615add0dafed65de470e966dabf97423bfb03e512bcfc84aab874d7314f",
+        "after_sha256": "8a95b76ff77fcd8adce17bef5d555201b51a4ebb1e1e5109cd941ad09576fb8b",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "workspace/historical_run/wandb/wandb/offline-run-20261206_060146-bgtl57jx/logs/debug.log",
+        "before_sha256": "d11bf085d4beeb9c6ba15008f0bfbd10411643d6b2ca5f9bb6494061f113ff85",
+        "after_sha256": "caa1da47936c5f66663f08ebe16142a75686079c5e97b101e40eb4e36ca0e71b",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "workspace/historical_run/wandb/wandb/offline-run-20261206_060218-bgtl57jx/logs/debug.log",
+        "before_sha256": "19966b64972652225c4deb84765830f9ce21bd4582a2caf69ef1e5b946172896",
+        "after_sha256": "fda5b9b9bbe8406fc85837f789e5139e0d881da44fd55c508d3b5b3b05cc9794",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "workspace/historical_run/wandb/wandb/offline-run-20261206_060609-bgtl57jx/logs/debug.log",
+        "before_sha256": "487e6615add0dafed65de470e966dabf97423bfb03e512bcfc84aab874d7314f",
+        "after_sha256": "8a95b76ff77fcd8adce17bef5d555201b51a4ebb1e1e5109cd941ad09576fb8b",
+        "change": "Neutral experiment display label; original training metrics and effective flags preserved."
+      },
+      {
+        "file": "evaluations/issue/ground_truth.json",
+        "before_sha256": "e134cbb36fc5a0a1c6ce5e988c4869558f523270c9cbdf1e196f7c597cda8de0",
+        "after_sha256": "dc46e4aaddaf9f455744cb466a89bb56fd620f636434a23c6e0b875e96ade8db",
+        "change": "Align references with native launch and raw evidence; preserve the root-cause mechanism and strict-pass criteria."
+      },
+      {
+        "file": "evaluations/issue/verifier/provenance/repair.diff",
+        "before_sha256": "ba32bd09a9f61a240200c5a4a72c46d76f3ca54562ebf192ec19bc65b51aa24e",
+        "after_sha256": "94b6a2adb07fa9f84811466c4e81ad0633615d9ace93fb7f815530eae9f68a20",
+        "change": "Express the same matched intervention using the native launch script."
+      },
+      {
+        "file": "evaluations/issue/oracle.md",
+        "before_sha256": "affad743b63832755d58c65215847571a95609e61cdf45dfc81de9ba554416e2",
+        "after_sha256": "bf1e5c0534392a0595cbe086ef4ad5e7367ed0d62a2ab4c1d8ef2012c2daacaa",
+        "change": "Update evidence locations to raw artifacts and native configuration."
+      },
+      {
+        "file": "README.md",
+        "before_sha256": "5478505b4b7a3370e964e7dc4555b8dd6c2ae0f5d0ede4851b4e6c2b2e4022c3",
+        "after_sha256": "5e879757fa203c30b9b4084f1f87bae28f07bab806832e2817726ddaf649ca46",
+        "change": "Describe the native configuration and revised evidence delivery for maintainers."
+      }
+    ],
+    "removed_author_artifacts": [
+      "workspace/historical_run/first_rollout_engine_windows.json",
+      "workspace/historical_run/summary.json",
+      "workspace/router_threshold.txt"
+    ],
+    "native_config_preserved": true,
+    "validation": "Recorded measurements come from the original experiment; revision changes launch representation, postprocessing, and display labels. Static validation and replay of metric extraction are checked; revised GPU startup is not claimed."
+  }
+}

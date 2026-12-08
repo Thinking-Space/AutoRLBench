@@ -1,0 +1,11 @@
+--- a/run.sh
++++ b/run.sh
+@@ -39,7 +39,7 @@
+   --optimizer-cpu-offload --use-precision-aware-optimizer --overlap-cpu-optimizer-d2h-h2d
+   --attention-backend flash --no-gradient-accumulation-fusion --attention-dropout 0 --hidden-dropout 0
+   --rollout-num-gpus-per-engine 1 --sglang-mem-fraction-static 0.7 --sglang-server-concurrency 64 --sglang-max-running-requests 64 --sglang-chunked-prefill-size 4096
+-  --router-policy cache_aware --router-balance-abs-threshold 64 --router-balance-rel-threshold 1.5
++  --router-policy cache_aware --router-balance-abs-threshold 8 --router-balance-rel-threshold 1.5
+   --use-wandb --wandb-mode offline --wandb-project autorlbench --wandb-group alfworld_training --wandb-dir "$RESULT_DIR/wandb"
+   --save-debug-rollout-data "$RESULT_DIR/rollouts/{rollout_id}.pt")
+ if [[ "$mode" == --dry-run ]]; then printf '%q ' "${cmd[@]}"; echo; exit 0; fi
