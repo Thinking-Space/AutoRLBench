@@ -1,0 +1,1 @@
+Tensor measurements from the recorded run, grouped by checkpoint and model component. Each JSON records the shape, element count, nonzero count, zero fraction, and L2 norm of the inspected tensor keys. Model weights are not distributed.

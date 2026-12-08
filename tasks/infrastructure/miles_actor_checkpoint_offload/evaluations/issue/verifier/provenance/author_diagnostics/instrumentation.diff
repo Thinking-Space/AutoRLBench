@@ -1,0 +1,13 @@
+--- workspace/framework/miles/miles/backends/megatron_utils/actor.py
++++ instrumented/actor.py
+@@ -678,6 +678,10 @@
+         if self.args.debug_rollout_only:
+             return
+ 
++        from checkpoint_probe import observe
++        observe(self, rollout_id, "save_entry")
++        observe(self, rollout_id, "save_input")
++
+         if self.args.async_save:
+             from megatron.training.async_utils import maybe_finalize_async_save
+ 
