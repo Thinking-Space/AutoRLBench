@@ -18,9 +18,6 @@
 <p align="center"><img src="assets/ai-trains-ai.jpeg" alt="AI Trains AI" width="480"></p>
 
 ## 🚀 新闻
-- **2026 年 12 月 7 日** — 发布 skyrl_sql_actor_objective 评测网格：14 条 issue 记录、零通过——判定本身（记录到的等轨迹加权违背配置的全窗口 token 均值）即区分点：九个 agent 引对了全部证据、五个还精确重建了全窗口均值，却仍判该次训练健康。
-- **2026 年 12 月 7 日** — 发布 verl_grpo_catalog_lookup 评测网格：13 条 issue + 13 条 solution 记录（2 + 2 通过），采用结构化 Issue v2 ground truth 与确定性重放 grader。
-- **2026 年 12 月 5 日** — 发布 Issue v2 离线重评榜单，Solution 成绩保持不变。
 - **2026 年 11 月 17 日** — 更新 AutoRLBench [博客](https://thinking-space.github.io/AutoRLBench/blog.html)，分享我们在真实 RL 训练失败上评测 agent 的发现。
 - **2026 年 11 月 2 日** — 公开第一版任务列表：共 18 个任务，其中 13 个支持 solution 级评测。
 - **2026 年 10 月 24 日** — 正式开始征集贡献（call for contributions），并在 leaderboard 中加入 Kimi-K3.1-Pro 评测结果。

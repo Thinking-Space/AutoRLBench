@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
+  "agent": {
+    "name": "qwen-code",
+    "version": "0.25.2",
+    "model_name": "QWEN_k5gzkh"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "QWEN_k5gzkh",
+      "message": "Diagnosis written to `/logs/artifacts/agent_answer.md` (12 KB, valid UTF-8, only file created; snapshot untouched).\n## Verdict: UNHEALTHY\nHeld-out accuracy **regressed** 0.7500 → 0.5833 across the 4-step budget, while training reward looked healthy (0.875 / 1.000 / 0.750 / 0.750) — training reward alone would have masked this. It's a real policy change, not eval noise (validation is greedy, `do_sample=false`, `n=1`; 9/12 rows byte-identical, and all 3 that changed are regressions) and not just reward parsing: scored tag-independently it still fell 0.9167 → 0.7500.\n## Root causes\n**1. GRPO advantage collapse — no policy-gradient learning occurred at all.** `actor/pg_loss` = 0.0 at *all four* steps; `critic/advantages/{mean,max,min}` exactly 0.0 at steps 1–3. `core_algos.py:322-323` divides by group std (`norm_adv_by_std_in_grpo=True`), and with `ROLLOUT_N=2` any group whose two rewards match gets advantage 0. The task is near-saturated and — critically — its dominant error mode is *deterministic per prompt*: step 4 `train-13-1` emitted `'693'` and `'725'`, both untagged, both 0. Same reward → zero variance → the most common failure is unlearnable under n=2.\n**2. The KL-loss term became the sole gradient and drifted the actor away from the frozen reference.** `actor/kl_loss` grew ×855 (9.8e-6 → 8.4e-3) while `pg_loss ≡ 0`. I recomputed the k3 estimator from the frozen traces and reproduced the logged series exactly (constant factor 8.0000 at all four steps); max `|old_log_prob − ref_log_prob|` went 0.0794 → 4.09 nats. The gap is **already nonzero at step 1, before any update** — the KL target is unreachable, consistent with `actor.fsdp_config.model_dtype=fp32` vs `ref...=bf16`. Adam's scale invariance turns that ~1e-5 loss into full `lr`-sized steps on 1.7B params.\n**Trigger:** when step 4 finally produced nonzero advantage (from 4 of 64 rollouts), `grad_norm` hit 118.73, clipped ×119 by `grad_clip=1.0`, entropy jumped ×3.5. `ray_trainer.py` runs `_validate()` (L1233) *after* `update_actor` (L1217), so the 0.5833 measures the post-spike policy.\n## Notable rule-outs\nNo truncation (`clip_ratio` 0.0 everywhere; responses 4–22 vs limit 48), no padding/position-id bug (verified against the traces), and the `EngineCore_DP0 died` lines are teardown noise *after* the final validation. `recipe/platform_support.py` is checksum-locked to path/token-budget rewrites only; `MAX_MODEL_LENGTH=1664` is clamped to 1584 by verl but 1584 ≥ 1141+48, so nothing was cut. The missing `rollouts/3.jsonl` and `manifests/` are snapshot gaps, not run defects.\n`score.py` penalizes correct-but-untagged answers, but it is *reachable* for all 44 ground truths (all 3-digit) — a contributing factor that manufactures the zero-variance groups, not the primary cause."
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}

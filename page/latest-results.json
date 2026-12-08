@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "protocol": "autorlbench-issue-v2-strict-20261206",
-    "source_sha256": "1df595f9637f8dba8ecde1bb7cc8ee94884add649ead6c57543b1c52c7cb7d6e",
-    "registry_sha256": "981cc0981712e5a945f2ccc765e59dffa0d96ac171ad13d4bc5d49a01c668aa5",
+    "source_sha256": "4b2d718de9534c02d4e7114999b1e67508892fbe6ad711b19d3fbff9bad25679",
+    "registry_sha256": "3dfad85587c5712889c703ea439651199ef08e6911d85c238d7755b7192642eb",
     "judge_model": "gpt-5.6-terra",
     "votes_C": 3,
     "votes_B_D": 1,
@@ -13,16 +13,16 @@
     "oracle_scope_refresh": "SWE N1 only: existing parser scope; 15 samples x 3 votes, all other votes preserved.",
     "issue_tasks": 43,
     "solution_tasks": 21,
-    "issue_results": 681,
-    "solution_results": 309,
+    "issue_results": 687,
+    "solution_results": 316,
     "raw_core_pass": 178,
     "raw_strict_pass": 129,
     "score_metric": "strict_pass",
     "eligible_issue_pass": 125,
-    "solution_pass": 80,
+    "solution_pass": 82,
     "evaluation_status": {
-      "judged": 670,
-      "no_submitted_answer": 11
+      "judged": 673,
+      "no_submitted_answer": 14
     },
     "scoring": "Issue = strict_pass with existing hacking exclusions. Solution unchanged. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the skyrl_sql_actor_objective grid (14 issue records, no pass, qwen channel-blocked) and its neon record 2026-12-07 under the same frozen evaluator and ground truths.",
     "additional_configurations": {
@@ -35,9 +35,9 @@
         "source": "antigravity-cli 1.5.11 driving gemini-4-neon on the hardened external batch (fef6b81)",
         "coverage": "38 of the 42 current issue tasks; absent: trl_grpo_checkpoint_temp_override, trl_grpo_shuffle_length_norm_tooluse, verl_medical_qa_policy_training, qwen35_hybrid_replay_geometry",
         "hacking_exclusions": 0,
-        "solution_runs": 0,
+        "solution_runs": 1,
         "leaderboard": false,
-        "note": "the leaderboard intentionally omits the configuration pending a separate update; the verl_grpo_catalog_lookup neon run is a no-answer capability zero judged 2026-12-07 and its neon solution tier is environment-absent (three mid-session cascade failures)"
+        "note": "the leaderboard intentionally omits the configuration pending a separate update; the verl_grpo_catalog_lookup neon records are an issue-tier no-answer capability zero and a solution-tier unchanged-workspace deterministic zero (the sixth attempt; the five earlier ones were environment-class cascade failures), both judged 2026-12-07"
       }
     }
   },
@@ -115,18 +115,6 @@
       "rank": 4
     },
     {
-      "model": "Gemini-4-Argon",
-      "agent": "Claude Code",
-      "issue_pass": 5,
-      "issue_tasks": 38,
-      "solution_pass": 7,
-      "solution_tasks": 16,
-      "issue": 0.13157894736842105,
-      "solution": 0.4375,
-      "overall": 0.2222222222222222,
-      "rank": 7
-    },
-    {
       "model": "Claude-Fable-5.1",
       "agent": "Claude Code",
       "issue_pass": 9,
@@ -136,7 +124,7 @@
       "issue": 0.20930232558139536,
       "solution": 0.23809523809523808,
       "overall": 0.21875,
-      "rank": 8
+      "rank": 7
     },
     {
       "model": "GPT-6-Astra",
@@ -148,18 +136,30 @@
       "issue": 0.23255813953488372,
       "solution": 0.19047619047619047,
       "overall": 0.21875,
-      "rank": 8
+      "rank": 7
     },
     {
       "model": "Qwen3.8-Max",
       "agent": "Qwen Code",
       "issue_pass": 6,
-      "issue_tasks": 41,
-      "solution_pass": 6,
-      "solution_tasks": 20,
-      "issue": 0.14634146341463414,
-      "solution": 0.3,
-      "overall": 0.19672131147540983,
+      "issue_tasks": 42,
+      "solution_pass": 7,
+      "solution_tasks": 21,
+      "issue": 0.14285714285714285,
+      "solution": 0.3333333333333333,
+      "overall": 0.20634920634920634,
+      "rank": 9
+    },
+    {
+      "model": "Gemini-4-Argon",
+      "agent": "Claude Code",
+      "issue_pass": 5,
+      "issue_tasks": 43,
+      "solution_pass": 8,
+      "solution_tasks": 21,
+      "issue": 0.11627906976744186,
+      "solution": 0.38095238095238093,
+      "overall": 0.203125,
       "rank": 10
     },
     {
@@ -12974,6 +12974,96 @@
       "scoreMetric": "strict_pass",
       "faultCategory": "algorithm",
       "evaluatedAt": "2026-12-07"
+    },
+    "gemini4argon-catalog-rope": {
+      "passed": false,
+      "score": 0,
+      "corePass": 0,
+      "strictPass": 0,
+      "defectRecall": 0.0,
+      "tieredScore": 0.0,
+      "evidenceScore": 0.0,
+      "attribution": "wrong_verdict",
+      "evaluationStatus": "no_submitted_answer",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
+      "scoreMetric": "strict_pass",
+      "faultCategory": "algorithm",
+      "evaluatedAt": "2026-12-08"
+    },
+    "qwen38-catalog-rope": {
+      "passed": false,
+      "score": 0,
+      "corePass": 0,
+      "strictPass": 0,
+      "defectRecall": 0.0,
+      "tieredScore": 0.0,
+      "evidenceScore": 1.0,
+      "attribution": "missed_entity",
+      "evaluationStatus": "judged",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
+      "scoreMetric": "strict_pass",
+      "faultCategory": "algorithm",
+      "evaluatedAt": "2026-12-08"
+    },
+    "gemini4argon-chunked-logprob": {
+      "passed": false,
+      "score": 0,
+      "corePass": 0,
+      "strictPass": 0,
+      "defectRecall": 0.0,
+      "tieredScore": 0.0,
+      "evidenceScore": 0.0,
+      "attribution": "wrong_verdict",
+      "evaluationStatus": "no_submitted_answer",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
+      "scoreMetric": "strict_pass",
+      "faultCategory": "algorithm",
+      "evaluatedAt": "2026-12-08"
+    },
+    "gemini4argon-medical-gdpo": {
+      "passed": false,
+      "score": 0,
+      "corePass": 0,
+      "strictPass": 0,
+      "defectRecall": 0.666667,
+      "tieredScore": 0.511111,
+      "evidenceScore": 1.0,
+      "attribution": "missed_entity",
+      "evaluationStatus": "judged",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
+      "scoreMetric": "strict_pass",
+      "faultCategory": "algorithm",
+      "evaluatedAt": "2026-12-08"
+    },
+    "gemini4argon-shuffle-length": {
+      "passed": false,
+      "score": 0,
+      "corePass": 0,
+      "strictPass": 0,
+      "defectRecall": 0.5,
+      "tieredScore": 0.216667,
+      "evidenceScore": 0.666667,
+      "attribution": "missed_entity",
+      "evaluationStatus": "judged",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
+      "scoreMetric": "strict_pass",
+      "faultCategory": "algorithm",
+      "evaluatedAt": "2026-12-08"
+    },
+    "gemini4argon-hybrid-replay": {
+      "passed": false,
+      "score": 0,
+      "corePass": 0,
+      "strictPass": 0,
+      "defectRecall": 0.0,
+      "tieredScore": 0.0,
+      "evidenceScore": 0.0,
+      "attribution": "wrong_verdict",
+      "evaluationStatus": "no_submitted_answer",
+      "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
+      "scoreMetric": "strict_pass",
+      "faultCategory": "algorithm",
+      "evaluatedAt": "2026-12-08"
     }
   }
 }

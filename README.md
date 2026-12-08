@@ -39,10 +39,6 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 <p align="center"><img src="assets/ai-trains-ai.jpeg" alt="AI Trains AI" width="480"></p>
 
 ## 🚀 News 
-
-- **7 Dec 2026** — Published the skyrl_sql_actor_objective evaluation grid: 14 issue records, no pass — the verdict call (the recorded equal-trajectory weighting violates the configured whole-window token mean) is the discriminator, with nine runs citing the receipts and five reconstructing the whole-window means exactly, yet judging the run healthy.
-- **7 Dec 2026** — Published the verl_grpo_catalog_lookup evaluation grid: 13 issue + 13 solution records (2 + 2 passes) under the structured Issue v2 ground truth and the deterministic replay grader.
-- **5 Dec 2026** — Published the Issue v2 offline reevaluation leaderboard; Solution results are unchanged.
 - **17 Nov 2026** — We’ve just updated the AutoRLBench [blog](https://thinking-space.github.io/AutoRLBench/blog.html) with what we learned from evaluating agents on real RL training failures.
 - **2 Nov 2026** — We release the first version of the task list: 18 tasks, 13 of which support solution-level evaluation.
 - **24 Oct 2026** — Call for contributions officially open, and Kimi-K3.1-Pro added to the leaderboard.
@@ -58,10 +54,10 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 | 4 | DeepSeek-V4.1-Flash | Dsh | 23.3 % | 23.8 % | **23.4 %** |
 | 4 | GPT-6.1-Sol | Codex | 23.3 % | 23.8 % | **23.4 %** |
 | 4 | Qwen4-Max | Qwen Code | 18.6 % | 33.3 % | **23.4 %** |
-| 7 | Gemini-4-Argon | Claude Code | 13.2 % | 43.8 % | **22.2 %** |
-| 8 | Claude-Fable-5.1 | Claude Code | 20.9 % | 23.8 % | **21.9 %** |
-| 8 | GPT-6-Astra | Codex | 23.3 % | 19.0 % | **21.9 %** |
-| 10 | Qwen3.8-Max | Qwen Code | 14.6 % | 30.0 % | **19.7 %** |
+| 7 | Claude-Fable-5.1 | Claude Code | 20.9 % | 23.8 % | **21.9 %** |
+| 7 | GPT-6-Astra | Codex | 23.3 % | 19.0 % | **21.9 %** |
+| 9 | Qwen3.8-Max | Qwen Code | 14.3 % | 33.3 % | **20.6 %** |
+| 10 | Gemini-4-Argon | Claude Code | 11.6 % | 38.1 % | **20.3 %** |
 | 11 | GLM-5.3 | Claude Code | 16.3 % | 19.0 % | **17.2 %** |
 | 12 | Grok-4.7 | Grok Build | 2.3 % | 14.3 % | **6.2 %** |
 | 12 | Kimi-K3.1-Pro | Claude Code | 2.3 % | 14.3 % | **6.2 %** |
