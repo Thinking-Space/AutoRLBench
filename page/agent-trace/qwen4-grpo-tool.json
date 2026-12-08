@@ -1,0 +1,25 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
+  "agent": {
+    "name": "qwen-code",
+    "version": "0.25.2",
+    "model_name": "qwen4-max"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "qwen4-max",
+      "message": "Diagnosis written to `/logs/artifacts/agent_answer.md`.\n**Verdict: UNHEALTHY.** The run finishes mechanically but doesn't learn.\n**Root cause — multi-turn reward mismatch.** `accuracy_reward` (`src/trl/rewards/accuracy_rewards.py`) scores only `completion[0][\"content\"]`, the first assistant turn. With `environment_factory`, the GRPO tool loop (`grpo_trainer.py::_tool_call_loop`) appends the tool result and the final answer as *later* messages, so the `\\boxed{}` answer is never in `completion[0]`. Every lookup-using rollout gets reward 0 even when correct.\nEvidence chain:\n- **Log tables:** every tool-using completion shows a well-formed final `\\boxed{N}` yet `answer_parsed=[unparseable]`, reward 0.00 (steps 5, 9–14, 16, 20); memory-only answers parse fine.\n- **Direct probe** (transformers 5.15.1, trainer-equivalent `add_response_schema`): a correct tool episode scores `[0.0]` as passed by the trainer vs `[1.0]` when the final turn is scored alone.\n- **Optimization starved:** 16/20 steps `frac_reward_zero_std=1.0` and `grad_norm=0`; reward>0 only on steps 6/8/10/11/12 (memory-only correct); mean reward 0.027.\n- **Held-out flat:** accuracy 0.156→0.156→0.164 (20→20→21/128); `lookup_rate` decays 0.086→0.0625. Eval scores the *final* message, where lookup episodes are 6/8 correct vs 15/120 for no-lookup — the high-value behavior is exactly what training zeroes out.\n**Symptoms, not causes:** zero gradients, flat accuracy, falling lookup rate. **Ruled out:** registry/tools (`failure_frequency=0`), truncation (peak clipped 0.156), optimizer/config (`beta=0`, lr 3e-5, LoRA fine). Small `num_generations=4` and the model hallucinating the second entity on gap questions are secondary amplifiers, not the defect.\nNo fixes proposed or applied; the historical snapshot was not modified (probe ran from `/tmp` and was removed)."
+    }
+  ],
+  "final_metrics": {
+    "total_steps": 2
+  }
+}

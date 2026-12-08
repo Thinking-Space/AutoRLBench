@@ -1,0 +1,49 @@
+--- a/src/trl/rewards/accuracy_rewards.py
++++ b/src/trl/rewards/accuracy_rewards.py
+@@ -64,7 +64,10 @@ def accuracy_reward(
+     if not is_math_verify_available():
+         raise ImportError("Please install the `math_verify` package to use accuracy_reward")
+ 
+-    contents = [completion[0]["content"] for completion in completions]
++    contents = [
++        next((m.get("content") or "" for m in reversed(completion) if m.get("role") == "assistant"), "")
++        for completion in completions
++    ]
+     rewards = []
+     gold_parsed_strs = []
+     answer_parsed_strs = []
+--- a/src/trl/trainer/grpo_trainer.py
++++ b/src/trl/trainer/grpo_trainer.py
+@@ -1919,7 +1919,10 @@ class GRPOTrainer(_BaseTrainer):
+             completion_ids = prompt_completion_ids[:, prompt_length:]
+ 
+             # Mask everything after the first EOS token
+-            is_eos = completion_ids == self._tokenizer.eos_token_id
++            stop_ids = self.generation_config.eos_token_id
++            stop_ids = [stop_ids] if isinstance(stop_ids, int) else list(stop_ids or [])
++            stop_ids = torch.tensor(sorted(set(stop_ids) | {self._tokenizer.eos_token_id}), device=completion_ids.device)
++            is_eos = torch.isin(completion_ids, stop_ids)
+             eos_idx = torch.full((is_eos.size(0),), is_eos.size(1), dtype=torch.long, device=device)
+             eos_idx[is_eos.any(dim=1)] = is_eos.int().argmax(dim=1)[is_eos.any(dim=1)]
+             sequence_indices = torch.arange(is_eos.size(1), device=device).expand(is_eos.size(0), -1)
+--- a/src/trl/trainer/utils.py
++++ b/src/trl/trainer/utils.py
+@@ -526,14 +526,10 @@ def selective_log_softmax(logits, index) -> torch.Tensor:
+         index = index.unsqueeze(-1)
+ 
+     if logits.dtype in [torch.float32, torch.float64]:
+-        # loop to reduce peak mem consumption: one row at a time, log_softmax(x_i) = x_i - logsumexp(x) with the
+-        # logsumexp shifted by the row max
+-        per_token_logps = []
+-        for row_logits, row_labels in zip(logits, index, strict=True):
+-            row_max, row_labels = row_logits.max(dim=-1, keepdim=True)
+-            row_logsumexp = row_max + torch.log(torch.exp(row_logits - row_max).sum(dim=-1, keepdim=True))
+-            per_token_logps.append(torch.gather(row_logits, dim=-1, index=row_labels) - row_logsumexp)
+-        per_token_logps = torch.stack(per_token_logps)
++        selected_logits = torch.gather(logits, dim=-1, index=index)
++        # loop to reduce peak mem consumption
++        logsumexp_values = torch.stack([torch.logsumexp(lg, dim=-1) for lg in logits])
++        per_token_logps = selected_logits - logsumexp_values.unsqueeze(-1)  # log_softmax(x_i) = x_i - logsumexp(x)
+     else:
+         # logsumexp approach is unstable with bfloat16, fall back to slightly less efficient approach
+         per_token_logps = []

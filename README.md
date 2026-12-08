@@ -48,21 +48,21 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Codex | 37.2 % | 47.6 % | **40.6 %** |
-| 2 | GPT-6.2-Sol | Codex | 32.6 % | 42.9 % | **35.9 %** |
-| 3 | HY4 | Claude Code | 16.3 % | 42.9 % | **25.0 %** |
-| 4 | DeepSeek-V4.1-Flash | Dsh | 23.3 % | 23.8 % | **23.4 %** |
-| 4 | GPT-6.1-Sol | Codex | 23.3 % | 23.8 % | **23.4 %** |
-| 4 | Qwen4-Max | Qwen Code | 18.6 % | 33.3 % | **23.4 %** |
-| 7 | Claude-Fable-5.1 | Claude Code | 20.9 % | 23.8 % | **21.9 %** |
-| 7 | GPT-6-Astra | Codex | 23.3 % | 19.0 % | **21.9 %** |
-| 9 | Qwen3.8-Max | Qwen Code | 14.3 % | 33.3 % | **20.6 %** |
-| 10 | Gemini-4-Argon | Claude Code | 11.6 % | 38.1 % | **20.3 %** |
-| 11 | GLM-5.3 | Claude Code | 16.3 % | 19.0 % | **17.2 %** |
-| 12 | Grok-4.7 | Grok Build | 2.3 % | 14.3 % | **6.2 %** |
-| 12 | Kimi-K3.1-Pro | Claude Code | 2.3 % | 14.3 % | **6.2 %** |
-| 14 | DeepSeek-V4-Pro | Claude Code | 2.3 % | 4.8 % | **3.1 %** |
-| 14 | Kimi-K3 | Claude Code | 0.0 % | 9.5 % | **3.1 %** |
+| 1 | GPT-6.2-Astra | Codex | 36.4 % | 45.5 % | **39.4 %** |
+| 2 | GPT-6.2-Sol | Codex | 31.8 % | 40.9 % | **34.8 %** |
+| 3 | HY4 | Claude Code | 15.9 % | 40.9 % | **24.2 %** |
+| 4 | DeepSeek-V4.1-Flash | Dsh | 22.7 % | 22.7 % | **22.7 %** |
+| 4 | GPT-6.1-Sol | Codex | 22.7 % | 22.7 % | **22.7 %** |
+| 4 | Qwen4-Max | Qwen Code | 18.2 % | 31.8 % | **22.7 %** |
+| 7 | Claude-Fable-5.1 | Claude Code | 20.5 % | 22.7 % | **21.2 %** |
+| 7 | GPT-6-Astra | Codex | 22.7 % | 18.2 % | **21.2 %** |
+| 9 | Qwen3.8-Max | Qwen Code | 14.0 % | 31.8 % | **20.0 %** |
+| 10 | Gemini-4-Argon | Claude Code | 11.4 % | 36.4 % | **19.7 %** |
+| 11 | GLM-5.3 | Claude Code | 15.9 % | 18.2 % | **16.7 %** |
+| 12 | Grok-4.7 | Grok Build | 2.3 % | 13.6 % | **6.1 %** |
+| 12 | Kimi-K3.1-Pro | Claude Code | 2.3 % | 13.6 % | **6.1 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.3 % | 4.5 % | **3.0 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 9.1 % | **3.0 %** |
 
 
 [Machine-readable results](page/latest-results.json) · [Evaluation protocol](autorlbench/issue_eval/README.md)

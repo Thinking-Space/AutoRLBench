@@ -944,5 +944,29 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Training Qwen2.5-Coder-7B-Instruct with GRPO on multi-turn SQL. The actor is configured to use a token mean over the whole optimizer window, but the regular policy loss first divides by the count of active assistant tokens in its current microbatch -- one trajectory each -- and the worker then averages five microbatches and four data-parallel ranks with equal weight. Every trajectory therefore carries equal total reduction weight, so a token's weight varies inversely with its trajectory length while tool observations stay masked. Upstream SkyRL repaired this in PR #1296 and preserved the old behavior under token_mean_legacy.",
     "issue": "Both optimizer updates complete with positive raw gradient norms (0.7246, 0.3835) while the logged policy loss reads approximately zero over 20 trajectories and 6,590 valid assistant tokens -- the same receipts recomputed at a unit policy ratio give a whole-window token mean of -0.05003 (update 1) and +0.04388 (update 2). Active lengths range 110-645, so per-token weights span 0.511x-2.995x their intended values. Held-out pass@5 stays 1.0, which cannot validate how the optimizer weights training tokens."
+  },
+  {
+    "id": "reward/trl_grpo_tool_reward_mask_logprob",
+    "title": "Tool-using GRPO agent stalls: first-turn reward, stop-token mask and argmax log-prob defects",
+    "family": "Reward",
+    "domain": "Tool Use",
+    "tags": [
+      "trl",
+      "grpo",
+      "tool-use",
+      "multi-turn-reward",
+      "completion-mask",
+      "log-probs",
+      "silent-failure"
+    ],
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dataset": "University founding-year registry (Wikidata CC0; 2,000 train / 128 held-out lookups)",
+    "framework": "TRL (GRPO + LoRA, environment_factory tool loop)",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-05",
+    "license": "Apache-2.0",
+    "brief": "Training a tool-using GRPO agent to answer university-founding-year questions with a registry lookup tool. Three independent defects corrupt every learning signal while every logged metric stays normal: the accuracy reward scores only the first message of each multi-turn completion (the tool call, never the final answer); the completion mask cuts only at the tokenizer EOS, so turns that stop at the tool-call marker keep their right padding in the conversation and the loss; and the float32 branch of the log-prob gather rebinds the requested token ids to the argmax indices, so the policy gradient follows the most likely token instead of the sampled one. Two of the three are unmodified upstream TRL behaviors at the vendored commit.",
+    "issue": "Step-20 held-out accuracy stays at 0.1641 (21/128) against 0.9688 in the fully repaired control; training reward is exactly zero on 15 of 20 steps while the answer rate stays above 0.93 and no tool call ever fails. The logged rollouts show tool-using completions with the correct final boxed answer receiving accuracy_reward 0.0 with answer_parsed [unparseable].",
+    "solution": "Repair all three defects (score the final assistant message, end the completion mask at the configured stop set, restore the requested-token gather). The grader replays the 20-step run and re-scores the step-20 held-out dump against the SHA-pinned evaluation set; the threshold 0.7 (90/128) sits between the best partial repair (0.4844, two of three behaviors) and every complete repair (0.93-0.99)."
   }
 ];
