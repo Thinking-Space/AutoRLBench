@@ -1,0 +1,35 @@
+title = "Forward ReMax return accumulation coupled with sign-inverted SAPO gate collapses training"
+license = "Apache-2.0"
+created_date = "2026-12-09"
+type = "algorithm"
+domain = "Math"
+tags = ["verl", "remax", "sapo", "advantage-estimation", "policy-loss", "coupled-defects"]
+
+[submitter]
+name = "Maoqi Liu"
+github = "Estrellajer"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen/Qwen3-4B-Base"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 512 validation subset"
+
+[training]
+framework = "verl"
+algo = "remax"
+script = "train.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 2
+
+[environment.env]
+WANDB_MODE = "disabled"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "compute_remax_outcome_advantage computes a forward prefix cumsum instead of reverse suffix return (zeroing out terminal outcome scores for prefix tokens t < T-1), while compute_policy_loss_sapo flips the SAPO gate argument from tau*(x - 1.0) to tau*(1.0 - x) (preserving 2.0/tau at x=1 while inverting policy gradients). Validation accuracy collapses from 0.5566 at step 0 to 0.0000 at step 20-30 (vs 0.5410 to 0.8652 in control), and neither single-fix ablation recovers."

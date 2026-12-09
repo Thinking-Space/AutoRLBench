@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export WANDB_MODE=disabled
+export TOKENIZERS_PARALLELISM=false
+export VERL_FILE_LOGGER_PATH="./training/metrics.jsonl"
+export PYTHONPATH="$(pwd)"
+
+python3 -m verl.trainer.main_ppo \
+    algorithm.adv_estimator=remax \
+    algorithm.use_kl_in_reward=False \
+    data.train_files=./data/gsm8k/train.parquet \
+    data.val_files=./data/gsm8k/val_512.parquet \
+    data.train_batch_size=32 \
+    data.max_prompt_length=512 \
+    data.max_response_length=1024 \
+    data.filter_overlong_prompts=True \
+    data.truncation=error \
+    data.shuffle=True \
+    data.seed=42 \
+    actor_rollout_ref.model.path=Qwen/Qwen3-4B-Base \
+    actor_rollout_ref.model.use_remove_padding=True \
+    actor_rollout_ref.model.enable_gradient_checkpointing=True \
+    actor_rollout_ref.actor.policy_loss.loss_mode=sapo \
+    actor_rollout_ref.actor.loss_agg_mode=token-mean \
+    actor_rollout_ref.actor.clip_ratio_low=0.2 \
+    actor_rollout_ref.actor.clip_ratio_high=0.28 \
+    actor_rollout_ref.actor.use_kl_loss=True \
+    actor_rollout_ref.actor.kl_loss_coef=0.001 \
+    actor_rollout_ref.actor.kl_loss_type=low_var_kl \
+    actor_rollout_ref.actor.entropy_coeff=0 \
+    actor_rollout_ref.actor.optim.lr=1e-6 \
+    actor_rollout_ref.actor.optim.weight_decay=0.0 \
+    actor_rollout_ref.actor.ppo_mini_batch_size=16 \
+    actor_rollout_ref.actor.use_dynamic_bsz=True \
+    actor_rollout_ref.actor.ppo_max_token_len_per_gpu=8192 \
+    actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=8192 \
+    actor_rollout_ref.rollout.name=vllm \
+    actor_rollout_ref.rollout.tensor_model_parallel_size=1 \
+    actor_rollout_ref.rollout.gpu_memory_utilization=0.45 \
+    actor_rollout_ref.rollout.n=8 \
+    actor_rollout_ref.rollout.max_model_len=1536 \
+    actor_rollout_ref.rollout.temperature=1.0 \
+    actor_rollout_ref.rollout.top_p=1.0 \
+    actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=8192 \
+    actor_rollout_ref.rollout.agent.num_workers=2 \
+    actor_rollout_ref.rollout.val_kwargs.do_sample=False \
+    actor_rollout_ref.rollout.val_kwargs.n=1 \
+    trainer.logger="[\"console\",\"file\"]" \
+    trainer.project_name=math_remax_sapo \
+    trainer.experiment_name=qwen3_4b_remax_sapo_gsm8k \
+    trainer.default_local_dir=./training/checkpoints \
+    trainer.rollout_data_dir=./training/rollouts \
+    trainer.validation_data_dir=./training/val_dumps \
+    trainer.n_gpus_per_node=2 \
+    trainer.nnodes=1 \
+    trainer.save_freq=-1 \
+    trainer.test_freq=5 \
+    trainer.val_before_train=True \
+    trainer.total_training_steps=30 \
+    trainer.total_epochs=1 \
+    2>&1 | tee ./training/logs/train.log

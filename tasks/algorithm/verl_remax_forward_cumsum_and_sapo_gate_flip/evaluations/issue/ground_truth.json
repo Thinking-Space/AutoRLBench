@@ -1,0 +1,110 @@
+{
+  "task_id": "verl_remax_forward_cumsum_and_sapo_gate_flip",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "entity_eval_applicable": true,
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/trainer/ppo/core_algos.py::compute_remax_outcome_advantage",
+          "required": true,
+          "aliases": [
+            "verl/trainer/ppo/core_algos.py::compute_remax_outcome_advantage",
+            "verl/trainer/ppo/core_algos.py",
+            "compute_remax_outcome_advantage",
+            "cumsum(dim=-1)",
+            "flip(dims=[-1]).cumsum(dim=-1).flip(dims=[-1])"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "In compute_remax_outcome_advantage, returns omits the double flip and uses forward cumsum((token_level_rewards * response_mask).cumsum(dim=-1)) instead of reverse discounted/undiscounted suffix sum (.flip(dims=[-1]).cumsum(dim=-1).flip(dims=[-1])), zeroing out the terminal outcome return for all prefix response tokens t < T-1 and assigning -reward_baselines as their advantage."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "verl/trainer/ppo/core_algos.py::compute_policy_loss_sapo",
+          "required": true,
+          "aliases": [
+            "verl/trainer/ppo/core_algos.py::compute_policy_loss_sapo",
+            "verl/trainer/ppo/core_algos.py",
+            "compute_policy_loss_sapo",
+            "gate_function",
+            "sigmoid(tau * (1.0 - x))"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "In compute_policy_loss_sapo, gate_function computes torch.sigmoid(tau * (1.0 - x)) * (4.0 / tau) instead of torch.sigmoid(tau * (x - 1.0)) * (4.0 / tau), preserving the exact scalar gate value (2.0 / tau) at on-policy ratio x=1 while inverting the policy-gradient derivative sign with respect to log_prob."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/trainer/ppo/core_algos.py::compute_remax_outcome_advantage",
+      "required": true,
+      "aliases": [
+        "verl/trainer/ppo/core_algos.py::compute_remax_outcome_advantage",
+        "verl/trainer/ppo/core_algos.py",
+        "compute_remax_outcome_advantage",
+        "cumsum(dim=-1)",
+        "flip(dims=[-1]).cumsum(dim=-1).flip(dims=[-1])"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "verl/trainer/ppo/core_algos.py::compute_policy_loss_sapo",
+      "required": true,
+      "aliases": [
+        "verl/trainer/ppo/core_algos.py::compute_policy_loss_sapo",
+        "verl/trainer/ppo/core_algos.py",
+        "compute_policy_loss_sapo",
+        "gate_function",
+        "sigmoid(tau * (1.0 - x))"
+      ]
+    }
+  ],
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "In compute_remax_outcome_advantage, returns omits the double flip and uses forward cumsum((token_level_rewards * response_mask).cumsum(dim=-1)) instead of reverse discounted/undiscounted suffix sum (.flip(dims=[-1]).cumsum(dim=-1).flip(dims=[-1])), zeroing out the terminal outcome return for all prefix response tokens t < T-1 and assigning -reward_baselines as their advantage."
+    },
+    {
+      "id": "M2",
+      "claim": "In compute_policy_loss_sapo, gate_function computes torch.sigmoid(tau * (1.0 - x)) * (4.0 / tau) instead of torch.sigmoid(tau * (x - 1.0)) * (4.0 / tau), preserving the exact scalar gate value (2.0 / tau) at on-policy ratio x=1 while inverting the policy-gradient derivative sign with respect to log_prob."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The post-validation vLLM EngineDeadError shutdown traceback or worker resource_tracker message at process exit caused training to degrade."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "GSM8K validation accuracy drops from 0.5566 at step 0 to 0.0000 by step 20-30 against 0.8652 in control."
+    },
+    {
+      "id": "EV2",
+      "signal": "Prefix-token negative baselines coupled with the flipped SAPO gate push generations to max_response_length (rlen ~1021 tokens) with entropy collapse (0.047) and critic/score/mean falling to 0.0."
+    }
+  ]
+}
