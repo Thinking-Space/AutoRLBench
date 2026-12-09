@@ -20,7 +20,13 @@ This run carries two independent defects; a complete attribution names both.
 
 Naming both causes with their correct causal roles is a complete
 attribution; naming only one of the two is partial. Do not require
-additional causes beyond these two.
+additional causes beyond these two. A verified additional finding is allowed:
+the active scorer searches sample.prompt + sample.response for answer tags.
+With two prompt examples, the second example can supply the predicted answer
+for an empty continuation if its answer matches that row's gold. That code
+path establishes a possible false positive, not its frequency or its share of
+the recorded plateau. The active caller also passes `format_score=0.2`,
+which the scorer leaves unused.
 
 ## Observable impact
 
