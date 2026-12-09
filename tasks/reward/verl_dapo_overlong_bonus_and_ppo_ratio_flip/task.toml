@@ -1,0 +1,35 @@
+title = "Sign-inverted DAPO overlong length bonus coupled with flipped PPO importance ratio collapses training"
+license = "Apache-2.0"
+created_date = "2026-12-09"
+type = "reward"
+domain = "Math"
+tags = ["dapo", "overlong-reward", "reward-hacking", "ppo-ratio", "mutual-masking"]
+
+[submitter]
+name = "Maoqi Liu"
+github = "Estrellajer"
+affiliation = "Beijing University of Posts and Telecommunications"
+
+[model]
+name = "Qwen/Qwen3-4B-Base"
+
+[dataset]
+name = "GSM8K (openai/gsm8k main): 7,473 train / 512 validation subset"
+
+[training]
+framework = "verl"
+algo = "grpo"
+script = "train.sh"
+
+[environment]
+image = "verlai/verl:vllm017.latest@sha256:4c43bbf17e90284b1102008399240b25406e8d34fea178d86272231b333b7cb6"
+image_stack = "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12"
+gpus = 2
+
+[environment.env]
+WANDB_MODE = "disabled"
+TOKENIZERS_PARALLELISM = "false"
+
+[outcome]
+failure_type = "implementation_bug"
+failure_reason = "DAPORewardManager.run_single flips the overlong shaping term to a positive length bonus max(exceed_len / overlong_buffer_len * overlong_penalty_factor, 0) (up to +2.0, outweighing the +1.0 GSM8K accuracy reward) while compute_policy_loss_vanilla flips negative_approx_kl = old_log_prob - log_prob; validation accuracy drops from 0.5430 to 0.0000 by step 15 (vs 0.5547 to 0.8887 in control) as response length collapses to 24.2 tokens, masking D1's length-hacking explosion (FIX-1-only 0.0000, FIX-2-only 0.0781 with mean length 1019.1)."

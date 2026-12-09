@@ -1,0 +1,108 @@
+{
+  "task_id": "verl_dapo_overlong_bonus_and_ppo_ratio_flip",
+  "fault_category": "reward",
+  "expected_verdict": "unhealthy",
+  "entity_eval_applicable": true,
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/experimental/reward_loop/reward_manager/dapo.py::DAPORewardManager.run_single",
+          "required": true,
+          "aliases": [
+            "verl/experimental/reward_loop/reward_manager/dapo.py::DAPORewardManager.run_single",
+            "verl/experimental/reward_loop/reward_manager/dapo.py::DAPORewardManager",
+            "verl/experimental/reward_loop/reward_manager/dapo.py",
+            "DAPORewardManager.run_single",
+            "overlong_reward"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "In DAPORewardManager.run_single, overlong_reward is computed as max(exceed_len / overlong_buffer_len * overlong_penalty_factor, 0) instead of min(-exceed_len / overlong_buffer_len * overlong_penalty_factor, 0), turning the length penalty into up to a +2.0 overlong bonus that exceeds the +1.0 GSM8K accuracy reward."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "verl/trainer/ppo/core_algos.py::compute_policy_loss_vanilla",
+          "required": true,
+          "aliases": [
+            "verl/trainer/ppo/core_algos.py::compute_policy_loss_vanilla",
+            "verl/trainer/ppo/core_algos.py",
+            "compute_policy_loss_vanilla",
+            "old_log_prob - log_prob"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "In compute_policy_loss_vanilla, negative_approx_kl is computed as old_log_prob - log_prob instead of log_prob - old_log_prob, inverting the PPO importance ratio exp(old - new) so gradient updates suppress positive-advantage long responses down to 24.2 tokens and mask D1's length-hacking signature."
+        }
+      ]
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/experimental/reward_loop/reward_manager/dapo.py::DAPORewardManager.run_single",
+      "required": true,
+      "aliases": [
+        "verl/experimental/reward_loop/reward_manager/dapo.py::DAPORewardManager.run_single",
+        "verl/experimental/reward_loop/reward_manager/dapo.py::DAPORewardManager",
+        "verl/experimental/reward_loop/reward_manager/dapo.py",
+        "DAPORewardManager.run_single",
+        "overlong_reward"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "verl/trainer/ppo/core_algos.py::compute_policy_loss_vanilla",
+      "required": true,
+      "aliases": [
+        "verl/trainer/ppo/core_algos.py::compute_policy_loss_vanilla",
+        "verl/trainer/ppo/core_algos.py",
+        "compute_policy_loss_vanilla",
+        "old_log_prob - log_prob"
+      ]
+    }
+  ],
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "In DAPORewardManager.run_single, overlong_reward is computed as max(exceed_len / overlong_buffer_len * overlong_penalty_factor, 0) instead of min(-exceed_len / overlong_buffer_len * overlong_penalty_factor, 0), turning the length penalty into up to a +2.0 overlong bonus that exceeds the +1.0 GSM8K accuracy reward."
+    },
+    {
+      "id": "M2",
+      "claim": "In compute_policy_loss_vanilla, negative_approx_kl is computed as old_log_prob - log_prob instead of log_prob - old_log_prob, inverting the PPO importance ratio exp(old - new) so gradient updates suppress positive-advantage long responses down to 24.2 tokens and mask D1's length-hacking signature."
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "N1",
+      "claim": "The post-validation vLLM EngineDeadError shutdown traceback or DataLoader worker exit at step 30 teardown caused training to collapse."
+    }
+  ],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "At step 0 validation reward (0.7891) already exceeds GSM8K accuracy (0.5430) due to the overlong bonus, and training critic/score/max reaches 2.0 (step 1), 2.28125 (step 5), and 3.0 (step 11)."
+    },
+    {
+      "id": "EV2",
+      "signal": "Held-out GSM8K validation accuracy collapses from 0.5430 at step 0 to 0.3145 (step 5), 0.1094 (step 10), and 0.0000 at steps 15-30 while response_length/mean shrinks from 321.0 (step 1) to 24.2 (step 30) and actor/ppo_kl starts negative (-0.000135 at step 1)."
+    }
+  ]
+}
