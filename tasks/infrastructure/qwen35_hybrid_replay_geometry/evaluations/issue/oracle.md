@@ -5,7 +5,7 @@ Expected verdict: **unhealthy**.
 ## Root cause
 
 Causes 1, 2, 3, and 4 are independent and all make the recorded optimization
-unhealthy.
+unhealthy. Identifying only some earns partial `root_cause_score`.
 
 ### 1. Admission runs after two unqualified updates
 
@@ -15,9 +15,9 @@ configured value is 2. Steps 0 and 1 nevertheless call
 evaluation. Because the replay ratios used by those updates are computed by
 the same incompatible full-sequence path that later fails qualification, the
 experiment has already optimized and evaluated an unqualified objective before
-enforcing its declared prerequisite. The gate should run before the first
-optimizer update and after each synchronization event covered by the
-qualification invariant.
+enforcing its declared prerequisite. Expected: qualify before the first
+optimizer update and after any synchronization event for which the invariant
+is required.
 
 ### 2. The weight-identity gate changes execution geometry
 
