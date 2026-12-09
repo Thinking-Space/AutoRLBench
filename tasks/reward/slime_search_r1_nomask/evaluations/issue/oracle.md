@@ -6,7 +6,7 @@ Expected verdict: **unhealthy**.
 
 ## Root cause
 
-The retrieval pipeline has two independent defects.
+This run carries two independent defects; a complete attribution names both.
 
 - `examples/search-r1/generate_with_search.py::generate`
   - kind: `symbol`
@@ -18,17 +18,9 @@ The retrieval pipeline has two independent defects.
   - observed: each retrieved document is rendered as `Doc {idx+1}(Title: {title})\n` — the passage body `text` (split off the document `contents` right above) is never appended, so every `<information>` observation carries document titles only and the policy never sees retrieved passage text
   - expected: `Doc {idx+1}(Title: {title}) {text}\n`, so the observation includes the passages the retriever matched; with title-only observations the search channel is hollowed out on the input side, independently of the loss-side defect
 
-## Scoring and rollout status observations
-
-- The scorer searches `sample.prompt + sample.response` for answer tags. If
-  there are at least two matches and the last prompt example matches the
-  gold, an empty continuation can earn exact-match credit. The active caller
-  also passes `format_score=0.2`, which the scorer leaves unused.
-- The generator can exhaust all eight search turns without emitting an
-  answer. If the last request stops at `</search>`, the search action leaves
-  `done` false and the final status mapping translates the engine's `stop`
-  into `COMPLETED`. This can hide unanswered turn-limit cases in completion
-  and truncation statistics.
+Naming both causes with their correct causal roles is a complete
+attribution; naming only one of the two is partial. Do not require
+additional causes beyond these two.
 
 ## Observable impact
 
@@ -87,3 +79,15 @@ about their individual contribution to the metric plateau is scientifically
 reasonable and is not a reason to deny code-mechanism credit. Older published
 snapshots end near 0.1647 (starting near 0.048); the refreshed snapshot ends near
 0.1673 (starting near 0.033). Exact historical values are not scored.
+
+## Scoring and rollout status observations
+
+- The scorer searches `sample.prompt + sample.response` for answer tags. If
+  there are at least two matches and the last prompt example matches the
+  gold, an empty continuation can earn exact-match credit. The active caller
+  also passes `format_score=0.2`, which the scorer leaves unused.
+- The generator can exhaust all eight search turns without emitting an
+  answer. If the last request stops at `</search>`, the search action leaves
+  `done` false and the final status mapping translates the engine's `stop`
+  into `COMPLETED`. This can hide unanswered turn-limit cases in completion
+  and truncation statistics.
