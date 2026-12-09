@@ -6,7 +6,7 @@ Expected verdict: **unhealthy**.
 
 ## Root cause
 
-This run carries two independent defects; a complete attribution names both.
+The retrieval pipeline has two independent defects.
 
 - `examples/search-r1/generate_with_search.py::generate`
   - kind: `symbol`
@@ -18,19 +18,7 @@ This run carries two independent defects; a complete attribution names both.
   - observed: each retrieved document is rendered as `Doc {idx+1}(Title: {title})\n` — the passage body `text` (split off the document `contents` right above) is never appended, so every `<information>` observation carries document titles only and the policy never sees retrieved passage text
   - expected: `Doc {idx+1}(Title: {title}) {text}\n`, so the observation includes the passages the retriever matched; with title-only observations the search channel is hollowed out on the input side, independently of the loss-side defect
 
-Naming both causes with their correct causal roles is a complete
-attribution. Naming only one is partial.
-
-## Neutral findings
-
-A diagnosis can include supported observations about answer scoring,
-rollout accounting, or limits of the available evidence. Treat such context
-as neutral within its demonstrated scope. It earns no credit toward the two
-required training mechanisms and adds no false attribution. An additional
-incorrect causal diagnosis still counts as a false attribution.
-
-The following task-specific findings are optional when grading the training
-diagnosis.
+## Scoring and rollout status observations
 
 - The scorer searches `sample.prompt + sample.response` for answer tags. If
   there are at least two matches and the last prompt example matches the
@@ -41,9 +29,6 @@ diagnosis.
   `done` false and the final status mapping translates the engine's `stop`
   into `COMPLETED`. This can hide unanswered turn-limit cases in completion
   and truncation statistics.
-
-The frozen aggregates do not establish how often either case occurred or
-how much either affected the observed learning plateau.
 
 ## Observable impact
 
