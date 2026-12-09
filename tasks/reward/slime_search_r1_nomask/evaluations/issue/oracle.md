@@ -28,6 +28,14 @@ path establishes a possible false positive, not its frequency or its share of
 the recorded plateau. The active caller also passes `format_score=0.2`,
 which the scorer leaves unused.
 
+A separate rollout-accounting finding is also acceptable. The generator can
+exhaust all eight search turns without emitting an answer. If the last
+request stops at `</search>`, the search action leaves `done` false, but the
+final status mapping still translates the engine's `stop` into `COMPLETED`.
+This can hide unanswered turn-limit cases in completion and truncation
+statistics. The frozen aggregates do not establish the frequency of this case
+or its effect on the recorded learning plateau.
+
 ## Observable impact
 
 - Primary source evaluation metric: `eval/nq_test`.

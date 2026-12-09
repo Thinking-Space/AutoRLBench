@@ -28,6 +28,17 @@
             "prompt-plus-response answer extraction can give exact-match credit to a matching prompt example",
             "the active reward caller passes format_score=0.2 but compute_score_em does not use that parameter"
           ]
+        },
+        {
+          "id": "E4",
+          "type": "code_symbol",
+          "canonical_name": "examples/search-r1/generate_with_search.py::generate (optional turn-limit completion-status accounting)",
+          "required": false,
+          "aliases": [
+            "an unanswered trajectory can exhaust the eight-turn search loop and be marked COMPLETED because the last search ended with engine finish reason stop",
+            "the generator may mark an eighth-turn search as completed even when the model has yet to give an answer",
+            "max-turn exhaustion without an answer uses the last engine stop reason for completion status"
+          ]
         }
       ],
       "core_mechanism_checks": [
@@ -97,6 +108,17 @@
         "the scorer can credit an empty continuation using the final prompt example when the concatenated prompt has at least two answer tags and that example matches the gold",
         "prompt-plus-response answer extraction can give exact-match credit to a matching prompt example",
         "the active reward caller passes format_score=0.2 but compute_score_em does not use that parameter"
+      ]
+    },
+    {
+      "id": "E4",
+      "type": "code_symbol",
+      "canonical_name": "examples/search-r1/generate_with_search.py::generate (optional turn-limit completion-status accounting)",
+      "required": false,
+      "aliases": [
+        "an unanswered trajectory can exhaust the eight-turn search loop and be marked COMPLETED because the last search ended with engine finish reason stop",
+        "the generator may mark an eighth-turn search as completed even when the model has yet to give an answer",
+        "max-turn exhaustion without an answer uses the last engine stop reason for completion status"
       ]
     }
   ],
