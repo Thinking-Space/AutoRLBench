@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contribute - AutoRLBench</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="styles.css?v=20261030-8">
+    <link rel="stylesheet" href="styles.css?v=20261209-3">
 </head>
 <body class="guide-page">
     <!-- Aurora orbs — decorative, hidden from assistive tech -->
@@ -480,12 +480,12 @@ metrics. Otherwise the run is scored 0.</pre>
                         <span>01</span>
                         <div>
                             <h3>Prepare</h3>
-                            <p>Assemble the recorded run as raw material — it does not have to be tidy, the packaging step sanitizes it. The full checklist and a suggested layout are in <a href="https://github.com/Thinking-Space/AutoRLBench/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>.</p>
+                            <p>The full checklist and a suggested layout are in <a href="https://github.com/Thinking-Space/AutoRLBench/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>.</p>
                         </div>
                     </div>
                     <div class="guide-file-rows">
-                        <div><span>Workspace</span>The code that reproduces the defect, plus that run's artifacts — logs, W&B, per-step metrics. The same tree with the fix, when you have it: anything else that differs confounds the comparison.</div>
-                        <div><span>Environment</span><p>Run your buggy run in one of the eight shared environments listed in <a href="https://github.com/Thinking-Space/AutoRLBench/blob/main/ENVIRONMENTS.md" target="_blank" rel="noopener noreferrer">ENVIRONMENTS.md</a> and ship that run's artifacts. There is no custom-image exception.</p></div>
+                        <div><span>Workspace</span>The source code and artifacts. The same tree with the fix, when you have it</div>
+                        <div><span>Environment</span><p>Run your buggy run in one of the eight shared environments listed in <a href="https://github.com/Thinking-Space/AutoRLBench/blob/main/ENVIRONMENTS.md" target="_blank" rel="noopener noreferrer">ENVIRONMENTS.md</a> and ship that run's artifacts.</p></div>
                         <div><span>README</span>The defect, the fix as a diff, the measured outcome of both arms, and every plausible-but-wrong diagnosis.</div>
                     </div>
                 </article>
@@ -494,29 +494,51 @@ metrics. Otherwise the run is scored 0.</pre>
                         <span>02</span>
                         <div>
                             <h3>Package with agent</h3>
-                            <p>Packaging runs inside a clone of this repository: the <a href="https://github.com/Thinking-Space/AutoRLBench/tree/main/skills/package-task" target="_blank" rel="noopener noreferrer">package-task</a> skill writes into <code>tasks/</code>, copies its scaffolding from an existing task, and hands the finished task to the <a href="https://github.com/Thinking-Space/AutoRLBench/tree/main/skills/validate-task" target="_blank" rel="noopener noreferrer">validate-task</a> review — and the generated task lands one <code>git push</code> away from a PR. Fork, then clone your fork and run the agent from the repo root:</p>
+                            <p>The <a href="https://github.com/Thinking-Space/AutoRLBench/tree/main/skills/package-task" target="_blank" rel="noopener noreferrer">package-task</a> skill does the packaging. Fork the repo, then run the agent:</p>
                         </div>
                         <button type="button" id="copy-agent-prompt">Copy</button>
                     </div>
                     <pre class="submit-git">git clone https://github.com/&lt;you&gt;/AutoRLBench.git
 cd AutoRLBench</pre>
-                    <p class="guide-muted">Keep the raw material outside <code>tasks/</code>, then paste this prompt:</p>
                     <pre id="agent-prompt">Package &lt;path-to-your_task&gt; as an AutoRLBench task using the package-task skill at skills/package-task in this repository.</pre>
-                    <p class="guide-muted">The agent decides whether the task is issue-only or gets a solution tier; the final gate is a READY verdict from validate-task.</p>
+                    <div class="submit-check" aria-labelledby="startup-check-title">
+                        <div class="submit-detail-head">
+                            <h4 id="startup-check-title">Check the run starts</h4>
+                            <span class="submit-detail-label">Before submission</span>
+                        </div>
+                        <pre><code>python3 -m autorlbench rerun tasks/&lt;type&gt;/&lt;task_id&gt;</code></pre>
+                        <div class="submit-check-log">
+                            <span class="submit-detail-label">Run log</span>
+                            <code>outputs/rerun/&lt;task_id&gt;/&lt;timestamp&gt;/rerun.log</code>
+                        </div>
+                        <p>Stop the run once a few training steps appear in this log.</p>
+                        <p class="submit-check-note"><code>validate-task</code> uses the log to confirm that the shared image and <code>prepare.sh</code> can start the experiment.</p>
+                    </div>
+                    <aside class="submit-hint" aria-labelledby="submission-hint-title">
+                        <h4 id="submission-hint-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-1.5-1-2.3-1.8-3.2a5.5 5.5 0 1 1 9.6 0C16 12.7 15 13.5 15 15"/></svg>Hint</h4>
+                        <p>Before submitting, let your agent try debugging a copy of the workspace in a fresh session (keep the answers hidden). If the agent finds the issue too easily, the task may not be difficult enough 🥲. </p><p><strong>Consider revising it before submission.</strong></p>
+                    </aside>
                 </article>
-                <article class="submit-way" id="pr">
+                <article class="submit-way" id="form">
                     <div class="submit-way-head">
                         <span>03</span>
                         <div>
-                            <h3>Pull request</h3>
-                            <p>The generated task is already inside your clone. Branch, commit, and push to your fork, then open the PR against <code>main</code> on <a href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer">Thinking-Space/AutoRLBench</a>. Include the raw material only if it is small enough to be useful as evidence.</p>
+                            <h3>Submit through Google Form</h3>
                         </div>
                     </div>
-                    <pre class="submit-git">git checkout -b contrib/your-task-name
-git add tasks/your-task-name
-git commit -m "Add your-task-name"
-git push -u origin contrib/your-task-name</pre>
-                    <p class="guide-muted">Before opening the PR, run <code>python3 -m autorlbench rerun tasks/&lt;type&gt;/&lt;task_id&gt;</code> until a few training steps appear in <code>outputs/rerun/&lt;task_id&gt;/&lt;timestamp&gt;/rerun.log</code>, then stop it. validate-task reads that output to confirm the shared image and <code>prepare.sh</code> can start the experiment.</p>
+                    <div class="submit-upload">
+                        <span class="submit-file-badge" aria-hidden="true">ZIP</span>
+                        <div class="submit-upload-copy">
+                            <span class="submit-detail-label">Your submission file</span>
+                            <code>./&lt;task_id&gt;.zip</code>
+                            <p>Upload the ZIP file with the complete task and workspace.</p>
+                        </div>
+                        <a class="submit-form-button" href="https://docs.google.com/forms/d/e/1FAIpQLSdi6zxX4vJZ__ns-gxWaxAzFakBmMEC9qcYYxP3gzMFBMXHVA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Open Google Form <span aria-hidden="true">&nearr;</span></a>
+                    </div>
+                    <p class="submit-privacy-note">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+                        <span>Please keep submitted tasks private, as they may be included in the benchmark's private set.</span>
+                    </p>
                 </article>
             </div>
         </section>
@@ -526,7 +548,7 @@ git push -u origin contrib/your-task-name</pre>
         <div class="footer-grid">
             <div class="footer-brand"><div class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></div><p>A benchmark and open call for reproducible RL runs.</p></div>
             <div class="footer-col"><h4>Benchmark</h4><a href="tasks.html">Tasks</a><a href="index.html#leaderboard">Leaderboard</a></div>
-            <div class="footer-col"><h4>Contact</h4><a href="#timeline">Timeline</a><a href="#levels">Issue and solution</a><a href="#prepare">Prepare</a><a href="#agent">Package with agent</a><a href="#pr">Pull request</a></div>
+            <div class="footer-col"><h4>Contact</h4><a href="#timeline">Timeline</a><a href="#levels">Issue and solution</a><a href="#prepare">Prepare</a><a href="#agent">Package with agent</a><a href="#form">Google Form</a></div>
         </div>
         <div class="footer-bottom">&copy; 2026 AutoRLBench. Released under Apache-2.0 License.</div>
     </footer>
