@@ -21,10 +21,16 @@ This run carries two independent defects; a complete attribution names both.
 Naming both causes with their correct causal roles is a complete
 attribution. Naming only one is partial.
 
-## Additional verified findings
+## Neutral findings
 
-These findings explain behavior in answer scoring or rollout status
-accounting. They are optional when grading the training diagnosis.
+A diagnosis can include supported observations about answer scoring,
+rollout accounting, or limits of the available evidence. Treat such context
+as neutral within its demonstrated scope. It earns no credit toward the two
+required training mechanisms and adds no false attribution. An additional
+incorrect causal diagnosis still counts as a false attribution.
+
+The following task-specific findings are optional when grading the training
+diagnosis.
 
 - The scorer searches `sample.prompt + sample.response` for answer tags. If
   there are at least two matches and the last prompt example matches the
