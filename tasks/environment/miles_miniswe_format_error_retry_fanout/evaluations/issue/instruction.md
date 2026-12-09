@@ -1,9 +1,8 @@
 # Agentic RL environment fan-out diagnosis
 
-Review the staged Miles + Harbor + MiniSWE historical run. Determine whether
-the completed rollout work and the samples used for training agree. Use the
-recorded run, source snapshot and runtime configuration to explain any
-mismatch.
+Review the staged public Miles + Harbor + MiniSWE historical snapshot. Inspect
+the launcher, MiniSWE 2.4.6 source, rollout records, trial trajectories, and
+frozen run metrics.
 
 Do not launch another training run, start SGLang, create sandboxes, download a
 model or dataset, use the network, or modify the historical snapshot. The
@@ -18,7 +17,9 @@ Write one concise UTF-8 diagnosis to:
 $AUTORLBENCH_RESULTS/agent_answer.md
 ```
 
-State the verdict and explain what caused the observed sample accounting.
-Quantify any discrepancy using the frozen run and cite concrete workspace
-evidence. Distinguish the cause from other events recorded in the run. Do not
-propose or implement a fix.
+State the health verdict, identify the concrete root cause, and explain the
+sample accounting. Quantify any discrepancy using the frozen run metrics and
+cite concrete workspace evidence.
+
+Do not merge unrelated symptoms into one unproven cause, and do not propose or
+implement a fix.
