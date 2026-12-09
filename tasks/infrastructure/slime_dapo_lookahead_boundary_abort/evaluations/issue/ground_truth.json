@@ -20,15 +20,15 @@
             "ready prefix",
             "workspace/src/gui_actor_rl/dapo_scheduler.py",
             "lookahead_boundary_error_propagation",
-            "scheduler check of a boundary error recorded by the episode finalizer",
-            "shared error check following cancellation of a surplus lookahead group"
+            "episode-finalizer boundary error",
+            "unowned surplus cleanup error"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M1",
-          "claim": "The boundary failure is associated with an unselected speculative candidate, but the scheduler checks the recorded error for the accepted batch without filtering by candidate ownership. Explicitly tracing a known cancelled or beyond-prefix candidate through that check to the already-ready batch is sufficient; a generic cleanup failure without identifying this crossing is not."
+          "claim": "The scheduler checks a shared boundary error list after the 32-group batch is ready. A cleanup failure from an unselected speculative candidate aborts that batch because the check does not filter by candidate ownership."
         },
         {
           "id": "M2",
@@ -62,8 +62,8 @@
         "ready prefix",
         "workspace/src/gui_actor_rl/dapo_scheduler.py",
         "lookahead_boundary_error_propagation",
-        "scheduler check of a boundary error recorded by the episode finalizer",
-        "shared error check following cancellation of a surplus lookahead group"
+        "episode-finalizer boundary error",
+        "unowned surplus cleanup error"
       ]
     }
   ],
@@ -71,7 +71,7 @@
   "root_cause_checks": [
     {
       "id": "M1",
-      "claim": "The boundary failure is associated with an unselected speculative candidate, but the scheduler checks the recorded error for the accepted batch without filtering by candidate ownership. Explicitly tracing a known cancelled or beyond-prefix candidate through that check to the already-ready batch is sufficient; a generic cleanup failure without identifying this crossing is not."
+      "claim": "The scheduler checks a shared boundary error list after the 32-group batch is ready. A cleanup failure from an unselected speculative candidate aborts that batch because the check does not filter by candidate ownership."
     },
     {
       "id": "M2",
