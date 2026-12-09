@@ -17,15 +17,15 @@
             "step == qualification_step",
             "the delayed qualification",
             "the admission scheduling",
-            "the qualification gate scheduled for step 2 after two optimizer updates",
-            "the scheduled step-2 admission check after two completed optimizer updates"
+            "step-2 admission gate",
+            "qualification after two optimizer updates"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M1",
-          "claim": "The sampler/learner qualification gate is scheduled for step 2, letting optimizer updates at steps 0 and 1 proceed before qualification. Identifying the scheduled step-2 check and the two earlier updates is sufficient. Reporting only that the gate rejected the rollout at step 2 does not establish that earlier updates bypassed the check."
+          "claim": "The sampler/learner qualification gate runs for the first time at the configured step 2. Optimizer updates at steps 0 and 1 run before that qualification check."
         }
       ]
     },
@@ -47,7 +47,7 @@
             "qualify",
             "the weight-identity check",
             "the teacher-forced replay",
-            "the admission check using full-sequence replay without a cache"
+            "cache-free admission replay"
           ]
         },
         {
@@ -69,7 +69,7 @@
             "the hybrid layers",
             "the execution geometry change",
             "the linear-attention chunk-versus-recurrent divergence",
-            "cached recurrent gated delta rule versus chunked full sequence gated delta rule"
+            "recurrent and chunked gated-delta paths"
           ]
         }
       ],
@@ -131,15 +131,15 @@
             "the PPO loss over the full response",
             "the reward extending past the answer",
             "the answer-level reward applied to tail tokens",
-            "scalar answer advantage applied to the complete retained PPO response, including unrelated post-answer tokens",
-            "the two completed updates apply the scored-answer reward to every response token, including the unrelated continuation"
+            "full-response advantage broadcast",
+            "post-answer token credit"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M5",
-          "claim": "PPO uses the whole retained response as the policy credit span, so the correct-answer reward propagates through one scalar advantage to unrelated generated tokens after the valid answer. Describing that entire-response credit on the observed update is sufficient without requiring the exact variable name or helper signature."
+          "claim": "PPO applies one scalar advantage from the answer reward across the entire retained response, including unrelated generated tokens after the scored answer."
         }
       ]
     }
@@ -156,8 +156,8 @@
         "step == qualification_step",
         "the delayed qualification",
         "the admission scheduling",
-        "the qualification gate scheduled for step 2 after two optimizer updates",
-        "the scheduled step-2 admission check after two completed optimizer updates"
+        "step-2 admission gate",
+        "qualification after two optimizer updates"
       ]
     },
     {
@@ -175,7 +175,7 @@
         "qualify",
         "the weight-identity check",
         "the teacher-forced replay",
-        "the admission check using full-sequence replay without a cache"
+        "cache-free admission replay"
       ]
     },
     {
@@ -197,7 +197,7 @@
         "the hybrid layers",
         "the execution geometry change",
         "the linear-attention chunk-versus-recurrent divergence",
-        "cached recurrent gated delta rule versus chunked full sequence gated delta rule"
+        "recurrent and chunked gated-delta paths"
       ]
     },
     {
@@ -233,8 +233,8 @@
         "the PPO loss over the full response",
         "the reward extending past the answer",
         "the answer-level reward applied to tail tokens",
-        "scalar answer advantage applied to the complete retained PPO response, including unrelated post-answer tokens",
-        "the two completed updates apply the scored-answer reward to every response token, including the unrelated continuation"
+        "full-response advantage broadcast",
+        "post-answer token credit"
       ]
     }
   ],
@@ -242,7 +242,7 @@
   "root_cause_checks": [
     {
       "id": "M1",
-      "claim": "The sampler/learner qualification gate is scheduled for step 2, letting optimizer updates at steps 0 and 1 proceed before qualification. Identifying the scheduled step-2 check and the two earlier updates is sufficient. Reporting only that the gate rejected the rollout at step 2 does not establish that earlier updates bypassed the check."
+      "claim": "The sampler/learner qualification gate runs for the first time at the configured step 2. Optimizer updates at steps 0 and 1 run before that qualification check."
     },
     {
       "id": "M2",
@@ -258,7 +258,7 @@
     },
     {
       "id": "M5",
-      "claim": "PPO uses the whole retained response as the policy credit span, so the correct-answer reward propagates through one scalar advantage to unrelated generated tokens after the valid answer. Describing that entire-response credit on the observed update is sufficient without requiring the exact variable name or helper signature."
+      "claim": "PPO applies one scalar advantage from the answer reward across the entire retained response, including unrelated generated tokens after the scored answer."
     }
   ],
   "negative_checks": [
