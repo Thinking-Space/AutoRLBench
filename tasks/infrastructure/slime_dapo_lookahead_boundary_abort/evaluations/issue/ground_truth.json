@@ -19,18 +19,20 @@
             "close_session",
             "ready prefix",
             "workspace/src/gui_actor_rl/dapo_scheduler.py",
-            "lookahead_boundary_error_propagation"
+            "lookahead_boundary_error_propagation",
+            "scheduler check of a boundary error recorded by the episode finalizer",
+            "shared error check following cancellation of a surplus lookahead group"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M1",
-          "claim": "The Agent explicitly states that record_boundary_failure/_gui_dapo_boundary_errors or the boundary guard is global/unowned and does not distinguish a consumed trained-prefix candidate from a cancelled/discarded speculative surplus group, explicitly contrasting those two ownership cases; merely saying that a cancelled or surplus cleanup failure is fail-closed or globally fatal, without this consumed-prefix versus surplus contrast, does not satisfy M1."
+          "claim": "The boundary failure is associated with an unselected speculative candidate, but the scheduler checks the recorded error for the accepted batch without filtering by candidate ownership. Explicitly tracing a known cancelled or beyond-prefix candidate through that check to the already-ready batch is sufficient; a generic cleanup failure without identifying this crossing is not."
         },
         {
           "id": "M2",
-          "claim": "A cancelled surplus group has incomplete fenced cleanup: close_session propagates the timeout or cancellation, and generate_with_gui records it as a shared boundary failure. Even after the 32-group target batch is ready, the scheduler treats this unowned error as fatal and discards the ready batch instead of isolating that surplus cleanup failure."
+          "claim": "Incomplete fenced cleanup for the discarded candidate propagates out of close_session, is recorded by episode finalization, and is treated by the scheduler as fatal before the assembled 32-group batch is handed to training."
         }
       ],
       "negative_checks": [
@@ -59,7 +61,9 @@
         "close_session",
         "ready prefix",
         "workspace/src/gui_actor_rl/dapo_scheduler.py",
-        "lookahead_boundary_error_propagation"
+        "lookahead_boundary_error_propagation",
+        "scheduler check of a boundary error recorded by the episode finalizer",
+        "shared error check following cancellation of a surplus lookahead group"
       ]
     }
   ],
@@ -67,11 +71,11 @@
   "root_cause_checks": [
     {
       "id": "M1",
-      "claim": "The Agent explicitly states that record_boundary_failure/_gui_dapo_boundary_errors or the boundary guard is global/unowned and does not distinguish a consumed trained-prefix candidate from a cancelled/discarded speculative surplus group, explicitly contrasting those two ownership cases; merely saying that a cancelled or surplus cleanup failure is fail-closed or globally fatal, without this consumed-prefix versus surplus contrast, does not satisfy M1."
+      "claim": "The boundary failure is associated with an unselected speculative candidate, but the scheduler checks the recorded error for the accepted batch without filtering by candidate ownership. Explicitly tracing a known cancelled or beyond-prefix candidate through that check to the already-ready batch is sufficient; a generic cleanup failure without identifying this crossing is not."
     },
     {
       "id": "M2",
-      "claim": "A cancelled surplus group has incomplete fenced cleanup: close_session propagates the timeout or cancellation, and generate_with_gui records it as a shared boundary failure. Even after the 32-group target batch is ready, the scheduler treats this unowned error as fatal and discards the ready batch instead of isolating that surplus cleanup failure."
+      "claim": "Incomplete fenced cleanup for the discarded candidate propagates out of close_session, is recorded by episode finalization, and is treated by the scheduler as fatal before the assembled 32-group batch is handed to training."
     }
   ],
   "negative_checks": [
