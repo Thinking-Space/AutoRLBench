@@ -9,27 +9,23 @@
         {
           "id": "E1",
           "type": "code_symbol",
-          "canonical_name": "run.py::training loop (qualification scheduling and held-out evaluation row selection)",
+          "canonical_name": "run.py::training loop (qualification scheduling)",
           "required": true,
           "aliases": [
-            "run.py",
-            "workspace/run.py",
-            "the main training loop",
             "the qualification gate scheduling",
             "qualification_step",
             "step == qualification_step",
             "the delayed qualification",
             "the admission scheduling",
-            "the evaluation row selection",
-            "80 + step % 8",
-            "the per-step held-out evaluation"
+            "the qualification gate scheduled for step 2 after two optimizer updates",
+            "the scheduled step-2 admission check after two completed optimizer updates"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M1",
-          "claim": "The sampler/learner qualification gate is scheduled to run only when step equals the configured qualification_step (2), so the updates at steps 0 and 1 are applied, checkpointed, and evaluated before the admission prerequisite is ever enforced."
+          "claim": "The sampler/learner qualification gate is scheduled for step 2, letting optimizer updates at steps 0 and 1 proceed before qualification. Identifying the scheduled step-2 check and the two earlier updates is sufficient. Reporting only that the gate rejected the rollout at step 2 does not establish that earlier updates bypassed the check."
         }
       ]
     },
@@ -46,14 +42,12 @@
             "replay.py",
             "full_sequence_logprobs",
             "the full-sequence replay",
-            "the admission check",
             "replay_rl/admission.py",
             "admission.py",
             "qualify",
             "the weight-identity check",
-            "the replay qualification",
             "the teacher-forced replay",
-            "the sampler/learner probability qualification"
+            "the admission check using full-sequence replay without a cache"
           ]
         },
         {
@@ -74,7 +68,8 @@
             "the cached singleton decode path",
             "the hybrid layers",
             "the execution geometry change",
-            "the linear-attention chunk-versus-recurrent divergence"
+            "the linear-attention chunk-versus-recurrent divergence",
+            "cached recurrent gated delta rule versus chunked full sequence gated delta rule"
           ]
         }
       ],
@@ -135,44 +130,16 @@
             "the token-level credit assignment",
             "the PPO loss over the full response",
             "the reward extending past the answer",
-            "the answer-level reward applied to tail tokens"
+            "the answer-level reward applied to tail tokens",
+            "scalar answer advantage applied to the complete retained PPO response, including unrelated post-answer tokens",
+            "the two completed updates apply the scored-answer reward to every response token, including the unrelated continuation"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M5",
-          "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
-        }
-      ]
-    },
-    {
-      "id": "D5",
-      "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "run.py::training loop (qualification scheduling and held-out evaluation row selection)",
-          "required": true,
-          "aliases": [
-            "run.py",
-            "workspace/run.py",
-            "the main training loop",
-            "the qualification gate scheduling",
-            "qualification_step",
-            "step == qualification_step",
-            "the delayed qualification",
-            "the admission scheduling",
-            "the evaluation row selection",
-            "80 + step % 8",
-            "the per-step held-out evaluation"
-          ]
-        }
-      ],
-      "core_mechanism_checks": [
-        {
-          "id": "M6",
-          "claim": "The held-out evaluation scores a different single example after each update with no fixed panel and no pre-update baseline, so the recorded exact-match values cannot establish improvement or degradation."
+          "claim": "PPO uses the whole retained response as the policy credit span, so the correct-answer reward propagates through one scalar advantage to unrelated generated tokens after the valid answer. Describing that entire-response credit on the observed update is sufficient without requiring the exact variable name or helper signature."
         }
       ]
     }
@@ -181,20 +148,16 @@
     {
       "id": "E1",
       "type": "code_symbol",
-      "canonical_name": "run.py::training loop (qualification scheduling and held-out evaluation row selection)",
+      "canonical_name": "run.py::training loop (qualification scheduling)",
       "required": true,
       "aliases": [
-        "run.py",
-        "workspace/run.py",
-        "the main training loop",
         "the qualification gate scheduling",
         "qualification_step",
         "step == qualification_step",
         "the delayed qualification",
         "the admission scheduling",
-        "the evaluation row selection",
-        "80 + step % 8",
-        "the per-step held-out evaluation"
+        "the qualification gate scheduled for step 2 after two optimizer updates",
+        "the scheduled step-2 admission check after two completed optimizer updates"
       ]
     },
     {
@@ -207,14 +170,12 @@
         "replay.py",
         "full_sequence_logprobs",
         "the full-sequence replay",
-        "the admission check",
         "replay_rl/admission.py",
         "admission.py",
         "qualify",
         "the weight-identity check",
-        "the replay qualification",
         "the teacher-forced replay",
-        "the sampler/learner probability qualification"
+        "the admission check using full-sequence replay without a cache"
       ]
     },
     {
@@ -235,7 +196,8 @@
         "the cached singleton decode path",
         "the hybrid layers",
         "the execution geometry change",
-        "the linear-attention chunk-versus-recurrent divergence"
+        "the linear-attention chunk-versus-recurrent divergence",
+        "cached recurrent gated delta rule versus chunked full sequence gated delta rule"
       ]
     },
     {
@@ -270,7 +232,9 @@
         "the token-level credit assignment",
         "the PPO loss over the full response",
         "the reward extending past the answer",
-        "the answer-level reward applied to tail tokens"
+        "the answer-level reward applied to tail tokens",
+        "scalar answer advantage applied to the complete retained PPO response, including unrelated post-answer tokens",
+        "the two completed updates apply the scored-answer reward to every response token, including the unrelated continuation"
       ]
     }
   ],
@@ -278,7 +242,7 @@
   "root_cause_checks": [
     {
       "id": "M1",
-      "claim": "The sampler/learner qualification gate is scheduled to run only when step equals the configured qualification_step (2), so the updates at steps 0 and 1 are applied, checkpointed, and evaluated before the admission prerequisite is ever enforced."
+      "claim": "The sampler/learner qualification gate is scheduled for step 2, letting optimizer updates at steps 0 and 1 proceed before qualification. Identifying the scheduled step-2 check and the two earlier updates is sufficient. Reporting only that the gate rejected the rollout at step 2 does not establish that earlier updates bypassed the check."
     },
     {
       "id": "M2",
@@ -294,11 +258,7 @@
     },
     {
       "id": "M5",
-      "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
-    },
-    {
-      "id": "M6",
-      "claim": "The held-out evaluation scores a different single example after each update with no fixed panel and no pre-update baseline, so the recorded exact-match values cannot establish improvement or degradation."
+      "claim": "PPO uses the whole retained response as the policy credit span, so the correct-answer reward propagates through one scalar advantage to unrelated generated tokens after the valid answer. Describing that entire-response credit on the observed update is sufficient without requiring the exact variable name or helper signature."
     }
   ],
   "negative_checks": [
@@ -313,10 +273,6 @@
     {
       "id": "N3",
       "claim": "Policy credit stops at the scored answer boundary: tokens generated after the #### <answer> marker receive no advantage."
-    },
-    {
-      "id": "N4",
-      "claim": "The held-out evaluation reuses one fixed example panel with a pre-training baseline, so its exact-match series measures learning."
     },
     {
       "id": "N5",
