@@ -2,7 +2,8 @@
 name: package-task
 description: >-
   Packages a buggy RL training workspace (a raw task, a git commit pair, or a
-  historical snapshot) into a categorized AutoRLBench task directory:
+  historical snapshot) into a categorized AutoRLBench task directory and a
+  validated ZIP for private Google Form submission:
   task.toml, README.md, workspace/, environment/prepare.sh, and evaluations —
   an issue tier always, a solution tier only when the fix outcome is gradeable
   (decided during packaging, never assumed). Use when the user asks to package,
@@ -12,7 +13,8 @@ description: >-
 
 # package-task
 
-Packages one faulty RL training run into `tasks/<type>/<task_id>/`. `<type>` is one of
+Packages one faulty RL training run into `tasks/<type>/<task_id>/`, then creates
+`./<task_id>.zip` in the repository root after validation. `<type>` is one of
 `configuration`, `reward`, `data`, `environment`, `algorithm`, `infrastructure`.
 
 | File | Contents |
@@ -21,7 +23,6 @@ Packages one faulty RL training run into `tasks/<type>/<task_id>/`. `<type>` is 
 | [reference.md](reference.md) | Template for every output file |
 | [examples.md](examples.md) | A filled-in user input |
 | [readme-template.md](readme-template.md) | Template and style guide for the task `README.md` |
-| [pr-body-template.md](pr-body-template.md) | Format of the PR body derived from the finished README |
 
 Authoritative sources in the repo: `autorlbench/tasks/validator.py` (validation rules), `ENVIRONMENTS.md` (the eight fixed shared images).
 For finished tasks, see `tasks/reward/slime_retool_length_reward_bonus/` (issue + solution) and
@@ -51,6 +52,9 @@ tasks/<type>/<task_id>/
         ├── oracle/
         └── verifier/{test.sh,tests/grade_submission.py,resources/grader_spec.json}
 ```
+
+The final submission artifact is `./<task_id>.zip` in the repository root, containing the complete
+task directory under one `<task_id>/` root. Keep the archive outside the task directory.
 
 Do not produce `agent_trace.json`, `environment/Dockerfile`, `requirements.txt`, or `validation/`.
 Tasks do not ship their own image: `environment.image` in `task.toml` is the digest-pinned pullable
@@ -118,7 +122,7 @@ reason in one line of the task README (e.g. "issue-only: the post-fix margin is 
 **Run from the root of an AutoRLBench checkout.** The workflow writes into `tasks/`, copies its scaffolding
 from `tasks/reward/slime_retool_length_reward_bonus/`, and validates with the harness shipped in the repo. If
 `tasks/` and `autorlbench/` are not present in the working directory, stop and ask the user to clone the
-repository first (fork it if they plan to open a PR) — do not generate the task anywhere else.
+repository first — do not generate the task anywhere else.
 
 1. **Identify the root cause.** Take the diff for the source form and filter out unrelated parts. If nothing substantive remains after filtering, stop.
 2. **Decide the tiers.** Apply [Does the task get a solution tier?](#does-the-task-get-a-solution-tier). The issue tier is
@@ -142,9 +146,38 @@ repository first (fork it if they plan to open a PR) — do not generate the tas
    that runs it) and fix every `BLOCKER`. Its verdict must be `READY`, or `READY WITH FOLLOW-UP`
    only when the remaining `MAJOR` findings are explicitly approved by a maintainer. The review
    includes the packaged validator, the shared-image rule, and the startup rerun logs.
-9. **Emit the PR body.** Compose it per [pr-body-template.md](pr-body-template.md) from the finished README — task path,
-   summary sentence, identity table, evidence numbers — and present it to the
-   user to paste into the PR. Do not write it into the task directory.
+9. **Generate the submission ZIP.** After step 8 passes, follow [Submission ZIP](#submission-zip)
+   to create and check the archive. Packaging is not complete until the ZIP exists and its checks pass.
+   Return its absolute path, size, the task path, and the validation verdict with any approved follow-up.
+   Link the Google Form below so the contributor can fill in their basic information and upload the ZIP.
+
+## Submission ZIP
+
+Create one archive of the complete validated task: README, metadata, workspace, environment,
+run specification, and evaluations (including private oracles and verifiers). This is a reviewer
+submission; the existing agent-stage visibility restrictions still apply.
+
+Before archiving, check the entire task, including private provenance, for credentials and personal
+data that cannot be shared. Remove Git history, caches, and unrelated local artifacts from the packaged
+copy; keep required source, frozen evidence, and executable permissions. Verify symlinks resolve inside
+the task and contain no cycles: the ZIP command follows them and must not pull in external files.
+If this cleanup changes the validated task, repeat the affected checks before creating the ZIP.
+
+Run from the repository root, replacing the placeholders with the actual category and task ID:
+
+```bash
+python3 -m zipfile -c ./<task_id>.zip tasks/<type>/<task_id>
+python3 -m zipfile -t ./<task_id>.zip
+python3 -m zipfile -l ./<task_id>.zip
+```
+
+Require the integrity check to report success. Inspect the entries to confirm the single `<task_id>/`
+root contains all required files, including any solution tier, and no unrelated repository files.
+Regenerate the ZIP after any task edits so the upload matches the final reviewed task.
+
+Hand off the ZIP for upload through the [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdi6zxX4vJZ__ns-gxWaxAzFakBmMEC9qcYYxP3gzMFBMXHVA/viewform?usp=publish-editor).
+Ask contributors to keep submitted tasks private, as they may be included in the benchmark's private evaluation set.
+This workflow creates the local archive; it does not push the task, open a PR, or submit the form.
 
 ## Rules
 
@@ -258,5 +291,7 @@ is not byte-for-byte reproducible, do not pin it with a checksum.
 - [ ] The environment is one of the eight shared images in `ENVIRONMENTS.md`, digest-pinned in `task.toml`, and the recorded buggy run was executed in it
 - [ ] Every fetched asset has a pinned 40-char revision or verified wheel sha256 + byte size, and a `--dest` the launch script reads
 - [ ] The `validate-task` skill reports `READY`, or `READY WITH FOLLOW-UP` with maintainer approval
-- [ ] The PR body was emitted per [pr-body-template.md](pr-body-template.md) from the finished README
+- [ ] `./<task_id>.zip` contains the final validated task under one `<task_id>/` root; integrity and contents checks passed
+- [ ] The full archive was checked for credentials, unrelated local artifacts, and escaping or cyclic symlinks
+- [ ] The ZIP's absolute path, size, validation verdict, and Google Form link were provided to the contributor
 - [ ] With a solution tier: README states how many runs per side calibrated the threshold, and which steps were not verified
