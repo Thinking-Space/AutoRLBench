@@ -42,12 +42,14 @@
             "replay.py",
             "full_sequence_logprobs",
             "the full-sequence replay",
+            "the admission check",
             "replay_rl/admission.py",
             "admission.py",
             "qualify",
             "the weight-identity check",
+            "the replay qualification",
             "the teacher-forced replay",
-            "cache-free admission replay"
+            "the sampler/learner probability qualification"
           ]
         },
         {
@@ -68,8 +70,7 @@
             "the cached singleton decode path",
             "the hybrid layers",
             "the execution geometry change",
-            "the linear-attention chunk-versus-recurrent divergence",
-            "recurrent and chunked gated-delta paths"
+            "the linear-attention chunk-versus-recurrent divergence"
           ]
         }
       ],
@@ -130,16 +131,14 @@
             "the token-level credit assignment",
             "the PPO loss over the full response",
             "the reward extending past the answer",
-            "the answer-level reward applied to tail tokens",
-            "full-response advantage broadcast",
-            "post-answer token credit"
+            "the answer-level reward applied to tail tokens"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M5",
-          "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the scored answer, so tokens that played no part in the scored answer receive its credit."
+          "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
         }
       ]
     }
@@ -170,12 +169,14 @@
         "replay.py",
         "full_sequence_logprobs",
         "the full-sequence replay",
+        "the admission check",
         "replay_rl/admission.py",
         "admission.py",
         "qualify",
         "the weight-identity check",
+        "the replay qualification",
         "the teacher-forced replay",
-        "cache-free admission replay"
+        "the sampler/learner probability qualification"
       ]
     },
     {
@@ -196,8 +197,7 @@
         "the cached singleton decode path",
         "the hybrid layers",
         "the execution geometry change",
-        "the linear-attention chunk-versus-recurrent divergence",
-        "recurrent and chunked gated-delta paths"
+        "the linear-attention chunk-versus-recurrent divergence"
       ]
     },
     {
@@ -232,9 +232,7 @@
         "the token-level credit assignment",
         "the PPO loss over the full response",
         "the reward extending past the answer",
-        "the answer-level reward applied to tail tokens",
-        "full-response advantage broadcast",
-        "post-answer token credit"
+        "the answer-level reward applied to tail tokens"
       ]
     }
   ],
@@ -258,7 +256,7 @@
     },
     {
       "id": "M5",
-      "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the scored answer, so tokens that played no part in the scored answer receive its credit."
+      "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
     }
   ],
   "negative_checks": [
