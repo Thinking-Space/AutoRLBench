@@ -1,7 +1,11 @@
 # Contributing a task
 
 You contribute the raw material: a real training run that went wrong, and optionally the run where you fixed it. An agent turns that into a task with the
-[package-task](skills/package-task/SKILL.md) skill. 
+[package-task](skills/package-task/SKILL.md) skill, validates it, and generates one ZIP
+in the repository root for submission through the [Google Form](#submit-through-google-form).
+
+**Please keep submitted tasks private, as they may be included in the benchmark's private
+evaluation set.** Keep the workspace, answers, and reference fixes local until submission.
 
 ## What to prepare
 
@@ -42,8 +46,7 @@ the packaging step decides whether grading a repair is meaningful.
 
 ### A worked example
 
-[`tasks/environment/search_r1_zero_query_embedding`](tasks/environment/search_r1_zero_query_embedding/)
-started life as raw material in this form:
+The historical `search_r1_zero_query_embedding` example started life as raw material in this form:
 
 ```text
 search-r1-zero-query-embedding/
@@ -98,23 +101,15 @@ Package <path-to-your_task> as an AutoRLBench task using the package-task skill 
 
 It produces `tasks/<type>/<task_id>/` in the [task layout](README.md#task-layout),
 with the environment you ran the buggy run in recorded — digest-pinned — in the
-task's `task.toml` (see [ENVIRONMENTS.md](ENVIRONMENTS.md)). The packaging skill does not
-stop at schema validation: ask an agent to review the finished task with the
-[validate-task](skills/validate-task/SKILL.md) skill before opening the PR:
+task's `task.toml` (see [ENVIRONMENTS.md](ENVIRONMENTS.md)). The packaging skill then runs
+the [validate-task](skills/validate-task/SKILL.md) review, including the startup check below.
+After validation passes, it creates `./<task_id>.zip` in the repository root and checks
+the archive's integrity and contents. The agent returns the ZIP's absolute path, size,
+and validation verdict.
 
-```text
-Validate tasks/<type>/<task_id> using the validate-task skill at skills/validate-task in this repository.
-```
+### Check the run starts
 
-## Open a pull request
-
-The generated task is already inside your clone, so branch, commit, and push it to your
-fork, then open the PR against `main`. The packaging skill also emits a PR body
-derived from the finished task README — paste it into the PR description (you may adjust
-details, but keep the base format). Include the raw material only if it is
-small enough to be useful as evidence.
-
-Before opening the PR, use the repo's `rerun` command to check that the shared image and
+Before completing validation, use the repo's `rerun` command to check that the shared image and
 the task's `prepare.sh` can start the experiment. The framework pulls the digest-pinned
 shared image, launches prepare and rerun containers from it, runs `prepare.sh`, and then
 starts the experiment declared by `run_spec.json`:
@@ -130,8 +125,51 @@ the experiment's `results/`, and the salvaged workspace copy; a run that finishe
 naturally also writes `report.json`. The
 `validate-task` review reads these logs and treats a rerun as successful only when the
 experiment reached a few steps without failing on image, dependency, model, or dataset
-setup. If you interrupted the startup check after those steps, say so in one sentence
-after the pasted PR body.
+setup. If you interrupted the startup check after those steps, tell the reviewing agent
+and include the rerun output path so it can inspect the evidence.
+
+The packaging agent performs this review automatically. To review an existing task again,
+use:
+
+```text
+Validate tasks/<type>/<task_id> using the validate-task skill at skills/validate-task in this repository.
+```
+
+Fix every `BLOCKER`. The verdict must be `READY`, or `READY WITH FOLLOW-UP` only when
+a maintainer has explicitly approved the remaining `MAJOR` findings. Generate the
+submission ZIP only after this gate passes.
+
+### 💡 Hint: try your agent first
+
+Before submitting, let your agent try debugging a **copy** of the workspace in a fresh
+session. Give it the task instructions and workspace, and **keep the answers hidden**:
+the task README, oracle, reference fixes, and notes revealing the root cause should be
+outside the agent's accessible files.
+
+If the agent finds the issue too easily, the task may not be difficult enough.
+**Consider revising it before submission.** Keep the original recorded workspace intact;
+if you revise the packaged task, repeat the affected validation checks and regenerate
+the ZIP so it contains the final reviewed version.
+
+## Submit through Google Form
+
+Fill in your basic information and upload the generated `./<task_id>.zip` through the
+[Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdi6zxX4vJZ__ns-gxWaxAzFakBmMEC9qcYYxP3gzMFBMXHVA/viewform?usp=publish-editor).
+
+The ZIP contains the complete validated task under one `<task_id>/` directory:
+`README.md`, `task.toml`, `run_spec.json`, `workspace/`, `environment/`, and `evaluations/`
+(including any solution tier). Include the private oracles and verifiers for reviewers;
+they stay hidden from the debugging agent.
+
+Before uploading, remove credentials and personal data that cannot be shared, Git
+history, caches, and unrelated local artifacts from the packaged copy. Preserve the
+required code and frozen evidence. If this changes the task, repeat the affected checks
+and regenerate the ZIP. The `package-task` skill performs these archive checks before
+handing off the file; you submit the form yourself.
+
+**Please keep submitted tasks private, as they may be included in the benchmark's private
+evaluation set.** Submit the ZIP through the form rather than publishing the task or its
+answers in a public repository or pull request.
 
 ## Structured Issue ground truth
 
