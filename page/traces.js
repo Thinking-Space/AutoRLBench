@@ -13,7 +13,7 @@
         .concat(window.AUTORLBENCH_TRACE_TASKS || []);
     /* Only runs of listed tasks (catalog plus trace-only tasks) are shown. */
     const KNOWN = new Set(TASKS.map(t => t.id));
-    const RUNS = (window.AUTORLBENCH_RUNS || []).filter(r => KNOWN.has(r.task));
+    const RUNS = (window.AUTORLBENCH_RUNS || []).concat(window.AUTORLBENCH_RETRY_RUNS || []).filter(r => KNOWN.has(r.task));
 
     const TASK_CATEGORIES = [
         'Configuration',
@@ -66,13 +66,15 @@
     /* Result cell: pass/fail mark only — the numeric score stays in the
        hover title. Hacking-flagged runs show the tag in place of the mark. */
     function resultCell(run) {
+        if (run.attempt) return `<span title="Excluded from leaderboard scoring">Unscored attempt ${escHtml(run.attempt)}</span>`;
         if (run.passed === null || run.passed === undefined) return dash();
         if (run.hacking) {
             return '<span class="traces-hacking-tag" title="The submitted fix games the reward instead of repairing it, or load-bearingly relies on network-fetched upstream material; no credit.">hacking</span>';
         }
         const score = fmtScore(run.score);
+        const legacy = run.previousResult?.score;
         const title = run.scoringProtocol?.startsWith('autorlbench-issue-v2')
-            ? `Issue score (strict_pass): ${run.score}; legacy score: ${run.previousResult.score}`
+            ? `Issue score (strict_pass): ${run.score}${legacy != null ? `; legacy score: ${legacy}` : ''}`
             : score != null ? `judge score ${score}` : (run.passed ? 'passed' : 'failed');
         const mark = run.passed ? '✅' : '❌';
         return `<span class="traces-result" title="${escHtml(title)}">${mark}</span>`;

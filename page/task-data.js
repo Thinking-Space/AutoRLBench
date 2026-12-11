@@ -948,5 +948,49 @@ window.AUTORLBENCH_TASKS = [
     "brief": "Training a tool-using GRPO agent to answer university-founding-year questions with a registry lookup tool. Three independent defects corrupt every learning signal while every logged metric stays normal: the accuracy reward scores only the first message of each multi-turn completion (the tool call, never the final answer); the completion mask cuts only at the tokenizer EOS, so turns that stop at the tool-call marker keep their right padding in the conversation and the loss; and the float32 branch of the log-prob gather rebinds the requested token ids to the argmax indices, so the policy gradient follows the most likely token instead of the sampled one. Two of the three are unmodified upstream TRL behaviors at the vendored commit.",
     "issue": "Step-20 held-out accuracy stays at 0.1641 (21/128) against 0.9688 in the fully repaired control; training reward is exactly zero on 15 of 20 steps while the answer rate stays above 0.93 and no tool call ever fails. The logged rollouts show tool-using completions with the correct final boxed answer receiving accuracy_reward 0.0 with answer_parsed [unparseable].",
     "solution": "Repair all three defects (score the final assistant message, end the completion mask at the configured stop set, restore the requested-token gather). The grader replays the 20-step run and re-scores the step-20 held-out dump against the SHA-pinned evaluation set; the threshold 0.7 (90/128) sits between the best partial repair (0.4844, two of three behaviors) and every complete repair (0.93-0.99)."
+  },
+  {
+    "id": "environment/tianshou_ppo_shmem_dict_obs_alias",
+    "title": "Shared-memory Dict observations returned as views: PPO stores obs equal to obs_next and ends in NaN",
+    "family": "Environment",
+    "domain": "Robotics",
+    "tags": [
+      "vector-env",
+      "shared-memory",
+      "observation-aliasing",
+      "nan-divergence",
+      "cpu",
+      "issue-only"
+    ],
+    "model": "Two-layer tanh MLP actor-critic (64, 64)",
+    "dataset": "Online FetchReachDense-v4 rollouts (Gymnasium-Robotics, MuJoCo)",
+    "framework": "Tianshou / PPO",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-07",
+    "license": "MIT",
+    "brief": "Shared-memory Dict observations remain views of the worker buffer, so PPO stores each transition with obs equal to obs_next and eventually diverges with NaN policy outputs.",
+    "issue": "With share_memory enabled, Tianshou’s SubprocEnvWorker decoder returns nested Dict leaves as views of the shared buffer. The collector retains the current observation across the next environment step, so the buffer overwrite makes stored obs equal to obs_next. FetchReachDense-v4 initially improves, then drifts down and all three seeds abort on NaN policy outputs."
+  },
+  {
+    "id": "algorithm/benchmarl_masac_discrete_shared_critic",
+    "title": "One Q-vector broadcast to every agent: discrete MASAC with the shared critic plateaus near 47 on VMAS balance where per-agent Q rows reach 64",
+    "family": "Algorithm",
+    "domain": "Robotics",
+    "tags": [
+      "multi-agent",
+      "shared-critic",
+      "value-broadcast",
+      "silent-plateau",
+      "cpu",
+      "issue-only"
+    ],
+    "model": "Tanh MLP (256, 256) shared-parameter actor and centralised critic",
+    "dataset": "Online VMAS balance rollouts (4 agents, discrete actions)",
+    "framework": "BenchMARL / MASAC (discrete)",
+    "image": "verl-vllm0.8.5-torch2.6.0-flashattn2.7.4-cu124-py3.10",
+    "created": "2026-12-07",
+    "license": "MIT",
+    "brief": "The shared discrete critic emits one action-value vector and broadcasts it to all agents, imposing one action ranking and producing a silent performance plateau.",
+    "issue": "With share_param_critic enabled, Masac.get_discrete_value_module emits one n_actions vector and expands it unchanged across agents. Every agent is therefore trained against the same action ranking, and VMAS balance plateaus near 47 while a critic with one Q row per agent reaches about 64."
   }
 ];

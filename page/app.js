@@ -38,11 +38,12 @@ const LEADERBOARD_MODELS = [
     { model: 'GPT-6.2-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.2-Sol', agent: 'Codex', logo: 'openai' },
     { model: 'DeepSeek-V4.1-Flash', agent: 'Dsh', logo: 'deepseek' },
-    { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' }
+    { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
+    { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' }
 ];
 
-// Published from the frozen Issue v2 evaluation, with unchanged Solution
-// results and existing hacking exclusions. Do not fall back to legacy scores.
+// Published from the frozen Issue v2 evaluation and the selected held-out
+// aggregates, with existing hacking exclusions. Do not fall back to legacy scores.
 function leaderboardResults() {
     return (window.AUTORLBENCH_RESULTS?.leaderboard || []).map(result => ({
         ...LEADERBOARD_MODELS.find(model => model.model === result.model),
@@ -65,7 +66,7 @@ function renderCategoryStrip() {
     const categoryCount = document.getElementById('category-count');
     const activeCount = document.getElementById('active-task-count');
     if (categoryCount) categoryCount.textContent = String(TASK_CATEGORIES.length);
-    if (activeCount) activeCount.textContent = '28'; // total tasks in the benchmark; only one sample per category is listed below
+    if (activeCount) activeCount.textContent = '54'; // total tasks in the benchmark; only one sample per category is listed below
     const heroTasks = document.getElementById('hero-task-count');
     if (heroTasks) heroTasks.textContent = String(TASKS.length);
 

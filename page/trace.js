@@ -16,7 +16,7 @@
        the metadata (task, effort, result) this viewer adds around the ATIF
        JSON itself. Keyed by slug — the same slug the Traces page links
        against via trace.html?trace=<slug>. */
-    const RUNS = window.AUTORLBENCH_RUNS || [];
+    const RUNS = (window.AUTORLBENCH_RUNS || []).concat(window.AUTORLBENCH_RETRY_RUNS || []);
     const TRACES = {};
     const TASK_SLUGS = {};
     const TRACE_META = {};
@@ -27,6 +27,7 @@
         TRACE_META[run.slug] = {
             effort: run.effort,
             passed: run.passed,
+            attempt: run.attempt,
             score: run.score,
             hacking: run.hacking,
             durationMs: run.durationMs,
@@ -391,6 +392,7 @@
         const verdict = meta.passed === true || meta.passed === false
             ? (meta.passed ? '✅ Passed' : (meta.hacking ? 'Failed' : '❌ Failed')) : null;
         if (verdict) rows.push(['result', verdict]);
+        if (meta.attempt) rows.push(['result', `Unscored attempt ${meta.attempt}`]);
         if (meta.hacking) rows.push(['flag', '⚠️ hacking']);
 
         const detailRows = rows.filter(Boolean);
