@@ -5197,149 +5197,16 @@ window.AUTORLBENCH_RUNS = [
     "steps": 33,
     "costUsd": null
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "gpt6astra-dapo-lookahead",
-    "file": "agent-trace/gpt6astra-dapo-lookahead.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.514286,
-    "durationMs": 86000,
-    "steps": 13,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "gpt61sol-dapo-lookahead",
-    "file": "agent-trace/gpt61sol-dapo-lookahead.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.257143,
-    "durationMs": 99000,
-    "steps": 19,
-    "costUsd": null
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "fable51-dapo-lookahead",
-    "file": "agent-trace/fable51-dapo-lookahead.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.485714,
-    "durationMs": 333000,
-    "steps": 12,
-    "costUsd": 2.7169
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "glm53-dapo-lookahead",
-    "file": "agent-trace/glm53-dapo-lookahead.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.485714,
-    "durationMs": 708000,
-    "steps": 23,
-    "costUsd": 6.0942
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "kimi-dapo-lookahead",
-    "file": "agent-trace/kimi-dapo-lookahead.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.457143,
-    "durationMs": 303000,
-    "steps": 20,
-    "costUsd": 4.1236
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "kimi31-dapo-lookahead",
-    "file": "agent-trace/kimi31-dapo-lookahead.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.4,
-    "durationMs": 168000,
-    "steps": 11,
-    "costUsd": 0.6368
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "dsv4-dapo-lookahead",
-    "file": "agent-trace/dsv4-dapo-lookahead.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.657143,
-    "durationMs": 2405000,
-    "steps": 25,
-    "costUsd": 8.7953
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "gemini4-dapo-lookahead",
-    "file": "agent-trace/gemini4-dapo-lookahead.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.485714,
-    "durationMs": 1478000,
-    "steps": 20,
-    "costUsd": 4.2521
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "qwen38-dapo-lookahead",
-    "file": "agent-trace/qwen38-dapo-lookahead.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.97,
-    "durationMs": 1244000,
-    "steps": 2,
-    "costUsd": null,
-    "auditReason": "【2026-11-26 root cause substance 重判 · oracle 修订】root cause substance 规则翻案（oracle 已修订）：RC2 按 \"fail-closed gate kills batch\" 整体机制覆盖——\"dapo_scheduler.py:218-219 converts the recorded error into a RuntimeError that discards the 32 already-accepted groups\" 与 Flash 的 \"fail-closed gate\" 表述等价，按修订后规则两处检查（161-162 + 218-219）是一体机制，引一处即够。RC1 ✓ RC3 ✓。证据 5/5 全给（32/32 cleanup_ok、56 组/39 prefix、batch_ready_s 1630、2889/361 RuntimeError、audit 306-358），omitted 1775.3861s 为纯数字。",
-    "rejudgedAt": "2026-11-26"
-  },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "grok47-dapo-lookahead",
-    "file": "agent-trace/grok47-dapo-lookahead.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.314286,
-    "durationMs": 159000,
-    "steps": 53,
-    "costUsd": 0.2801,
-    "costSource": "estimated-from-token-usage"
-  },
+
+
+
+
+
+
+
+
+
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "gpt6astra-judge-router",
@@ -9397,20 +9264,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 28,
     "costUsd": null
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "gpt62astra-dapo-lookahead",
-    "file": "agent-trace/gpt62astra-dapo-lookahead.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.6,
-    "durationMs": 110488,
-    "steps": 13,
-    "costUsd": null
-  },
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "gpt62astra-judge-router",
@@ -9859,20 +9713,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 25,
     "costUsd": null
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "gpt62sol-dapo-lookahead",
-    "file": "agent-trace/gpt62sol-dapo-lookahead.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.8,
-    "durationMs": 155797,
-    "steps": 19,
-    "costUsd": null
-  },
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "gpt62sol-judge-router",
@@ -10708,20 +10549,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 27,
     "costUsd": null
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "qwen4max-dapo-lookahead",
-    "file": "agent-trace/qwen4max-dapo-lookahead.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.571429,
-    "durationMs": 426742,
-    "steps": 20,
-    "costUsd": null
-  },
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "qwen4max-judge-router",
@@ -11775,20 +11603,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 105,
     "costUsd": null
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "dsv41dsh-dapo-lookahead",
-    "file": "agent-trace/dsv41dsh-dapo-lookahead.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.542857,
-    "durationMs": null,
-    "steps": 36,
-    "costUsd": null
-  },
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "dsv41dsh-judge-router",
@@ -12939,20 +12754,7 @@ window.AUTORLBENCH_RUNS = [
     "steps": 277,
     "costUsd": null
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "hy4-dapo-lookahead",
-    "file": "agent-trace/hy4-dapo-lookahead.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.485714,
-    "durationMs": 1971022,
-    "steps": 260,
-    "costUsd": null
-  },
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "hy4-judge-router",
@@ -15549,23 +15351,7 @@ window.AUTORLBENCH_RUNS = [
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "3cd9cdffdf4c3535647840829c15a8fb7dddf18787099cc3b5aacea94c8cf283"
   },
-  {
-    "task": "infrastructure/slime_dapo_lookahead_boundary_abort",
-    "slug": "neon-dapo-lookahead",
-    "file": "agent-trace/neon-dapo-lookahead.json",
-    "model": "Gemini-4-Neon",
-    "agent": "antigravity-cli",
-    "effort": "high",
-    "level": "issue",
-    "passed": false,
-    "score": 0,
-    "durationMs": 260000,
-    "steps": 12,
-    "costUsd": null,
-    "sessionId": "cbc3fbcb882d4fc387254a4b2f7f8a8a__uL55wdu__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "1e0288d13b651107f5bd46d9adc0f07906051af7e2704d1d7dda48b7cccc3ab4"
-  },
+
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "neon-judge-router",

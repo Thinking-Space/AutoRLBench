@@ -245,7 +245,6 @@ policy on each platform before accepting scores.
 | environment | slime_review_turn_drops_think |   |
 | infrastructure | padding-attention-mask |   |
 | infrastructure | qwen3vl_geo3k | ✓ |
-| infrastructure | slime_dapo_lookahead_boundary_abort |   |
 | infrastructure | verl_agent_loop_response_position_restart | ✓ |
 | infrastructure | verl_chunked_logprob_backward | ✓ |
 | infrastructure | verl_fsdp_bf16_master_weights | ✓ |
