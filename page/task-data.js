@@ -354,24 +354,27 @@ window.AUTORLBENCH_TASKS = [
   },
   {
     "id": "configuration/areal_disk_weight_update_on_sglang",
-    "title": "Granite GSM8K GRPO run",
+    "title": "Disk weight sync inherited from a vLLM workaround stalls an SGLang run",
     "family": "Configuration",
     "domain": "Math",
     "tags": [
-      "trl",
-      "grpo",
+      "areal",
+      "decoupled-ppo",
       "gsm8k",
-      "granite",
+      "weight-sync",
+      "throughput",
+      "config-drift",
+      "moe",
       "issue-only"
     ],
-    "model": "Granite-3.3-2B-Instruct",
+    "model": "Qwen1.5-MoE-A2.7B-Chat",
     "dataset": "GSM8K",
-    "framework": "TRL / GRPO",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-14",
+    "framework": "AReaL / decoupled PPO",
+    "image": "areal-v2.0.0-sglang0.5.10.post1-torch2.9.1-flashattn2.8.3-cu129-py3.12",
+    "created": "2026-11-10",
     "license": "Apache-2.0",
-    "brief": "Every gradient-accumulation micro-step reuses the same 4 of the 64 scored rollouts; the run still improves but ends 3 points below the control.",
-    "issue": "Granite-3.3-2B-Instruct is trained with GRPO on the full GSM8K training set. Every gradient-accumulation micro-step reuses the same 4 of the 64 scored rollouts, so the effective batch collapses from 64 completions per optimizer step to 4; the run still improves (held-out 58.7% -> 79.8%) and ends at 79.8% against the recorded control 82.8%."
+    "brief": "Reloading the full model from disk after every update slows weight synchronization and cuts the SGLang run short.",
+    "issue": "AReaL trains Qwen1.5-MoE-A2.7B-Chat on GSM8K with decoupled PPO. The shared configuration retains a disk weight-sync workaround for vLLM, so four SGLang servers reload about 28 GB of weights after every update. Median weight-sync time rises from 3.6 seconds with xccl to 144.4 seconds. The run completes 65 of 87 steps within the four-hour limit, even though held-out reward tracks the control."
   },
   {
     "id": "algorithm/trl_granite_gsm8k_grpo",
