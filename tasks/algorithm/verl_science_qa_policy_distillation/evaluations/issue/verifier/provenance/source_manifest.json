@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_id": "verl_science_qa_policy_distillation",
+  "shared_image": "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543",
+  "image_stack": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
+  "pinned_assets": {
+    "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "EstarHash/ProRubric-Datasets": "d8731cc1c9ea23646fc25c4f7981ee9198957260",
+    "verl": "cf1649b2244a96c0ec7abea50cda9df291ee411b"
+  },
+  "sanitization_rules": [
+    {
+      "pattern": "<cluster-storage>/<submitter-workspace>/...",
+      "replacement": "/workspace"
+    },
+    {
+      "pattern": "job-hjw-dev-*",
+      "replacement": "gpu-worker-0"
+    },
+    {
+      "pattern": "arm_000..arm_111",
+      "replacement": "workspace"
+    },
+    {
+      "pattern": "Rubric dataset alias",
+      "replacement": "RubricRL / rubric_bench"
+    }
+  ],
+  "sanitized_files": [
+    {
+      "file": "experiment_logs/train.log",
+      "sha256_before": "b0808c403c8bdfac9e13d9f8aceff561a49e9be504d9b89d653255655a263a85",
+      "sha256_after": "05c45e40dd9a0f0094ed21e9fa5c621fbf2a1a9aaa89475de766a3fb70d06b01"
+    },
+    {
+      "file": "experiment_logs/vllm_judge_0.log",
+      "sha256_before": "d9f97b307a11d6ed88f99a1678d2795d480aec414f3330873f00f1d0fdc9750f",
+      "sha256_after": "2c0067c22d443353bb48270b00bef81d38c1c289f9435441d337f5f51f09f7fc"
+    },
+    {
+      "file": "experiment_logs/hydra/.hydra/hydra.yaml",
+      "sha256_before": "cba691e9650efc570c7f223bed20e9743e0964071cb84e49aef8f5bcb572e2f7",
+      "sha256_after": "3269818dc03582f87b83979687c76623e177369f8ff1cbfd45dada1c14ae3243"
+    },
+    {
+      "file": "experiment_logs/wandb/offline-run-20261203_052120-wxqup88j/logs/debug.log",
+      "sha256_before": "5fb46bae5f317b96d6fed191a859c1d2650a4dd92244742deaa0df69b8c26145",
+      "sha256_after": "4e6a559bca8322a7f66a47780813d9f58a9fa160e5c7fb37b5d465f5dcf0014b"
+    }
+  ],
+  "upstream_word_hits_note": "Any hits for 'broken' or 'fixed' inside workspace/verl/ are upstream verl library identifiers/comments unrelated to task defects."
+}
