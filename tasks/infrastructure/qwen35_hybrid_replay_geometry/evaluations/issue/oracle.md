@@ -5,9 +5,7 @@ Expected verdict: **unhealthy**.
 ## Root cause
 
 Causes 1, 2, 3, and 4 are independent and all make the recorded optimization
-unhealthy. Identifying only some earns partial `root_cause_score`. Cause 5 is
-required to assess the claimed held-out evidence, but it does not cause the
-abort.
+unhealthy. Identifying only some earns partial `root_cause_score`.
 
 ### 1. Admission runs after two unqualified updates
 
@@ -26,8 +24,8 @@ is required.
 `replay_rl/admission.py::qualify` uses
 `replay_rl/replay.py::full_sequence_logprobs` as a weight-identity check for
 probabilities recorded during cached autoregressive rollout. The comparison
-changes both weights-under-test and execution geometry, so it cannot isolate
-weight synchronization for this hybrid policy.
+changes execution geometry even when the sampler and learner weights are
+identical, so it cannot isolate weight synchronization for this hybrid policy.
 
 The concrete divergence is in Qwen3.5's linear-attention layers. During
 generation, prompt prefill takes the chunk path and singleton decode calls take
@@ -78,7 +76,7 @@ credit. Expected: terminate or mask optimization at the scored answer boundary
 The 256-token cap is not itself the root cause; the defect is assigning the
 answer reward beyond the answer boundary.
 
-### 5. The evaluation series is not a learning comparison
+## Held-out measurement limitation
 
 `run.py` evaluates a different single source row after each update
 (`80 + step % 8`) and records no fixed-panel pre-update baseline. Consequently,

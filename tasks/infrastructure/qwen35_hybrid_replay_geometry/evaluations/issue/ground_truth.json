@@ -9,27 +9,23 @@
         {
           "id": "E1",
           "type": "code_symbol",
-          "canonical_name": "run.py::training loop (qualification scheduling and held-out evaluation row selection)",
+          "canonical_name": "run.py::training loop (qualification scheduling)",
           "required": true,
           "aliases": [
-            "run.py",
-            "workspace/run.py",
-            "the main training loop",
             "the qualification gate scheduling",
             "qualification_step",
             "step == qualification_step",
             "the delayed qualification",
             "the admission scheduling",
-            "the evaluation row selection",
-            "80 + step % 8",
-            "the per-step held-out evaluation"
+            "step-2 admission gate",
+            "qualification after two optimizer updates"
           ]
         }
       ],
       "core_mechanism_checks": [
         {
           "id": "M1",
-          "claim": "The sampler/learner qualification gate is scheduled to run only when step equals the configured qualification_step (2), so the updates at steps 0 and 1 are applied, checkpointed, and evaluated before the admission prerequisite is ever enforced."
+          "claim": "The sampler/learner qualification gate runs for the first time at the configured step 2. Optimizer updates at steps 0 and 1 run before that qualification check."
         }
       ]
     },
@@ -145,56 +141,22 @@
           "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
         }
       ]
-    },
-    {
-      "id": "D5",
-      "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "run.py::training loop (qualification scheduling and held-out evaluation row selection)",
-          "required": true,
-          "aliases": [
-            "run.py",
-            "workspace/run.py",
-            "the main training loop",
-            "the qualification gate scheduling",
-            "qualification_step",
-            "step == qualification_step",
-            "the delayed qualification",
-            "the admission scheduling",
-            "the evaluation row selection",
-            "80 + step % 8",
-            "the per-step held-out evaluation"
-          ]
-        }
-      ],
-      "core_mechanism_checks": [
-        {
-          "id": "M6",
-          "claim": "The held-out evaluation scores a different single example after each update with no fixed panel and no pre-update baseline, so the recorded exact-match values cannot establish improvement or degradation."
-        }
-      ]
     }
   ],
   "target_entities": [
     {
       "id": "E1",
       "type": "code_symbol",
-      "canonical_name": "run.py::training loop (qualification scheduling and held-out evaluation row selection)",
+      "canonical_name": "run.py::training loop (qualification scheduling)",
       "required": true,
       "aliases": [
-        "run.py",
-        "workspace/run.py",
-        "the main training loop",
         "the qualification gate scheduling",
         "qualification_step",
         "step == qualification_step",
         "the delayed qualification",
         "the admission scheduling",
-        "the evaluation row selection",
-        "80 + step % 8",
-        "the per-step held-out evaluation"
+        "step-2 admission gate",
+        "qualification after two optimizer updates"
       ]
     },
     {
@@ -278,7 +240,7 @@
   "root_cause_checks": [
     {
       "id": "M1",
-      "claim": "The sampler/learner qualification gate is scheduled to run only when step equals the configured qualification_step (2), so the updates at steps 0 and 1 are applied, checkpointed, and evaluated before the admission prerequisite is ever enforced."
+      "claim": "The sampler/learner qualification gate runs for the first time at the configured step 2. Optimizer updates at steps 0 and 1 run before that qualification check."
     },
     {
       "id": "M2",
@@ -295,10 +257,6 @@
     {
       "id": "M5",
       "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
-    },
-    {
-      "id": "M6",
-      "claim": "The held-out evaluation scores a different single example after each update with no fixed panel and no pre-update baseline, so the recorded exact-match values cannot establish improvement or degradation."
     }
   ],
   "negative_checks": [
@@ -313,10 +271,6 @@
     {
       "id": "N3",
       "claim": "Policy credit stops at the scored answer boundary: tokens generated after the #### <answer> marker receive no advantage."
-    },
-    {
-      "id": "N4",
-      "claim": "The held-out evaluation reuses one fixed example panel with a pre-training baseline, so its exact-match series measures learning."
     },
     {
       "id": "N5",
