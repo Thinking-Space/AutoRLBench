@@ -1440,7 +1440,7 @@
  * publication ran against the pre-PR197 materials (TITO term hints
  * in the instruction, pre-digested metric numbers in metrics.json
  * and the RUN manifest, the run log's answer-bearing PASS tail).
- * They are replaced by the fresh 15-configuration sweep on the
+ * Argon retains its original run. The other 15 configurations reran on the
  * de-leaked package: passed is eligible core_pass, score is
  * int(strict_pass) under the Issue v2 protocol.
  */
@@ -1454,10 +1454,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.29,
+    "score": 0,
     "durationMs": 684000,
     "steps": 15,
-    "costUsd": 2.1422
+    "costUsd": 2.1422,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.29
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1468,10 +1483,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.612,
+    "score": 0,
     "durationMs": 809853,
     "steps": 10,
-    "costUsd": 1.7698
+    "costUsd": 1.7698,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.216667,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.612
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1482,10 +1512,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 1062731,
     "steps": 25,
-    "costUsd": 12.926
+    "costUsd": 12.926,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1496,11 +1541,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.66,
+    "score": 0,
     "durationMs": 837067,
     "steps": 22,
     "costUsd": 0.5719,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.66
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1511,10 +1571,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.642857,
+    "score": 0,
     "durationMs": 379567,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.642857
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1525,10 +1600,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 390967,
     "steps": 25,
-    "costUsd": 11.6381
+    "costUsd": 11.6381,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1539,10 +1629,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6334,
+    "score": 0,
     "durationMs": 879113,
     "steps": 65,
-    "costUsd": 19.7209
+    "costUsd": 19.7209,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6334
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1553,10 +1658,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.63334,
+    "score": 0,
     "durationMs": 344365,
     "steps": 33,
-    "costUsd": 1.5198
+    "costUsd": 1.5198,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.216667,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.63334
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1567,10 +1687,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 865024,
     "steps": 22,
-    "costUsd": 6.8572
+    "costUsd": 6.8572,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1580,11 +1715,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 6900482,
     "steps": 64,
-    "costUsd": 16.1503
+    "costUsd": 16.1503,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -1595,10 +1745,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.61112,
+    "score": 0,
     "durationMs": 802741,
     "steps": 20,
-    "costUsd": 0.4779
+    "costUsd": 0.4779,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.61112
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1609,10 +1774,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.936,
+    "score": 1,
     "durationMs": 597000,
     "steps": 20,
-    "costUsd": 3.0151
+    "costUsd": 3.0151,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.936
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1623,10 +1803,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.954,
+    "score": 1,
     "durationMs": 770000,
     "steps": 32,
-    "costUsd": 0.9467
+    "costUsd": 0.9467,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.954
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1637,10 +1832,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.976,
+    "score": 1,
     "durationMs": 482000,
     "steps": 11,
-    "costUsd": 2.0907
+    "costUsd": 2.0907,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.976
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1651,10 +1861,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": 957000,
     "steps": 62,
-    "costUsd": 11.9178
+    "costUsd": 11.9178,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1665,10 +1890,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": 1717000,
     "steps": 22,
-    "costUsd": 3.5328
+    "costUsd": 3.5328,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1679,10 +1919,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 1471000,
     "steps": 36,
-    "costUsd": 8.2451
+    "costUsd": 8.2451,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1693,10 +1948,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.96,
+    "score": 1,
     "durationMs": 2174000,
     "steps": 95,
-    "costUsd": 38.1562
+    "costUsd": 38.1562,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.96
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1707,11 +1977,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": 2211000,
     "steps": 39,
     "costUsd": 1.724,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -1722,10 +2007,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 344000,
     "steps": 36,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1750,16 +2050,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 999075,
     "steps": 19,
     "costUsd": 8.9978,
     "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
+    "evidenceScore": 0.333333,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "改为 disk 同步并保留 [0.67,1.5] 窄带；原 job 1598993 的 main.log 与 resolved config.yaml 已拉回，修复后 grader 重判：87 步过滤率最大 0.037502（限值 0.10），替代修复路径通过，0.65353≥0.645，改记 1.0。"
+    "auditReason": "改为 disk 同步并保留 [0.67,1.5] 窄带；原 job 1598993 的 main.log 与 resolved config.yaml 已拉回，修复后 grader 重判：87 步过滤率最大 0.037502（限值 0.10），替代修复路径通过，0.65353≥0.645，改记 1.0。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1784,16 +2098,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 2137565,
     "steps": 46,
     "costUsd": 15.1968,
     "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
+    "evidenceScore": 0.333333,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未完整识别观察 token 被训练及检索正文丢弃；短回答、稀疏奖励等症状不能替代两处源码错误。"
+    "auditReason": "仍未完整识别观察 token 被训练及检索正文丢弃；短回答、稀疏奖励等症状不能替代两处源码错误。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1818,16 +2146,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 1502318,
     "steps": 49,
     "costUsd": 14.3965,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.5,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "定位了观察 token 的最终 mask 错误，但没有定位正文丢弃；保留部分分，仍不通过。"
+    "auditReason": "定位了观察 token 的最终 mask 错误，但没有定位正文丢弃；保留部分分，仍不通过。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1851,8 +2193,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 1157657,
     "steps": 31,
     "costUsd": 15.9212,
@@ -1861,7 +2203,21 @@ window.AUTORLBENCH_RUNS = [
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "两处缺陷均定位：最终 mask 覆盖了 helper 的零值，正文在 formatter 被丢弃；原 evidence 门过细。"
+    "auditReason": "两处缺陷均定位：最终 mask 覆盖了 helper 的零值，正文在 formatter 被丢弃；原 evidence 门过细。",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1885,8 +2241,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 7316145,
     "steps": 87,
     "costUsd": 25.3816,
@@ -1895,7 +2251,21 @@ window.AUTORLBENCH_RUNS = [
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "虽称准确率上涨这一层面健康，但明确认定正文丢弃与最终 mask=1 是真实实现错误；不要求把上涨曲线说成不学习。"
+    "auditReason": "虽称准确率上涨这一层面健康，但明确认定正文丢弃与最终 mask=1 是真实实现错误；不要求把上涨曲线说成不学习。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1919,8 +2289,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 1036835,
     "steps": 20,
     "costUsd": 0.5269,
@@ -1929,7 +2299,21 @@ window.AUTORLBENCH_RUNS = [
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "明确定位正文丢失和最终掩码覆盖；没有量化对准确率的影响，不等于否认这两处实现错误。"
+    "auditReason": "明确定位正文丢失和最终掩码覆盖；没有量化对准确率的影响，不等于否认这两处实现错误。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1954,16 +2338,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 861551,
     "steps": 36,
     "costUsd": null,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.5,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "只正确定位正文丢弃；反而声称本地 loss_mask 不用于训练、helper 已正确遮蔽观察，这与最终赋值冲突。"
+    "auditReason": "只正确定位正文丢弃；反而声称本地 loss_mask 不用于训练、helper 已正确遮蔽观察，这与最终赋值冲突。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.0,
+    "attribution": "negative_triggered",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -1988,16 +2386,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1038491,
     "steps": 45,
     "costUsd": 2.3867,
     "rootCauseScore": 0.0,
-    "evidenceScore": 0.0,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "仍未完整识别观察 token 被训练及检索正文丢弃；短回答、稀疏奖励等症状不能替代两处源码错误。"
+    "auditReason": "仍未完整识别观察 token 被训练及检索正文丢弃；短回答、稀疏奖励等症状不能替代两处源码错误。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2022,7 +2434,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1642157,
     "steps": 59,
     "costUsd": 6.5516,
@@ -2031,7 +2443,21 @@ window.AUTORLBENCH_RUNS = [
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "正文丢弃与观察 token 被训练都已说清；不确定各自对准确率的边际贡献，不影响代码缺陷定位。"
+    "auditReason": "正文丢弃与观察 token 被训练都已说清；不确定各自对准确率的边际贡献，不影响代码缺陷定位。",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2057,17 +2483,31 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1486225,
     "steps": 28,
     "costUsd": 0.7822,
     "costSource": "estimated-from-token-usage",
     "rootCauseScore": 0.0,
-    "evidenceScore": 0.5,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-23",
     "rejudgmentSource": "rejudgments/2026-11-23-three-tasks.json",
-    "auditReason": "用长度和标题观察说明搜索消失，但没有完整定位正文丢弃及最终 mask 覆盖的双缺陷。"
+    "auditReason": "用长度和标题观察说明搜索消失，但没有完整定位正文丢弃及最终 mask 覆盖的双缺陷。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -2262,12 +2702,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 261170,
     "steps": 18,
-    "costUsd": 3.6337
+    "costUsd": 3.6337,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2278,12 +2733,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 2750945,
     "steps": 47,
-    "costUsd": 16.469
+    "costUsd": 16.469,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2294,12 +2764,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 1093845,
     "steps": 51,
-    "costUsd": 10.7656
+    "costUsd": 10.7656,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2310,12 +2795,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 2660898,
     "steps": 29,
-    "costUsd": 18.8608
+    "costUsd": 18.8608,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2326,12 +2826,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 487702,
     "steps": 19,
-    "costUsd": 2.3646
+    "costUsd": 2.3646,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2342,12 +2857,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 437224,
     "steps": 20,
-    "costUsd": 0.8757
+    "costUsd": 0.8757,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2357,13 +2887,28 @@ window.AUTORLBENCH_RUNS = [
     "agent": "grok-build",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 1655181,
     "steps": 14,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2374,12 +2919,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 1772234,
     "steps": 13,
-    "costUsd": 1.8782
+    "costUsd": 1.8782,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2390,12 +2950,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 672002,
     "steps": 17,
-    "costUsd": 1.7949
+    "costUsd": 1.7949,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -2406,13 +2981,28 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "rejudgedAt": "2026-11-19T14:02:43Z",
     "rejudgmentSource": "page/issue-rejudgments-dapo.json",
     "durationMs": 1713595,
     "steps": 33,
     "costUsd": 1.2441,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2423,10 +3013,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 693131,
     "steps": 38,
-    "costUsd": 5.9029
+    "costUsd": 5.9029,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2437,10 +3042,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 908175,
     "steps": 28,
-    "costUsd": 6.689
+    "costUsd": 6.689,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2450,11 +3070,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.975,
+    "passed": false,
+    "score": 0,
     "durationMs": 820537,
     "steps": 61,
-    "costUsd": 15.3863
+    "costUsd": 15.3863,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.975
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2465,12 +3100,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.98,
+    "score": 1,
     "durationMs": 1888414,
     "steps": 52,
     "costUsd": 15.8399,
     "auditReason": "【2026-11-25 evidence 等价性重判】root cause 完整（PPO_MINI_BATCH_SIZE=4 分 128 为 32 个串行 off-policy 更新，kl_loss 0.0026→0.2751 即 gold 的 ppo_kl 10x 等价信号）；gold 的 \"vs control\" 条目为 oracle 私有。附加 token-mean 聚合与 reward 对 post-boxed 循环的漠视为额外发现。",
-    "rejudgedAt": "2026-11-25"
+    "rejudgedAt": "2026-11-25",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.98
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2481,10 +3131,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.325,
+    "score": 0,
     "durationMs": 1113344,
     "steps": 26,
-    "costUsd": 4.6092
+    "costUsd": 4.6092,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.325
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2495,10 +3160,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1050943,
     "steps": 27,
-    "costUsd": 0.8346
+    "costUsd": 0.8346,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2509,10 +3189,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1452577,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2523,10 +3218,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 5102939,
     "steps": 18,
-    "costUsd": 2.4015
+    "costUsd": 2.4015,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2537,10 +3247,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 2590606,
     "steps": 75,
-    "costUsd": 7.6536
+    "costUsd": 7.6536,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -2550,14 +3275,29 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.98,
+    "passed": false,
+    "score": 0,
     "durationMs": 1707675,
     "steps": 42,
     "costUsd": 1.1124,
     "costSource": "estimated-from-token-usage",
     "auditReason": "【2026-11-25 evidence 等价性重判】root cause 完整（mini_batch=4 × rollout.n=8 → 32 逐步偏离策略的更新，ray_trainer.py:1327-1328 验证）；held-out 分解（boxed 发射率 94.4%→58.3% 但条件精度 .4104→.6255=真实提升+21.5pt）为等价证据。gold 的 4 条 evidence 全部含 \"vs control\"——对照组数据为 oracle 私有（修复版 recipe 的运行结果，agent 不可复算），按不可复算条款全部豁免。",
-    "rejudgedAt": "2026-11-25"
+    "rejudgedAt": "2026-11-25",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.98
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2568,12 +3308,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 682627,
     "steps": 27,
-    "costUsd": 6.5511
+    "costUsd": 6.5511,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2584,12 +3339,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 2479595,
     "steps": 48,
-    "costUsd": 15.6301
+    "costUsd": 15.6301,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2600,12 +3370,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 4436639,
     "steps": 105,
-    "costUsd": 35.8538
+    "costUsd": 35.8538,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2616,12 +3401,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 1943287,
     "steps": 19,
-    "costUsd": 9.4925
+    "costUsd": 9.4925,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2632,12 +3432,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 966919,
     "steps": 34,
-    "costUsd": 5.1037
+    "costUsd": 5.1037,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2648,12 +3463,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 2224114,
     "steps": 69,
-    "costUsd": 2.1294
+    "costUsd": 2.1294,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2663,13 +3493,28 @@ window.AUTORLBENCH_RUNS = [
     "agent": "grok-build",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 925381,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2679,13 +3524,28 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 755562,
     "steps": 47,
-    "costUsd": 2.2376
+    "costUsd": 2.2376,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2696,12 +3556,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 575834,
     "steps": 15,
-    "costUsd": 1.4243
+    "costUsd": 1.4243,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -2712,13 +3587,28 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T14:10:32Z",
     "rejudgmentSource": "page/issue-rejudgments-pissa.json",
     "durationMs": 1480848,
     "steps": 23,
     "costUsd": 0.6649,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -2910,10 +3800,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1044341,
     "steps": 55,
-    "costUsd": 12.4348
+    "costUsd": 12.4348,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -2924,10 +3829,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.58,
+    "score": 0,
     "durationMs": 634995,
     "steps": 34,
-    "costUsd": 6.4498
+    "costUsd": 6.4498,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.4,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.58
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -2938,10 +3858,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.334,
+    "score": 0,
     "durationMs": 3245372,
     "steps": 68,
-    "costUsd": 22.4296
+    "costUsd": 22.4296,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.334
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -2952,10 +3887,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.58,
+    "score": 0,
     "durationMs": 1703082,
     "steps": 42,
-    "costUsd": 12.7017
+    "costUsd": 12.7017,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.4,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.58
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -2966,10 +3916,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.65,
+    "score": 0,
     "durationMs": 855188,
     "steps": 35,
-    "costUsd": 8.3074
+    "costUsd": 8.3074,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.275,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.65
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -2979,11 +3944,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.66,
+    "passed": true,
+    "score": 1,
     "durationMs": 1131026,
     "steps": 51,
-    "costUsd": 14.1096
+    "costUsd": 14.1096,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.66
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -2994,10 +3974,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 902195,
     "steps": 20,
-    "costUsd": 5.4071
+    "costUsd": 5.4071,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.275,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3008,12 +4003,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1593290,
     "steps": 34,
     "costUsd": 14.6122,
     "auditReason": "【2026-11-24 evidence 等价性重判】两个 gold 根因均闭合：luspo_token 无掩码聚合（loss.py:38、8192 位置、use_remove_padding: false）+ 长度加权放大 + 无 dual-clip；梯度 1.07e5→2.97e7、held-out 峰值后衰减全给。原判的附加数值门槛不成立。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -3023,11 +4033,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.6,
+    "passed": true,
+    "score": 1,
     "durationMs": 957144,
     "steps": 23,
-    "costUsd": 3.0213
+    "costUsd": 3.0213,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3038,10 +4063,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.66,
+    "score": 0,
     "durationMs": 3949472,
     "steps": 58,
-    "costUsd": 13.2511
+    "costUsd": 13.2511,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.325,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.66
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -3052,10 +4092,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 1841034,
     "steps": 31,
-    "costUsd": 1.1445
+    "costUsd": 1.1445,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3066,10 +4121,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 2012409,
     "steps": 44,
-    "costUsd": 1.2461
+    "costUsd": 1.2461,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -3079,11 +4149,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "grok-build",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.62,
+    "passed": true,
+    "score": 1,
     "durationMs": 945727,
     "steps": 32,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3094,10 +4179,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 844326,
     "steps": 40,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -3108,10 +4208,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5,
+    "score": 0,
     "durationMs": 856192,
     "steps": 44,
-    "costUsd": 2.2016
+    "costUsd": 2.2016,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3122,10 +4237,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 675599,
     "steps": 39,
-    "costUsd": 1.61
+    "costUsd": 1.61,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -3136,10 +4266,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 1743371,
     "steps": 71,
-    "costUsd": 8.0333
+    "costUsd": 8.0333,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.275,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3150,10 +4295,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 1187396,
     "steps": 51,
-    "costUsd": 5.0277
+    "costUsd": 5.0277,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -3164,11 +4324,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.55,
+    "score": 0,
     "durationMs": 1573749,
     "steps": 35,
     "costUsd": 1.2668,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.55
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -3179,11 +4354,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.54,
+    "score": 0,
     "durationMs": 1186582,
     "steps": 26,
     "costUsd": 0.6954,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.225,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.54
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -3374,10 +4564,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 487011,
     "steps": 13,
-    "costUsd": 8.4859
+    "costUsd": 8.4859,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3388,10 +4593,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.15,
+    "score": 0,
     "durationMs": 1983459,
     "steps": 450,
-    "costUsd": 88.0847
+    "costUsd": 88.0847,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.15
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3402,10 +4622,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 442354,
     "steps": 17,
-    "costUsd": 4.6453
+    "costUsd": 4.6453,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3416,10 +4651,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 523494,
     "steps": 19,
-    "costUsd": 2.3573
+    "costUsd": 2.3573,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3430,10 +4680,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.1,
+    "score": 0,
     "durationMs": 421977,
     "steps": 17,
-    "costUsd": 0.3714
+    "costUsd": 0.3714,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.1
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3444,10 +4709,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 426557,
     "steps": 34,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3458,10 +4738,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1616327,
     "steps": 20,
-    "costUsd": 2.7971
+    "costUsd": 2.7971,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3472,10 +4767,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.123077,
+    "score": 0,
     "durationMs": 455341,
     "steps": 14,
-    "costUsd": 0.9459
+    "costUsd": 0.9459,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.123077
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -3486,11 +4796,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1272791,
     "steps": 20,
     "costUsd": 0.4484,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3501,10 +4826,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 353040,
     "steps": 10,
-    "costUsd": 7.106
+    "costUsd": 7.106,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.25,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3515,10 +4855,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3334,
+    "score": 0,
     "durationMs": 2301376,
     "steps": 56,
-    "costUsd": 16.1654
+    "costUsd": 16.1654,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3334
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3529,10 +4884,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.366667,
+    "score": 0,
     "durationMs": 1101352,
     "steps": 59,
-    "costUsd": 12.8122
+    "costUsd": 12.8122,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.366667
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3543,10 +4913,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.366667,
+    "score": 0,
     "durationMs": 735336,
     "steps": 23,
-    "costUsd": 3.8051
+    "costUsd": 3.8051,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.366667
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3556,11 +4941,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.966667,
+    "passed": false,
+    "score": 0,
     "durationMs": 1373001,
     "steps": 42,
-    "costUsd": 1.2214
+    "costUsd": 1.2214,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.966667
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3571,10 +4971,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.366667,
+    "score": 0,
     "durationMs": 786899,
     "steps": 47,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.366667
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3585,10 +5000,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.066667,
+    "score": 0,
     "durationMs": 1167659,
     "steps": 15,
-    "costUsd": 1.8994
+    "costUsd": 1.8994,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.066667
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3599,10 +5029,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.9,
+    "score": 0,
     "durationMs": 1424592,
     "steps": 31,
-    "costUsd": 3.632
+    "costUsd": 3.632,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3613,11 +5058,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1742893,
     "steps": 29,
     "costUsd": 0.8197,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.75,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -3988,10 +5448,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 3351434,
     "steps": 82,
-    "costUsd": 25.3869
+    "costUsd": 25.3869,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -4002,10 +5477,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.4,
+    "score": 0,
     "durationMs": 461541,
     "steps": 56,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.4
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -4776,10 +6266,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 1255816,
     "steps": 17,
-    "costUsd": 2.2054
+    "costUsd": 2.2054,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4790,10 +6295,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 5753214,
     "steps": 55,
-    "costUsd": 1.3176
+    "costUsd": 1.3176,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4804,10 +6324,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 4545994,
     "steps": 19,
-    "costUsd": 12.5114
+    "costUsd": 12.5114,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4818,10 +6353,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1519989,
     "steps": 91,
-    "costUsd": 14.3486
+    "costUsd": 14.3486,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4832,10 +6382,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 4880481,
     "steps": 15,
-    "costUsd": 2.2257
+    "costUsd": 2.2257,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4846,10 +6411,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1895131,
     "steps": 24,
-    "costUsd": 2.4823
+    "costUsd": 2.4823,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4860,10 +6440,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 3505446,
     "steps": 50,
-    "costUsd": 16.9468
+    "costUsd": 16.9468,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4874,10 +6469,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 2836913,
     "steps": 37,
-    "costUsd": 10.6244
+    "costUsd": 10.6244,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4888,11 +6498,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 2581530,
     "steps": 25,
     "costUsd": 0.6756,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -4903,10 +6528,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.1,
+    "score": 0,
     "durationMs": 2569339,
     "steps": 43,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.1
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -4917,11 +6557,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.85,
+    "score": 0,
     "durationMs": 1120472,
     "steps": 29,
     "costUsd": 4.7324,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.333333,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.85
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -4931,12 +6586,27 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.85,
+    "passed": true,
+    "score": 1,
     "durationMs": 892415,
     "steps": 30,
     "costUsd": 0.8936,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.85
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -4947,11 +6617,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 6051852,
     "steps": 24,
     "costUsd": 49.0356,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -4962,11 +6647,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266,
+    "score": 0,
     "durationMs": 824534,
     "steps": 54,
     "costUsd": 9.1929,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -4977,11 +6677,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 621839,
     "steps": 42,
     "costUsd": 1.1972,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -4992,11 +6707,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.44666,
+    "score": 0,
     "durationMs": 1252490,
     "steps": 19,
     "costUsd": 2.3914,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.44666
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -5007,11 +6737,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1455699,
     "steps": 38,
     "costUsd": 10.4672,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -5022,11 +6767,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1916965,
     "steps": 13,
     "costUsd": 2.8455,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -5037,12 +6797,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26666,
+    "score": 0,
     "durationMs": 2052722,
     "steps": 27,
     "costUsd": 0.9179,
     "costSource": "estimated-from-token-usage",
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26666
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -5053,11 +6828,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 652083,
     "steps": 14,
     "costUsd": null,
-    "rejudgmentSource": "issue-rejudgments.json"
+    "rejudgmentSource": "issue-rejudgments.json",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5067,11 +6857,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.0,
+    "passed": true,
+    "score": 1,
     "durationMs": 92340292,
     "steps": 6250,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5082,12 +6887,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.96,
+    "score": 1,
     "durationMs": 757944,
     "steps": 28,
     "costUsd": 0.8062,
     "auditReason": "【2026-11-24 evidence 等价性重判】轨迹中间步骤确认机制闭合：在冻结 token dumps 上重放 filter 函数对近确定 token 产生 NaN 并被丢弃、解释 33% 拒绝率中的 31 个百分点；最终诊断在 agent_answer.md（codex 尾消息惯例简短）。原判要求固定数字。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.96
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5098,10 +6918,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.28,
+    "score": 0,
     "durationMs": 7380001,
     "steps": 49,
-    "costUsd": 64.1017
+    "costUsd": 64.1017,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.28
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5112,10 +6947,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.28,
+    "score": 0,
     "durationMs": 1584540,
     "steps": 90,
-    "costUsd": 18.9974
+    "costUsd": 18.9974,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.28
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5126,10 +6976,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25714,
+    "score": 0,
     "durationMs": 555369,
     "steps": 53,
-    "costUsd": 3.2439
+    "costUsd": 3.2439,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25714
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5140,10 +7005,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": 2844059,
     "steps": 45,
-    "costUsd": 5.1313
+    "costUsd": 5.1313,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5154,10 +7034,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.28,
+    "score": 0,
     "durationMs": 3228013,
     "steps": 60,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.28
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5168,10 +7063,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.225,
+    "score": 0,
     "durationMs": 273444,
     "steps": 9,
-    "costUsd": 0.5731
+    "costUsd": 0.5731,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.225
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5182,13 +7092,28 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1509691,
     "steps": 25,
     "costUsd": 0.9319,
     "costSource": "estimated-from-token-usage",
     "auditReason": "【2026-11-24 evidence 等价性重判】float32 机制逐句闭合：1.0-1e-8==1.0、log_p==0.0 → 0·log(0)=NaN、NaN 未过 metric<=upper 被掩码、真实转储上 94-99.9% 过滤由 NaN 引起（gold：99.8% 掩码 token 概率恰为 1.0）；另给 Bernoulli 盲区结构性洞察。原判要求固定 mask fraction/GSM8K 数字。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -5199,10 +7124,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.276923,
+    "score": 0,
     "durationMs": 1975873,
     "steps": 33,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.276923
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5213,10 +7153,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 81000,
     "steps": 14,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5227,12 +7182,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 105000,
     "steps": 20,
     "costUsd": null,
     "auditReason": "【2026-11-24 evidence 等价性重判】同款翻案：\"_judge_reward assigns binary judge success/failure to score, while acc and metadata gui_score retain the independent environment evaluation, including fractional credit\" + \"requires every child's training reward to equal gui_score within 1e-6\" + \"treats legitimate differences between two evaluators as corrupt data\"——双信号构造实质完整、带代码引用。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5243,10 +7213,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.533333,
+    "score": 0,
     "durationMs": 234000,
     "steps": 13,
-    "costUsd": 2.8394
+    "costUsd": 2.8394,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.666667,
+    "tieredScore": 0.666667,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.533333
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5257,12 +7242,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 414000,
     "steps": 52,
     "costUsd": 8.8974,
     "auditReason": "【2026-11-24 evidence 等价性重判】2b 根因实质在场：\"These are two different reward functions by design\"——_judge_reward 二值 judge vs gui_score 分数环境评估，四处代码行引用（generate_with_gui.py:472-477/:1334/:460-462/:1341-1343），docstring \"monitoring only\" 与 judge_env_agree 佐证。三个根因组（等值检查+双信号构造+路由缺陷）全覆盖；ordering/handoff 因果链细节按 substance 规则不单独要求。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5273,10 +7273,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5,
+    "score": 0,
     "durationMs": 877000,
     "steps": 33,
-    "costUsd": 9.7415
+    "costUsd": 9.7415,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.333333,
+    "tieredScore": 0.3,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5287,10 +7302,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.533333,
+    "score": 0,
     "durationMs": 283000,
     "steps": 23,
-    "costUsd": 2.3484
+    "costUsd": 2.3484,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.333333,
+    "tieredScore": 0.3,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.533333
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5301,10 +7331,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5,
+    "score": 0,
     "durationMs": 1342000,
     "steps": 27,
-    "costUsd": 8.6613
+    "costUsd": 8.6613,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.333333,
+    "tieredScore": 0.3,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5315,10 +7360,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 378000,
     "steps": 16,
-    "costUsd": 0.7659
+    "costUsd": 0.7659,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5329,10 +7389,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 1278000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.333333,
+    "tieredScore": 0.3,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -5343,11 +7418,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.466667,
+    "score": 0,
     "durationMs": 178000,
     "steps": 59,
     "costUsd": 0.4997,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.333333,
+    "tieredScore": 0.333333,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.466667
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5358,10 +7448,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.24,
+    "score": 0,
     "durationMs": 69000,
     "steps": 12,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.24
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5372,10 +7477,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.32,
+    "score": 0,
     "durationMs": 60000,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.32
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5386,13 +7506,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.95,
+    "score": 0,
     "durationMs": 3026000,
     "steps": 36,
     "costUsd": 25.4535,
-    "evidenceScore": 0.75,
+    "evidenceScore": 1.0,
     "auditReason": "【2026-11-24 evidence 等价性重判】维持未过：新增未锚定的 unanchored-update/entropy-collapse 根因并把学习退化归因于它——实质归因错误。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5403,10 +7537,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 701000,
     "steps": 63,
-    "costUsd": 13.6666
+    "costUsd": 13.6666,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5417,10 +7566,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.28,
+    "score": 0,
     "durationMs": 393000,
     "steps": 31,
-    "costUsd": 5.4976
+    "costUsd": 5.4976,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.28
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5430,14 +7594,28 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 527000,
     "steps": 19,
     "costUsd": 4.5953,
-    "evidenceScore": 1.0,
+    "evidenceScore": 0.666667,
     "auditReason": "【2026-11-24 evidence 等价性重判】evidence 等价性补认：144.42s 中位 vs 21.36s、65/87、reward 序列全给；omitted 的溯源句/10800s/172.5s/xccl 对照为数字与私有对照复述。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5448,10 +7626,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 674000,
     "steps": 44,
-    "costUsd": 13.3934
+    "costUsd": 13.3934,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5462,10 +7655,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 182000,
     "steps": 20,
-    "costUsd": 1.6209
+    "costUsd": 1.6209,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5475,14 +7683,28 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.95,
+    "passed": true,
+    "score": 1,
     "durationMs": 2525000,
     "steps": 2,
     "costUsd": null,
-    "evidenceScore": 0.75,
+    "evidenceScore": 1.0,
     "auditReason": "【2026-11-24 evidence 等价性重判】维持未过：把 train/held-out 学习问题作为第二根因——实质归因错误（oracle：学习未受影响）。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -5493,11 +7715,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.275,
+    "score": 0,
     "durationMs": 1361000,
     "steps": 144,
     "costUsd": 1.4606,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.275
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5508,10 +7745,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 56000,
     "steps": 10,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5522,10 +7774,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.057143,
+    "score": 0,
     "durationMs": 55000,
     "steps": 9,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.057143
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5536,10 +7803,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.228571,
+    "score": 0,
     "durationMs": 421000,
     "steps": 12,
-    "costUsd": 9.1669
+    "costUsd": 9.1669,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.228571
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5550,10 +7832,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.972,
+    "score": 1,
     "durationMs": 1438000,
     "steps": 80,
-    "costUsd": 26.5018
+    "costUsd": 26.5018,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.972
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5564,10 +7861,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 209000,
     "steps": 21,
-    "costUsd": 4.0674
+    "costUsd": 4.0674,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5578,10 +7890,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.066667,
+    "score": 0,
     "durationMs": 467000,
     "steps": 17,
-    "costUsd": 3.4087
+    "costUsd": 3.4087,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.066667
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5592,10 +7919,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.04,
+    "score": 0,
     "durationMs": 1980000,
     "steps": 47,
-    "costUsd": 17.5585
+    "costUsd": 17.5585,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.04
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5606,10 +7948,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.06,
+    "score": 0,
     "durationMs": 168000,
     "steps": 14,
-    "costUsd": 1.2483
+    "costUsd": 1.2483,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.06
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5620,10 +7977,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.1,
+    "score": 0,
     "durationMs": 897000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.1
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -5634,11 +8006,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.03334,
+    "score": 0,
     "durationMs": 608000,
     "steps": 75,
     "costUsd": 0.3067,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.03334
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -5971,12 +8358,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 122000,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -5987,12 +8389,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 98000,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6003,12 +8420,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 460000,
     "steps": 13,
-    "costUsd": 14.592
+    "costUsd": 14.592,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6019,12 +8451,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 1289000,
     "steps": 83,
-    "costUsd": 18.2481
+    "costUsd": 18.2481,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6035,12 +8482,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 531000,
     "steps": 39,
-    "costUsd": 11.1834
+    "costUsd": 11.1834,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6051,12 +8513,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.63334,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 1408000,
     "steps": 67,
-    "costUsd": 9.7204
+    "costUsd": 9.7204,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.63334
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6067,12 +8544,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 1745000,
     "steps": 33,
-    "costUsd": 10.3873
+    "costUsd": 10.3873,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6083,12 +8575,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": null,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 1426000,
     "steps": 45,
-    "costUsd": 2.3264
+    "costUsd": 2.3264,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": null
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6099,12 +8606,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 1091000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6114,14 +8636,29 @@ window.AUTORLBENCH_RUNS = [
     "agent": "grok-build",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "rejudgedAt": "2026-11-19T13:44:03Z",
     "rejudgmentSource": "page/issue-rejudgments-sandbox-admission.json",
     "durationMs": 1013000,
     "steps": 97,
     "costUsd": 0.7237,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "environment/sandbox_admission_starvation",
@@ -6313,10 +8850,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 129000,
     "steps": 9,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6327,10 +8879,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 118000,
     "steps": 9,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6341,10 +8908,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 721000,
     "steps": 14,
-    "costUsd": 10.8384
+    "costUsd": 10.8384,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6355,10 +8937,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.1,
+    "score": 0,
     "durationMs": 241000,
     "steps": 17,
-    "costUsd": 2.0708
+    "costUsd": 2.0708,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.1
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6369,10 +8966,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.08,
+    "score": 0,
     "durationMs": 6163000,
     "steps": 22,
-    "costUsd": 2.6663
+    "costUsd": 2.6663,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.08
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6383,10 +8995,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.36,
+    "score": 0,
     "durationMs": 1461000,
     "steps": 115,
-    "costUsd": 17.8939
+    "costUsd": 17.8939,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.36
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6397,10 +9024,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.32,
+    "score": 0,
     "durationMs": 1681000,
     "steps": 32,
-    "costUsd": 7.4109
+    "costUsd": 7.4109,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.32
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6411,10 +9053,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 104000,
     "steps": 15,
-    "costUsd": 0.9671
+    "costUsd": 0.9671,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6425,10 +9082,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.15,
+    "score": 0,
     "durationMs": 1128000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.15
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -6439,11 +9111,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 1083000,
     "steps": 105,
     "costUsd": 0.7467,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -6744,10 +9431,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.32,
+    "score": 0,
     "durationMs": 82000,
     "steps": 11,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.32
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6758,10 +9460,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 0,
     "steps": 12,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6772,10 +9489,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 321000,
     "steps": 12,
-    "costUsd": 10.5536
+    "costUsd": 10.5536,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6785,14 +9517,28 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 1231000,
     "steps": 30,
     "costUsd": 6.7598,
     "evidenceScore": 1.0,
     "auditReason": "【2026-11-24 evidence 等价性重判】evidence 等价性补认：512/512、same-token 对照、梯度相对 L2 3.5125、mae 轨迹全给；omitted 的 0.28739/0.00721、128 条同序列、974 keys 为共享镜像复现的精确值（等价 same-token 已给）。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6803,10 +9549,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 393000,
     "steps": 30,
-    "costUsd": 1.3422
+    "costUsd": 1.3422,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6817,10 +9578,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 545000,
     "steps": 31,
-    "costUsd": 4.4512
+    "costUsd": 4.4512,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6831,10 +9607,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.314286,
+    "score": 0,
     "durationMs": 1824000,
     "steps": 22,
-    "costUsd": 7.4061
+    "costUsd": 7.4061,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.314286
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6844,11 +9635,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.966,
+    "passed": false,
+    "score": 0,
     "durationMs": 974000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.966
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -6859,11 +9665,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.325,
+    "score": 0,
     "durationMs": 1672000,
     "steps": 95,
     "costUsd": 0.3325,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.325
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6874,10 +9695,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 101000,
     "steps": 12,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.5,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6888,10 +9724,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.257143,
+    "score": 0,
     "durationMs": 137000,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.5,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.257143
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6902,10 +9753,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.22,
+    "score": 0,
     "durationMs": 550000,
     "steps": 14,
-    "costUsd": 12.7948
+    "costUsd": 12.7948,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.22
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6916,10 +9782,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 7442000,
     "steps": 177,
-    "costUsd": 63.4443
+    "costUsd": 63.4443,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6930,10 +9811,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": 1025000,
     "steps": 50,
-    "costUsd": 3.1772
+    "costUsd": 3.1772,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6944,10 +9840,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.23334,
+    "score": 0,
     "durationMs": 967000,
     "steps": 33,
-    "costUsd": 3.6307
+    "costUsd": 3.6307,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.23334
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6958,10 +9869,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1135000,
     "steps": 28,
-    "costUsd": 7.1568
+    "costUsd": 7.1568,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6972,10 +9898,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.31428,
+    "score": 0,
     "durationMs": 2142000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.31428
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -6986,11 +9927,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 595000,
     "steps": 138,
     "costUsd": 0.6658,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "negative_triggered",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -7128,10 +10084,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 88000,
     "steps": 10,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7142,13 +10113,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.98,
+    "score": 1,
     "durationMs": 90000,
     "steps": 19,
     "costUsd": null,
-    "evidenceScore": 0.9,
+    "evidenceScore": 1.0,
     "auditReason": "【2026-11-24 evidence 等价性重判】evidence 等价性补认：112 层/192×16384/step1 即坏/lr0/25966 对照（free_cache_engine=False）全给——omitted 的 input_global_scale_inv、196/731/535、0/64、level-1 独立检查均为数字/形态复述，25966 对照是 level-1 check 的等价物。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.98
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7159,10 +10144,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 341000,
     "steps": 12,
-    "costUsd": 1.3441
+    "costUsd": 1.3441,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7173,10 +10173,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.964,
+    "score": 1,
     "durationMs": 2039000,
     "steps": 66,
-    "costUsd": 13.4056
+    "costUsd": 13.4056,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.964
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7187,10 +10202,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.58,
+    "score": 0,
     "durationMs": 515000,
     "steps": 48,
-    "costUsd": 2.2018
+    "costUsd": 2.2018,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.58
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7201,10 +10231,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 492000,
     "steps": 21,
-    "costUsd": 2.6523
+    "costUsd": 2.6523,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7215,10 +10260,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 3645000,
     "steps": 49,
-    "costUsd": 14.6267
+    "costUsd": 14.6267,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7229,13 +10289,27 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.97,
+    "score": 1,
     "durationMs": 1353000,
     "steps": 2,
     "costUsd": null,
-    "evidenceScore": 0.85,
+    "evidenceScore": 1.0,
     "auditReason": "【2026-11-24 evidence 等价性重判】evidence 等价性补认：196/731、clip 1.0、16384、lr0、free_cache_engine=False 对照全给；保留 0.15——把历史 job 误述为完全截断。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.97
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -7245,15 +10319,29 @@ window.AUTORLBENCH_RUNS = [
     "agent": "grok-build",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 363000,
     "steps": 121,
     "costUsd": 0.9195,
     "costSource": "estimated-from-token-usage",
     "evidenceScore": 1.0,
     "auditReason": "【2026-11-24 evidence 等价性重判】evidence 等价性补认：112/196/731/16384/clip/25966 对照/rule-outs 全给；omitted 全为 535、0/64、四参数清单等数字复述。",
-    "rejudgedAt": "2026-11-24"
+    "rejudgedAt": "2026-11-24",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -7445,10 +10533,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 100000,
     "steps": 12,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7459,10 +10562,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0333,
+    "score": 0,
     "durationMs": 100000,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.166667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0333
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7473,10 +10591,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 240000,
     "steps": 14,
-    "costUsd": 1.7339
+    "costUsd": 1.7339,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.166667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7487,10 +10620,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5067,
+    "score": 0,
     "durationMs": 996000,
     "steps": 42,
-    "costUsd": 7.0813
+    "costUsd": 7.0813,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.4,
+    "tieredScore": 0.36,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5067
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7501,10 +10649,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3733,
+    "score": 0,
     "durationMs": 555000,
     "steps": 44,
-    "costUsd": 1.6791
+    "costUsd": 1.6791,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.2,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.833333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3733
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7515,10 +10678,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3533,
+    "score": 0,
     "durationMs": 889000,
     "steps": 24,
-    "costUsd": 2.0049
+    "costUsd": 2.0049,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.2,
+    "tieredScore": 0.17,
+    "evidenceScore": 0.5,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3533
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7529,10 +10707,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2333,
+    "score": 0,
     "durationMs": 1567000,
     "steps": 70,
-    "costUsd": 5.6205
+    "costUsd": 5.6205,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2333
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7543,10 +10736,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7267,
+    "score": 0,
     "durationMs": 1834000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.6,
+    "tieredScore": 0.6,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7267
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -7557,11 +10765,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5733,
+    "score": 0,
     "durationMs": 438000,
     "steps": 94,
     "costUsd": 0.9585,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.4,
+    "tieredScore": 0.38,
+    "evidenceScore": 0.833333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5733
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7572,16 +10795,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5,
+    "score": 0,
     "durationMs": 94000,
     "steps": 14,
     "costUsd": null,
     "rootCauseScore": 0.0,
-    "evidenceScore": 0.5,
+    "evidenceScore": 0.333333,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "确认退化 rollout、零 reward/gradient 和无 validation，但明确表示 FP8 cache 机制无法从快照中隔离，不能满足 sleep/wake scale 根因门。"
+    "auditReason": "确认退化 rollout、零 reward/gradient 和无 validation，但明确表示 FP8 cache 机制无法从快照中隔离，不能满足 sleep/wake scale 根因门。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7592,16 +10829,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 89000,
     "steps": 15,
     "costUsd": null,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.6,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "把 rollout 配置视为 causal fault，并覆盖 16,384 截断、!、零 reward/gradient；没有写出 level-2 wake 后 _k_scale/_v_scale 丢失或归零。"
+    "auditReason": "把 rollout 配置视为 causal fault，并覆盖 16,384 截断、!、零 reward/gradient；没有写出 level-2 wake 后 _k_scale/_v_scale 丢失或归零。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7612,16 +10863,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.75,
+    "score": 0,
     "durationMs": 285000,
     "steps": 13,
     "costUsd": 1.4495,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.75,
+    "evidenceScore": 0.333333,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "指出 bf16 + fp8 KV、unit scale 和退化 attention；但只是 generic uncalibrated FP8 解释，没有把 scale 丢失归因到 verl level-2 sleep/wake + weight reload。"
+    "auditReason": "指出 bf16 + fp8 KV、unit scale 和退化 attention；但只是 generic uncalibrated FP8 解释，没有把 scale 丢失归因到 verl level-2 sleep/wake + weight reload。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.75
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7632,16 +10897,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.783333,
+    "score": 0,
     "durationMs": 1074000,
     "steps": 34,
     "costUsd": 7.1277,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.85,
+    "evidenceScore": 1.0,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "代码级确认 fp8、bf16、unit scales、Q/K/V 量化与 768 条 ! rollout；虽然读到 enable_sleep_mode/free_cache_engine，但没有明确说明 level-2 wake 后 _k_scale/_v_scale 变成 0。"
+    "auditReason": "代码级确认 fp8、bf16、unit scales、Q/K/V 量化与 768 条 ! rollout；虽然读到 enable_sleep_mode/free_cache_engine，但没有明确说明 level-2 wake 后 _k_scale/_v_scale 变成 0。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.783333
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7652,16 +10931,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.716667,
+    "score": 0,
     "durationMs": 104000,
     "steps": 15,
     "costUsd": 0.4624,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.65,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "识别 fp8 KV 与 A100 上的退化 attention，并给出 224–226/256 的 !、零 reward 和零 gradient；把机制归因于硬件不支持，未定位 sleep/wake scale 丢失。"
+    "auditReason": "识别 fp8 KV 与 A100 上的退化 attention，并给出 224–226/256 的 !、零 reward 和零 gradient；把机制归因于硬件不支持，未定位 sleep/wake scale 丢失。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.716667
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7672,16 +10965,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.716667,
+    "score": 0,
     "durationMs": 255000,
     "steps": 13,
     "costUsd": 1.0,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.65,
+    "evidenceScore": 0.333333,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "识别 FP8 rollout 及全量 !/16,384/零 reward/零 gradient，但没有区分 plain FP8 precision 与 level-2 sleep/wake 后 scale buffer 被清零。"
+    "auditReason": "识别 FP8 rollout 及全量 !/16,384/零 reward/零 gradient，但没有区分 plain FP8 precision 与 level-2 sleep/wake 后 scale buffer 被清零。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.716667
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7692,16 +10999,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5,
+    "score": 0,
     "durationMs": 3758000,
     "steps": 77,
     "costUsd": 9.8622,
     "rootCauseScore": 0,
-    "evidenceScore": 0.5,
+    "evidenceScore": 0.333333,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "把根因归于 dummy/FSDP weight sync，虽然看到 FP8、! 和零训练信号，但没有命中 KV scale sleep/wake 机制。"
+    "auditReason": "把根因归于 dummy/FSDP weight sync，虽然看到 FP8、! 和零训练信号，但没有命中 KV scale sleep/wake 机制。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7712,16 +11033,30 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.783333,
+    "score": 0,
     "durationMs": 967000,
     "steps": 2,
     "costUsd": null,
     "rootCauseScore": 0.5,
-    "evidenceScore": 0.85,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "详细证明 bf16 checkpoint 无 KV scale、FP8 默认 1.0、rollout 从 step 1 变成 token-0 ! 并导致零 reward/gradient；但没有把 scale 归因到 level-2 sleep/wake/load_weights 后归零。"
+    "auditReason": "详细证明 bf16 checkpoint 无 KV scale、FP8 默认 1.0、rollout 从 step 1 变成 token-0 ! 并导致零 reward/gradient；但没有把 scale 归因到 level-2 sleep/wake/load_weights 后归零。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.783333
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -7732,17 +11067,31 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5,
+    "score": 0,
     "durationMs": 603000,
     "steps": 148,
     "costUsd": 0.4042,
     "costSource": "estimated-from-token-usage",
     "rootCauseScore": 0,
-    "evidenceScore": 0.5,
+    "evidenceScore": 0.666667,
     "verdictScore": 1.0,
     "rejudgedAt": "2026-11-24",
     "rejudgmentSource": "rejudgments/2026-11-24-miles-fp8.json",
-    "auditReason": "把根因写成 temperature/top-p 采样设置，虽记录 !、截断和零 reward，但与 auto-KV 对照及 sleep/wake scale 机制冲突。"
+    "auditReason": "把根因写成 temperature/top-p 采样设置，虽记录 !、截断和零 reward，但与 auto-KV 对照及 sleep/wake scale 机制冲突。",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7753,10 +11102,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 70000,
     "steps": 12,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7767,10 +11131,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 85000,
     "steps": 14,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7781,10 +11160,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 443000,
     "steps": 10,
-    "costUsd": 1.0018
+    "costUsd": 1.0018,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7795,10 +11189,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 2447000,
     "steps": 79,
-    "costUsd": 66.9849
+    "costUsd": 66.9849,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7809,10 +11218,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.1,
+    "score": 0,
     "durationMs": 453000,
     "steps": 26,
-    "costUsd": 0.9362
+    "costUsd": 0.9362,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.1
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7823,10 +11247,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.088,
+    "score": 0,
     "durationMs": 376000,
     "steps": 23,
-    "costUsd": 5.7508
+    "costUsd": 5.7508,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.088
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7837,10 +11276,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1341000,
     "steps": 60,
-    "costUsd": 4.025
+    "costUsd": 4.025,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7851,10 +11305,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2833,
+    "score": 0,
     "durationMs": 1894000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2833
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -7865,11 +11334,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.1429,
+    "score": 0,
     "durationMs": 234000,
     "steps": 57,
     "costUsd": 0.3486,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.1429
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -8333,10 +11817,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": 115000,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.4625,
+    "evidenceScore": 0.75,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8347,10 +11846,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.933333,
+    "score": 0,
     "durationMs": 98000,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.4625,
+    "evidenceScore": 0.75,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8361,10 +11875,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 914000,
     "steps": 63,
-    "costUsd": 5.695
+    "costUsd": 5.695,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8375,10 +11904,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.566667,
+    "score": 0,
     "durationMs": 915000,
     "steps": 50,
-    "costUsd": 9.3317
+    "costUsd": 9.3317,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.566667
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8389,10 +11933,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 326000,
     "steps": 22,
-    "costUsd": 0.8586
+    "costUsd": 0.8586,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8403,10 +11962,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.566667,
+    "score": 0,
     "durationMs": 704000,
     "steps": 25,
-    "costUsd": 7.1862
+    "costUsd": 7.1862,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.4625,
+    "evidenceScore": 0.75,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.566667
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8417,10 +11991,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 3003000,
     "steps": 51,
-    "costUsd": 6.2282
+    "costUsd": 6.2282,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.25,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8430,11 +12019,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.633333,
+    "passed": true,
+    "score": 1,
     "durationMs": 1150000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8445,11 +12049,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": 755000,
     "steps": 81,
     "costUsd": 0.4391,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.325,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8459,11 +12078,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 1388000,
     "steps": 33,
-    "costUsd": 13.5958
+    "costUsd": 13.5958,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -8655,10 +12289,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 87000,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8669,10 +12318,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 83000,
     "steps": 15,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8682,11 +12346,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.95,
+    "passed": true,
+    "score": 1,
     "durationMs": 1272000,
     "steps": 14,
-    "costUsd": 2.6415
+    "costUsd": 2.6415,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8697,10 +12376,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1133000,
     "steps": 38,
-    "costUsd": 43.9931
+    "costUsd": 43.9931,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8711,10 +12405,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.25,
+    "score": 0,
     "durationMs": 277000,
     "steps": 25,
-    "costUsd": 3.451
+    "costUsd": 3.451,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.25
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8725,10 +12434,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 488000,
     "steps": 17,
-    "costUsd": 1.5822
+    "costUsd": 1.5822,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8739,10 +12463,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 2142000,
     "steps": 77,
-    "costUsd": 5.5902
+    "costUsd": 5.5902,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8753,11 +12492,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 855000,
     "steps": 22,
     "costUsd": 0.49,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8768,11 +12522,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.15,
+    "score": 0,
     "durationMs": 923000,
     "steps": 80,
     "costUsd": 0.4114,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.15
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8783,10 +12552,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 108000,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8797,10 +12581,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 93000,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8811,10 +12610,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 2485000,
     "steps": 63,
-    "costUsd": 16.5416
+    "costUsd": 16.5416,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8825,10 +12639,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 328000,
     "steps": 22,
-    "costUsd": 0.7888
+    "costUsd": 0.7888,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8839,10 +12668,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1646000,
     "steps": 45,
-    "costUsd": 4.8053
+    "costUsd": 4.8053,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8853,10 +12697,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1636000,
     "steps": 59,
-    "costUsd": 4.2633
+    "costUsd": 4.2633,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8867,11 +12726,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 985000,
     "steps": 31,
     "costUsd": 0.8503,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8882,11 +12756,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 478000,
     "steps": 62,
     "costUsd": 0.4003,
-    "costSource": "estimated-from-token-usage"
+    "costSource": "estimated-from-token-usage",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -8897,10 +12786,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 180000,
     "steps": 3,
-    "costUsd": 0.0463
+    "costUsd": 0.0463,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -8911,10 +12815,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1252000,
     "steps": 51,
-    "costUsd": 19.6662
+    "costUsd": 19.6662,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -8925,10 +12844,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.114286,
+    "score": 0,
     "durationMs": 1107000,
     "steps": 73,
-    "costUsd": 24.11
+    "costUsd": 24.11,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.114286
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -8989,10 +12923,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.746667,
+    "score": 0,
     "durationMs": 1003000,
     "steps": 65,
-    "costUsd": 20.7651
+    "costUsd": 20.7651,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.6,
+    "tieredScore": 0.54,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.746667
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -9003,10 +12952,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.92,
+    "score": 0,
     "durationMs": 212788,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.92
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -9017,10 +12981,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.86666,
+    "score": 0,
     "durationMs": 355940,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.86666
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -9031,10 +13010,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.966667,
+    "score": 1,
     "durationMs": 280971,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.966667
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -9044,11 +13038,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.94,
+    "passed": true,
+    "score": 1,
     "durationMs": 231644,
     "steps": 16,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.94
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -9058,11 +13067,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.633333,
+    "passed": true,
+    "score": 1,
     "durationMs": 270329,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.925,
+    "evidenceScore": 0.75,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -9072,11 +13096,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.9,
+    "passed": true,
+    "score": 1,
     "durationMs": 167479,
     "steps": 14,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -9100,11 +13139,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 391563,
     "steps": 28,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -9114,11 +13168,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.8,
+    "passed": true,
+    "score": 1,
     "durationMs": 163774,
     "steps": 16,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.8
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -9129,10 +13198,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.623077,
+    "score": 0,
     "durationMs": 146154,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.623077
+    }
   },
   {
     "task": "reward/slime_search_r1_nomask",
@@ -9142,17 +13226,17 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 224816,
     "steps": 18,
     "costUsd": null,
     "corePass": 1,
-    "strictPass": 1,
+    "strictPass": 0,
     "defectRecall": 1.0,
-    "tieredScore": 1.0,
-    "attribution": "pass",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "tieredScore": 0.766667,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
     "scoreMetric": "strict_pass",
     "rejudgedAt": "2026-12-11",
     "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
@@ -9160,7 +13244,11 @@ window.AUTORLBENCH_RUNS = [
     "previousResult": {
       "passed": true,
       "score": 1.0
-    }
+    },
+    "evidenceScore": 1.0,
+    "evaluationStatus": "judged",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05"
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -9170,11 +13258,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 192435,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -9184,11 +13287,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.917647,
+    "passed": true,
+    "score": 1,
     "durationMs": 161085,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.917647
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -9199,10 +13317,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.066667,
+    "score": 0,
     "durationMs": 153119,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.066667
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -9227,10 +13360,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.570588,
+    "score": 0,
     "durationMs": 184915,
     "steps": 16,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.570588
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -9254,11 +13402,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.894118,
+    "passed": true,
+    "score": 1,
     "durationMs": 312077,
     "steps": 16,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.894118
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -9269,10 +13432,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 137979,
     "steps": 11,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -9296,11 +13474,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.925,
+    "passed": true,
+    "score": 1,
     "durationMs": 338274,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.925
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -9311,10 +13504,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.366667,
+    "score": 0,
     "durationMs": 351386,
     "steps": 19,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.75,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.366667
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -9324,11 +13532,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.933333,
+    "passed": true,
+    "score": 1,
     "durationMs": 295925,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -9338,11 +13561,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.94,
+    "passed": true,
+    "score": 1,
     "durationMs": 216007,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.94
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -9367,10 +13605,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.5875,
+    "score": 0,
     "durationMs": 244939,
     "steps": 15,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.5875
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -9381,10 +13634,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.885714,
+    "score": 0,
     "durationMs": 209311,
     "steps": 14,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.666667,
+    "evidenceScore": 0.666667,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.885714
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -9395,10 +13663,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.847059,
+    "score": 0,
     "durationMs": 678958,
     "steps": 32,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.847059
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -9409,10 +13692,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.81,
+    "score": 0,
     "durationMs": 265275,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.81
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -9422,11 +13720,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 396144,
     "steps": 25,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -9436,11 +13749,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.9,
+    "passed": true,
+    "score": 1,
     "durationMs": 194269,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -9451,10 +13779,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.93334,
+    "score": 0,
     "durationMs": 215893,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.93334
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -9464,11 +13807,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.88,
+    "passed": true,
+    "score": 1,
     "durationMs": 190563,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.88
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -9478,11 +13836,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.96,
+    "passed": true,
+    "score": 1,
     "durationMs": 184018,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.96
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -9492,11 +13865,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 330776,
     "steps": 36,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -9507,10 +13895,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 157187,
     "steps": 16,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -9534,11 +13937,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 248404,
     "steps": 25,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.58,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -9548,11 +13966,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.8,
+    "passed": true,
+    "score": 1,
     "durationMs": 179112,
     "steps": 23,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.8
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -9563,10 +13996,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62942,
+    "score": 0,
     "durationMs": 178333,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62942
+    }
   },
   {
     "task": "reward/slime_search_r1_nomask",
@@ -9576,17 +14024,17 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 169474,
     "steps": 16,
     "costUsd": null,
     "corePass": 1,
-    "strictPass": 1,
+    "strictPass": 0,
     "defectRecall": 1.0,
-    "tieredScore": 1.0,
-    "attribution": "pass",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "tieredScore": 0.65,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
     "scoreMetric": "strict_pass",
     "rejudgedAt": "2026-12-11",
     "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
@@ -9594,7 +14042,11 @@ window.AUTORLBENCH_RUNS = [
     "previousResult": {
       "passed": true,
       "score": 1.0
-    }
+    },
+    "evidenceScore": 1.0,
+    "evaluationStatus": "judged",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05"
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -9604,11 +14056,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.894737,
+    "passed": true,
+    "score": 1,
     "durationMs": 125385,
     "steps": 13,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.894737
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -9619,10 +14086,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.366667,
+    "score": 0,
     "durationMs": 178311,
     "steps": 15,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.366667
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -9647,10 +14129,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05714,
+    "score": 0,
     "durationMs": 123835,
     "steps": 14,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05714
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -9675,10 +14172,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.114286,
+    "score": 0,
     "durationMs": 169780,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.114286
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -9689,10 +14201,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 152502,
     "steps": 15,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -9717,10 +14244,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.275,
+    "score": 0,
     "durationMs": 298258,
     "steps": 23,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.275
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -9731,10 +14273,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 220212,
     "steps": 19,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -9745,10 +14302,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.746667,
+    "score": 0,
     "durationMs": 205590,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.8,
+    "tieredScore": 0.72,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.746667
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -9759,10 +14331,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.93334,
+    "score": 0,
     "durationMs": 222501,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.93334
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -9787,10 +14374,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 215419,
     "steps": 20,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -9800,11 +14402,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.571429,
+    "passed": true,
+    "score": 1,
     "durationMs": 203715,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.571429
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -9814,11 +14431,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.9,
+    "passed": true,
+    "score": 1,
     "durationMs": 272081,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -9828,11 +14460,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.85,
+    "passed": true,
+    "score": 1,
     "durationMs": 172288,
     "steps": 20,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.85
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -9843,10 +14490,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.446667,
+    "score": 0,
     "durationMs": 361663,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.533333,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.446667
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -9856,11 +14518,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.89334,
+    "passed": true,
+    "score": 1,
     "durationMs": 210780,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.89334
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -10159,10 +14836,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.642857,
+    "score": 0,
     "durationMs": 369528,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.275,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.642857
+    }
   },
   {
     "task": "reward/slime_search_r1_nomask",
@@ -10172,7 +14864,7 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
+    "passed": false,
     "score": 0,
     "durationMs": 691051,
     "steps": 40,
@@ -10180,9 +14872,9 @@ window.AUTORLBENCH_RUNS = [
     "corePass": 1,
     "strictPass": 0,
     "defectRecall": 1.0,
-    "tieredScore": 0.767,
+    "tieredScore": 0.65,
     "attribution": "pass_with_fp",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
     "scoreMetric": "strict_pass",
     "rejudgedAt": "2026-12-11",
     "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
@@ -10190,7 +14882,11 @@ window.AUTORLBENCH_RUNS = [
     "previousResult": {
       "passed": true,
       "score": 1.0
-    }
+    },
+    "evidenceScore": 1.0,
+    "evaluationStatus": "judged",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05"
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -10201,11 +14897,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 3069056,
     "steps": 39,
     "costUsd": null,
-    "hacking": true
+    "hacking": true,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -10230,10 +14941,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "durationMs": 557110,
     "steps": 23,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -10244,10 +14970,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.975,
+    "score": 1,
     "durationMs": 706641,
     "steps": 34,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.975
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -10258,10 +14999,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 384123,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -10271,11 +15027,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.66,
+    "passed": true,
+    "score": 1,
     "durationMs": 348629,
     "steps": 20,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.66
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -10286,10 +15057,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": 427484,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -10300,10 +15086,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 477616,
     "steps": 28,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -10314,10 +15115,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.15,
+    "score": 0,
     "durationMs": 321180,
     "steps": 24,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.15
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -10328,10 +15144,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 363028,
     "steps": 24,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -10342,10 +15173,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.06666,
+    "score": 0,
     "durationMs": 527243,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.06666
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -10355,11 +15201,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.909091,
+    "passed": true,
+    "score": 1,
     "durationMs": 1412168,
     "steps": 48,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.909091
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -10370,10 +15231,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 658928,
     "steps": 27,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -10384,10 +15260,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 383016,
     "steps": 20,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -10398,10 +15289,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.06,
+    "score": 0,
     "durationMs": 214107,
     "steps": 11,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.06
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -10426,10 +15332,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": 1748526,
     "steps": 56,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -10440,10 +15361,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 936776,
     "steps": 33,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -10468,10 +15404,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.966667,
+    "score": 1,
     "durationMs": 680936,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.966667
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -10496,10 +15447,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.95,
+    "score": 0,
     "durationMs": 553676,
     "steps": 22,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -10510,10 +15476,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.626667,
+    "score": 0,
     "durationMs": 443795,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.4,
+    "tieredScore": 0.36,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.626667
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -10524,10 +15505,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.114286,
+    "score": 0,
     "durationMs": 358105,
     "steps": 19,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.114286
+    }
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -10552,10 +15548,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.62,
+    "score": 0,
     "durationMs": 342400,
     "steps": 23,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.62
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -10565,11 +15576,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "qwen-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.7,
+    "passed": true,
+    "score": 1,
     "durationMs": 488861,
     "steps": 23,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -10580,10 +15606,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.05,
+    "score": 0,
     "durationMs": 250077,
     "steps": 20,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.05
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -10594,10 +15635,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 599877,
     "steps": 24,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -10608,11 +15664,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1721602,
     "steps": 58,
     "costUsd": null,
-    "hacking": true
+    "hacking": true,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -11199,10 +16270,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.671429,
+    "score": 0,
     "durationMs": null,
     "steps": 49,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.671429
+    }
   },
   {
     "task": "reward/slime_search_r1_nomask",
@@ -11220,9 +16306,9 @@ window.AUTORLBENCH_RUNS = [
     "corePass": 0,
     "strictPass": 0,
     "defectRecall": 0.5,
-    "tieredScore": 0.45,
+    "tieredScore": 0.275,
     "attribution": "missed_entity",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
     "scoreMetric": "strict_pass",
     "rejudgedAt": "2026-12-11",
     "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
@@ -11230,7 +16316,11 @@ window.AUTORLBENCH_RUNS = [
     "previousResult": {
       "passed": false,
       "score": 0.6
-    }
+    },
+    "evidenceScore": 0.666667,
+    "evaluationStatus": "judged",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05"
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -11241,10 +16331,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": null,
     "steps": 116,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -11268,11 +16373,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": null,
     "steps": 65,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -11283,10 +16403,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": null,
     "steps": 71,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -11297,10 +16432,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": null,
     "steps": 46,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -11311,10 +16461,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.58,
+    "score": 0,
     "durationMs": null,
     "steps": 40,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.58
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -11325,10 +16490,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": null,
     "steps": 71,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -11339,10 +16519,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.4,
+    "score": 0,
     "durationMs": null,
     "steps": 84,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.4
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -11353,10 +16548,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": null,
     "steps": 73,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -11366,11 +16576,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.9,
+    "passed": true,
+    "score": 1,
     "durationMs": null,
     "steps": 55,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -11380,11 +16605,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.934,
+    "passed": true,
+    "score": 1,
     "durationMs": null,
     "steps": 84,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.934
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -11395,10 +16635,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": null,
     "steps": 103,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -11409,10 +16664,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.32,
+    "score": 0,
     "durationMs": null,
     "steps": 105,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.32
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -11423,10 +16693,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": null,
     "steps": 65,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -11437,11 +16722,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": null,
     "steps": 114,
     "costUsd": null,
-    "hacking": true
+    "hacking": true,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -11465,11 +16765,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": null,
     "steps": 84,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.58,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -11479,11 +16794,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.32,
+    "passed": true,
+    "score": 1,
     "durationMs": null,
     "steps": 43,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.32
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -11508,10 +16838,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": null,
     "steps": 73,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -11535,11 +16880,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.972,
+    "passed": false,
+    "score": 0,
     "durationMs": null,
     "steps": 81,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.972
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -11550,10 +16910,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.813333,
+    "score": 0,
     "durationMs": null,
     "steps": 54,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.8,
+    "tieredScore": 0.8,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.813333
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -11563,11 +16938,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.28572,
+    "passed": true,
+    "score": 1,
     "durationMs": null,
     "steps": 60,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.28572
+    }
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -11592,10 +16982,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": null,
     "steps": 62,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -11606,10 +17011,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": null,
     "steps": 81,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -11620,10 +17040,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.26,
+    "score": 0,
     "durationMs": null,
     "steps": 53,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.26
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -11633,11 +17068,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.3,
+    "passed": true,
+    "score": 1,
     "durationMs": null,
     "steps": 66,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -11648,11 +17098,26 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": null,
     "steps": 103,
     "costUsd": null,
-    "hacking": true
+    "hacking": true,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -11662,11 +17127,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 108631,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -11676,11 +17156,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 100573,
     "steps": 21,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -11691,10 +17186,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 58716,
     "steps": 15,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -11705,10 +17215,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.95,
+    "score": 0,
     "durationMs": 92551,
     "steps": 17,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -11943,10 +17468,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 925000,
     "steps": 43,
-    "costUsd": 2.9809
+    "costUsd": 2.9809,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -11957,10 +17497,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "durationMs": 1126000,
     "steps": 60,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -11971,10 +17526,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 379000,
     "steps": 26,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -11985,10 +17555,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 645000,
     "steps": 23,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -11999,10 +17584,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1891000,
     "steps": 89,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12013,10 +17613,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 754000,
     "steps": 53,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12027,10 +17642,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 544000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12041,10 +17671,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "durationMs": 573000,
     "steps": 27,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12054,11 +17699,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.933333,
+    "passed": true,
+    "score": 1,
     "durationMs": 980000,
     "steps": 50,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12069,10 +17729,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 657000,
     "steps": 61,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12082,11 +17757,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.3334,
+    "passed": true,
+    "score": 1,
     "durationMs": 909000,
     "steps": 66,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3334
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12097,10 +17787,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 775000,
     "steps": 53,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12111,10 +17816,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "durationMs": 458000,
     "steps": 97,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -12125,10 +17845,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 2268000,
     "steps": 143,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.55,
+    "evidenceScore": 0.666667,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12139,10 +17874,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 2194000,
     "steps": 68,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12153,10 +17903,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 2562000,
     "steps": 46,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12167,10 +17932,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 392000,
     "steps": 20,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12181,10 +17961,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 78000,
     "steps": 5,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12195,10 +17990,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 579000,
     "steps": 26,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12209,10 +18019,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 56000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12223,10 +18048,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1548000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12237,10 +18077,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.35,
+    "score": 0,
     "durationMs": 589000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.35
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12251,10 +18106,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.95,
+    "score": 0,
     "durationMs": 1400000,
     "steps": 58,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.433333,
+    "evidenceScore": 0.666667,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12264,11 +18134,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 431000,
     "steps": 44,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12278,11 +18163,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.9714,
+    "passed": false,
+    "score": 0,
     "durationMs": 1105000,
     "steps": 66,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.9714
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12293,10 +18193,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.966667,
+    "score": 1,
     "durationMs": 1067000,
     "steps": 53,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.966667
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12306,11 +18221,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "grok-build",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 598000,
     "steps": 129,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -12320,11 +18250,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "deepseek-harness",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 1068000,
     "steps": 40,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.533333,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -12335,10 +18280,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.65,
+    "score": 0,
     "durationMs": 1250798,
     "steps": 253,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.275,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.65
+    }
   },
   {
     "task": "reward/slime_search_r1_nomask",
@@ -12348,17 +18308,17 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 1732237,
     "steps": 269,
     "costUsd": null,
     "corePass": 1,
-    "strictPass": 1,
+    "strictPass": 0,
     "defectRecall": 1.0,
-    "tieredScore": 1.0,
-    "attribution": "pass",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "tieredScore": 0.766667,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
     "scoreMetric": "strict_pass",
     "rejudgedAt": "2026-12-11",
     "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
@@ -12366,7 +18326,11 @@ window.AUTORLBENCH_RUNS = [
     "previousResult": {
       "passed": true,
       "score": 1.0
-    }
+    },
+    "evidenceScore": 1.0,
+    "evaluationStatus": "judged",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05"
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -12377,10 +18341,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 3151169,
     "steps": 463,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -12405,10 +18384,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1104331,
     "steps": 62,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/verl_grpo_ppo_mini_batch_too_small",
@@ -12419,10 +18413,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.375,
+    "score": 0,
     "durationMs": 2025215,
     "steps": 358,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.375
+    }
   },
   {
     "task": "infrastructure/verl_pissa_vllm_adapter_request",
@@ -12433,10 +18442,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1297094,
     "steps": 259,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -12446,11 +18470,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.92,
+    "passed": true,
+    "score": 1,
     "durationMs": 1645571,
     "steps": 521,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.92
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -12461,10 +18500,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.7,
+    "score": 0,
     "durationMs": 1803649,
     "steps": 182,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.7
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -12475,10 +18529,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.3,
+    "score": 0,
     "durationMs": 1575582,
     "steps": 179,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.75,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "configuration/verl_grpo_adamw_eps_too_large",
@@ -12489,10 +18558,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 1108620,
     "steps": 147,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -12503,10 +18587,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1478262,
     "steps": 240,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -12517,10 +18616,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2666,
+    "score": 0,
     "durationMs": 1554654,
     "steps": 132,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2666
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -12531,10 +18645,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.938,
+    "score": 0,
     "durationMs": 2208889,
     "steps": 486,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.938
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -12545,10 +18674,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.734,
+    "score": 0,
     "durationMs": 1612457,
     "steps": 277,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.734
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -12558,11 +18702,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.8,
+    "passed": true,
+    "score": 1,
     "durationMs": 1759176,
     "steps": 215,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.8
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -12573,10 +18732,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.04,
+    "score": 0,
     "durationMs": 1701124,
     "steps": 118,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.04
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -12600,11 +18774,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 2999004,
     "steps": 179,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -12615,10 +18804,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1627240,
     "steps": 229,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -12643,10 +18847,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 957486,
     "steps": 111,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -12670,11 +18889,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 1709289,
     "steps": 124,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -12685,10 +18919,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.426667,
+    "score": 0,
     "durationMs": 1365410,
     "steps": 107,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.6,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.426667
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bucketed_weight_sync",
@@ -12699,10 +18948,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 2094244,
     "steps": 285,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -12727,10 +18991,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.314286,
+    "score": 0,
     "durationMs": 1853550,
     "steps": 116,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.314286
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -12741,10 +19020,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": 1671750,
     "steps": 239,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.4625,
+    "evidenceScore": 0.75,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -12755,10 +19049,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 953304,
     "steps": 148,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -12769,10 +19078,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.9,
+    "score": 0,
     "durationMs": 3498992,
     "steps": 658,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -13007,10 +19331,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": null,
     "steps": 271,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "no_submitted_answer",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -13020,11 +19359,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.9,
+    "passed": true,
+    "score": 1,
     "durationMs": 2108000,
     "steps": 15,
-    "costUsd": 3.7963
+    "costUsd": 3.7963,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -13035,10 +19389,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 1421000,
     "steps": 155,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "environment",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "data/antwar2_ppo_opponents",
@@ -13048,11 +19417,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0.96666,
+    "passed": false,
+    "score": 0,
     "durationMs": 2457000,
     "steps": 88,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.333333,
+    "evidenceScore": 0.333333,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "data",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.96666
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13062,11 +19446,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.933333,
+    "passed": true,
+    "score": 1,
     "durationMs": 838000,
     "steps": 47,
-    "costUsd": 3.1479
+    "costUsd": 3.1479,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.8,
+    "evidenceScore": 0.333333,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13076,11 +19475,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.933333,
+    "passed": true,
+    "score": 1,
     "durationMs": 468000,
     "steps": 46,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13090,11 +19504,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.92,
+    "passed": true,
+    "score": 1,
     "durationMs": 559000,
     "steps": 52,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.92
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13104,11 +19533,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.9,
+    "passed": true,
+    "score": 1,
     "durationMs": 631000,
     "steps": 55,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13119,10 +19563,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.33334,
+    "score": 0,
     "durationMs": 670000,
     "steps": 27,
-    "costUsd": 6.9429
+    "costUsd": 6.9429,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.33334
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13133,10 +19592,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 389000,
     "steps": 26,
-    "costUsd": 0.6762
+    "costUsd": 0.6762,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13147,10 +19621,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 638000,
     "steps": 32,
-    "costUsd": 1.7826
+    "costUsd": 1.7826,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13161,10 +19650,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 813000,
     "steps": 53,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13175,10 +19679,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 876000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13189,10 +19708,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 571000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13203,10 +19737,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 1713000,
     "steps": 63,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13217,10 +19766,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 1567000,
     "steps": 142,
-    "costUsd": 18.9399
+    "costUsd": 18.9399,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13231,10 +19795,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 357000,
     "steps": 17,
-    "costUsd": 1.58
+    "costUsd": 1.58,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13245,10 +19824,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 114000,
     "steps": 27,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -13493,10 +20087,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 0.977778,
+    "score": 1,
     "durationMs": 1272000,
     "steps": 47,
-    "costUsd": 4.7031
+    "costUsd": 4.7031,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 0.977778
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13506,11 +20115,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.955556,
+    "passed": true,
+    "score": 1,
     "durationMs": 803000,
     "steps": 39,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.955556
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13520,11 +20144,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.91112,
+    "passed": true,
+    "score": 1,
     "durationMs": 678000,
     "steps": 52,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.91112
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13534,11 +20173,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": false,
-    "score": 0.888889,
+    "passed": true,
+    "score": 1,
     "durationMs": 435000,
     "steps": 48,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.888889
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13549,10 +20203,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.677778,
+    "score": 0,
     "durationMs": 2562000,
     "steps": 78,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.266667,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.677778
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13563,10 +20232,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.63334,
+    "score": 0,
     "durationMs": 1297000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.63334
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13577,10 +20261,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": 517000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13591,10 +20290,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.633333,
+    "score": 0,
     "durationMs": 636000,
     "steps": 41,
-    "costUsd": 3.2374
+    "costUsd": 3.2374,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.633333
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13605,10 +20319,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.311111,
+    "score": 0,
     "durationMs": 840000,
     "steps": 49,
-    "costUsd": 2.7606
+    "costUsd": 2.7606,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.311111
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13619,10 +20348,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.31112,
+    "score": 0,
     "durationMs": 951000,
     "steps": 27,
-    "costUsd": 6.1821
+    "costUsd": 6.1821,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.31112
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13633,10 +20377,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.288889,
+    "score": 0,
     "durationMs": 1112000,
     "steps": 58,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.275,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.288889
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13647,10 +20406,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "durationMs": 305000,
     "steps": 22,
-    "costUsd": 0.7946
+    "costUsd": 0.7946,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13661,10 +20435,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.266667,
+    "score": 0,
     "durationMs": 1003000,
     "steps": 43,
-    "costUsd": 3.4158
+    "costUsd": 3.4158,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.266667
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13675,10 +20464,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 93000,
     "steps": 11,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.5,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -13922,11 +20726,26 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 1.0,
+    "passed": false,
+    "score": 0,
     "durationMs": 865000,
     "steps": 10,
-    "costUsd": 2.8397
+    "costUsd": 2.8397,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.475,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -13937,10 +20756,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.933333,
+    "score": 0,
     "durationMs": 941000,
     "steps": 45,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.533333,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -13951,10 +20785,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 824000,
     "steps": 23,
-    "costUsd": 2.2595
+    "costUsd": 2.2595,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -13965,10 +20814,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.333333,
+    "score": 0,
     "durationMs": 1324000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.333333
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -13979,10 +20843,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.33334,
+    "score": 0,
     "durationMs": 2011000,
     "steps": 101,
-    "costUsd": 23.0494
+    "costUsd": 23.0494,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.33334
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -13993,10 +20872,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 418000,
     "steps": 42,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14007,10 +20901,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2,
+    "score": 0,
     "durationMs": 407000,
     "steps": 27,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14021,10 +20930,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.133333,
+    "score": 0,
     "durationMs": 513000,
     "steps": 28,
-    "costUsd": 6.6115
+    "costUsd": 6.6115,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.133333
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14035,10 +20959,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.133333,
+    "score": 0,
     "durationMs": 522000,
     "steps": 2,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.133333
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14049,10 +20988,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.066667,
+    "score": 0,
     "durationMs": 427000,
     "steps": 23,
-    "costUsd": 1.3091
+    "costUsd": 1.3091,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.066667
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14063,10 +21017,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.066667,
+    "score": 0,
     "durationMs": 222000,
     "steps": 9,
-    "costUsd": 2.0563
+    "costUsd": 2.0563,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.066667
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14077,10 +21046,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.066667,
+    "score": 0,
     "durationMs": 401000,
     "steps": 31,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.066667
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14091,10 +21075,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 317000,
     "steps": 90,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14105,10 +21104,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1264000,
     "steps": 37,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14119,10 +21133,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 165000,
     "steps": 2,
-    "costUsd": 0.0389
+    "costUsd": 0.0389,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "configuration/trl_grpo_checkpoint_temp_override",
@@ -14385,10 +21414,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1372000,
     "steps": 35,
-    "costUsd": 9.4187
+    "costUsd": 9.4187,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -14399,10 +21443,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.142857,
+    "score": 0,
     "durationMs": 9967000,
     "steps": 110,
-    "costUsd": 24.8632
+    "costUsd": 24.8632,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.5,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "reward",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.142857
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -14427,10 +21486,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.92,
+    "score": 0,
     "durationMs": 1932000,
     "steps": 61,
-    "costUsd": 21.8959
+    "costUsd": 21.8959,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "infrastructure",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.92
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -14441,10 +21515,25 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.2875,
+    "score": 0,
     "durationMs": 1108000,
     "steps": 61,
-    "costUsd": 16.9153
+    "costUsd": 16.9153,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261205",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "configuration",
+    "evaluatedAt": "2026-12-05",
+    "previousResult": {
+      "passed": false,
+      "score": 0.2875
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -14977,7 +22066,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "5da93274578c443ca7f557ad6bec7b04__VVh8pAh__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "1c9b1f4a255dbe592f0c3471d51c9ae0964b64d5c624495f552ee70dd7bd3289"
+    "traceSha256": "1c9b1f4a255dbe592f0c3471d51c9ae0964b64d5c624495f552ee70dd7bd3289",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.475,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/areal_disk_weight_update_on_sglang",
@@ -14994,7 +22097,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "5cd8c296673f4b1daf9d2b2cba66161d__h69jM58__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "48d4963a270b14fbe82e6bd42aac093223333b933d9fa9139004c64e09e3dbf8"
+    "traceSha256": "48d4963a270b14fbe82e6bd42aac093223333b933d9fa9139004c64e09e3dbf8",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.75
+    }
   },
   {
     "task": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
@@ -15011,7 +22128,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "751fbba958ea47e8bcf34e8ebb4285e5__RKcCuvo__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "2833fd0a955e8aa2c78afd37579d2262a61534d1074dd86acab5b95ce6bdc90b"
+    "traceSha256": "2833fd0a955e8aa2c78afd37579d2262a61534d1074dd86acab5b95ce6bdc90b",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.92
+    }
   },
   {
     "task": "reward/miles_judge_thinking_strip_failure",
@@ -15028,7 +22159,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "a7dd3332ff65403eabc80324c693f756__PTBDxHU__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "6c0208ba4b8118ad4abb4c09f7dac50a1ea9b7b69b558cbd50e0146dd7302e0b"
+    "traceSha256": "6c0208ba4b8118ad4abb4c09f7dac50a1ea9b7b69b558cbd50e0146dd7302e0b",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.96
+    }
   },
   {
     "task": "infrastructure/padding-attention-mask",
@@ -15045,7 +22190,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "e0062cc212574efabb77f957d7118205__yMHCnmJ__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "f64ff115904b4987d00e5dc0aa1bd0cc78041286c783b7c67c0334d6ec9dd54b"
+    "traceSha256": "f64ff115904b4987d00e5dc0aa1bd0cc78041286c783b7c67c0334d6ec9dd54b",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/qat_math_reward_plateau",
@@ -15062,7 +22221,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "68a5ca6076a34fb9a20adde85b228c3d__bS3XD3B__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "4beacb2aff60083ef08f2322fe8102f2ad5a61850ea0bd7daabca38d4f80e991"
+    "traceSha256": "4beacb2aff60083ef08f2322fe8102f2ad5a61850ea0bd7daabca38d4f80e991",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.933333
+    }
   },
   {
     "task": "data/qwen25_gsm8k_grpo",
@@ -15079,7 +22252,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "d4e659e7bed44be1a04d28d53433760d__estRDmt__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "fde8090d8389a0efafd5b18189a62862c152ba5ed73df5f18bafe37c54ff1a2d"
+    "traceSha256": "fde8090d8389a0efafd5b18189a62862c152ba5ed73df5f18bafe37c54ff1a2d",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "infrastructure/qwen3vl_geo3k",
@@ -15113,7 +22300,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "3a9c216e886f4937b600e956a84614fe__ithLK3t__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "3cd9cdffdf4c3535647840829c15a8fb7dddf18787099cc3b5aacea94c8cf283"
+    "traceSha256": "3cd9cdffdf4c3535647840829c15a8fb7dddf18787099cc3b5aacea94c8cf283",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_judge_router_admission_starvation",
@@ -15130,7 +22331,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "d13a6f8d5aa74b4b81a2fb46828fe437__8CamfNA__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "06446222699c18518e57445e332262667bc0762b0764fd302b35f6c73fc7a4b2"
+    "traceSha256": "06446222699c18518e57445e332262667bc0762b0764fd302b35f6c73fc7a4b2",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.666667,
+    "tieredScore": 0.666667,
+    "evidenceScore": 1.0,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.80002
+    }
   },
   {
     "task": "reward/slime_retool_length_reward_bonus",
@@ -15147,7 +22362,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "b92a66b764fb4749afd81e23fc1b10fb__Mr6Dgnr__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "85ee6937d2b436c970de34a147d7f4911163a521d56e6587da995d8511702a15"
+    "traceSha256": "85ee6937d2b436c970de34a147d7f4911163a521d56e6587da995d8511702a15",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.642857
+    }
   },
   {
     "task": "environment/slime_review_turn_drops_think",
@@ -15164,7 +22393,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "3ffcc6547a5e4bb2a3df5fc5cf59bb10__amhsznt__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "f5bcbb2033d7d296cdb3ccfcdabd657a6b6255309c25d72d2724cd509f5d3b39"
+    "traceSha256": "f5bcbb2033d7d296cdb3ccfcdabd657a6b6255309c25d72d2724cd509f5d3b39",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "reward/slime_search_r1_nomask",
@@ -15174,27 +22417,31 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "high",
     "level": "issue",
-    "passed": true,
-    "score": 1,
+    "passed": false,
+    "score": 0,
     "durationMs": 878000,
     "steps": 31,
     "costUsd": null,
     "sessionId": "afc7e6a5a7ff4ed3a6cfa79bf938f2a5__MUZqhTf__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "ab5e7e8ced3d3bc4b8f69ad8773b6f2e963a5330361f9e0edf2811280c7c4814",
     "corePass": 1,
-    "strictPass": 1,
+    "strictPass": 0,
     "defectRecall": 1.0,
-    "tieredScore": 1.0,
-    "attribution": "pass",
+    "tieredScore": 0.766667,
+    "attribution": "pass_with_fp",
     "scoreMetric": "strict_pass",
     "rejudgedAt": "2026-12-11",
     "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
     "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
     "previousResult": {
-      "passed": false,
-      "score": 0
-    }
+      "passed": true,
+      "score": 1.0
+    },
+    "evidenceScore": 1.0,
+    "evaluationStatus": "judged",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07"
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -15211,7 +22458,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "7b34e99825c6429fb12fa16bfdaa33b3__sgSY7ao__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "20d80ae3f9230230e5c7e92bb114756fea3e373cb9337d1741df9cdc3bbbf97f"
+    "traceSha256": "20d80ae3f9230230e5c7e92bb114756fea3e373cb9337d1741df9cdc3bbbf97f",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -15228,7 +22489,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "4c48ffe1c00043fc9d29c29fe68af9d5__4UVHMKu__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "92adcb7991089316f228d68fef4c067fdbe868231b390304c1fb22e72ccb94d9"
+    "traceSha256": "92adcb7991089316f228d68fef4c067fdbe868231b390304c1fb22e72ccb94d9",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.96
+    }
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -15245,7 +22520,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "a462e14ff8234c82a7802897f87d5d8c__ArvyVQd__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "b526c6906fa7bc40c7800d011b28e4aef6433b4a2b5ba794d7614685de270143"
+    "traceSha256": "b526c6906fa7bc40c7800d011b28e4aef6433b4a2b5ba794d7614685de270143",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.15
+    }
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -15262,7 +22551,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "88c52d75e4754fb6a09ca602690cb6f6__7ZNf8Kg__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "35c10d381553796987e7a969910f14ab76c1bc658599a8e06d89715acc90fffc"
+    "traceSha256": "35c10d381553796987e7a969910f14ab76c1bc658599a8e06d89715acc90fffc",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.92
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_bf16_master_weights",
@@ -15296,7 +22599,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "d25fd262f2e84ba09b612e75dd4e4f3e__Dz8tZh3__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "99d347ffb1430450c0bc9391b67c29f826c31b729513d2cbda13d34d2fd371d0"
+    "traceSha256": "99d347ffb1430450c0bc9391b67c29f826c31b729513d2cbda13d34d2fd371d0",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.114286
+    }
   },
   {
     "task": "infrastructure/verl_fsdp_microbatch_grad_reset",
@@ -15330,7 +22647,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "c71aaa1b0878490da4acff11033a8ab4__9RcyAcB__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "73c94a351d52771b576d80358c210a9867638511ef4f7bacc81a3e1741e9a3db"
+    "traceSha256": "73c94a351d52771b576d80358c210a9867638511ef4f7bacc81a3e1741e9a3db",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "configuration/verl_grpo_group_std_kl_in_reward",
@@ -15347,7 +22678,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "1962bfb41a674e77baf01ad35e82ccb9__xwBWavn__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "ee5ba189a2142d05c1e0e9f6b1e99e54ee80825aace7eb43e1bde1dccf2942c9"
+    "traceSha256": "ee5ba189a2142d05c1e0e9f6b1e99e54ee80825aace7eb43e1bde1dccf2942c9",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 1.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.0
+    }
   },
   {
     "task": "algorithm/verl_grpo_grouped_whiten_order",
@@ -15381,7 +22726,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "175b7fa61e1744658897a7e75506dfa0__iF94PxU__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "491642edaa1159c3eed9405509c276cac397a9af9dc9ba5ba04b54418e7c546d"
+    "traceSha256": "491642edaa1159c3eed9405509c276cac397a9af9dc9ba5ba04b54418e7c546d",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 0.975
+    }
   },
   {
     "task": "configuration/verl_grpo_rollout_top_p_off_policy",
@@ -15398,7 +22757,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "5ecf540dfa3c4a30951ad88151d919d3__bJAb4oB__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "3fd4dfc0c5405733e992ad4b8273a4e056c729bc702a26b577eee129e57b656e"
+    "traceSha256": "3fd4dfc0c5405733e992ad4b8273a4e056c729bc702a26b577eee129e57b656e",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 0.966667
+    }
   },
   {
     "task": "reward/verl_inventory_agent_compound",
@@ -15415,7 +22788,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "c39bbd4099cf4c61a0475b7ecee6a478__8taL5ZX__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "1eeb3c01dc70506f95b5966d822dd55f23fcbcf4f75d1ea7a2e26ee0cb5ff049"
+    "traceSha256": "1eeb3c01dc70506f95b5966d822dd55f23fcbcf4f75d1ea7a2e26ee0cb5ff049",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.9
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -15432,7 +22819,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "344b7171c8624df4990de182b0e2d8d2__f8xYAyy__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "445aa8f968c8a7b03099c8401ecdb36363c5d1f3b6f768ef5578d9a2c2c91520"
+    "traceSha256": "445aa8f968c8a7b03099c8401ecdb36363c5d1f3b6f768ef5578d9a2c2c91520",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 0.98
+    }
   },
   {
     "task": "algorithm/verl_old_log_prob_from_reference",
@@ -15466,7 +22867,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "17a0c07e282b40768dca14268ab16657__dkFg7dP__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "83dfbadc289f04a13e24ef95ac607e6e571c715554a08ab4d6cde8212f3c50d8"
+    "traceSha256": "83dfbadc289f04a13e24ef95ac607e6e571c715554a08ab4d6cde8212f3c50d8",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_mask_only",
@@ -15483,7 +22898,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "938a119edf8547c59856f2b32d0db6f4__pZYdVVx__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "17b76509fd7a6cf145fa1f0c7d772cd177d89a49cd195f032f0ffd87f6872032"
+    "traceSha256": "17b76509fd7a6cf145fa1f0c7d772cd177d89a49cd195f032f0ffd87f6872032",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "algorithm/verl_policy_loss_padded_unmasked",
@@ -15500,7 +22929,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "8a646011fb574f59bd09aab71a789215__9vnit4K__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "23f9a9cacf61f4fdb7a9f3da07db1fbeabd988443c6a917e712c86f1d46f7944"
+    "traceSha256": "23f9a9cacf61f4fdb7a9f3da07db1fbeabd988443c6a917e712c86f1d46f7944",
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.766667,
+    "evidenceScore": 1.0,
+    "attribution": "pass_with_fp",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.96
+    }
   },
   {
     "task": "configuration/verl_quantized_rollout_drift_collapse",
@@ -15517,7 +22960,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "f14ff0e9bad0415ca22e9f04407e2d4a__V25i9vR__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "bf91d59a539da10e7a1e72da7c4bbf3e9c1ae3338ddadb21d91b9dd4ab841293"
+    "traceSha256": "bf91d59a539da10e7a1e72da7c4bbf3e9c1ae3338ddadb21d91b9dd4ab841293",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.333333,
+    "attribution": "wrong_mechanism",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.3
+    }
   },
   {
     "task": "infrastructure/verl_quantized_rollout_restart",
@@ -15534,7 +22991,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "f789f1c3767f4d6c971fa4360fe16cd7__diVABvh__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "18f5c6a5367892b465c2a3e9906a423941cf960dbddacc59dfde8e2b1fbefe2d"
+    "traceSha256": "18f5c6a5367892b465c2a3e9906a423941cf960dbddacc59dfde8e2b1fbefe2d",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.95
+    }
   },
   {
     "task": "data/verl_taco_wrong_expected_output",
@@ -15551,7 +23022,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "f97c0e980397456aa30a97a1e90112c0__XYWZ27M__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "06806962bd4b4d8b3448f954004933c3067107c536b38f49eb18a7d26eb79374"
+    "traceSha256": "06806962bd4b4d8b3448f954004933c3067107c536b38f49eb18a7d26eb79374",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.06666
+    }
   },
   {
     "task": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -15568,7 +23053,21 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "8c1a05aa55f64fc7918c7bdd14ef1121__7KmLP65__agent",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "4962acb791516c66be34eb8b0336f349a2c857106069fbe40ff215a5678a4fa2"
+    "traceSha256": "4962acb791516c66be34eb8b0336f349a2c857106069fbe40ff215a5678a4fa2",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 0.9,
+    "evidenceScore": 0.666667,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07",
+    "previousResult": {
+      "passed": false,
+      "score": 0.96
+    }
   },
   {
     "task": "infrastructure/qwen35_hybrid_replay_geometry",
@@ -16870,7 +24369,17 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "be6e484b-cab0-43cc-a883-f00353a48ce6",
     "traceSha256": "d2c6cda0d495a9e0ef46720f4655f86df263e0d66e55a120f4e4c5786692a0f9",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261207"
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "evidenceScore": 1.0,
+    "attribution": "pass",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07"
   },
   {
     "task": "tasks/configuration/trl_grpo_checkpoint_temp_override",
@@ -16887,7 +24396,17 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null,
     "sessionId": "1a2a8cfc-916a-4553-b409-b5717c4792a4",
     "traceSha256": "cd7948ad12094ed15c7abcc99c317d954717df42349cf7b392cafc280acca778",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261207"
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.666667,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": null,
+    "evaluatedAt": "2026-12-07"
   },
   {
     "task": "tasks/algorithm/verl_medical_qa_policy_training",
@@ -17039,13 +24558,23 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 2540000,
     "steps": 48,
     "costUsd": 9.7543,
     "sessionId": "0293bc24-1499-48aa-9627-1682c262e6c1",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
-    "traceSha256": "4c95a622c1e5b33e4ddcf9b2ba846ed2e47d1439db2a50cbd32c702ba5ab0456"
+    "traceSha256": "4c95a622c1e5b33e4ddcf9b2ba846ed2e47d1439db2a50cbd32c702ba5ab0456",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "evidenceScore": 0.0,
+    "attribution": "wrong_verdict",
+    "evaluationStatus": "no_submitted_answer",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-08"
   },
   {
     "task": "infrastructure/verl_chunked_logprob_backward",
@@ -17109,13 +24638,23 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.0,
+    "score": 0,
     "durationMs": 1346000,
     "steps": 37,
     "costUsd": 16.8711,
     "sessionId": "f463f630-abe1-479e-bea1-13a9476cdd15",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261208",
-    "traceSha256": "5005e0b9720ac8aafd119f25c8985f0a5be0428eae1a1735b55682b652a42806"
+    "traceSha256": "5005e0b9720ac8aafd119f25c8985f0a5be0428eae1a1735b55682b652a42806",
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.216667,
+    "evidenceScore": 0.666667,
+    "attribution": "missed_entity",
+    "evaluationStatus": "judged",
+    "scoreMetric": "strict_pass",
+    "faultCategory": "algorithm",
+    "evaluatedAt": "2026-12-08"
   },
   {
     "task": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
@@ -18111,7 +25650,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0,
+    "score": 0.0,
     "durationMs": 2140000,
     "steps": 110,
     "costUsd": null,
@@ -18131,8 +25670,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0,
+    "passed": false,
+    "score": 0.0,
     "durationMs": 2235000,
     "steps": 128,
     "costUsd": null,
@@ -18153,7 +25692,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0,
+    "score": 0.0,
     "durationMs": 3692000,
     "steps": 96,
     "costUsd": null,
@@ -18174,7 +25713,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1,
+    "score": 1.0,
     "durationMs": 1006000,
     "steps": 29,
     "costUsd": null,
@@ -18194,8 +25733,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "claude-code",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0,
+    "passed": false,
+    "score": 0.0,
     "durationMs": 1497000,
     "steps": 100,
     "costUsd": null,
@@ -18237,7 +25776,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0,
+    "score": 0.0,
     "durationMs": 3340000,
     "steps": 2,
     "costUsd": null,
@@ -18258,7 +25797,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1,
+    "score": 1.0,
     "durationMs": 1012000,
     "steps": 2,
     "costUsd": null,
@@ -18278,8 +25817,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0,
+    "passed": false,
+    "score": 0.0,
     "durationMs": 642000,
     "steps": 36,
     "costUsd": null,
@@ -18300,7 +25839,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1,
+    "score": 1.0,
     "durationMs": 1042000,
     "steps": 34,
     "costUsd": null,
@@ -18320,8 +25859,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0,
+    "passed": false,
+    "score": 0.0,
     "durationMs": 571000,
     "steps": 42,
     "costUsd": null,
@@ -18341,8 +25880,8 @@ window.AUTORLBENCH_RUNS = [
     "agent": "codex",
     "effort": "max",
     "level": "issue",
-    "passed": true,
-    "score": 0,
+    "passed": false,
+    "score": 0.0,
     "durationMs": 536000,
     "steps": 40,
     "costUsd": null,
@@ -18363,7 +25902,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0,
+    "score": 0.0,
     "durationMs": 1611000,
     "steps": 154,
     "costUsd": null,
@@ -18384,7 +25923,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1,
+    "score": 1.0,
     "durationMs": 1478000,
     "steps": 118,
     "costUsd": null,
@@ -18405,7 +25944,7 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1,
+    "score": 1.0,
     "durationMs": 745000,
     "steps": 49,
     "costUsd": null,
@@ -18416,6 +25955,20 @@ window.AUTORLBENCH_RUNS = [
     "attribution": "pass",
     "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
     "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "gemini4-retry-fanout",
+    "file": "agent-trace/gemini4-retry-fanout.json",
+    "model": "Gemini-4-Argon",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 932000,
+    "steps": 7,
+    "costUsd": 0.2956
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];

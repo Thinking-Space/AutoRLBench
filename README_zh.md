@@ -25,26 +25,28 @@
 
 ## Leaderboard
 
+公开目录现有 45 个任务。榜单覆盖 60 个 Issue 任务和 26 个 Solution 任务，各模型按可用评测配置计分。
+
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.2-Astra | Codex | 37.2 % | 47.6 % | **40.6 %** |
-| 2 | GPT-6.2-Sol | Codex | 32.6 % | 42.9 % | **35.9 %** |
-| 3 | HY4 | Claude Code | 16.3 % | 42.9 % | **25.0 %** |
-| 4 | DeepSeek-V4.1-Flash | Dsh | 23.3 % | 23.8 % | **23.4 %** |
-| 4 | GPT-6.1-Sol | Codex | 23.3 % | 23.8 % | **23.4 %** |
-| 4 | Qwen4-Max | Qwen Code | 18.6 % | 33.3 % | **23.4 %** |
-| 7 | Gemini-4-Argon | Claude Code | 13.2 % | 43.8 % | **22.2 %** |
-| 8 | Claude-Fable-5.1 | Claude Code | 20.9 % | 23.8 % | **21.9 %** |
-| 8 | GPT-6-Astra | Codex | 23.3 % | 19.0 % | **21.9 %** |
-| 10 | Qwen3.8-Max | Qwen Code | 14.6 % | 30.0 % | **19.7 %** |
-| 11 | GLM-5.3 | Claude Code | 16.3 % | 19.0 % | **17.2 %** |
-| 12 | Grok-4.7 | Grok Build | 2.3 % | 14.3 % | **6.2 %** |
-| 12 | Kimi-K3.1-Pro | Claude Code | 2.3 % | 14.3 % | **6.2 %** |
-| 14 | DeepSeek-V4-Pro | Claude Code | 2.3 % | 4.8 % | **3.1 %** |
-| 14 | Kimi-K3 | Claude Code | 0.0 % | 9.5 % | **3.1 %** |
+| 1 | Gemini-4-Neon | Antigravity | 40.7 % | 43.5 % | **41.6 %** |
+| 2 | GPT-6.2-Astra | Codex | 35.6 % | 46.2 % | **38.8 %** |
+| 3 | GPT-6.2-Sol | Codex | 30.5 % | 34.6 % | **31.8 %** |
+| 4 | GPT-6.1-Sol | Codex | 27.1 % | 26.9 % | **27.1 %** |
+| 5 | GPT-6-Astra | Codex | 25.4 % | 19.2 % | **23.5 %** |
+| 6 | HY4 | Claude Code | 13.6 % | 38.5 % | **21.2 %** |
+| 7 | Qwen4-Max | Qwen Code | 15.3 % | 26.9 % | **18.8 %** |
+| 7 | Claude-Fable-5.1 | Claude Code | 16.9 % | 23.1 % | **18.8 %** |
+| 9 | Gemini-4-Argon | Claude Code | 8.7 % | 36.4 % | **17.6 %** |
+| 9 | DeepSeek-V4.1-Flash | Dsh | 15.3 % | 23.1 % | **17.6 %** |
+| 11 | Qwen3.8-Max | Qwen Code | 10.3 % | 28.0 % | **15.7 %** |
+| 12 | GLM-5.3 | Claude Code | 10.2 % | 19.2 % | **12.9 %** |
+| 13 | Kimi-K3.1-Pro | Claude Code | 3.4 % | 11.5 % | **5.9 %** |
+| 14 | Grok-4.7 | Grok Build | 1.7 % | 11.5 % | **4.7 %** |
+| 15 | DeepSeek-V4-Pro | Claude Code | 3.4 % | 3.8 % | **3.5 %** |
+| 15 | Kimi-K3 | Claude Code | 0.0 % | 11.5 % | **3.5 %** |
 
 
-[机器可读成绩](page/latest-results.json) · [评测说明](autorlbench/issue_eval/README.md)
 
 ## 任务
 
