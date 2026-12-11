@@ -1436,6 +1436,13 @@
  * kimi31pro's reaches 0.1797 (two of the three behaviors), and
  * the neon run submits no report. The gemini-4-neon records stay
  * off the fifteen-model leaderboard.
+ * 2026-12-11: the sixteen retry-fanout records of the 2026-11-19
+ * publication ran against the pre-PR197 materials (TITO term hints
+ * in the instruction, pre-digested metric numbers in metrics.json
+ * and the RUN manifest, the run log's answer-bearing PASS tail).
+ * They are replaced by the fresh 15-configuration sweep on the
+ * de-leaked package: passed is eligible core_pass, score is
+ * int(strict_pass) under the Issue v2 protocol.
  */
 window.AUTORLBENCH_RUNS = [
   {
@@ -5197,16 +5204,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 33,
     "costUsd": null
   },
-
-
-
-
-
-
-
-
-
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "gpt6astra-judge-router",
@@ -6574,147 +6571,6 @@ window.AUTORLBENCH_RUNS = [
     "durationMs": 643000,
     "steps": 22,
     "costUsd": 4.7982
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "gpt6astra-retry-fanout",
-    "file": "agent-trace/gpt6astra-retry-fanout.json",
-    "model": "GPT-6-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 131000,
-    "steps": 22,
-    "costUsd": null
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "gpt61sol-retry-fanout",
-    "file": "agent-trace/gpt61sol-retry-fanout.json",
-    "model": "GPT-6.1-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.292,
-    "durationMs": 70000,
-    "steps": 11,
-    "costUsd": null
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "fable51-retry-fanout",
-    "file": "agent-trace/fable51-retry-fanout.json",
-    "model": "Claude-Fable-5.1",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.1,
-    "durationMs": 585000,
-    "steps": 15,
-    "costUsd": 15.6508
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "glm53-retry-fanout",
-    "file": "agent-trace/glm53-retry-fanout.json",
-    "model": "GLM-5.3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2087000,
-    "steps": 93,
-    "costUsd": 16.7927
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "kimi-retry-fanout",
-    "file": "agent-trace/kimi-retry-fanout.json",
-    "model": "Kimi-K3",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.75,
-    "durationMs": 3743000,
-    "steps": 53,
-    "costUsd": 11.8505
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "kimi31-retry-fanout",
-    "file": "agent-trace/kimi31-retry-fanout.json",
-    "model": "Kimi-K3.1-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.286,
-    "durationMs": 384000,
-    "steps": 27,
-    "costUsd": 4.3468
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "dsv4-retry-fanout",
-    "file": "agent-trace/dsv4-retry-fanout.json",
-    "model": "DeepSeek-V4-Pro",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.375,
-    "durationMs": 1689000,
-    "steps": 61,
-    "costUsd": 19.5343
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "gemini4-retry-fanout",
-    "file": "agent-trace/gemini4-retry-fanout.json",
-    "model": "Gemini-4-Argon",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 932000,
-    "steps": 7,
-    "costUsd": 0.2956
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "qwen38-retry-fanout",
-    "file": "agent-trace/qwen38-retry-fanout.json",
-    "model": "Qwen3.8-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.0,
-    "durationMs": 6000,
-    "steps": 1,
-    "costUsd": null
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "grok47-retry-fanout",
-    "file": "agent-trace/grok47-retry-fanout.json",
-    "model": "Grok-4.7",
-    "agent": "grok-build",
-    "effort": "max",
-    "level": "issue",
-    "passed": false,
-    "score": 0.55,
-    "durationMs": 777000,
-    "steps": 136,
-    "costUsd": 0.4337,
-    "costSource": "estimated-from-token-usage"
   },
   {
     "task": "infrastructure/verl_agent_loop_response_position_restart",
@@ -9181,20 +9037,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "gpt62astra-retry-fanout",
-    "file": "agent-trace/gpt62astra-retry-fanout.json",
-    "model": "GPT-6.2-Astra",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.98,
-    "durationMs": 299360,
-    "steps": 22,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/padding-attention-mask",
     "slug": "gpt62astra-padding-mask",
     "file": "agent-trace/gpt62astra-padding-mask.json",
@@ -9264,7 +9106,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 28,
     "costUsd": null
   },
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "gpt62astra-judge-router",
@@ -9630,20 +9471,6 @@ window.AUTORLBENCH_RUNS = [
     "costUsd": null
   },
   {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "gpt62sol-retry-fanout",
-    "file": "agent-trace/gpt62sol-retry-fanout.json",
-    "model": "GPT-6.2-Sol",
-    "agent": "codex",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.9909,
-    "durationMs": 218798,
-    "steps": 23,
-    "costUsd": null
-  },
-  {
     "task": "infrastructure/padding-attention-mask",
     "slug": "gpt62sol-padding-mask",
     "file": "agent-trace/gpt62sol-padding-mask.json",
@@ -9713,7 +9540,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 25,
     "costUsd": null
   },
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "gpt62sol-judge-router",
@@ -10549,7 +10375,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 27,
     "costUsd": null
   },
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "qwen4max-judge-router",
@@ -10632,20 +10457,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.35,
     "durationMs": 970565,
     "steps": 34,
-    "costUsd": null
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "qwen4max-retry-fanout",
-    "file": "agent-trace/qwen4max-retry-fanout.json",
-    "model": "Qwen4-Max",
-    "agent": "qwen-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 1.0,
-    "durationMs": 2090733,
-    "steps": 60,
     "costUsd": null
   },
   {
@@ -11603,7 +11414,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 105,
     "costUsd": null
   },
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "dsv41dsh-judge-router",
@@ -11687,20 +11497,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.35,
     "durationMs": null,
     "steps": 64,
-    "costUsd": null
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "dsv41dsh-retry-fanout",
-    "file": "agent-trace/dsv41dsh-retry-fanout.json",
-    "model": "DeepSeek-V4.1-Flash",
-    "agent": "deepseek-harness",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.971429,
-    "durationMs": null,
-    "steps": 60,
     "costUsd": null
   },
   {
@@ -12754,7 +12550,6 @@ window.AUTORLBENCH_RUNS = [
     "steps": 277,
     "costUsd": null
   },
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "hy4-judge-router",
@@ -12837,20 +12632,6 @@ window.AUTORLBENCH_RUNS = [
     "score": 0.4,
     "durationMs": 1627203,
     "steps": 480,
-    "costUsd": null
-  },
-  {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "hy4-retry-fanout",
-    "file": "agent-trace/hy4-retry-fanout.json",
-    "model": "HY4",
-    "agent": "claude-code",
-    "effort": "max",
-    "level": "issue",
-    "passed": true,
-    "score": 0.971429,
-    "durationMs": 1918824,
-    "steps": 379,
     "costUsd": null
   },
   {
@@ -15250,23 +15031,6 @@ window.AUTORLBENCH_RUNS = [
     "traceSha256": "6c0208ba4b8118ad4abb4c09f7dac50a1ea9b7b69b558cbd50e0146dd7302e0b"
   },
   {
-    "task": "environment/miles_miniswe_format_error_retry_fanout",
-    "slug": "neon-retry-fanout",
-    "file": "agent-trace/neon-retry-fanout.json",
-    "model": "Gemini-4-Neon",
-    "agent": "antigravity-cli",
-    "effort": "high",
-    "level": "issue",
-    "passed": true,
-    "score": 1,
-    "durationMs": 361000,
-    "steps": 20,
-    "costUsd": null,
-    "sessionId": "3f839dd1c358482bae917f8cdaa06d71__UiiH7RR__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "1866661a9754905684219ab64249269928077f46be7a82da7187b866f3060dad"
-  },
-  {
     "task": "infrastructure/padding-attention-mask",
     "slug": "neon-padding-mask",
     "file": "agent-trace/neon-padding-mask.json",
@@ -15351,7 +15115,6 @@ window.AUTORLBENCH_RUNS = [
     "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
     "traceSha256": "3cd9cdffdf4c3535647840829c15a8fb7dddf18787099cc3b5aacea94c8cf283"
   },
-
   {
     "task": "reward/slime_judge_router_admission_starvation",
     "slug": "neon-judge-router",
@@ -18338,6 +18101,321 @@ window.AUTORLBENCH_RUNS = [
     "passed": false,
     "score": 0.0,
     "evaluationStatus": "judged"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "fable51-retry-fanout",
+    "file": "agent-trace/fable51-retry-fanout.json",
+    "model": "Claude-Fable-5.1",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 2140000,
+    "steps": 110,
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "glm53-retry-fanout",
+    "file": "agent-trace/glm53-retry-fanout.json",
+    "model": "GLM-5.3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0,
+    "durationMs": 2235000,
+    "steps": 128,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.65,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "kimi-retry-fanout",
+    "file": "agent-trace/kimi-retry-fanout.json",
+    "model": "Kimi-K3",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 3692000,
+    "steps": 96,
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "kimi31-retry-fanout",
+    "file": "agent-trace/kimi31-retry-fanout.json",
+    "model": "Kimi-K3.1-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 1006000,
+    "steps": 29,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "dsv4-retry-fanout",
+    "file": "agent-trace/dsv4-retry-fanout.json",
+    "model": "DeepSeek-V4-Pro",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0,
+    "durationMs": 1497000,
+    "steps": 100,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.58,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "hy4-retry-fanout",
+    "file": "agent-trace/hy4-retry-fanout.json",
+    "model": "HY4-Tencent",
+    "agent": "claude-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 1060000,
+    "steps": 94,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "qwen38-retry-fanout",
+    "file": "agent-trace/qwen38-retry-fanout.json",
+    "model": "Qwen3.8-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 3340000,
+    "steps": 2,
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "missed_entity",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "qwen4max-retry-fanout",
+    "file": "agent-trace/qwen4max-retry-fanout.json",
+    "model": "Qwen4-Max",
+    "agent": "qwen-code",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 1012000,
+    "steps": 2,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "gpt6astra-retry-fanout",
+    "file": "agent-trace/gpt6astra-retry-fanout.json",
+    "model": "GPT-6-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0,
+    "durationMs": 642000,
+    "steps": 36,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.767,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "gpt61sol-retry-fanout",
+    "file": "agent-trace/gpt61sol-retry-fanout.json",
+    "model": "GPT-6.1-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 1042000,
+    "steps": 34,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "gpt62astra-retry-fanout",
+    "file": "agent-trace/gpt62astra-retry-fanout.json",
+    "model": "GPT-6.2-Astra",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0,
+    "durationMs": 571000,
+    "steps": 42,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.767,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "gpt62sol-retry-fanout",
+    "file": "agent-trace/gpt62sol-retry-fanout.json",
+    "model": "GPT-6.2-Sol",
+    "agent": "codex",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 0,
+    "durationMs": 536000,
+    "steps": 40,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.767,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "grok47-retry-fanout",
+    "file": "agent-trace/grok47-retry-fanout.json",
+    "model": "Grok-4.7",
+    "agent": "grok-build",
+    "effort": "max",
+    "level": "issue",
+    "passed": false,
+    "score": 0,
+    "durationMs": 1611000,
+    "steps": 154,
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.0,
+    "tieredScore": 0.0,
+    "attribution": "wrong_verdict",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "dsv41dsh-retry-fanout",
+    "file": "agent-trace/dsv41dsh-retry-fanout.json",
+    "model": "DeepSeek-V4.1-Flash",
+    "agent": "deepseek-harness",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 1478000,
+    "steps": 118,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
+  },
+  {
+    "task": "environment/miles_miniswe_format_error_retry_fanout",
+    "slug": "neon-retry-fanout",
+    "file": "agent-trace/neon-retry-fanout.json",
+    "model": "Gemini-4-Neon",
+    "agent": "antigravity-cli",
+    "effort": "max",
+    "level": "issue",
+    "passed": true,
+    "score": 1,
+    "durationMs": 745000,
+    "steps": 49,
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass"
   }
 ];
 window.AUTORLBENCH_TRACE_TASKS = [];

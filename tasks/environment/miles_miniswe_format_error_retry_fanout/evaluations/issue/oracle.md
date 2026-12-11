@@ -52,3 +52,6 @@ reasoning parser. Residual `assistant_text` mismatches are a separate
 template/tokenization signal and are not the canonical fan-out cause. Correct
 diagnoses may mention that signal, but must not present it as the primary
 mechanism for the 164-leaf accounting result.
+
+The reference-logprob FlashAttention/CUTLASS crash came after rollout
+collection had produced the extra leaves.

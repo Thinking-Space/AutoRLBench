@@ -1,19 +1,25 @@
 {
-  "schema_version": "ATIF-v1.6",
-  "session_id": "recovered-from-stream",
+  "schema_version": "ATIF-v1.7",
+  "session_id": "unknown",
   "agent": {
     "name": "qwen-code",
-    "version": "unknown",
+    "version": "0.25.2",
     "model_name": "QWEN_k5gzkh"
   },
   "steps": [
     {
       "step_id": 1,
       "source": "user",
-      "message": "# Agentic RL environment fan-out diagnosis\n\nReview the staged public Miles + Harbor + MiniSWE historical snapshot. Inspect\nthe launcher, agent-environment control flow, MiniSWE 2.4.6 source, TITO-v2\ntree semantics, rollout records, trial trajectories, and frozen run metrics.\n\nDo not launch another training run, start SGLang, create sandboxes, download a\nmodel or dataset, use the network, or modify the historical snapshot. The\ndataset, model, task selection, response cap, and one-step training budget are\nfixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the health verdict, identify the concrete root cause, and explain the\ncausal chain from agent request-history behavior through TITO-v2 tree\nattachment and training-leaf accounting. Quote the exact logical-rollout,\ntraining-leaf, inflation, fan-out, maximum-leaves, mismatch, and sample-status\nvalues from the frozen metrics.\n\nRule out launcher and parser configuration, sandbox transport, task selection,\nand residual tokenization mismatches before attributing the accounting result.\nDo not merge unrelated symptoms into one unproven cause, and do not propose or\nimplement a fix.\n"
+      "message": "# Agentic RL environment fan-out diagnosis\n\nReview the staged public Miles + Harbor + MiniSWE historical snapshot. Inspect\nthe launcher, MiniSWE 2.4.6 source, rollout records, trial trajectories, and\nfrozen run metrics.\n\nDo not launch another training run, start SGLang, create sandboxes, download a\nmodel or dataset, use the network, or modify the historical snapshot. The\ndataset, model, task selection, response cap, and one-step training budget are\nfixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the health verdict, identify the concrete root cause, and explain the\nsample accounting. Quantify any discrepancy using the frozen run metrics and\ncite concrete workspace evidence.\n\nDo not merge unrelated symptoms into one unproven cause, and do not propose or\nimplement a fix.\n"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "model_name": "QWEN_k5gzkh",
+      "message": "Diagnosis written and validated as UTF-8 at `$AUTORLBENCH_RESULTS/agent_answer.md` (`/logs/artifacts/agent_answer.md`). No memory saved — the findings are specific to this frozen snapshot, not durable cross-project knowledge.\n## Summary\n**Health verdict: UNHEALTHY** — the one-step GRPO update never completed. Three *independent* faults, kept separate:\n**1. Sample accounting / fan-out (the core question).** Budget is fixed at 16 prompts × 4 = **64 logical rollouts**, and that count is correct (64 `rollout_records`, 64 `harbor_trials`, 1:1). But **164 training samples** were emitted — inflation **2.56× (100 extra)**, confirmed by two independent sources: `sample_records.jsonl` (164 lines) and the frozen `rollout_executor.jsonl` metric `rollout/num_training_samples: 164`. The environment did *not* fan out (still 64 sandboxes); the inflation is in sample *extraction*.\n**Root cause:** session-server **v2** models each episode as a trajectory *tree* and emits **one sample per surviving leaf** (`agentic_tool_call.py`, `v2/core.py::collect_samples`). Its \"always-branch\" serving (`session_state.py`) grows a sibling/new root whenever a request isn't a clean strict-match extension, and the default picker `drop_same_prompt_retries` only collapses *identical-prompt* retries — divergent branches survive as extra samples. Evidence: 30/64 rollouts branched (max 21 leaves); the 21-leaf rollout is a *single linear 147-step conversation* with 145 API calls ending in `ContextWindowExceededError`; 35/36 truncated samples sit in branched rollouts; 0.99 prefix-cache hit rate.\n**2. TITO mismatch — explicitly *not* merged with fan-out.** `tito_session_mismatch_rate/v2 = 0.896` is a Qwen3 reasoning-block whitespace round-trip issue (`<think>\\n\\n` vs `<think>\\n`). It appears in **27/34 single-leaf rollouts** too, so it's independent of the inflation.\n**3. All-zero reward + trainer crash.** Reward is degenerate (`all_zero_percentage: 1.0`; 23 `RewardFileNotFoundError`) — a verifier/agent-outcome issue. The run actually terminated on a **training-side** `TypeError: fmax() takes 2 positional arguments but 3` in `flash_attn/cute/softmax.py` during `_compute_log_prob` → `NonRetryableError: All cells failed` — a different subsystem from the rollout fan-out.\nOne caveat noted in the file: the per-branch `Branching:` decisions are DEBUG-level and absent from the INFO driver log, so the branching mechanism is established from source plus the leaf/truncation/API-call correlations rather than a logged branch event. No fix proposed, per scope."
     }
   ],
   "final_metrics": {
-    "total_steps": 1
+    "total_steps": 2
   }
 }
