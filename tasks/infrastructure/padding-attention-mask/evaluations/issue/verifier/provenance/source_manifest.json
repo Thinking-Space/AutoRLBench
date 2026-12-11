@@ -2722,5 +2722,25 @@
       "sha256": "0e61253a69428a96176248bac2daf368f96b787f8a68da7e0dda67900e107432",
       "projection": "Rename fixed_prompt_width to prompt_width_b and natural/fixed to layout_a/layout_b; numeric values unchanged."
     }
+  },
+  "workspace_hardening": {
+    "removed_helper_files": [
+      "workspace/diagnosis_scope.md",
+      "workspace/attention_observer.py",
+      "workspace/inspect_same_token.py",
+      "workspace/evidence/training_padding_observation.json"
+    ],
+    "renamed_probe_file": {
+      "from": "workspace/evidence/same_token_control.json",
+      "to": "workspace/evidence/actor_scoring_probe.json",
+      "note": "Retains authentic recorded measurements with neutral keys and without diagnostic conclusions."
+    },
+    "redacted_metric_keys": [
+      "hf_padding_logprob_effect_mae",
+      "hf_padding_logprob_effect_mae_trajectory",
+      "native_vs_hf_unpadded_logprob_mae",
+      "native_vs_hf_unpadded_logprob_mae_trajectory"
+    ],
+    "neutralized_config_case": "grpo_math_kv_quant"
   }
 }
