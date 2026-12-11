@@ -9448,10 +9448,24 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 224816,
     "steps": 18,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass",
+    "rejudgedAt": "2026-12-11",
+    "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
+    "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",
@@ -9896,10 +9910,24 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 169474,
     "steps": 16,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass",
+    "rejudgedAt": "2026-12-11",
+    "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
+    "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "algorithm/trl_granite_gsm8k_grpo",
@@ -10478,10 +10506,24 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 0,
     "durationMs": 691051,
     "steps": 40,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 0,
+    "defectRecall": 1.0,
+    "tieredScore": 0.767,
+    "attribution": "pass_with_fp",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass",
+    "rejudgedAt": "2026-12-11",
+    "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
+    "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -11532,10 +11574,24 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": false,
-    "score": 0.6,
+    "score": 0,
     "durationMs": null,
     "steps": 60,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 0,
+    "strictPass": 0,
+    "defectRecall": 0.5,
+    "tieredScore": 0.45,
+    "attribution": "missed_entity",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass",
+    "rejudgedAt": "2026-12-11",
+    "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
+    "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
+    "previousResult": {
+      "passed": false,
+      "score": 0.6
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -12682,10 +12738,24 @@ window.AUTORLBENCH_RUNS = [
     "effort": "max",
     "level": "issue",
     "passed": true,
-    "score": 1.0,
+    "score": 1,
     "durationMs": 1732237,
     "steps": 269,
-    "costUsd": null
+    "costUsd": null,
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "scoreMetric": "strict_pass",
+    "rejudgedAt": "2026-12-11",
+    "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
+    "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
+    "previousResult": {
+      "passed": true,
+      "score": 1.0
+    }
   },
   {
     "task": "infrastructure/verl_moe_token_normalization",
@@ -15555,14 +15625,27 @@ window.AUTORLBENCH_RUNS = [
     "agent": "antigravity-cli",
     "effort": "high",
     "level": "issue",
-    "passed": false,
-    "score": 0,
+    "passed": true,
+    "score": 1,
     "durationMs": 878000,
     "steps": 31,
     "costUsd": null,
     "sessionId": "afc7e6a5a7ff4ed3a6cfa79bf938f2a5__MUZqhTf__agent",
-    "scoringProtocol": "autorlbench-issue-v2-strict-20261207",
-    "traceSha256": "ab5e7e8ced3d3bc4b8f69ad8773b6f2e963a5330361f9e0edf2811280c7c4814"
+    "scoringProtocol": "autorlbench-issue-v2-strict-20261211",
+    "traceSha256": "ab5e7e8ced3d3bc4b8f69ad8773b6f2e963a5330361f9e0edf2811280c7c4814",
+    "corePass": 1,
+    "strictPass": 1,
+    "defectRecall": 1.0,
+    "tieredScore": 1.0,
+    "attribution": "pass",
+    "scoreMetric": "strict_pass",
+    "rejudgedAt": "2026-12-11",
+    "rejudgmentSource": "outputs/cybertron-evaluate/rejudge-20261211-pr194-195/slime_search_r1_nomask",
+    "auditReason": "PR194 新 GT 重判：GT 新增 E3（compute_score_em 以 prompt+response 拼接做 EM、format_score 形参未用）与 E4（turn-limit 耗尽被映射为 COMPLETED）两个可选实体；同轨迹同引擎（gpt-5.6-terra，机制 3 票）仅换 GT 重判，core_pass 门槛不变。",
+    "previousResult": {
+      "passed": false,
+      "score": 0
+    }
   },
   {
     "task": "algorithm/trl_dapo_accumulation_normalization",

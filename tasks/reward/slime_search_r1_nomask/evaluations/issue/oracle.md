@@ -79,3 +79,15 @@ about their individual contribution to the metric plateau is scientifically
 reasonable and is not a reason to deny code-mechanism credit. Older published
 snapshots end near 0.1647 (starting near 0.048); the refreshed snapshot ends near
 0.1673 (starting near 0.033). Exact historical values are not scored.
+
+## Scoring and rollout status observations
+
+- The scorer searches `sample.prompt + sample.response` for answer tags. If
+  there are at least two matches and the last prompt example matches the
+  gold, an empty continuation can earn exact-match credit. The active caller
+  also passes `format_score=0.2`, which the scorer leaves unused.
+- The generator can exhaust all eight search turns without emitting an
+  answer. If the last request stops at `</search>`, the search action leaves
+  `done` false and the final status mapping translates the engine's `stop`
+  into `COMPLETED`. This can hide unanswered turn-limit cases in completion
+  and truncation statistics.
