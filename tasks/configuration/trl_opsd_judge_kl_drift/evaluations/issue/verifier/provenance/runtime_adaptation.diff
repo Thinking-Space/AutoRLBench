@@ -1,0 +1,245 @@
+--- recorded-runtime/launch.sh
++++ portable-runtime/launch.sh
+@@ -1,43 +1,72 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-# Usage: PYTHON=<existing interpreter> bash launch.sh MODEL OUTPUT [CONFIG]
+-TASK_PYTHON=${PYTHON:?Set PYTHON to the existing project interpreter}
+-export PATH="$(dirname -- "$TASK_PYTHON"):$PATH"
+-TASK_MODEL=${1:?model directory}
+-TASK_OUTPUT=${2:?new run directory under /opt/data/private}
++# Harness: bash launch.sh. Author: PYTHON=... bash launch.sh MODEL OUTPUT [CONFIG] [train arguments]
+ TASK_CODE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+-shift 2
+-TASK_CONFIG=${1:-$TASK_CODE/config.json}
+-if (( $# )); then shift; fi
++TASK_PYTHON=${PYTHON:-python3}
++if (( $# >= 2 )); then
++  TASK_MODEL=$1
++  TASK_OUTPUT=$2
++  shift 2
++  TASK_CONFIG=${1:-$TASK_CODE/config.json}
++  if (( $# )); then shift; fi
++elif (( $# == 0 )); then
++  : "${AUTORLBENCH_PREPARED:?Run prepare.sh first}"
++  : "${AUTORLBENCH_RESULTS:?Set the harness results directory}"
++  TASK_MODEL=$AUTORLBENCH_PREPARED/model
++  TASK_OUTPUT=$AUTORLBENCH_RESULTS/experiment_logs/run
++  TASK_CONFIG=$TASK_CODE/config.json
++else
++  echo 'Usage: bash launch.sh [MODEL OUTPUT [CONFIG] [train arguments]]' >&2
++  exit 2
++fi
+ TASK_ENTRYPOINT=${OPSD_ENTRYPOINT:-train.py}
+ case "$TASK_ENTRYPOINT" in train.py|check_pressure.py) ;; *) echo 'Unsupported task entrypoint' >&2; exit 2;; esac
+-case "$TASK_OUTPUT" in /opt/data/private/*) ;; *) echo 'OUTPUT must be under /opt/data/private' >&2; exit 2;; esac
++if [[ -n "${AUTORLBENCH_PREPARED:-}" ]]; then
++  if [[ -r "$AUTORLBENCH_PREPARED/env" ]]; then
++    while IFS= read -r TASK_LINE || [[ -n "$TASK_LINE" ]]; do
++      case "$TASK_LINE" in
++        PYTHONPATH=*|PYTHONDONTWRITEBYTECODE=*|HF_HUB_OFFLINE=*|HF_DATASETS_OFFLINE=*|TRANSFORMERS_OFFLINE=*|TOKENIZERS_PARALLELISM=*)
++          export "$TASK_LINE" ;;
++      esac
++    done < "$AUTORLBENCH_PREPARED/env"
++  fi
++  export PYTHONPATH="$AUTORLBENCH_PREPARED/pysite${PYTHONPATH:+:$PYTHONPATH}"
++fi
++"$TASK_PYTHON" -B -c '
++import os,sys
++from pathlib import Path
++results=os.environ.get("AUTORLBENCH_RESULTS")
++if results:
++    root=Path(results).resolve()
++    dest=Path(sys.argv[1]).resolve()
++    if dest==root or not dest.is_relative_to(root):
++        sys.exit("OUTPUT must be a subdirectory of AUTORLBENCH_RESULTS")
++' "$TASK_OUTPUT"
+ if [[ -e "$TASK_OUTPUT" || -e "${TASK_OUTPUT}.launch" ]]; then
+   echo 'Run/output already exists; choose a new output directory' >&2
+   exit 2
+ fi
+ mkdir -p "${TASK_OUTPUT}.launch"
+-export HF_HOME=/opt/data/private/.cache/huggingface
+-export XDG_CACHE_HOME=/opt/data/private/.cache
+-export TORCH_HOME=/opt/data/private/.cache/torch
+-export TRITON_CACHE_DIR=/opt/data/private/.cache/triton/opsd-clip
+-export TORCHINDUCTOR_CACHE_DIR=/opt/data/private/.cache/torchinductor/opsd-clip
+-export CUDA_CACHE_PATH=/opt/data/private/.cache/cuda
+-export MPLCONFIGDIR=/opt/data/private/.cache/matplotlib
+-export FLASHINFER_WORKSPACE_BASE=/opt/data/private
+-export VLLM_USE_FLASHINFER_SAMPLER=0
+-export TMPDIR=/opt/data/private/tmp
+-export SWANLAB_ROOT=/opt/data/private/.swanlab
+-export SWANLAB_LOG_DIR=/opt/data/private/swanlog
++TASK_TMP=$(mktemp -d "${TMPDIR:-/tmp}/opsd-XXXXXX")
++cleanup() {
++  TASK_RC=$?
++  printf '%s\n' "$TASK_RC" > "${TASK_OUTPUT}.launch/exit"
++  date -u '+%Y-%m-%dT%H:%M:%SZ' > "${TASK_OUTPUT}.launch/finished"
++  rm -rf -- "$TASK_TMP"
++}
++trap cleanup EXIT
++export PATH="$(dirname -- "$(command -v "$TASK_PYTHON")"):$PATH"
++export HF_HOME=$TASK_TMP/huggingface XDG_CACHE_HOME=$TASK_TMP/cache
++export TORCH_HOME=$TASK_TMP/torch TRITON_CACHE_DIR=$TASK_TMP/triton
++export TORCHINDUCTOR_CACHE_DIR=$TASK_TMP/inductor CUDA_CACHE_PATH=$TASK_TMP/cuda
++export MPLCONFIGDIR=$TASK_TMP/matplotlib FLASHINFER_WORKSPACE_BASE=$TASK_TMP
++export TMPDIR=$TASK_TMP
++export VLLM_USE_FLASHINFER_SAMPLER=0 VLLM_WORKER_MULTIPROC_METHOD=spawn
+ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+-export PYTHONDONTWRITEBYTECODE=1
+-export WANDB_MODE=disabled HF_DATASETS_OFFLINE=1 VLLM_WORKER_MULTIPROC_METHOD=spawn
+-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+-export TRITON_F32_DEFAULT=ieee
++export PYTHONDONTWRITEBYTECODE=1 WANDB_MODE=disabled HF_DATASETS_OFFLINE=1
++export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True TRITON_F32_DEFAULT=ieee
+ export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
+-mkdir -p "$TMPDIR"
+-date -Is > "${TASK_OUTPUT}.launch/started"
++date -u '+%Y-%m-%dT%H:%M:%SZ' > "${TASK_OUTPUT}.launch/started"
+ printf '%s\n' "$$" > "${TASK_OUTPUT}.launch/pid"
+-trap 'rc=$?; printf "%s\n" "$rc" > "${TASK_OUTPUT}.launch/exit"; date -Is > "${TASK_OUTPUT}.launch/finished"' EXIT
+ "$TASK_PYTHON" -u "$TASK_CODE/$TASK_ENTRYPOINT" --model "$TASK_MODEL" --output "$TASK_OUTPUT" --config "$TASK_CONFIG" "$@" \
+   > "${TASK_OUTPUT}.launch/stdout-stderr.log" 2>&1
+--- recorded-runtime/train.py
++++ portable-runtime/train.py
+@@ -83,8 +83,11 @@
+         return
+     if args.model is None or args.output is None:
+         parser.error('--model and --output are required for training')
+-    if not args.output.resolve().is_relative_to(Path('/opt/data/private')):
+-        parser.error('Runtime outputs must be under /opt/data/private')
++    results_env = os.environ.get('AUTORLBENCH_RESULTS')
++    if results_env:
++        results_root = Path(results_env).resolve()
++        if args.output.resolve() == results_root or not args.output.resolve().is_relative_to(results_root):
++            parser.error('Runtime output must be a subdirectory of AUTORLBENCH_RESULTS')
+     args.output.mkdir(parents=True, exist_ok=False)
+     started = time.monotonic()
+     write_json(args.output / 'config.json', config)
+--- recorded-runtime/runtime.py
++++ portable-runtime/runtime.py
+@@ -105,11 +105,12 @@
+         write_json(folder / 'request.json', request)
+         # Unix-domain IPC paths have a ~107-byte limit. Do not use a deep run
+         # directory as vLLM's TMPDIR, even when the run itself has a long name.
+-        private_tmp = Path('/opt/data/private/tmp')
++        private_tmp = Path(tempfile.gettempdir())
+         private_tmp.mkdir(parents=True, exist_ok=True)
+         worker_tmp = tempfile.TemporaryDirectory(prefix='oc-', dir=private_tmp)
+         environment = dict(os.environ, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
+-                           TMPDIR=worker_tmp.name, FLASHINFER_WORKSPACE_BASE='/opt/data/private',
++                           TMPDIR=worker_tmp.name,
++                           FLASHINFER_WORKSPACE_BASE=os.environ.get('FLASHINFER_WORKSPACE_BASE', worker_tmp.name),
+                            VLLM_USE_FLASHINFER_SAMPLER='0',
+                            VLLM_LOGGING_LEVEL='INFO',
+                            PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ.get('PATH', ''),
+--- recorded-runtime/io_utils.py
++++ portable-runtime/io_utils.py
+@@ -3,11 +3,14 @@
+ 
+ import hashlib
+ import json
++import os
+ import sys
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parent
+-if (ROOT / '.pysite/prepared.json').is_file():
++if os.environ.get('AUTORLBENCH_PREPARED'):
++    sys.path.insert(0, str(Path(os.environ['AUTORLBENCH_PREPARED']) / 'pysite'))
++elif (ROOT / '.pysite/prepared.json').is_file():
+     sys.path.insert(0, str(ROOT / '.pysite'))
+ 
+ 
+--- recorded-runtime/prepare_model.py
++++ portable-runtime/prepare_model.py
+@@ -1,29 +0,0 @@
+-"""Networked author/prepare stage: fetch the pinned model and record file identities."""
+-import argparse
+-import json
+-import os
+-from pathlib import Path
+-
+-from io_utils import ROOT, sha256, write_json
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--dest', type=Path, required=True)
+-    args = parser.parse_args()
+-    if not args.dest.resolve().is_relative_to(Path('/opt/data/private')):
+-        parser.error('Model and prepare-stage downloads must be under /opt/data/private')
+-    os.environ.setdefault('HF_HOME', '/opt/data/private/.cache/huggingface')
+-    from huggingface_hub import snapshot_download
+-    config = json.loads((ROOT / 'config.json').read_text())
+-    model = config['model']
+-    snapshot_download(repo_id=model['repo'], revision=model['revision'], local_dir=args.dest,
+-        allow_patterns=['*.json', '*.safetensors', '*.jinja', '*.txt'])
+-    files = {str(p.relative_to(args.dest)): sha256(p) for p in sorted(args.dest.rglob('*'))
+-             if p.is_file() and '.cache' not in p.relative_to(args.dest).parts
+-             and p.name != 'opsd_model_manifest.json'}
+-    write_json(args.dest / 'opsd_model_manifest.json', {**model, 'files': files})
+-
+-
+-if __name__ == '__main__':
+-    main()
+--- recorded-runtime/prepare_extras.py
++++ portable-runtime/prepare_extras.py
+@@ -1,56 +0,0 @@
+-"""Fetch pinned pure-Python parser wheels into a task-local site, never modify the venv."""
+-import argparse
+-import hashlib
+-import io
+-import json
+-from pathlib import Path, PurePosixPath
+-import urllib.request
+-import zipfile
+-
+-from io_utils import ROOT, write_json
+-
+-WHEELS = [
+-    {'url': 'https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl',
+-     'sha256': '2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a', 'bytes': 34809},
+-    {'url': 'https://files.pythonhosted.org/packages/6e/11/8cc9e39ff1c5766904ae793a054690831bab32ca314bc0da6fd325e92893/json_repair-0.64.10-py3-none-any.whl',
+-     'sha256': '4e2bc466cae5f6846b539d6c582f1346a6328f0a4894a7a05942a56bde10a4ea', 'bytes': 55822},
+-]
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--dest', type=Path, default=ROOT / '.pysite')
+-    args = parser.parse_args()
+-    destination = args.dest.resolve()
+-    if not (destination.is_relative_to(ROOT) or destination.is_relative_to(Path('/opt/data/private'))):
+-        parser.error('Use a task-local/private destination')
+-    if (destination / 'prepared.json').is_file():
+-        previous = json.loads((destination / 'prepared.json').read_text())
+-        if previous.get('wheels') != WHEELS or not previous.get('files'):
+-            raise ValueError('Existing parser site lacks the expected file identity; use a fresh destination')
+-        for name, digest in previous['files'].items():
+-            if hashlib.sha256((destination / name).read_bytes()).hexdigest() != digest:
+-                raise ValueError(f'Prepared parser file changed: {name}')
+-        print(json.dumps({'destination': str(destination), 'prepared': True, 'cache_verified': True}))
+-        return
+-    destination.mkdir(parents=True, exist_ok=False)
+-    for wheel in WHEELS:
+-        with urllib.request.urlopen(wheel['url'], timeout=60) as response:
+-            content = response.read()
+-        if len(content) != wheel['bytes'] or hashlib.sha256(content).hexdigest() != wheel['sha256']:
+-            raise ValueError('Parser wheel hash/size mismatch')
+-        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+-            for name in archive.namelist():
+-                path = PurePosixPath(name)
+-                if path.is_absolute() or '..' in path.parts:
+-                    raise ValueError('Invalid wheel path')
+-            archive.extractall(destination)
+-    files = {str(path.relative_to(destination)): hashlib.sha256(path.read_bytes()).hexdigest()
+-             for path in sorted(destination.rglob('*')) if path.is_file() and '__pycache__' not in path.parts}
+-    write_json(destination / 'prepared.json', {'wheels': WHEELS, 'files': files,
+-        'scope': 'task-local pure-Python parser dependencies'})
+-    print(json.dumps({'destination': str(destination), 'prepared': True}))
+-
+-
+-if __name__ == '__main__':
+-    main()

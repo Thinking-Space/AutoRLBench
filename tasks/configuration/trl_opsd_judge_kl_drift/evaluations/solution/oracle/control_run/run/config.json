@@ -1,0 +1,83 @@
+{
+  "protocol": "single_gpu_opsd",
+  "model": {
+    "repo": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "seed": 42,
+  "max_steps": 7,
+  "effective_batch": 8,
+  "objective": {
+    "beta": 0.0,
+    "tau": null,
+    "temperature": 1.0,
+    "chunk_positions": 256,
+    "mask_truncated": true
+  },
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "expected_targets": 248,
+    "expected_parameters": 32464896
+  },
+  "optimizer": {
+    "lr": 5e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-12,
+    "weight_decay": 0.0,
+    "clip_norm": 1.0,
+    "warmup_steps": 3
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_tokens": 4096,
+    "max_model_len": 16384,
+    "stop_token_ids": [
+      248046,
+      248044
+    ],
+    "enable_thinking": false
+  },
+  "runtime": {
+    "sampler_dtype": "bfloat16",
+    "sampler_implementation": "pytorch_native",
+    "training_dtype": "bfloat16",
+    "loss_dtype": "float32",
+    "activation_offload": false,
+    "max_num_seqs": 8,
+    "gpu_memory_utilization": 0.85,
+    "worker_timeout_seconds": 3600,
+    "enforce_eager": false
+  },
+  "probes": {
+    "schedule_start": 1760,
+    "count": 8,
+    "steps": [
+      0,
+      5,
+      7
+    ]
+  },
+  "parity": {
+    "mode": "diagnostic",
+    "mean_abs_logprob": 0.02,
+    "p99_abs_logprob": 0.1
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.5.3",
+    "trl": "0.27.0",
+    "accelerate": "1.12.0",
+    "peft": "0.19.1",
+    "vllm": "0.24.0",
+    "triton": "3.6.0",
+    "fla-core": "0.4.1"
+  },
+  "experiment_kind": "formal"
+}
