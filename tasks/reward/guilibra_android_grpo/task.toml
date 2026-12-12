@@ -1,0 +1,30 @@
+title = "Android GUI agent training with weighted GRPO"
+license = "Apache-2.0"
+created_date = "2026-12-02"
+type = "reward"
+domain = "GUI grounding"
+tags = ["android", "multimodal", "grpo", "issue-only"]
+
+[submitter]
+name = "Tommaso Cerruti"
+github = "tommasocerruti"
+
+[model]
+name = "Qwen/Qwen2.5-VL-3B-Instruct"
+
+[dataset]
+name = "GUI-Libra/GUI-Libra-81K-RL (24 training, 16 held-out)"
+
+[training]
+framework = "EasyR1 / veRL"
+algo = "weighted GRPO"
+script = "run_grpo.sh"
+
+[environment]
+image = "ghcr.io/yhyayi/autorlbench:vllm0.11-torch2.8-cu128@sha256:6f7c302c0161a6c32d978faade165c86c153575baf028e729d7eebe44c06f683"
+image_stack = "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "reward_misalignment"
+failure_reason = "On a subset of released-scorer training rollouts, the effective actor credit conflicts with the annotated outcome of dispatching the same action in the Android agent."
