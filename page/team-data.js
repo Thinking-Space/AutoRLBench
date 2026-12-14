@@ -93,12 +93,10 @@ const INSTITUTIONS = [
     'LMU Munich',
     'Korea University',
     'Tohoku University',
-    'Harbin Institute of Technology (Shenzhen)',
     'Northeastern University',
     'Iowa State University',
     'Oregon State University',
     'Brigham Young University',
-    'Beijing University of Posts and Telecommunications',
     'Southwest Jiaotong University',
     'FusionBrain Lab'
 ];
@@ -111,7 +109,6 @@ const INSTITUTIONS = [
    at window-size 6960x120. */
 const INSTITUTION_LOGOS = {
     'Tsinghua University': 0,
-    'Harbin Institute of Technology (Shenzhen)': 1,
     'University of Pennsylvania': 2,
     'Johns Hopkins University': 3,
     'Fudan University': 4,
@@ -137,6 +134,5 @@ const INSTITUTION_LOGOS = {
     'Chinese University of Hong Kong': 24,
     'University of Washington': 25,
     'Georgia Institute of Technology': 26,
-    'Cornell University': 27,
-    'Beijing University of Posts and Telecommunications': 28
+    'Cornell University': 27
 };
