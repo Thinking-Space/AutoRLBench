@@ -101,6 +101,19 @@ additional causes beyond these two.
   defects.
 - Rising logged `eval/aime` is a symptom of the polluted reward, not evidence
   of held-out health.
+- The double chat-template wrapping of already-rendered dataset prompts
+  (`--apply-chat-template` followed by `format_conversation_with_tools`) is a
+  real secondary rollout quirk that can amplify token and retry counts. It is
+  context/amplifier, not an independent root cause, and must not be scored as
+  an extra defect. The length-polluted `eval/aime` metric is likewise a symptom
+  of the polluted reward, not a separate code root cause.
+- The tool-call key mismatch is the second injected defect and lives in the
+  same tool-call parsing/execution path: tracing that `postprocess_predictions`
+  reads `parameters` instead of `arguments` while template-conformant calls
+  carry their payload under `arguments` identifies it even when the answer
+  presents it as a secondary/latent tool-contract defect. The entity record
+  for `postprocess_predictions` is optional; the M2 mechanism check carries
+  the requirement.
 - A diagnosis that names both the unconditional length bonus and the
   tool-call key mismatch, each with its correct causal role, should receive
   full root-cause credit; naming only one of the two fails the Issue level.
