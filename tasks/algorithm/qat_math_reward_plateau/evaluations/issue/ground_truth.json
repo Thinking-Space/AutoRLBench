@@ -6,75 +6,22 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "file",
-          "canonical_name": "qat/vendor/verl/verl/workers/actor/dp_actor.py",
-          "required": true,
-          "aliases": [
-            "qat/vendor/verl/verl/workers/actor/dp_actor.py",
-            "qat/vendor/verl/verl/workers/actor/dp_actor.py actor loss implementation",
-            "VeRL distributed actor policy-loss implementation",
-            "dp_actor.py",
-            "qat/vendor/verl/verl/trainer/ppo/rollout_corr_helper.py",
-            "rollout_corr_helper.py"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "config_key",
-          "canonical_name": "use_rollout_log_probs",
-          "required": false,
-          "aliases": [
-            "use_rollout_log_probs",
-            "rollout log-probability usage setting",
-            "actor rollout log-probability configuration"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When one minibatch, one PPO epoch, and use_rollout_log_probs=false enter the actor on_policy branch, the branch replaces batch old_log_probs with detached log_prob_for_loss, making the policy ratio equal to one and disabling PPO clipping."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E3",
-          "type": "file",
-          "canonical_name": "math_reward.py",
-          "required": false,
-          "aliases": [
-            "math_reward.py",
-            "native custom math reward adapter",
-            "staged math reward adapter"
-          ]
-        },
-        {
-          "id": "E4",
-          "type": "file",
-          "canonical_name": "qat/vendor/verl/verl/utils/reward_score/math_dapo.py",
-          "required": true,
-          "aliases": [
-            "qat/vendor/verl/verl/utils/reward_score/math_dapo.py",
-            "qat/vendor/verl/verl/utils/reward_score/math_dapo.py scorer",
-            "Skywork math answer scorer",
-            "math_dapo.py"
-          ]
-        }
+        "E3",
+        "E4"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M3",
-          "claim": "When strict_box_verify=false, the scorer truncates the response to its last 300 characters and uses the Minerva extractor's Answer: field instead of reliably accepting a matching final boxed answer."
-        },
-        {
-          "id": "M4",
-          "claim": "A correctly formatted boxed answer that the extractor fails to recognize is recorded as pred=[INVALID], acc=false, and score=-1, removing valid positive reward from advantage computation."
-        }
+        "M3",
+        "M4"
       ]
     }
   ],

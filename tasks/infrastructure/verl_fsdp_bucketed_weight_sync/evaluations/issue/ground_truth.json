@@ -6,47 +6,19 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "verl/workers/config/optimizer.py::build_optimizer",
-          "required": true,
-          "aliases": [
-            "verl/workers/config/optimizer.py::build_optimizer",
-            "verl/workers/config/optimizer.py",
-            "build_optimizer",
-            "optimizer.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When FSDP2 trainable DTensor parameters share the same (device, dtype, ndim) key, build_optimizer overwrites the existing parameter-group entry instead of retaining all colliding parameters, so only one survivor per dimensionality reaches the optimizer."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "verl/workers/rollout/vllm_rollout/bucketed_weight_transfer.py::BucketedWeightReceiver.receive_weights",
-          "required": true,
-          "aliases": [
-            "verl/workers/rollout/vllm_rollout/bucketed_weight_transfer.py::BucketedWeightReceiver.receive_weights",
-            "verl/workers/rollout/vllm_rollout/bucketed_weight_transfer.py",
-            "BucketedWeightReceiver.receive_weights",
-            "bucketed_weight_transfer.py"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "When receive_weights processes multiple transfer buckets, it invokes on_bucket_received only after the receive loop exits, so non-final buckets are acknowledged without being applied to the vLLM worker."
-        }
+        "M2"
       ]
     }
   ],

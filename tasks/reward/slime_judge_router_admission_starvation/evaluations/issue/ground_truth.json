@@ -6,66 +6,28 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "file",
-          "canonical_name": "workspace/src/gui_actor_rl/scripts/start_reward_services.sh",
-          "required": true,
-          "aliases": [
-            "workspace/src/gui_actor_rl/scripts/start_reward_services.sh",
-            "start_reward_services.sh"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When the Judge replica startup loop appends the store-action --worker-urls option once per replica, the router parser retains only the last occurrence, so only http://host_0:31102 is registered instead of both Judge worker URLs."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "workspace/src/gui_actor_rl/dapo.py::episode_rewards",
-          "required": true,
-          "aliases": [
-            "workspace/src/gui_actor_rl/dapo.py::episode_rewards",
-            "workspace/src/gui_actor_rl/dapo.py",
-            "episode_rewards",
-            "dapo.py"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "When Judge mode evaluates a trajectory, episode_rewards rejects it as inconsistent_reward whenever child.get_reward_value(args) is not exactly equal to child.metadata['gui_score'], even though the configured Judge reward and independent environment score are not required to match."
-        }
+        "M2"
       ]
     },
     {
       "id": "D3",
       "target_entities": [
-        {
-          "id": "E3",
-          "type": "file",
-          "canonical_name": "workspace/src/gui_actor_rl/generate_with_gui.py",
-          "required": true,
-          "aliases": [
-            "workspace/src/gui_actor_rl/generate_with_gui.py",
-            "generate_with_gui.py"
-          ]
-        }
+        "E3"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M3",
-          "claim": "In the reward-producing path, env_client.evaluate() first produces eval_score that finalization stores as sample.metadata['gui_score'], while the later _judge_reward(...) call independently assigns the Judge verdict to sample.reward['score'] without an alignment handoff between the two sources."
-        }
+        "M3"
       ]
     }
   ],

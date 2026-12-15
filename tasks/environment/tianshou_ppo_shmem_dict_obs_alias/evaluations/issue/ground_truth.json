@@ -6,39 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "tianshou/env/worker/subproc.py::SubprocEnvWorker._decode_obs",
-          "required": true,
-          "aliases": [
-            "tianshou/env/worker/subproc.py::SubprocEnvWorker._decode_obs",
-            "SubprocEnvWorker._decode_obs",
-            "_decode_obs",
-            "decode_obs",
-            "tianshou/env/worker/subproc.py",
-            "tianshou/env/worker/subproc.py::ShArray.get",
-            "ShArray.get",
-            "ShArray",
-            "SubprocEnvWorker.recv",
-            "SubprocEnvWorker(share_memory=True)",
-            "SubprocVectorEnv(share_memory=True)",
-            "ShmemVectorEnv",
-            "ShmemVectorEnv shared-memory observation decoding",
-            "tianshou/env/venvs.py::BaseVectorEnv.step (np.stack of Dict observations keeps the shared-memory views)",
-            "tianshou/data/collector.py::Collector._collect (last_obs_RO = copy(obs_next_RO) keeps the shared-memory views)"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "With shared-memory subprocess workers and a Dict observation space, the observation arrays handed back to the caller are views of the worker's shared buffer and are never copied into independent arrays."
-        },
-        {
-          "id": "M2",
-          "claim": "The observation the collector holds for the current step is overwritten in place when the environment advances, before the transition is stored, so stored training transitions pair each action with a later state than the one it was sampled in."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

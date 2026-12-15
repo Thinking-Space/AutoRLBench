@@ -6,42 +6,12 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "config_key",
-          "canonical_name": "run_grpo.sh::KV_DTYPE",
-          "required": true,
-          "aliases": [
-            "run_grpo.sh::KV_DTYPE",
-            "run_grpo.sh",
-            "KV_DTYPE",
-            "kv_cache_dtype",
-            "kv_cache_dtype=fp8",
-            "actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "verl/workers/rollout/vllm_rollout/vllm_async_server.py::vLLMHttpServer._sleep_hybrid",
-          "required": true,
-          "aliases": [
-            "verl/workers/rollout/vllm_rollout/vllm_async_server.py::vLLMHttpServer._sleep_hybrid",
-            "verl/workers/rollout/vllm_rollout/vllm_async_server.py",
-            "vLLMHttpServer._sleep_hybrid",
-            "vllm_async_server.py"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When run_grpo.sh uses its default KV_DTYPE setting, the rollout engine is configured with kv_cache_dtype=fp8."
-        },
-        {
-          "id": "M2",
-          "claim": "When verl's hybrid rollout performs level-2 sleep followed by wake-up weight reload with vLLM 0.11, the fp8 attention _k_scale and _v_scale GPU tensors are not restored and become 0.0."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

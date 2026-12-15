@@ -6,39 +6,12 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "config_key",
-          "canonical_name": "actor_rollout_ref.rollout.quantization",
-          "required": true,
-          "aliases": [
-            "actor_rollout_ref.rollout.quantization",
-            "run_grpo.sh: actor_rollout_ref.rollout.quantization=fp8"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "verl/utils/vllm/vllm_fp8_utils.py::load_quanted_weights",
-          "required": false,
-          "aliases": [
-            "verl/utils/vllm/vllm_fp8_utils.py::load_quanted_weights",
-            "verl/utils/vllm/vllm_fp8_utils.py",
-            "load_quanted_weights",
-            "verl.utils.vllm.vllm_fp8_utils.load_quanted_weights",
-            "vllm_fp8_utils.py"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When the trainer uses bf16 and actor_rollout_ref.rollout.quantization is set to fp8, the rollout engine samples from quantized weights rather than precision-matched trainer weights, creating a policy mismatch."
-        },
-        {
-          "id": "M2",
-          "claim": "On every weight sync, load_quanted_weights re-quantizes fresh bf16 trainer tensors into the rollout engine, repeatedly reinjecting the mismatch so policy drift compounds during a long run and causes delayed reward collapse."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

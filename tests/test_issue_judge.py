@@ -1,5 +1,4 @@
 """Structured Issue scoring, API failures, cache isolation, and task integration."""
-import copy
 import hashlib
 import json
 import os
@@ -13,7 +12,7 @@ from unittest.mock import patch
 
 from autorlbench.issue_eval import engine
 from autorlbench.issue_eval.__main__ import main
-from autorlbench.issue_eval.schema import validate_ground_truth
+from autorlbench.issue_eval.schema import resolve_ground_truth, validate_ground_truth
 from autorlbench.issue_eval.scoring import compute_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,9 +23,25 @@ def make_spec(task_id="fixture"):
     check = dict(id="M1", claim="The local guard skips the collective and desynchronizes ranks.")
     return dict(task_id=task_id, fault_category="algorithm", expected_verdict="unhealthy",
         entity_eval_applicable=True, target_entities=[entity], root_cause_checks=[check],
-        defects=[dict(id="D1", target_entities=[copy.deepcopy(entity)], core_mechanism_checks=[copy.deepcopy(check)])],
+        defects=[dict(id="D1", target_entities=["E1"], core_mechanism_checks=["M1"])],
         negative_checks=[dict(id="N1", claim="All ranks enter the same collective in order.")],
         evidence_checkpoints=[dict(id="EV1", signal="The recorded ranks stall until the collective times out.")])
+
+
+def canonical_spec(spec):
+    """Comparable view that supports both the reference format and archived inline copies."""
+    resolved = resolve_ground_truth(spec)
+    return {
+        "task_id": resolved["task_id"],
+        "fault_category": resolved["fault_category"],
+        "expected_verdict": resolved["expected_verdict"],
+        "entity_eval_applicable": resolved["entity_eval_applicable"],
+        "target_entities": resolved["target_entities"],
+        "root_cause_checks": resolved["root_cause_checks"],
+        "defects": [dict(id=d["id"], target_entities=d["target_entities"], core_mechanism_checks=d["core_mechanism_checks"]) for d in resolved["defects"]],
+        "negative_checks": resolved.get("negative_checks", []),
+        "evidence_checkpoints": resolved.get("evidence_checkpoints", []),
+    }
 
 
 class Response:
@@ -133,10 +148,24 @@ class IssueEvaluationTests(unittest.TestCase):
         for checks in ([row,row], [dict(row,check_id='M9')]):
             with self.assertRaises(RuntimeError):engine._validate_checks({'checks':checks},{'M1'},'test')
 
-    def test_schema_rejects_orphans_and_mismatched_defect_entities(self):
-        for mutation in (lambda s:s["root_cause_checks"].append(dict(id="M2",claim="Other defect.")),lambda s:s["defects"][0]["target_entities"][0].update(required=False)):
+    def test_schema_rejects_orphans_and_invalid_defect_refs(self):
+        mutations = (
+            lambda s: s["root_cause_checks"].append(dict(id="M2", claim="Other defect.")),
+            lambda s: s["defects"][0]["target_entities"].append("E2"),
+            lambda s: s["defects"][0]["target_entities"].__setitem__(0, dict(id="E1")),
+            lambda s: s["defects"].append(dict(id="D2", target_entities=["E1"], core_mechanism_checks=["M1"])),
+            lambda s: s["defects"][0].update(negative_checks=[]),
+        )
+        for mutation in mutations:
             s=make_spec();mutation(s)
             with self.assertRaises(ValueError):validate_ground_truth(s)
+
+    def test_defect_references_resolve_to_canonical_definitions(self):
+        spec=make_spec()
+        validate_ground_truth(spec)
+        resolved=resolve_ground_truth(spec)
+        self.assertEqual(resolved["defects"][0]["target_entities"], [spec["target_entities"][0]])
+        self.assertEqual(resolved["defects"][0]["core_mechanism_checks"], [spec["root_cause_checks"][0]])
 
     def test_staged_package_runs_without_repo_imports_or_workspace_modules(self):
         target = self.root/'tests/issue_eval'
@@ -184,7 +213,9 @@ class IssueEvaluationTests(unittest.TestCase):
             spec=json.loads((task/"ground_truth.json").read_text())
             validate_ground_truth(spec,task.parent.parent.name)
             expected=ROOT/"outputs/reeval_issue_v2/gt_specs"/(spec["task_id"]+".json")
-            if expected.exists():self.assertEqual((task/"ground_truth.json").read_bytes(),expected.read_bytes())
+            if expected.exists():
+                archived=json.loads(expected.read_text())
+                self.assertEqual(canonical_spec(spec),canonical_spec(archived))
             self.assertTrue((task/"oracle.md").is_file())
             self.assertFalse((task/"verifier/judge.py").exists())
             self.assertFalse((task/"verifier/judge_prompt.md").exists())

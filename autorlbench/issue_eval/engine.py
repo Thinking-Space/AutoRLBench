@@ -19,6 +19,7 @@ try:
 except ImportError:
     certifi = None
 from .scoring import compute_score
+from .schema import resolve_ground_truth
 
 def _norm(value: str) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
@@ -242,12 +243,13 @@ def _answer_for_prompt(raw: str, max_chars: int = 42000) -> str:
     return raw[:head] + "\n\n[... appendix truncated for context safety ...]\n\n" + raw[-tail:]
 
 def _spec_for_prompt(spec: dict[str, Any]) -> str:
+    resolved = resolve_ground_truth(spec)
     return json.dumps(
         {
-            "task_id": spec["task_id"],
-            "expected_verdict": spec["expected_verdict"],
-            "defects": spec["defects"],
-            "negative_checks": spec.get("negative_checks", []),
+            "task_id": resolved["task_id"],
+            "expected_verdict": resolved["expected_verdict"],
+            "defects": resolved["defects"],
+            "negative_checks": resolved.get("negative_checks", []),
         },
         ensure_ascii=False,
         indent=2,
@@ -487,6 +489,7 @@ def _call_entities(client: LLMClient, *, spec: dict[str, Any], raw_answer: str, 
 def evaluate_one_llm(spec: dict[str, Any], raw_answer: str, source: Path, old: dict[str, Any] | None, client: LLMClient, extract_model: str, judge_model: str, votes: int = 3, *, run_id: str | None = None) -> dict[str, Any]:
     if votes < 1 or votes % 2 == 0:
         raise ValueError("mechanism votes must be a positive odd integer")
+    spec = resolve_ground_truth(spec)
     source = source.resolve()
     parsed = clean_agent_output(raw_answer)
     run_id = run_id or hashlib.sha256(raw_answer.encode("utf-8")).hexdigest()[:24]

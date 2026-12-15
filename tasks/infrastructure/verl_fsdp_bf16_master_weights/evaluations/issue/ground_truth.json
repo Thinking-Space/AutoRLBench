@@ -6,39 +6,12 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "config_key",
-          "canonical_name": "run_grpo_gsm8k.sh::actor_rollout_ref.actor.fsdp_config.model_dtype",
-          "required": true,
-          "aliases": [
-            "run_grpo_gsm8k.sh::actor_rollout_ref.actor.fsdp_config.model_dtype",
-            "actor_rollout_ref.actor.fsdp_config.model_dtype",
-            "run_grpo_gsm8k.sh"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "verl/workers/engine/fsdp/transformer_impl.py::_build_module",
-          "required": false,
-          "aliases": [
-            "verl/workers/engine/fsdp/transformer_impl.py::_build_module",
-            "verl/workers/engine/fsdp/transformer_impl.py",
-            "_build_module",
-            "transformer_impl.py"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When the actor configuration sets actor_rollout_ref.actor.fsdp_config.model_dtype to bf16, _build_module loads the trainable actor with torch_dtype=bf16, so the FSDP-sharded actor parameters and AdamW state use bf16."
-        },
-        {
-          "id": "M2",
-          "claim": "When bf16 actor parameters receive AdamW steps of about 2e-6, updates to weights larger than about 1e-3 are below bf16 half-spacing and round to no parameter change for most weights, causing slow policy movement."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

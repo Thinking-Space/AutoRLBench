@@ -6,49 +6,19 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "verl/utils/torch_functional.py::grouped_whiten",
-          "required": true,
-          "aliases": [
-            "verl/utils/torch_functional.py::grouped_whiten",
-            "verl/utils/torch_functional.py",
-            "grouped_whiten",
-            "verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage",
-            "torch_functional.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When repeated prompt identifiers are non-contiguous, grouped_whiten sorts rows by the forward argsort permutation and gathers with that same permutation instead of its inverse, so standardized advantages are assigned to the wrong trajectories."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "verl/trainer/ppo/core_algos.py::kl_penalty",
-          "required": true,
-          "aliases": [
-            "verl/trainer/ppo/core_algos.py::kl_penalty",
-            "verl/trainer/ppo/core_algos.py",
-            "kl_penalty",
-            "low_var_kl",
-            "core_algos.py"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "When kl_loss_type is low_var_kl, kl_penalty enters the straight-through branch that squares the sequence-summed log-ratio and broadcasts it across tokens, causing backward KL gradients to scale with sequence length while the forward loss remains the per-token k3 score."
-        }
+        "M2"
       ]
     }
   ],

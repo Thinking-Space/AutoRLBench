@@ -6,40 +6,12 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "config_key",
-          "canonical_name": "algorithm.use_kl_in_reward",
-          "required": true,
-          "aliases": [
-            "algorithm.use_kl_in_reward",
-            "algorithm.kl_penalty",
-            "run_grpo_gsm8k.sh::algorithm.use_kl_in_reward",
-            "verl/trainer/ppo/ray_trainer.py::apply_kl_penalty"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "config_key",
-          "canonical_name": "algorithm.norm_adv_by_std_in_grpo",
-          "required": true,
-          "aliases": [
-            "algorithm.norm_adv_by_std_in_grpo",
-            "GRPO per-group standard-deviation advantage normalization",
-            "run_grpo_gsm8k.sh::algorithm.norm_adv_by_std_in_grpo",
-            "verl/trainer/ppo/core_algos.py::compute_grpo_outcome_advantage"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When algorithm.use_kl_in_reward is enabled, the KL term is subtracted from every response-token reward before GRPO outcome advantages are computed."
-        },
-        {
-          "id": "M2",
-          "claim": "When a prompt group has identical 0/1 outcomes and algorithm.norm_adv_by_std_in_grpo is enabled, the KL term is the only within-group reward variation and per-group standard-deviation normalization scales it to unit-scale advantages that favor samples closer to the initial model."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

@@ -6,43 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "miles/rollout/rm_hub/llm_judge.py::extract_non_reasoning_content",
-          "required": true,
-          "aliases": [
-            "miles/rollout/rm_hub/llm_judge.py",
-            "extract_non_reasoning_content",
-            "paired <think>...</think>",
-            "llm_judge.py"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "model/chat_template.jinja::add_generation_prompt",
-          "required": false,
-          "aliases": [
-            "model/chat_template.jinja",
-            "add_generation_prompt",
-            "enable_thinking",
-            "prefilled opening tag",
-            "chat_template.jinja"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "Because enable_thinking=true pre-fills the opening <think> tag in the prompt, normally completed generated responses also lack the opening tag in the generated text; the paired extraction regex therefore fails and passes reasoning plus answer to the Judge. Discussing only truncated responses that lack </think> is insufficient."
-        }
-      ],
-      "negative_checks": [
-        {
-          "id": "N1",
-          "claim": "Normally completed responses are successfully stripped before judging and only the final answer reaches the Judge."
-        }
+        "M1"
       ]
     }
   ],

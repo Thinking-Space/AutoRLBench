@@ -6,28 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "workspace/verl/verl/workers/config/model.py::HFModelConfig.__post_init__",
-          "required": true,
-          "aliases": [
-            "workspace/verl/verl/workers/config/model.py::HFModelConfig.__post_init__",
-            "workspace/verl/verl/workers/config/model.py",
-            "HFModelConfig.__post_init__",
-            "model.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When HFModelConfig.__post_init__ initializes the processor, using raw AutoProcessor.from_pretrained instead of verl's hf_processor adapter leaves the processor without the required get_rope_index capability."
-        },
-        {
-          "id": "M2",
-          "claim": "When an image batch reaches AgentLoopWorker with a processor lacking get_rope_index, _compute_position_ids selects flat cumsum(mask)-1 positions for training while vLLM computes positions independently, causing trainer-rollout positional-semantic mismatch."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

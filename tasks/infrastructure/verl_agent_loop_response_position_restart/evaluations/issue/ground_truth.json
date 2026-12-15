@@ -6,28 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "verl/experimental/agent_loop/agent_loop.py::AgentLoopWorker._compute_position_ids",
-          "required": true,
-          "aliases": [
-            "verl/experimental/agent_loop/agent_loop.py::AgentLoopWorker._compute_position_ids",
-            "verl/experimental/agent_loop/agent_loop.py",
-            "AgentLoopWorker._compute_position_ids",
-            "agent_loop.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When the text-only branch constructs position_ids for a left-padded prompt and right-padded response, it independently numbers the response window from zero, so response token k receives position k instead of continuing the cumulative positions after the prompt."
-        },
-        {
-          "id": "M2",
-          "claim": "Because vLLM derives positions from the sampled token sequence while the actor and reference consume the batch position_ids, the reset response positions make rollout scoring and policy updates use a position space different from the sampled conditional distribution."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

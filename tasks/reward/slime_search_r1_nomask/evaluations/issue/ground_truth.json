@@ -6,70 +6,21 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "examples/search-r1/generate_with_search.py::generate",
-          "required": true,
-          "aliases": [
-            "examples/search-r1/generate_with_search.py::generate",
-            "examples/search-r1/generate_with_search.py",
-            "generate_with_search.generate",
-            "generate_with_search.py"
-          ]
-        },
-        {
-          "id": "E3",
-          "type": "code_symbol",
-          "canonical_name": "examples/search-r1/qa_em_format.py::compute_score_em",
-          "required": false,
-          "aliases": [
-            "empty response credited from a matching prompt example",
-            "prompt-example exact-match credit",
-            "unused format_score"
-          ]
-        },
-        {
-          "id": "E4",
-          "type": "code_symbol",
-          "canonical_name": "examples/search-r1/generate_with_search.py::generate (rollout completion status)",
-          "required": false,
-          "aliases": [
-            "unanswered rollout marked COMPLETED",
-            "eighth-turn search marked COMPLETED",
-            "turn-limit completion status"
-          ]
-        }
+        "E1",
+        "E3",
+        "E4"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When retrieved observation tokens are appended in generate, they receive loss_mask=1 and are therefore included in optimization despite being search-engine outputs."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "examples/search-r1/generate_with_search.py::_passages2string",
-          "required": true,
-          "aliases": [
-            "examples/search-r1/generate_with_search.py::_passages2string",
-            "examples/search-r1/generate_with_search.py",
-            "generate_with_search._passages2string",
-            "generate_with_search.py",
-            "_passages2string"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "When _passages2string formats retrieved documents, it emits the document title without the passage body text, so each <information> observation omits the retrieved passage content."
-        }
+        "M2"
       ]
     }
   ],

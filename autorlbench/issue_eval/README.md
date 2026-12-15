@@ -70,8 +70,13 @@ the selected export matches the current catalog and preserves source files.
 
 Compile the complete task definition and Oracle into a structured spec, then
 review each spec against the original Oracle. Use one defect for one causal chain;
-split only genuinely independent bugs. Every mechanism must bind to exactly one
-defect, and nested entities/checks must match their top-level definitions.
+split only genuinely independent bugs. Define every entity and mechanism once at
+the top level (`target_entities`, `root_cause_checks`); each `defects` entry holds
+only id references, e.g. `{"id": "D1", "target_entities": ["E1"],
+"core_mechanism_checks": ["M1"]}`. Every mechanism must bind to exactly one
+defect and every top-level entity must be referenced by at least one defect;
+`load_ground_truth` resolves the references into runtime objects, so do not
+duplicate entity or mechanism objects inside `defects`.
 
 Keep required entities minimal. Aliases should cover file paths, qualified
 symbols, configuration keys and equivalent guards; exclude generic background

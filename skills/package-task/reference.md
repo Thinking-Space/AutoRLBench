@@ -131,9 +131,11 @@ Listed causes are all essential. Identifying only part of them fails the Issue l
 Follow the [GT authoring contract](../../autorlbench/issue_eval/README.md#authoring-ground-truth).
 Store `task_id`, `fault_category`, `expected_verdict`, `entity_eval_applicable`,
 `target_entities`, `root_cause_checks`, `defects`, `negative_checks` and
-`evidence_checkpoints`. Each defect embeds its own entity and mechanism objects,
-identical to their top-level definitions. Every M ID belongs to exactly one
-defect; evidence and negative IDs are separate from M IDs.
+`evidence_checkpoints`. Define each entity and mechanism once at the top level;
+each defect only lists id references (`"target_entities": ["E1"]`,
+`"core_mechanism_checks": ["M1"]`) — never duplicate the objects inside a defect.
+Every M ID belongs to exactly one defect and every entity is referenced by at
+least one defect; evidence and negative IDs are separate from M IDs.
 
 Review for minimal required entities and qualified aliases, affirmative causal
 claims with correct scope and direction, single false contradictory negatives,

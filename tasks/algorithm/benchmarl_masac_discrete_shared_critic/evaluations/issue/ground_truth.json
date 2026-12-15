@@ -6,35 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "benchmarl/algorithms/masac.py::Masac.get_discrete_value_module",
-          "required": true,
-          "aliases": [
-            "benchmarl/algorithms/masac.py::Masac.get_discrete_value_module",
-            "Masac.get_discrete_value_module",
-            "get_discrete_value_module",
-            "benchmarl/algorithms/masac.py",
-            "Masac.get_discrete_value_module (share_param_critic branch)",
-            "Masac._get_loss discrete branch (qvalue_network of DiscreteSACLoss)",
-            "discrete MASAC shared-parameter critic (share_param_critic=True)",
-            "benchmarl/conf/algorithm/masac.yaml::share_param_critic",
-            "share_param_critic",
-            "benchmarl/models/mlp.py::Mlp._forward (centralised shared-parameter output, res[..., 0, :])",
-            "torchrl MultiAgentMLP with centralised=True and share_params=True as used by the discrete MASAC critic"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "With share_param_critic enabled, the discrete MASAC critic outputs a single vector of n_actions action values for the whole agent group, and that one vector is expanded unchanged along the agent dimension, so every agent receives identical action values for a given state."
-        },
-        {
-          "id": "M2",
-          "claim": "Because the per-agent action values are copies of one vector, the critic cannot give the same action different values for different agents, so every agent is trained against one shared ranking of actions."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

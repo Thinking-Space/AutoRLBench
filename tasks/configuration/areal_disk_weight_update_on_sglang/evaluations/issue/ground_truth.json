@@ -6,36 +6,12 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "config_key",
-          "canonical_name": "actor.weight_update_mode",
-          "required": true,
-          "aliases": [
-            "actor.weight_update_mode",
-            "weight_update_mode"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "file",
-          "canonical_name": "examples/math/gsm8k_icepop.yaml",
-          "required": false,
-          "aliases": [
-            "examples/math/gsm8k_icepop.yaml",
-            "gsm8k_icepop.yaml"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When the SGLang recipe loads examples/math/gsm8k_icepop.yaml and run.sh does not override actor.weight_update_mode, the actor uses disk weight updates for every PPO step."
-        },
-        {
-          "id": "M2",
-          "claim": "With disk weight updates enabled, every PPO update serializes and reloads the actor weights through disk, making update_weights the dominant step cost and preventing completion within the fixed wall-clock budget."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

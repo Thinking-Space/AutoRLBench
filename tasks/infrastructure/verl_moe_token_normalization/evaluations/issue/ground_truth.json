@@ -6,29 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py::MegatronEngineWithLMHead",
-          "required": true,
-          "aliases": [
-            "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py::MegatronEngineWithLMHead",
-            "workspace/src/framework/verl/workers/engine/megatron/transformer_impl.py",
-            "MegatronEngineWithLMHead",
-            "MegatronEngineWithLMHead loss postprocessing callback",
-            "transformer_impl.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When calculate_per_token_loss=True, the MegatronEngineWithLMHead loss postprocessing callback returns only loss and metrics, so MCore receives no token count and skips final token normalization for native auxiliary gradients."
-        },
-        {
-          "id": "M2",
-          "claim": "With a nonzero moe_z_loss_coeff, the router z-loss gradient is pre-scaled by the real routed-token count, including prompt tokens, and missing MCore token normalization leaves that auxiliary gradient over-scaled under CP2."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

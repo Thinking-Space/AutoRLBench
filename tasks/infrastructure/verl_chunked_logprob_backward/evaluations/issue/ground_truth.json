@@ -6,28 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "verl/utils/torch_functional.py::_ChunkedLogProbFromLogits.backward",
-          "required": true,
-          "aliases": [
-            "verl/utils/torch_functional.py::_ChunkedLogProbFromLogits.backward",
-            "verl/utils/torch_functional.py",
-            "_ChunkedLogProbFromLogits.backward",
-            "torch_functional.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When packed logits are split into multiple chunks during backward, reverse iteration of the logit and label chunks combined with forward slicing of grad_out assigns chunk k the upstream gradient of chunk K-1-k across the packed micro-batch."
-        },
-        {
-          "id": "M2",
-          "claim": "When backward computes gradients for selected target log probabilities, omitting the target one-hot term produces -grad_out * p instead of -grad_out * (p - onehot(labels))."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

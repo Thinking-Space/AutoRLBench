@@ -6,29 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "verl/workers/engine/fsdp/transformer_impl.py::FSDPEngine.forward_backward_batch",
-          "required": true,
-          "aliases": [
-            "verl/workers/engine/fsdp/transformer_impl.py::FSDPEngine.forward_backward_batch",
-            "verl/workers/engine/fsdp/transformer_impl.py",
-            "FSDPEngine.forward_backward_batch",
-            "self.module.zero_grad(set_to_none=True)",
-            "transformer_impl.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When a mini-batch is split into multiple micro-batches, calling self.module.zero_grad(set_to_none=True) before each micro-batch backward discards gradients accumulated from earlier micro-batches within that mini-batch."
-        },
-        {
-          "id": "M2",
-          "claim": "With ppo_mini_batch_size=32, rollout.n=8, and ppo_micro_batch_size_per_gpu=32, the reset causes optimizer_step to use only the final 32-sample micro-batch of each 256-sample mini-batch, so 7/8 of the rollouts do not contribute to the update."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

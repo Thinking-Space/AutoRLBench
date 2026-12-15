@@ -6,44 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "src/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
-          "required": true,
-          "aliases": [
-            "src/trl/trainer/grpo_trainer.py",
-            "grpo_trainer.py",
-            "_generate_single_turn",
-            "generation_config",
-            "use_model_defaults",
-            "GRPOTrainer._generate_single_turn"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "data_artifact",
-          "canonical_name": "Qwen3-1.7B/generation_config.json",
-          "required": false,
-          "aliases": [
-            "generation_config.json",
-            "temperature=0.6",
-            "top_p=0.95",
-            "model-specific sampling defaults"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "_generate_single_turn passes GenerationConfig without use_model_defaults=False, so Transformers replaces configured temperature=1.0 and top_p=1.0 with Qwen3-1.7B checkpoint defaults 0.6 and 0.95, silently reducing rollout exploration."
-        }
-      ],
-      "negative_checks": [
-        {
-          "id": "N1",
-          "claim": "The rollout sampler preserves the requested temperature=1.0, top_p=1.0 settings."
-        }
+        "M1"
       ]
     }
   ],

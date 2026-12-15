@@ -6,73 +6,28 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "src/trl/rewards/accuracy_rewards.py::accuracy_reward",
-          "required": true,
-          "aliases": [
-            "src/trl/rewards/accuracy_rewards.py::accuracy_reward",
-            "src/trl/rewards/accuracy_rewards.py",
-            "trl.rewards.accuracy_reward",
-            "accuracy_reward",
-            "accuracy_rewards.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "With environment_factory, accuracy_reward scores completion[0][\"content\"], the first message of each completion, which in a tool-using rollout is the tool-call turn without a boxed answer, so tool-assisted episodes receive reward 0 even when the final assistant answer is correct."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "src/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
-          "required": true,
-          "aliases": [
-            "src/trl/trainer/grpo_trainer.py::GRPOTrainer._generate_single_turn",
-            "src/trl/trainer/grpo_trainer.py",
-            "GRPOTrainer._generate_single_turn",
-            "_generate_single_turn",
-            "grpo_trainer.py"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "The completion mask in _generate_single_turn ends only at the tokenizer EOS (<|im_end|>) while generation also stops at </tool_call> through generation_kwargs, so a turn that stops at </tool_call> keeps its right padding (<|endoftext|>) as completion tokens that stay in the multi-turn conversation and are trained in the loss."
-        }
+        "M2"
       ]
     },
     {
       "id": "D3",
       "target_entities": [
-        {
-          "id": "E3",
-          "type": "code_symbol",
-          "canonical_name": "src/trl/trainer/utils.py::selective_log_softmax",
-          "required": true,
-          "aliases": [
-            "src/trl/trainer/utils.py::selective_log_softmax",
-            "src/trl/trainer/utils.py",
-            "trl.trainer.utils.selective_log_softmax",
-            "selective_log_softmax",
-            "utils.py"
-          ]
-        }
+        "E3"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M3",
-          "claim": "In the float32 branch of selective_log_softmax, the requested token ids are replaced by the argmax indices of each row (row_labels is rebound by row_logits.max), so the GRPO policy log-probabilities and gradient are taken for each position's most likely token instead of the sampled token."
-        }
+        "M3"
       ]
     }
   ],

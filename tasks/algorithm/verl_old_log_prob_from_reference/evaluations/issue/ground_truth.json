@@ -6,28 +6,11 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "verl/trainer/ppo/ray_trainer.py::RayPPOTrainer._compute_old_log_prob",
-          "required": true,
-          "aliases": [
-            "verl/trainer/ppo/ray_trainer.py::RayPPOTrainer._compute_old_log_prob",
-            "verl/trainer/ppo/ray_trainer.py",
-            "RayPPOTrainer._compute_old_log_prob",
-            "ray_trainer.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When _compute_old_log_prob runs with a reference worker available, it computes the batch old_log_probs and entropys from the frozen reference model rather than from the actor policy that generated the rollouts."
-        },
-        {
-          "id": "M2",
-          "claim": "Because the vanilla PPO objective uses those old log-probabilities with a 0.2 clip ratio, policy moves beyond 20% from the frozen reference in the direction favored by an advantage are clipped, keeping the policy near the base model and stalling GRPO improvement."
-        }
+        "M1",
+        "M2"
       ]
     }
   ],

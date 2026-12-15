@@ -90,67 +90,12 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "framework/verl/workers/fsdp_workers.py::ActorRolloutRefWorker._build_model_optimizer",
-          "required": true,
-          "aliases": [
-            "_build_model_optimizer",
-            "fsdp_workers.py",
-            "fsdp_workers",
-            "ActorRolloutRefWorker",
-            "reference worker",
-            "ref worker",
-            "reference model",
-            "reference policy",
-            "ref model",
-            "ref policy",
-            "reference initialization",
-            "reference loader",
-            "reference cast",
-            "model_dtype",
-            "actor_module.to",
-            ".to(torch_dtype)",
-            "full-module cast",
-            "blanket cast",
-            "framework/verl/workers/fsdp_workers.py",
-            "ActorRolloutRefWorker._build_model_optimizer"
-          ]
-        },
-        {
-          "id": "E2",
-          "type": "component",
-          "canonical_name": "Qwen3 rotary embedding inverse-frequency buffer (model.rotary_emb.inv_freq)",
-          "required": true,
-          "aliases": [
-            "inv_freq",
-            "inverse frequencies",
-            "rotary frequencies",
-            "rotary inverse frequencies",
-            "rotary",
-            "rope",
-            "RoPE",
-            "rotary_emb",
-            "rotary embedding",
-            "rotary embeddings",
-            "frequency buffer",
-            "rotary buffer",
-            "position frequencies",
-            "rotary position embedding",
-            "rope frequencies"
-          ]
-        }
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "The reference worker's initialization casts the entire reference module — parameters and the model's derived floating-point buffers — to BF16, rounding Qwen3's canonical FP32 rotary inverse frequencies while the FP32 actor keeps the exact values."
-        },
-        {
-          "id": "M2",
-          "claim": "FSDP's later FP32 buffer conversion widens the already-rounded reference frequencies without restoring their values, hiding the precision loss while preserving a position-dependent actor-reference score mismatch that can penalize the actor before any optimizer update."
-        }
+        "M1",
+        "M2"
       ]
     }
   ]

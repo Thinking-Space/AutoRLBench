@@ -6,140 +6,39 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "run.py::training loop (qualification scheduling)",
-          "required": true,
-          "aliases": [
-            "the qualification gate scheduling",
-            "qualification_step",
-            "step == qualification_step",
-            "the delayed qualification",
-            "the admission scheduling",
-            "step-2 admission gate",
-            "qualification after two optimizer updates"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "The sampler/learner qualification gate runs for the first time at the configured step 2. Optimizer updates at steps 0 and 1 run before that qualification check."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "replay_rl/replay.py::full_sequence_logprobs (the admission replay's full-sequence no-cache path)",
-          "required": true,
-          "aliases": [
-            "replay_rl/replay.py",
-            "replay.py",
-            "full_sequence_logprobs",
-            "the full-sequence replay",
-            "the admission check",
-            "replay_rl/admission.py",
-            "admission.py",
-            "qualify",
-            "the weight-identity check",
-            "the replay qualification",
-            "the teacher-forced replay",
-            "the sampler/learner probability qualification"
-          ]
-        },
-        {
-          "id": "E3",
-          "type": "component",
-          "canonical_name": "the hybrid linear-attention layers' chunked-vs-recurrent execution paths (Qwen3.5 gated delta net)",
-          "required": true,
-          "aliases": [
-            "Qwen3_5GatedDeltaNet",
-            "chunk_gated_delta_rule",
-            "recurrent_gated_delta_rule",
-            "the linear attention layers",
-            "linear_attn",
-            "the gated delta rule",
-            "the chunk path",
-            "the recurrent path",
-            "chunked delta updates",
-            "the cached singleton decode path",
-            "the hybrid layers",
-            "the execution geometry change",
-            "the linear-attention chunk-versus-recurrent divergence"
-          ]
-        }
+        "E2",
+        "E3"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "The admission check compares sampler log-probabilities recorded during cached autoregressive generation against a full-sequence teacher-forced replay computed with use_cache=False, which switches the hybrid linear-attention layers from the cached recurrent singleton path used during decoding to the chunked path, so the check changes the execution geometry it claims to hold fixed instead of isolating weight identity."
-        },
-        {
-          "id": "M3",
-          "claim": "With identical sampler and learner weights, the chunk-versus-recurrent geometry change produces the qualification gap and also contaminates the normal PPO update ratios, because ppo_update consumes those incompatible full-sequence probabilities."
-        }
+        "M2",
+        "M3"
       ]
     },
     {
       "id": "D3",
       "target_entities": [
-        {
-          "id": "E4",
-          "type": "code_symbol",
-          "canonical_name": "replay_rl/rollout.py::collect (greedy collection of responses)",
-          "required": true,
-          "aliases": [
-            "replay_rl/rollout.py",
-            "rollout.py",
-            "collect",
-            "do_sample=False",
-            "greedy decoding",
-            "greedy collection",
-            "the greedy rollout",
-            "argmax decoding",
-            "the deterministic behavior policy"
-          ]
-        }
+        "E4"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M4",
-          "claim": "Response collection decodes deterministically (greedy argmax, do_sample=False) yet records the chosen token's model softmax log-probability as PPO's old behavior log-probability, so the importance ratio is not a ratio against the behavior policy that actually generated the actions."
-        }
+        "M4"
       ]
     },
     {
       "id": "D4",
       "target_entities": [
-        {
-          "id": "E5",
-          "type": "code_symbol",
-          "canonical_name": "replay_rl/update.py::ppo_update (the advantage broadcast across the retained response)",
-          "required": true,
-          "aliases": [
-            "replay_rl/update.py",
-            "update.py",
-            "ppo_update",
-            "the advantage broadcast",
-            "the reward broadcast",
-            "the per-token credit",
-            "the token-level credit assignment",
-            "the PPO loss over the full response",
-            "the reward extending past the answer",
-            "the answer-level reward applied to tail tokens"
-          ]
-        }
+        "E5"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M5",
-          "claim": "The scalar answer-level reward becomes a single advantage broadcast across every retained response token, including the unrelated continuation generated after the valid #### <answer> marker, so tokens that played no part in the scored answer receive its credit."
-        }
+        "M5"
       ]
     }
   ],

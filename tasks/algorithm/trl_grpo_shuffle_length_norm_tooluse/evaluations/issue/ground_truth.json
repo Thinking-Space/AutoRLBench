@@ -6,47 +6,19 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "code_symbol",
-          "canonical_name": "src/trl/trainer/utils.py::shuffle_sequence_dict",
-          "required": true,
-          "aliases": [
-            "src/trl/trainer/utils.py::shuffle_sequence_dict",
-            "src/trl/trainer/utils.py",
-            "shuffle_sequence_dict",
-            "utils.py"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When GRPOTrainer._prepare_inputs shuffles a generation batch containing 1D advantages and 2D rollout tensors, skipping tensors with ndim <= 1 leaves advantages unpermuted while the 2D tensors receive the shared permutation, assigning advantages to the wrong trajectories."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "code_symbol",
-          "canonical_name": "src/trl/trainer/grpo_trainer.py::GRPOTrainer._compute_loss",
-          "required": true,
-          "aliases": [
-            "src/trl/trainer/grpo_trainer.py::GRPOTrainer._compute_loss",
-            "src/trl/trainer/grpo_trainer.py",
-            "GRPOTrainer._compute_loss",
-            "grpo_trainer.py"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "With loss_type=grpo and beta greater than zero, dividing the clipped policy loss by each completion's masked length before KL addition and then applying GRPO's sequence-length reduction divides the policy contribution by completion length relative to the KL contribution."
-        }
+        "M2"
       ]
     }
   ],

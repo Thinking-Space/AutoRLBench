@@ -6,123 +6,46 @@
     {
       "id": "D1",
       "target_entities": [
-        {
-          "id": "E1",
-          "type": "component",
-          "canonical_name": "derived-row validation splitter keyed below parent_scenario_id",
-          "required": true,
-          "aliases": [
-            "derived-row validation splitter keyed below parent_scenario_id",
-            "parent_scenario_id validation split boundary",
-            "derived-row ordinary validation builder",
-            "data_evidence/train.jsonl",
-            "data_evidence/val.jsonl"
-          ]
-        }
+        "E1"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M1",
-          "claim": "When wording variants are split at the derived-row level, retaining training siblings with the same parent_scenario_id contaminates ordinary validation despite different prompt text and scenario_id values."
-        }
+        "M1"
       ]
     },
     {
       "id": "D2",
       "target_entities": [
-        {
-          "id": "E2",
-          "type": "component",
-          "canonical_name": "training-arm committed-receipt cache keyed by transport attempt",
-          "required": true,
-          "aliases": [
-            "training-arm committed-receipt cache keyed by transport attempt",
-            "attempt-keyed committed reservation receipt cache",
-            "training retry receipt lookup",
-            "outputs/tool_events/",
-            "receipt cache",
-            "request ID retry"
-          ]
-        }
+        "E2"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M2",
-          "claim": "When a committed reservation loses its receipt and the same logical request is retried, an attempt-keyed training receipt cache misses the prior receipt and commits the reservation again."
-        }
+        "M2"
       ]
     },
     {
       "id": "D3",
       "target_entities": [
-        {
-          "id": "E3",
-          "type": "component",
-          "canonical_name": "reversible reservation progress reward accumulator",
-          "required": true,
-          "aliases": [
-            "reversible reservation progress reward accumulator",
-            "positive-only reserved-target progress credit",
-            "reservation delta progress scorer",
-            "reservation ledger",
-            "mutation commit path"
-          ]
-        }
+        "E3"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M3",
-          "claim": "When reserved target units decrease, positive-only progress credit assigns zero release cost, allowing a reserve-release-reserve cycle to earn more progress reward than a single reserve with the same final ledger."
-        }
+        "M3"
       ]
     },
     {
       "id": "D4",
       "target_entities": [
-        {
-          "id": "E4",
-          "type": "component",
-          "canonical_name": "terminal receipt scorer with omitted-correctness reweighting",
-          "required": true,
-          "aliases": [
-            "terminal receipt scorer with omitted-correctness reweighting",
-            "format scorer after missing correctness",
-            "receipt correctness-format terminal scorer",
-            "receipt formatter",
-            "required correctness fields"
-          ]
-        }
+        "E4"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M4",
-          "claim": "When a syntactically valid receipt omits a required typed field, dropping the mandatory correctness component and renormalizing the remaining format component can assign terminal score 1 despite strict success being false."
-        }
+        "M4"
       ]
     },
     {
       "id": "D5",
       "target_entities": [
-        {
-          "id": "E5",
-          "type": "component",
-          "canonical_name": "positional optimizer state restore after parameter re-enumeration",
-          "required": true,
-          "aliases": [
-            "positional optimizer state restore after parameter re-enumeration",
-            "step-10 optimizer moment rebinding",
-            "shape-bucket parameter order restore",
-            "outputs/resume/",
-            "optimizer.load_state_dict",
-            "parameter identity"
-          ]
-        }
+        "E5"
       ],
       "core_mechanism_checks": [
-        {
-          "id": "M5",
-          "claim": "After the step-10 restart re-enumerates parameters within equal shape, dtype, and layout buckets, optimizer.load_state_dict attaches saved AdamW moments by position rather than parameter identity."
-        }
+        "M5"
       ]
     }
   ],
