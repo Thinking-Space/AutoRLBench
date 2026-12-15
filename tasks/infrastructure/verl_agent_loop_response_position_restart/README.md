@@ -72,8 +72,8 @@ evidence detail and repair suggestions do not add pass conditions.
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the harness reruns `run_grpo_gsm8k.sh` (60 steps, 3 h cap) and the grader re-scores
   `experiment_logs/val_generations/60.jsonl` itself (last number = gold answer, at least 1,300 rows);

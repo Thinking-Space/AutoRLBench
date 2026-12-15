@@ -47,8 +47,8 @@ This task grades diagnosis only. The controls do not establish a reproducible re
   [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
 
 Run these commands from the AutoRLBench root.
 

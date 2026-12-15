@@ -185,7 +185,7 @@ This workflow creates the local archive; it does not push the task, open a PR, o
 
 - For each root cause, state the path or symbol, observed (defective side), and expected (control side).
 - Logs and curves go only in Observable impact, never as root cause.
-- Issue scores and pass rates use `strict_pass`: correct verdict, every required defect entity/mechanism found, no endorsed contradiction, and no unrelated independent root-cause attribution (FP = 0). Evidence is non-blocking. C uses three votes; B/D one. Do not create task-specific judge code or prompts.
+- Issue scores and pass rates use `strict_pass`: correct verdict, every required defect entity/mechanism found, no endorsed contradiction, and no unrelated independent root-cause attribution (FP = 0). Evidence is non-blocking. Mechanism and negative checks use three votes; entity extraction and evidence use one. Do not create task-specific judge code or prompts.
 - **The defective arm also improved** is a common trap: the root cause is "lower than control", not "no learning". List
   "training did not improve" as a wrong attribution in the oracle.
 

@@ -71,8 +71,8 @@ evidence detail and repair suggestions do not add pass conditions.
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: `run_gsm8k_grpo_chunked.sh` is pinned (`runner_pinned: true`) and re-run for 50 steps; `grade_submission.py` re-scores `experiment_logs/val_generations/50.jsonl` (`strict` `#### <number>` rule, `>= 1,300` rows, pass at `>= 0.51`). Grader replay passes both controls (`0.5663`, `0.5603`, exit 0) and rejects both defective runs and both single-fix ablations (`0.0000`, exit 1).
 - **recording disclosure**: A Docker build and execution were not verified (the cluster offers udocker only); all six arms (two defective seeds, two control seeds, and two single-fix ablations) were recorded in the declared image at the pinned digest through udocker, and the grader was replayed on all six recordings.

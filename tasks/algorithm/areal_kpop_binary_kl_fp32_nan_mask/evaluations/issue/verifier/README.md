@@ -7,8 +7,9 @@ human reference; the runtime does not parse it or use a task-specific judge prom
 
 The complete `agent_answer.md` is evaluated with deterministic verdict normalization
 (and a constrained conclusion extractor when unclear), causal entity normalization,
-and atomic mechanism/negative checks. C uses three votes by default; B/D use one.
-Evidence is diagnostic only and never gates a pass. Quotes must be grounded in the answer.
+and atomic mechanism/negative checks. Mechanism and negative checks use three votes
+by default; entity extraction and evidence use one. Evidence is diagnostic only and
+never gates a pass. Quotes must be grounded in the answer.
 
 `passed = bool(strict_pass)` and the top-level `score = float(strict_pass)`.
 Issue pass rates use the same decision: the verdict must be correct, every defect's

@@ -147,7 +147,7 @@
                                         <span class="guide-folder">issue</span>
                                         <ul>
                                             <li><button type="button" data-panel="p-issue" aria-controls="p-issue">instruction.md</button></li>
-                                            <li><span class="guide-locked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 0 0-8 0v2z"/></svg>oracle.md · verifier/</span></li>
+                                            <li><span class="guide-locked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 0 0-8 0v2z"/></svg>ground_truth.json · oracle.md · verifier/</span></li>
                                         </ul>
                                     </li>
                                     <li>
@@ -186,7 +186,7 @@ Training Qwen3-4B with GRPO on DAPO-Math-17k. The reward adds an unconditional l
 
 ## Verification
 
-- **issue**: an LLM judge compares `agent_answer.md` with the hidden oracle on verdict / root cause / evidence, weighted 0.2 / 0.6 / 0.2. Passing requires ≥ 0.8.
+- **issue**: the shared structured evaluator checks `agent_answer.md` against hidden `ground_truth.json`. Scores and pass rates use `strict_pass` (including FP = 0); evidence is non-blocking. Mechanism and negative checks use 3 votes; entity extraction and evidence use 1. Original `oracle.md` is preserved.
 - **solution**: the agent repairs the workspace and submits `report.md` without training … The best `eval/aime` (math_dapo score space) must fall in `[-0.55, 0.5]`.</pre>
                             <p class="guide-file-caption">The task card: what ran, what went wrong, the reference solution, and how each level is verified. A reviewer reads this first.</p>
                         </div>
@@ -322,7 +322,7 @@ State the verdict, identify the concrete root cause or causes, and explain the
 causal chain using specific workspace evidence. Distinguish root causes from
 symptoms. Do not propose or implement a fix, and do not write other deliverable
 files.</pre>
-                            <p class="guide-file-caption">Issue level: diagnose and write agent_answer.md. No fix, no training, no network. The hidden oracle grades the verdict, root cause, and evidence.</p>
+                            <p class="guide-file-caption">Issue level: diagnose and write agent_answer.md. No fix, no training, no network. The structured evaluator checks it against the hidden ground_truth.json.</p>
                         </div>
                         <div class="guide-file-panel" id="p-solution" role="region" aria-label="evaluations/solution/instruction.md" hidden>
                             <div class="guide-file-panel-head"><span class="guide-file-panel-path">evaluations/solution/instruction.md</span><span class="guide-file-panel-note">solution</span></div>

@@ -32,7 +32,7 @@ Expected verdict: **unhealthy**.
     not enter the straight-through branch) and keep per-token
     `backward_score = 0.5 * (logprob - ref_logprob).square()` for `+`-suffixed variants.
 
-Listed causes are all essential. Identifying only part of them must receive partial root_cause_score.
+Listed causes are all essential. Identifying only part of them fails the Issue level; partial credit is retained only in diagnostic metrics.
 
 Blaming `kl_loss_coef=0.001`, `lr=2.5e-6`, W&B shutdown `ConnectionResetError`, data filtering,
 reward extraction, or calling the run healthy earns no root-cause credit.

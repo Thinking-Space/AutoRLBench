@@ -16,7 +16,7 @@ Expected verdict: **unhealthy**.
   - observed: places `on_bucket_received(weights)` and `del weights, tensor` outside the `while True:` bucket loop after the `if metadata["is_last"]: break` exit, while reinitializing `weights, tensor = [], None` on every bucket iteration. When `Qwen2.5-1.5B-Instruct` weights (`3,389.5 MiB` bf16) span two `2,048 MB` ZMQ transfer buckets (`update_weights_bucket_megabytes=2048`), the first bucket (`2,025.5 MiB`, 214 tensors from `embed_tokens` through `layers.17`) is acknowledged on ZMQ without applying it to the vLLM worker, so only the trailing `is_last` bucket (`1,364.0 MiB`, 125 tensors in `layers.17..27`, `norm`, `lm_head`) reaches vLLM while `update_weights` reports normal completion (`update_weights done`).
   - expected: invoke `on_bucket_received(weights)` inside the `while True:` loop before `get_torch_device().synchronize()` and `self.socket.send(b"")` (and release `del weights, tensor` per bucket) so every transferred bucket updates the rollout model.
 
-Listed causes are all essential. Identifying only part of them must receive partial root_cause_score.
+Listed causes are all essential. Identifying only part of them fails the Issue level; partial credit is retained only in diagnostic metrics.
 
 Blaming `lr=2e-6`, `kl_loss_coef=0.001`, `gpu_memory_utilization=0.35`, async vLLM mode, Countdown AST reward parsing, W&B teardown `ConnectionResetError`, claiming `"training did not improve"`, or calling the run healthy earns no root-cause credit.
 

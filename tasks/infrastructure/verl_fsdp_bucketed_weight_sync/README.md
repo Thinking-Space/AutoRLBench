@@ -84,7 +84,7 @@ evidence detail and repair suggestions do not add pass conditions.
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent edits `/workspace`, writes `report.md`, and does not run training. The harness reruns `run_grpo_countdown.sh` (45 steps, 2 h cap) per `run_spec.json`, and `grade_submission.py` re-scores `experiment_logs/val_generations/45.jsonl` with an exact rational AST check (`>= 1,000` rows, pass at `>= 0.38`). Calibrated across 8 runs (2 defective `0.0410` / `0.0449`, 2 receiver-only `0.0459` / `0.0664`, 2 optimizer-only `0.1650` / `0.2695`, and 2 controls `0.4658` / `0.4883` from step-0 `0.0117` / `0.0107`): `+0.1105` above the highest non-control run and `-0.0858` below the lower control. Grader replay exits `1` on all 6 non-control runs and `0` on both controls.

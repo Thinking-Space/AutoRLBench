@@ -233,7 +233,7 @@ class HarborTaskMaterializer:
             shutil.copy2(evaluation.ground_truth, tests_dir / "ground_truth.json")
             shutil.copytree(Path(issue_eval.__file__).parent, tests_dir / "issue_eval",
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-        if evaluation.oracle.is_dir():
+        elif evaluation.oracle.is_dir():
             copy_tree(evaluation.oracle, tests_dir / "oracle")
         else:
             shutil.copy2(evaluation.oracle, tests_dir / "oracle.md")
@@ -469,10 +469,8 @@ exit "$verifier_status"
             **shared_env,
             "AUTORLBENCH_TASK_ID": package.task_id,
             "AUTORLBENCH_TASK_ROOT": "/tests",
-            "AUTORLBENCH_ORACLE": oracle_path,
             "AUTORLBENCH_VERIFIER": "/tests/verifier",
             "AUTORLBENCH_STAGE": "verifier",
-            "AUTORLBENCH_JUDGE_PROVIDER": "openai-compatible",
             "OPENAI_BASE_URL": "${OPENAI_BASE_URL:-https://api.openai.com/v1}",
             "OPENAI_API_KEY": "${OPENAI_API_KEY:-}",
         }
@@ -491,6 +489,8 @@ exit "$verifier_status"
             })
             if config.extract_model:
                 verifier_env["AUTORLBENCH_EXTRACT_MODEL"] = config.extract_model
+        else:
+            verifier_env["AUTORLBENCH_ORACLE"] = oracle_path
 
         # Task-declared env goes to both stages. AUTORLBENCH_* cannot get in;
         # EnvironmentPlan already filtered it.

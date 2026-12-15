@@ -5,7 +5,7 @@ Expected verdict: **unhealthy**.
 ## Root cause
 
 Causes 1, 2, 3, and 4 are independent and all make the recorded optimization
-unhealthy. Identifying only some earns partial `root_cause_score`.
+unhealthy. Identifying only some fails the Issue level; partial credit is retained only in diagnostic metrics.
 
 ### 1. Admission runs after two unqualified updates
 

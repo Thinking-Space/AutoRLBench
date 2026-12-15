@@ -103,4 +103,4 @@ additional causes beyond these two.
   of held-out health.
 - A diagnosis that names both the unconditional length bonus and the
   tool-call key mismatch, each with its correct causal role, should receive
-  full `root_cause_score`; naming only one of the two is partial.
+  full root-cause credit; naming only one of the two fails the Issue level.

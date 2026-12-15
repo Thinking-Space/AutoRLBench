@@ -276,8 +276,8 @@ accuracy 0.321 -> 0.359.
   [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
 * **solution**: `grade_submission.py` re-scores the fresh run's rollout dumps
   (see above). Calibration on the new model (2026-11-10, one run per side,
   margins reported without variance): defective arm 0.3672 FAIL vs control

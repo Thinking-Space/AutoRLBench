@@ -49,7 +49,7 @@ against the wrong diagnosis. Optional: a small table of the measured curve.>
 
 - **issue**: the shared structured evaluator checks `agent_answer.md` against hidden
   `ground_truth.json`. Scores and pass rates use `strict_pass` (including FP = 0); evidence is non-blocking.
-  C uses 3 votes, B/D 1. Original `oracle.md` is preserved.
+  Mechanism and negative checks use 3 votes; entity extraction and evidence use 1. Original `oracle.md` is preserved.
 - **solution**: the agent submits `report.md` and does not train; the harness reruns the
   experiment per `run_spec.json` and grades only that run. <metric key, step, threshold.
   Margins to both arms, whether it clears the control's step 0, and how many runs per side

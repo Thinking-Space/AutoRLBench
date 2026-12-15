@@ -149,7 +149,7 @@ Do not create `verifier/judge.py` or `judge_prompt.md`. Reuse the canonical
 
 ## issue/verifier/README.md
 
-Copy the shared-engine description from `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/README.md`. The engine reads the hidden `ground_truth.json`; `oracle.md` stays as human reference. Scores and pass rates use `strict_pass` (including FP = 0), evidence never gates a pass, and detailed diagnostics remain in JSON. C uses 3 votes and B/D 1. Results include `result.json`, `issue-details.json` and `issue-cache/`; API errors are unavailable, not heuristic scores.
+Copy the shared-engine description from `tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/README.md`. The engine reads the hidden `ground_truth.json`; `oracle.md` stays as human reference. Scores and pass rates use `strict_pass` (including FP = 0), evidence never gates a pass, and detailed diagnostics remain in JSON. Mechanism and negative checks use 3 votes; entity extraction and evidence use 1. Results include `result.json`, `issue-details.json` and `issue-cache/`; API errors are unavailable, not heuristic scores.
 
 ## issue/verifier/gold.yaml (optional)
 

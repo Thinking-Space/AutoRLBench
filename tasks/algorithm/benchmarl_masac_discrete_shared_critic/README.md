@@ -98,7 +98,7 @@ issue-only: the two arms separate on 5 of 5 seeds (last-five mean at most 48.55 
 
 ## Verification
 
-- **issue**: the shared structured evaluator reads `agent_answer.md` against [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score use `strict_pass`: correct verdict, all required defect entities and mechanisms, no endorsed contradictory claim, and no unrelated independent root-cause attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D use 1. Evidence is non-blocking; detailed diagnostics remain in JSON. Original `oracle.md` is preserved.
+- **issue**: the shared structured evaluator reads `agent_answer.md` against [ground_truth.json](evaluations/issue/ground_truth.json). Pass and primary score use `strict_pass`: correct verdict, all required defect entities and mechanisms, no endorsed contradictory claim, and no unrelated independent root-cause attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes; entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON. Original `oracle.md` is preserved.
 
 Run these commands from the AutoRLBench root.
 

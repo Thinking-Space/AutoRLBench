@@ -112,8 +112,8 @@ evidence detail and repair suggestions do not add pass conditions.
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent submits `report.md` and does not train. The harness reruns the experiment
   per `run_spec.json` (`run_gsm8k_grpo.sh`, 100 steps, 4 h budget, offline-pinned env: WANDB offline

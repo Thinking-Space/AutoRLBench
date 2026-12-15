@@ -109,7 +109,7 @@ python3 -m autorlbench harbor-evaluate tasks/reward/slime_retool_length_reward_b
 - `--judge-model`: the model used by the issue judge (OpenAI-compatible, via
   `OPENAI_BASE_URL/OPENAI_API_KEY`).
 - `--extract-model`: optional entity model override; defaults to the judge model.
-  `--issue-votes` controls C's mechanism and negative checks only; B/D stay at one.
+  `--issue-votes` controls mechanism and negative check votes only; entity extraction and evidence stay at one.
 - Other options: `--huggingface-mirror` (HF mirror, passed to prepare),
   `--models-dir/--datasets-dir` (download caches, default `<repo>/models|datasets`, reused
   across tasks), `--harbor-temp-dir`, `--output-root`.
@@ -150,8 +150,9 @@ Validity condition: `status` is `judged` or `no_submitted_answer`, with no infra
 Issue scores and pass rates use `strict_pass` (0/1). Pass requires a correct
 verdict, every defect's required entities and minimal mechanisms, no endorsed
 contradictory claim, and no unrelated independent root-cause attribution (FP = 0).
-Evidence is non-blocking; detailed diagnostics remain in JSON. C uses 3 votes;
-B/D use 1. Use `--issue-votes 1` for debugging and `--extract-model` to override B.
+Evidence is non-blocking; detailed diagnostics remain in JSON. Mechanism and
+negative checks use 3 votes; entity extraction and evidence use 1. Use
+`--issue-votes 1` for debugging and `--extract-model` to override entity extraction.
 Details and all ballots are in `issue-details.json`; API caches in `issue-cache/`.
 
 ### 2.4 Handling judge failures (status=unavailable)

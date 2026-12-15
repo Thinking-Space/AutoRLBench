@@ -47,8 +47,8 @@ The defective arm ran 49/50 steps; the control arm ran the shipped 40 steps.
 The control run, source-pool reference solutions, and
 `evaluations/solution/oracle/control_reference/group_advantage.json` are not
 agent-visible. None of their values, nor the exact aggregates below, is required
-for Issue credit. Score the three visible evidence groups in
-`verifier/judge_prompt.md`; independently established counterexamples and
+for Issue credit. The three visible evidence groups are defined in
+`ground_truth.json`; independently established counterexamples and
 group statistics are valid alternatives to the reference investigation.
 
 - `critic/rewards/mean`: defective arm 0.370 averaged over the run (range

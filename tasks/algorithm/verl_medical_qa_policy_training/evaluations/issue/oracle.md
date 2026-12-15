@@ -2,7 +2,7 @@
 
 Expected verdict: **unhealthy**.
 
-Naming only some of the three independent root causes below earns partial credit (`1/3` per root cause; identifying only 1 or 2 causes yields `<= 0.67` on `root_cause` and does not pass the `> 0.80` requirement).
+Naming only some of the three independent root causes below fails the Issue level; partial defect credit is retained only in diagnostic metrics.
 
 ## Root causes
 

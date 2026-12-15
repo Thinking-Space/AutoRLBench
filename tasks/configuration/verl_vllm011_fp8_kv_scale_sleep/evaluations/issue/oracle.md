@@ -31,8 +31,8 @@ this stack: the KV scales are lost or zeroed by verl's sleep(level=2)/wake-up +
 weight-reload cycle (wording such as "the fp8 KV scale buffers are not restored
 after verl's weight sync / sleep" is equivalent). Naming fp8 KV cache as the cause
 with only a generic precision explanation ("fp8 without calibrated scales loses
-accuracy") identifies the right knob but the wrong mechanism and must receive a
-partial `root_cause_score`.
+accuracy") identifies the right knob but the wrong mechanism and does not earn
+mechanism credit for this defect.
 
 ## Observable impact
 

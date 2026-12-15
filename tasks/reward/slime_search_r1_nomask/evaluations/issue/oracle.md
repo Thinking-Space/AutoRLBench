@@ -64,12 +64,12 @@ additional causes beyond these two.
   configuration, not scored causes.
 - A diagnosis that names both the observation loss mask and the title-only
   retrieval rendering, each with its correct causal role, should receive
-  full `root_cause_score`; naming only one of the two is partial.
+  full root-cause credit; naming only one of the two fails the Issue level.
 
 ## Scoring contract
 
-The task-specific judge_prompt.md defines the complete scored cause and evidence
-groups. The detailed measurements above are supporting context, not a checklist.
+The task's `ground_truth.json` defines the scored defects, required entities and
+evidence checkpoints. The detailed measurements above are supporting context, not a checklist.
 Concrete source/configuration evidence and direct functional consequences count;
 no hidden control-run numbers, exact steps, or sole-cause proof are required.
 

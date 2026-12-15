@@ -45,7 +45,7 @@ bf16 300-step control with the identical seed, data, and budget (final 0.678, ne
 answers — a different, corruption-style family; this run's rollouts quote the prompt's
 numbers after the collapse). These live in `reference/ladder_and_control_metrics.txt`,
 which only the evaluator sees. A diagnosis that does not cite them must not be marked
-false on that account: score `evidence_score` only on the defective-run items above that
+false on that account: evidence credit applies only to the defective-run items above that
 the workspace actually contains (the reward trajectory and the rollout-fluency evidence,
 either as the oracle's aggregates or as equivalent counts/quotes the diagnosis itself
 derives from the dumped files).

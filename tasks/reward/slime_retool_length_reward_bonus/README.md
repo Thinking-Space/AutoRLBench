@@ -34,8 +34,8 @@ evidence detail and repair suggestions do not add pass conditions.
   [ground_truth.json](evaluations/issue/ground_truth.json). `score` and `passed`
   use `strict_pass`: correct verdict, all required defect entities and mechanisms,
   no endorsed contradictory claim, and no unrelated independent root-cause
-  attribution (FP = 0). Pass rates use the same decision. C uses 3 votes; B/D
-  use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
+  attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
+  entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
 - **solution**: the agent repairs the workspace and submits `report.md` without training; a missing report scores 0. The harness then reruns `examples/retool/retool_qwen3_4b_rl.sh` per `run_spec.json` with `--num-rollout 70 --eval-interval 10`, and grades only that run. The final `eval/aime` (correctness plus tool-call shaping) at step 69 must fall in `[-0.55, 0.5]`. With the bonus still present, the final point exceeds the upper bound; the length-term-only repair sits at -0.845. The repaired reference run reaches -0.4861 at step 69 (peak -0.4246 at step 59), so a graded horizon that stops earlier fails. The bounds come from one run per side. The verifier hashes the read-only scoring assets (`math_dapo_utils.py`, `tool_sandbox.py`, the staged datasets) and pattern-checks the launch script's scoring and eval wiring after the rerun; touching either scores 0.
 

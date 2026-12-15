@@ -218,7 +218,7 @@ review report with a readiness verdict and actionable recommendations.
   defect entities/mechanisms, no endorsed contradictory claim and FP = 0. Evidence
   is non-blocking. Issue scores and pass rates use strict_pass; detailed
   diagnostics remain in JSON.
-- C uses three votes by default; B/D use one. Core credit requires an affirmative
+- Mechanism and negative checks use three votes by default; entity extraction and evidence use one. Core credit requires an affirmative
   diagnosis with correct direction, roles, trigger and scope. Silence and an
   explicitly denied defect earn no credit. Audit quotes must come from the
   answer, including NO ballots. API/schema failures are unavailable; missing

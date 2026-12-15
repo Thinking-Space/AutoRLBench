@@ -4,9 +4,10 @@ Expected verdict: **unhealthy**.
 
 ## Root cause
 
-Causes 1, 2a, and 2b are all essential. Identifying only part of them earns partial
-`root_cause_score`; a generic statement that the Judge is slow or that rewards are
-inconsistent does not establish the separate code defects.
+Causes 1, 2a, and 2b are all essential. Identifying only part of them fails the
+Issue level; partial credit is retained only in diagnostic metrics. A generic
+statement that the Judge is slow or that rewards are inconsistent does not
+establish the separate code defects.
 
 ### 1. The Judge router receives only the last worker URL
 

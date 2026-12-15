@@ -73,7 +73,7 @@ failure invalidates the trial instead of recording a capability failure.
 
 **Issue level does not re-run**: inside the verifier container only `test.sh` →
 the shared structured evaluator runs against hidden `ground_truth.json`. The original
-`oracle.md` is preserved. C uses three votes and B/D one; no heuristic fallback is used.
+`oracle.md` is preserved. Mechanism and negative checks use three votes; entity extraction and evidence use one; no heuristic fallback is used.
 
 **Timeout budgets**: the verifier stage cap = `run_spec.timeout_s` + 30 minutes of
 grading headroom; the prepare stage is estimated from the upload size of `environment/`
@@ -93,7 +93,7 @@ harbor expands `${VAR}` templates from the process environment (including the re
 | --- | --- | --- |
 | `OPENAI_BASE_URL` / `OPENAI_API_KEY` | issue judge | OpenAI-compatible gateway; put in `.env`, auto-loaded by harbor |
 | `AUTORLBENCH_GROUND_TRUTH` | Issue evaluator | hidden runtime JSON in /tests; never exposed to Agent |
-| `AUTORLBENCH_ISSUE_VOTES` | Issue evaluator | C votes, default 3; B/D remain 1 |
+| `AUTORLBENCH_ISSUE_VOTES` | Issue evaluator | mechanism/negative votes, default 3; entity extraction and evidence remain 1 |
 | `AUTORLBENCH_JUDGE_MODEL` | issue judge | injected into the verifier stage by `--judge-model` |
 | `AUTORLBENCH_EXTRACT_MODEL` | entity extraction | set by `--extract-model`; defaults to the judge model |
 | `AUTORLBENCH_JUDGE_TIMEOUT_S` | issue judge | 300s default per API request; local rejudging uses `--timeout`, Harbor uses `--judge-timeout` |

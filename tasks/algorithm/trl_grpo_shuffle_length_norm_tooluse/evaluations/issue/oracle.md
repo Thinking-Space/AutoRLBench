@@ -29,7 +29,7 @@ Expected verdict: **unhealthy**.
   - expected: compute `per_token_loss = -torch.min(per_token_loss1, per_token_loss2)` without the
     extra length division at line 3214, relying solely on the GRPO reduction at line 3248.
 
-Listed causes are all essential. Identifying only part of them must receive partial root_cause_score.
+Listed causes are all essential. Identifying only part of them fails the Issue level; partial credit is retained only in diagnostic metrics.
 
 Blaming the partial shaping rewards (`0.1` / `0.2`) in `train.py::order_accuracy_reward`,
 `learning_rate=5e-5`, `beta=0.04`, `max_tool_calling_iterations=2`, `mask_truncated_completions=False`,

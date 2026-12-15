@@ -167,7 +167,7 @@ class HarborTaskMaterializerTests(FixtureTestCase):
     def test_only_selected_evaluation_is_materialized(self):
         task_dir = self.materialize("issue")
 
-        self.assertTrue((task_dir / "tests" / "oracle.md").is_file())
+        self.assertFalse((task_dir / "tests" / "oracle.md").exists())
         self.assertTrue((task_dir / "tests" / "ground_truth.json").is_file())
         self.assertTrue((task_dir / "tests" / "issue_eval" / "runner.py").is_file())
         self.assertFalse((task_dir / "environment" / "ground_truth.json").exists())
@@ -176,7 +176,8 @@ class HarborTaskMaterializerTests(FixtureTestCase):
             (task_dir / "instruction.md").read_text(encoding="utf-8"),
             "issue instruction\n",
         )
-        self.assertIn('AUTORLBENCH_ORACLE = "/tests/oracle.md"', self.toml(task_dir))
+        self.assertNotIn('AUTORLBENCH_ORACLE', self.toml(task_dir))
+        self.assertNotIn('AUTORLBENCH_JUDGE_PROVIDER', self.toml(task_dir))
         self.assertIn('AUTORLBENCH_GROUND_TRUTH = "/tests/ground_truth.json"', self.toml(task_dir))
         self.assertIn('AUTORLBENCH_ISSUE_CACHE = "/logs/verifier/issue-cache"', self.toml(task_dir))
         self.assertIn('AUTORLBENCH_ISSUE_VOTES = "3"', self.toml(task_dir))
