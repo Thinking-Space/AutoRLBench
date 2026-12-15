@@ -215,7 +215,7 @@ policy on each platform before accepting scores.
 | want to verify the task environment itself is healthy | — | `python3 -m autorlbench rerun <task>` (maintainer-side self-check, unrelated to model evaluation; use it when triaging environment problems) |
 | the agent is completely idle | keys/gateway | check `.env`; `logs/agent/<agent>.txt` usually shows 401/timeout traces |
 
-## 7. Appendix A: task inventory (31 tasks; ✓ = has evaluations/solution)
+## 7. Appendix A: task inventory (30 tasks; ✓ = has evaluations/solution)
 
 | Type | Task | sol |
 | --- | --- | :-: |
@@ -245,7 +245,6 @@ policy on each platform before accepting scores.
 | infrastructure | verl_fsdp_bf16_master_weights | ✓ |
 | infrastructure | verl_fsdp_bucketed_weight_sync | ✓ |
 | infrastructure | verl_fsdp_microbatch_grad_reset |    |
-| infrastructure | verl_quantized_rollout_restart |    |
 | reward | miles_judge_thinking_strip_failure |    |
 | reward | slime_retool_length_reward_bonus | ✓ |
 | reward | trl_grpo_tool_reward_mask_logprob | ✓ |

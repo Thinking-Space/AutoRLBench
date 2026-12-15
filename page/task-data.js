@@ -265,26 +265,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K in verl, the trainer recomputes the PPO \"old\" log-probs with the frozen reference model instead of the actor (_compute_old_log_prob calls ref_policy_wg.compute_ref_log_prob). The PPO clip therefore becomes a ±20% per-token leash around the base model: nothing errors, the gradient norm looks normal, but held-out accuracy moves only from 0.4382 to 0.4647 in 60 steps, against 0.4329 to 0.5451 for the same recipe with the correct old-log-prob source."
   },
   {
-    "id": "infrastructure/verl_quantized_rollout_restart",
-    "title": "Math rollouts exhaust the output budget",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "rollout-collapse",
-      "quantized-inference",
-      "long-generation",
-      "issue-only"
-    ],
-    "model": "Nemotron-Research-Reasoning-Qwen-1.5B",
-    "dataset": "Skywork math",
-    "framework": "verl online policy distillation with vLLM 0.24.0",
-    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
-    "created": "2026-11-19",
-    "license": "Apache-2.0",
-    "brief": "The rollout worker loses the vLLM quantization scales across its sleep/wake restart: every response hits the token limit with blank output.",
-    "issue": "During VeRL online policy distillation of Nemotron-Research-Reasoning-Qwen-1.5B on Skywork math, the rollout worker reports a successful weight refresh, then prints a blank answer: all 192 responses across the three recorded batches hit the 16,384-token limit. The rollout worker loses the vLLM quantization scales across its sleep/wake restart; preserving the scales reduces the exhausted count to 8/192 with the same model and prompts."
-  },
-  {
     "id": "reward/verl_inventory_agent_compound",
     "title": "Inventory GRPO reaches clean validation saturation despite incorrect training transactions",
     "family": "Reward",

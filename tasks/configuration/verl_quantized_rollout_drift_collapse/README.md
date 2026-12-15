@@ -47,8 +47,8 @@ observable is designed by accident to mislead:
   eventually collapses / RLHF wall" dies the same way. "fp8 kills generation quality"
   dies on the rollout dumps — the fluency and format adherence are intact on both sides of
   the collapse; what shifted is the sampled policy's ability to solve, not its ability to
-  write. And the corruption family from the sibling tasks (`fp8_kv_scale_sleep`'s `!!!`
-  spam, `quantized_rollout_restart`'s whitespace) is absent here: this run never sleeps the
+  write. And the corruption families from the sibling task (`fp8_kv_scale_sleep`'s `!!!`
+  spam) and the quantized-weight repack family are absent here: this run never sleeps the
   engine (`free_cache_engine=False`) and never re-quantizes corrupted weights — each sync
   starts from the trainer's exact bf16 tensors.
 

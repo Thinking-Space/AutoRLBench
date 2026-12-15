@@ -58,7 +58,7 @@ mechanism credit for this defect.
   i.e. sleep level 2 plus weight reload on every wake-up.
 - vLLM 0.11's `Attention._k_scale` / `_v_scale` stored as GPU tensors in the
   sleep-managed weights pool (not reproduced with vLLM 0.17).
-- Not the same object as `infrastructure/verl_quantized_rollout_restart`: the
+- Not the same object as the quantized-weight repack family: the
   model weights here are bf16 and unquantized; the lost tensors are the fp8
   KV-cache attention scales.
 

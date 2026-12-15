@@ -64,5 +64,5 @@ derives from the dumped files).
   the control arms in `reference/ladder_and_control_metrics.txt`).
 - The fluent rollouts exonerate generation quality and corruption: this is neither the
   `fp8_kv_scale_sleep` `!`-spam family (no sleep/wake, no KV quantization) nor the
-  `quantized_rollout_restart` repack family (weights re-enter the engine from the
+  quantized-weight repack family (weights re-enter the engine from the
   trainer's exact bf16 tensors every sync).

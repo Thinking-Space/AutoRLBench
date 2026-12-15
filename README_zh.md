@@ -25,22 +25,22 @@
 
 ## Leaderboard
 
-公开目录现有 31 个任务。榜单覆盖 51 个 Issue 任务和 19 个 Solution 任务，各模型按可用评测配置计分。
+公开目录现有 30 个任务。榜单覆盖 50 个 Issue 任务和 19 个 Solution 任务，各模型按可用评测配置计分。
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 45.1 % | 26.3 % | **40.0 %** |
-| 2 | GPT-6.2-Astra | Codex | 33.3 % | 31.6 % | **32.9 %** |
-| 3 | GPT-6.2-Sol | Codex | 31.4 % | 21.1 % | **28.6 %** |
-| 4 | GPT-6-Astra | Codex | 25.5 % | 15.8 % | **22.9 %** |
-| 5 | GPT-6.1-Sol | Codex | 21.6 % | 21.1 % | **21.4 %** |
-| 6 | Claude-Fable-5.1 | Claude Code | 17.6 % | 15.8 % | **17.1 %** |
-| 6 | DeepSeek-V4.1-Flash | Dsh | 15.7 % | 21.1 % | **17.1 %** |
-| 8 | HY4 | Claude Code | 7.8 % | 31.6 % | **14.3 %** |
-| 9 | Qwen3.8-Max | Qwen Code | 8.2 % | 11.1 % | **9.0 %** |
-| 10 | Qwen4-Max | Qwen Code | 7.8 % | 10.5 % | **8.6 %** |
-| 11 | GLM-5.3 | Claude Code | 5.9 % | 10.5 % | **7.1 %** |
-| 12 | Gemini-4-Argon | Claude Code | 3.1 % | 14.3 % | **6.5 %** |
+| 1 | Gemini-4-Neon | Antigravity | 44.0 % | 26.3 % | **39.1 %** |
+| 2 | GPT-6.2-Astra | Codex | 34.0 % | 31.6 % | **33.3 %** |
+| 3 | GPT-6.2-Sol | Codex | 32.0 % | 21.1 % | **29.0 %** |
+| 4 | GPT-6-Astra | Codex | 26.0 % | 15.8 % | **23.2 %** |
+| 5 | GPT-6.1-Sol | Codex | 20.0 % | 21.1 % | **20.3 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 18.0 % | 15.8 % | **17.4 %** |
+| 6 | DeepSeek-V4.1-Flash | Dsh | 16.0 % | 21.1 % | **17.4 %** |
+| 8 | HY4 | Claude Code | 8.0 % | 31.6 % | **14.5 %** |
+| 9 | Qwen4-Max | Qwen Code | 8.0 % | 10.5 % | **8.7 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 6.3 % | 11.1 % | **7.6 %** |
+| 11 | Gemini-4-Argon | Claude Code | 3.2 % | 14.3 % | **6.7 %** |
+| 12 | GLM-5.3 | Claude Code | 4.0 % | 10.5 % | **5.8 %** |
 | 13 | Grok-4.7 | Grok Build | 2.0 % | 5.3 % | **2.9 %** |
 | 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
 | 14 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
