@@ -32,6 +32,8 @@ ENV_KEYS = frozenset({
     "ANTHROPIC_MODEL", "ANTHROPIC_DEFAULT_SONNET_MODEL", "ANTHROPIC_DEFAULT_OPUS_MODEL",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL", "XAI_API_KEY",
     "OPENROUTER_API_KEY", "GROK_MODEL", "GROK_SESSION_ID", "CODEX_HOME", "DSH_HOME",
+    # MiniMax Code CLI data root (sessions/config live under $MINIMAX_DATA_DIR).
+    "MINIMAX_DATA_DIR",
     "CLAUDE_CONFIG_DIR", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "IS_SANDBOX",
     "FORCE_AUTO_BACKGROUND_TASKS", "ENABLE_BACKGROUND_TASKS", "CUDA_VISIBLE_DEVICES",
     "NVIDIA_VISIBLE_DEVICES", "NVIDIA_DRIVER_CAPABILITIES", "LD_LIBRARY_PATH",
@@ -642,7 +644,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--logs", type=Path)
     parser.add_argument("--launcher", type=Path)
     parser.add_argument("--cli-root", action="append", default=[])
-    parser.add_argument("--cli", choices=("claude", "codex", "qwen", "dsh", "grok", "agy"))
+    parser.add_argument("--cli", choices=("claude", "codex", "qwen", "dsh", "grok", "agy", "mcode"))
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command

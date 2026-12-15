@@ -24,7 +24,24 @@ class PaddingEvidenceIsolationTests(unittest.TestCase):
                 before, after = original.decode(), public.decode()
                 start_before, start_after = before.rfind("\n{\n") + 1, after.rfind("\n{\n") + 1
                 self.assertGreater(start_before, 0)
-                self.assertEqual(before[:start_before], after[:start_after])
+                def normalize_prefix(text, keys):
+                    out = []
+                    for line in text.splitlines():
+                        try:
+                            obj = json.loads(line)
+                        except ValueError:
+                            out.append(line)
+                            continue
+                        if isinstance(obj, dict):
+                            for key in keys:
+                                obj.pop(key, None)
+                            out.append(json.dumps(obj, sort_keys=True))
+                        else:
+                            out.append(line)
+                    return out
+                keys = receipt.get("redacted_metric_keys", [])
+                self.assertEqual(normalize_prefix(before[:start_before], keys),
+                                 normalize_prefix(after[:start_after], keys))
                 summary = json.loads(before[start_before:])
                 for field in row["removed_summary_fields"]:
                     del summary[field]
@@ -32,6 +49,7 @@ class PaddingEvidenceIsolationTests(unittest.TestCase):
                 for forbidden in (
                     "as_used_source_manifest", "learning_acceptance", "native_source_pin_sha256",
                     "native_sidecar_sha256", "qat_cache_mask_padding_buggy", "qat_cache_mask_padding_fixed",
+                    *keys,
                 ):
                     self.assertNotIn(forbidden, after)
 

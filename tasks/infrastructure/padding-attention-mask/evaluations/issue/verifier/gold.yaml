@@ -12,11 +12,10 @@
   }
  ],
  "evidence_metrics": [
-  "the historical 60-step run's per-step hf_padding_logprob_effect_mae grows monotonically from about 0.25 to 42.54288 at step 60 while the final evaluation scores 232/960",
+  "the historical 60-step run's rollout_train_logprob_mae grows monotonically from about 0.27 to 42.56 at step 60 while the final evaluation scores 232/960",
   "the historical run's optimizer destabilizes from around step 10: gradient norms reach the 10^5-10^6 range and the policy-gradient loss reaches several hundred through most of steps 18-40, with intermittent partial recoveries; the run completes without raising",
   "the shared-image one-step reproduction completes a full optimizer step over 128 responses (54 correct, gradient norm 0.12818458) with three original responses shipped",
-  "workspace/evidence/same_token_control.json ships a smaller saved same-token comparison (19-token response over a 997-token padded prefix) with its two-layout log-probability comparison and gradient impact",
-  "the separate native-versus-unpadded-HF prefill discrepancy is instrumented at about 0.077 MAE throughout and is a different path mismatch, not the within-actor layout defect"
+  "workspace/evidence/actor_scoring_probe.json ships a smaller saved offline scoring probe (19-token response scored at prompt widths 27 and 1024) recording both the actor log-probability/gradient differences and the smaller rollout-vs-actor width-27 difference"
  ],
  "fix": {
   "must": [

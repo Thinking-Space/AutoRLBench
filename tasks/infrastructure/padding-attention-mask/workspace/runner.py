@@ -1,7 +1,6 @@
-"""Teacher-free mathematical GRPO for the attention and NVFP4 lifecycle cases.
+"""Teacher-free mathematical GRPO training runner.
 
-Imports GPU libraries only after CLI/config preflight. CPU probes use tiny random
-Qwen2 models, not a surrogate attention implementation. No GPU run is implied by
+Imports GPU libraries only after CLI/config preflight. No GPU run is implied by
 the presence of this runner; execution status lives in the task evidence files.
 """
 from __future__ import annotations
@@ -330,10 +329,6 @@ def train(config, log_dir):
             error_sum = 0.0
             error_tokens = 0
             row_error_means = []
-            raw_backend_error_sum = 0.0
-            padding_effect_sum = 0.0
-            raw_backend_rows = []
-            padding_effect_rows = []
             with torch.no_grad():
                 for sample in samples:
                     logp = response_log_probs(actor, sample['prompt_ids'], sample['response_ids'], config['max_prompt_length'], tokenizer.pad_token_id, config['device'])
@@ -342,14 +337,6 @@ def train(config, log_dir):
                     error_sum += float(error.sum())
                     error_tokens += error.numel()
                     row_error_means.append(float(error.mean()))
-                    if config['case'] == 'padding_attention':
-                        raw = response_log_probs(actor, sample['prompt_ids'], sample['response_ids'], len(sample['prompt_ids']), tokenizer.pad_token_id, config['device']).cpu()
-                        numeric = (raw - torch.tensor(sample['rollout_log_probs'])).abs()
-                        padding = (logp.cpu() - raw).abs()
-                        raw_backend_error_sum += float(numeric.sum())
-                        padding_effect_sum += float(padding.sum())
-                        raw_backend_rows.append(float(numeric.mean()))
-                        padding_effect_rows.append(float(padding.mean()))
             actor.train()
             mini = config.get('mini_batch_responses', config['samples_per_prompt'])
             loss_values = []
@@ -376,8 +363,6 @@ def train(config, log_dir):
             if hasattr(backend, 'inspection'):
                 (log_dir / 'native_tq_inspection.json').write_text(json.dumps(backend.inspection, indent=2) + '\n')
                 (log_dir / 'last_weight_sync.json').write_text(json.dumps(backend.last_sync, indent=2) + '\n')
-            if raw_backend_rows:
-                metrics.update(native_vs_hf_unpadded_logprob_mae=raw_backend_error_sum / max(1, error_tokens), hf_padding_logprob_effect_mae=padding_effect_sum / max(1, error_tokens), native_vs_hf_unpadded_logprob_mae_trajectory=sum(raw_backend_rows) / len(raw_backend_rows), hf_padding_logprob_effect_mae_trajectory=sum(padding_effect_rows) / len(padding_effect_rows))
             if config.get('eval_every', 0) and (step % config['eval_every'] == 0 or step == config['steps']):
                 if not config.get('eval_data'):
                     raise ValueError('eval_data must name frozen exact-answer evaluation rows')
