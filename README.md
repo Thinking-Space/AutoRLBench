@@ -46,26 +46,26 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-The public catalog contains 30 tasks. The leaderboard covers 50 Issue tasks and 19 Solution tasks. Each model is scored on its available configurations.
+The public catalog contains 30 tasks. The leaderboard covers 52 Issue tasks and 19 Solution tasks. Each model is scored on its available configurations.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 44.0 % | 26.3 % | **39.1 %** |
-| 2 | GPT-6.2-Astra | Codex | 36.0 % | 31.6 % | **34.8 %** |
-| 3 | GPT-6.2-Sol | Codex | 30.0 % | 21.1 % | **27.5 %** |
-| 4 | GPT-6-Astra | Codex | 26.0 % | 15.8 % | **23.2 %** |
-| 5 | GPT-6.1-Sol | Codex | 20.0 % | 21.1 % | **20.3 %** |
-| 6 | Claude-Fable-5.1 | Claude Code | 18.0 % | 15.8 % | **17.4 %** |
-| 6 | DeepSeek-V4.1-Flash | Dsh | 16.0 % | 21.1 % | **17.4 %** |
-| 8 | HY4 | Claude Code | 8.0 % | 31.6 % | **14.5 %** |
-| 9 | Qwen4-Max | Qwen Code | 8.0 % | 10.5 % | **8.7 %** |
-| 10 | Qwen3.8-Max | Qwen Code | 6.3 % | 11.1 % | **7.6 %** |
+| 1 | Gemini-4-Neon | Antigravity | 42.3 % | 26.3 % | **38.0 %** |
+| 2 | GPT-6.2-Astra | Codex | 36.5 % | 31.6 % | **35.2 %** |
+| 3 | GPT-6.2-Sol | Codex | 28.8 % | 21.1 % | **26.8 %** |
+| 4 | GPT-6-Astra | Codex | 25.0 % | 15.8 % | **22.5 %** |
+| 5 | GPT-6.1-Sol | Codex | 19.2 % | 21.1 % | **19.7 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 17.3 % | 15.8 % | **16.9 %** |
+| 6 | DeepSeek-V4.1-Flash | Dsh | 15.4 % | 21.1 % | **16.9 %** |
+| 8 | HY4 | Claude Code | 7.7 % | 31.6 % | **14.1 %** |
+| 9 | Qwen4-Max | Qwen Code | 7.7 % | 10.5 % | **8.5 %** |
+| 10 | Qwen3.8-Max | Qwen Code | 6.0 % | 11.1 % | **7.4 %** |
 | 11 | Gemini-4-Argon | Claude Code | 3.2 % | 14.3 % | **6.7 %** |
-| 12 | GLM-5.3 | Claude Code | 4.0 % | 10.5 % | **5.8 %** |
-| 13 | Grok-4.7 | Grok Build | 2.0 % | 5.3 % | **2.9 %** |
-| 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 12 | GLM-5.3 | Claude Code | 3.8 % | 10.5 % | **5.6 %** |
+| 13 | Grok-4.7 | Grok Build | 1.9 % | 5.3 % | **2.8 %** |
 | 14 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
-| 14 | DeepSeek-V4-Pro | Claude Code | 2.0 % | 0.0 % | **1.4 %** |
+| 15 | DeepSeek-V4-Pro | Claude Code | 1.9 % | 0.0 % | **1.4 %** |
+| 15 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
 
 
 
