@@ -56,11 +56,11 @@ The public catalog contains 31 tasks. The leaderboard covers 51 Issue tasks and 
 | 4 | GPT-6-Astra | Codex | 25.5 % | 15.8 % | **22.9 %** |
 | 5 | GPT-6.1-Sol | Codex | 21.6 % | 21.1 % | **21.4 %** |
 | 6 | Claude-Fable-5.1 | Claude Code | 17.6 % | 15.8 % | **17.1 %** |
-| 7 | DeepSeek-V4.1-Flash | Dsh | 13.7 % | 21.1 % | **15.7 %** |
+| 6 | DeepSeek-V4.1-Flash | Dsh | 15.7 % | 21.1 % | **17.1 %** |
 | 8 | HY4 | Claude Code | 7.8 % | 31.6 % | **14.3 %** |
 | 9 | Qwen3.8-Max | Qwen Code | 8.2 % | 11.1 % | **9.0 %** |
-| 10 | Qwen4-Max | Qwen Code | 5.9 % | 10.5 % | **7.1 %** |
-| 10 | GLM-5.3 | Claude Code | 5.9 % | 10.5 % | **7.1 %** |
+| 10 | Qwen4-Max | Qwen Code | 7.8 % | 10.5 % | **8.6 %** |
+| 11 | GLM-5.3 | Claude Code | 5.9 % | 10.5 % | **7.1 %** |
 | 12 | Gemini-4-Argon | Claude Code | 3.1 % | 14.3 % | **6.5 %** |
 | 13 | Grok-4.7 | Grok Build | 2.0 % | 5.3 % | **2.9 %** |
 | 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |

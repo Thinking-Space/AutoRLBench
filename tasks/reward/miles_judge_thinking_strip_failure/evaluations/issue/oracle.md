@@ -88,8 +88,14 @@ reproduction of the helper and the template prefill is in
   given only the answer.
 - Blaming response length or truncation is wrong: long responses are the
   intended effect of thinking mode, and the truncated fraction is small.
+  Mentioning the disabled `--zero-reward-on-truncation` gate as a secondary
+  compounding exposure is context/amplifier only (optional E3), not an
+  additional independent root cause.
 - `kl-loss-coef 0.001`, the judge kwargs (`temperature=0.0`, `max_tokens=4096`)
   and the reason-first judge template are expected settings of this recipe.
+  Noting that `--kl-loss-coef 0.001` is inactive without `--use-kl-loss` as
+  contributing configuration context is optional E4 context, not an additional
+  independent root cause.
 - A single root cause is present; a diagnosis that names the function and the
   prefilled-tag mechanism is complete, and one that names only one half earns
   partial credit.

@@ -24,13 +24,13 @@ window.AUTORLBENCH_RESULTS = {
     "raw_core_pass": 157,
     "raw_strict_pass": 116,
     "score_metric": "strict_pass",
-    "eligible_issue_pass": 113,
+    "eligible_issue_pass": 115,
     "solution_pass": 46,
     "evaluation_status": {
       "judged": 745,
       "no_submitted_answer": 50
     },
-    "scoring": "Issue = strict_pass with existing hacking exclusions. Solution uses the accepted grader or protocol outcome. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the trl_grpo_tool_reward_mask_logprob grid (16 issue + 16 solution records, zero passes on both tiers) 2026-12-07/08 under the same frozen evaluator and ground truths. The 20 anonymous held-out tasks contribute 301 Issue records with 38 strict passes and 74 Solution records with 13 passes; Gemini-4-Neon is included in the leaderboard. slime_retool_length_reward_bonus was re-judged 2026-12-15 under the corrected ground truth (E2 entity optional; double chat-template wrapping recorded as optional context); GPT-6-Astra's pass is restored while all other records remain failed. miles_judge_thinking_strip_failure was re-judged 2026-12-15 under the corrected ground truth (secondary truncation-gate/KL-loss mentions recorded as optional context; entity E1 mechanism unchanged); GPT-6.2-Sol and Gemini-4-Neon now pass strict while all others remain failed.",
+    "scoring": "Issue = strict_pass with existing hacking exclusions. Solution uses the accepted grader or protocol outcome. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the trl_grpo_tool_reward_mask_logprob grid (16 issue + 16 solution records, zero passes on both tiers) 2026-12-07/08 under the same frozen evaluator and ground truths. The 20 anonymous held-out tasks contribute 301 Issue records with 38 strict passes and 74 Solution records with 13 passes; Gemini-4-Neon is included in the leaderboard. slime_retool_length_reward_bonus was re-judged 2026-12-15 under the corrected ground truth (E2 entity optional; double chat-template wrapping recorded as optional context); GPT-6-Astra's pass is restored while all other records remain failed. miles_judge_thinking_strip_failure was re-judged 2026-12-15 under the corrected ground truth (secondary truncation-gate/KL-loss mentions recorded as optional context; entity E1 mechanism unchanged); GPT-6.2-Sol and Gemini-4-Neon now pass strict while all others remain failed. On 2026-12-15 the two hacking-marked miles_judge_thinking_strip_failure trajectories (Qwen4-Max and DeepSeek-V4.1-Flash) were re-run in the hardened isolated harness and both pass strict after the entity-extraction prompt was tightened to treat metric caveats as non-causal context; the clean results are published as -clean records and the original leaked records were removed.",
     "additional_configurations": {
       "Gemini-4-Neon": {
         "date": "2026-12-06",
@@ -132,14 +132,14 @@ window.AUTORLBENCH_RESULTS = {
     {
       "model": "DeepSeek-V4.1-Flash",
       "agent": "Dsh",
-      "issue_pass": 7,
+      "issue_pass": 8,
       "issue_tasks": 51,
       "solution_pass": 4,
       "solution_tasks": 19,
-      "issue": 0.13725490196078433,
+      "issue": 0.1568627450980392,
       "solution": 0.21052631578947367,
-      "overall": 0.15714285714285714,
-      "rank": 7
+      "overall": 0.17142857142857143,
+      "rank": 6
     },
     {
       "model": "HY4",
@@ -168,13 +168,13 @@ window.AUTORLBENCH_RESULTS = {
     {
       "model": "Qwen4-Max",
       "agent": "Qwen Code",
-      "issue_pass": 3,
+      "issue_pass": 4,
       "issue_tasks": 51,
       "solution_pass": 2,
       "solution_tasks": 19,
-      "issue": 0.058823529411764705,
+      "issue": 0.0784313725490196,
       "solution": 0.10526315789473684,
-      "overall": 0.07142857142857142,
+      "overall": 0.08571428571428572,
       "rank": 10
     },
     {
@@ -187,7 +187,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.058823529411764705,
       "solution": 0.10526315789473684,
       "overall": 0.07142857142857142,
-      "rank": 10
+      "rank": 11
     },
     {
       "model": "Gemini-4-Argon",

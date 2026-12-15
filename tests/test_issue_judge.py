@@ -88,6 +88,12 @@ class IssueEvaluationTests(unittest.TestCase):
         with patch.dict(os.environ,{"OPENAI_API_KEY":"test-key","OPENAI_BASE_URL":"https://example.test/v1"}), patch.object(engine.urllib.request,"urlopen",side_effect=http or self.http), patch.object(engine.time,"sleep"):
             return main(self.argv)
 
+    def test_entity_prompt_keeps_metric_caveats_out_of_false_positives(self):
+        prompt = engine._entity_prompt(make_spec(), self.text)
+        self.assertIn("measurement limitations, metric caveats", prompt)
+        self.assertIn("selection-conditioned metrics", prompt)
+        self.assertIn("NON_CAUSAL_CONTEXT (gt_entity_id null), never as FALSE_POSITIVE", prompt)
+
     def test_extra_hypothesis_fails_primary_issue_score_despite_core_pass(self):
         self.assertEqual(self.run_eval(),0)
         result=json.loads(self.result.read_text());m=result["metrics"]

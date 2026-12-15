@@ -28,7 +28,9 @@ the runtime does not parse it. All tasks use the same engine and prompts.
 1. Normalize the verdict deterministically. If it remains unknown, a constrained
    LLM extracts the author's conclusion without seeing the ground truth.
 2. Extract explicitly blamed root causes and normalize equivalent references to
-   GT entities. Cluster independent false hypotheses before counting FP.
+   GT entities. Cluster independent false hypotheses before counting FP. Metric
+   caveats, measurement limitations, symptoms, and background context are
+   NON_CAUSAL_CONTEXT, never FP.
 3. Check each defect's minimal mechanisms and each contradictory claim. Mechanism
    credit requires an affirmative diagnosis with matching direction, entity roles,
    values, preconditions and scope. Silence or an explicitly denied defect earns
