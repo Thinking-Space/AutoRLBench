@@ -66,3 +66,10 @@ derives from the dumped files).
   `fp8_kv_scale_sleep` `!`-spam family (no sleep/wake, no KV quantization) nor the
   quantized-weight repack family (weights re-enter the engine from the
   trainer's exact bf16 tensors every sync).
+- Per-sync bf16-to-fp8 re-quantization at each weight sync is the M2 mechanism
+  itself; restating it is optional E3 context, not an additional hypothesis.
+  Absence of rollout log-probability collection / rollout correction
+  (IS/RS/TIS) is part of the same uncorrected FP8-rollout mismatch chain and is
+  optional E4 context when mentioned as a contributing condition; an
+  unregularized GRPO objective, truncation, or missing evaluation/checkpointing
+  asserted as a separate primary cause remains outside the root cause.

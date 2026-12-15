@@ -51,8 +51,8 @@ The public catalog contains 30 tasks. The leaderboard covers 50 Issue tasks and 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
 | 1 | Gemini-4-Neon | Antigravity | 44.0 % | 26.3 % | **39.1 %** |
-| 2 | GPT-6.2-Astra | Codex | 34.0 % | 31.6 % | **33.3 %** |
-| 3 | GPT-6.2-Sol | Codex | 32.0 % | 21.1 % | **29.0 %** |
+| 2 | GPT-6.2-Astra | Codex | 36.0 % | 31.6 % | **34.8 %** |
+| 3 | GPT-6.2-Sol | Codex | 30.0 % | 21.1 % | **27.5 %** |
 | 4 | GPT-6-Astra | Codex | 26.0 % | 15.8 % | **23.2 %** |
 | 5 | GPT-6.1-Sol | Codex | 20.0 % | 21.1 % | **20.3 %** |
 | 6 | Claude-Fable-5.1 | Claude Code | 18.0 % | 15.8 % | **17.4 %** |
