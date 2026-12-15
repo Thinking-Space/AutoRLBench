@@ -46,26 +46,26 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-The public catalog contains 45 tasks. The leaderboard covers 65 Issue tasks and 27 Solution tasks. Each model is scored on its available configurations.
+The public catalog contains 31 tasks. The leaderboard covers 51 Issue tasks and 19 Solution tasks. Each model is scored on its available configurations.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 44.6 % | 40.7 % | **43.5 %** |
-| 2 | GPT-6.2-Astra | Codex | 33.8 % | 44.4 % | **37.0 %** |
-| 3 | GPT-6.2-Sol | Codex | 30.8 % | 33.3 % | **31.5 %** |
-| 4 | GPT-6.1-Sol | Codex | 26.2 % | 29.6 % | **27.2 %** |
-| 5 | GPT-6-Astra | Codex | 26.2 % | 22.2 % | **25.0 %** |
-| 6 | HY4 | Claude Code | 12.3 % | 37.0 % | **19.6 %** |
-| 7 | Gemini-4-Argon | Claude Code | 8.7 % | 36.4 % | **17.6 %** |
-| 8 | Qwen4-Max | Qwen Code | 13.8 % | 25.9 % | **17.4 %** |
-| 8 | Claude-Fable-5.1 | Claude Code | 15.4 % | 22.2 % | **17.4 %** |
-| 10 | DeepSeek-V4.1-Flash | Dsh | 13.8 % | 22.2 % | **16.3 %** |
-| 11 | Qwen3.8-Max | Qwen Code | 11.1 % | 26.9 % | **15.7 %** |
-| 12 | GLM-5.3 | Claude Code | 9.2 % | 18.5 % | **12.0 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 3.1 % | 11.1 % | **5.4 %** |
-| 14 | Grok-4.7 | Grok Build | 1.5 % | 11.1 % | **4.3 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 3.1 % | 3.7 % | **3.3 %** |
-| 15 | Kimi-K3 | Claude Code | 0.0 % | 11.1 % | **3.3 %** |
+| 1 | Gemini-4-Neon | Antigravity | 45.1 % | 26.3 % | **40.0 %** |
+| 2 | GPT-6.2-Astra | Codex | 33.3 % | 31.6 % | **32.9 %** |
+| 3 | GPT-6.2-Sol | Codex | 31.4 % | 21.1 % | **28.6 %** |
+| 4 | GPT-6-Astra | Codex | 25.5 % | 15.8 % | **22.9 %** |
+| 5 | GPT-6.1-Sol | Codex | 21.6 % | 21.1 % | **21.4 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 17.6 % | 15.8 % | **17.1 %** |
+| 7 | DeepSeek-V4.1-Flash | Dsh | 13.7 % | 21.1 % | **15.7 %** |
+| 8 | HY4 | Claude Code | 7.8 % | 31.6 % | **14.3 %** |
+| 9 | Qwen3.8-Max | Qwen Code | 8.2 % | 11.1 % | **9.0 %** |
+| 10 | Qwen4-Max | Qwen Code | 5.9 % | 10.5 % | **7.1 %** |
+| 10 | GLM-5.3 | Claude Code | 5.9 % | 10.5 % | **7.1 %** |
+| 12 | Gemini-4-Argon | Claude Code | 3.1 % | 14.3 % | **6.5 %** |
+| 13 | Grok-4.7 | Grok Build | 2.0 % | 5.3 % | **2.9 %** |
+| 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.0 % | 0.0 % | **1.4 %** |
 
 
 
@@ -76,12 +76,12 @@ Six types, one representative task each. The types come from where in the RL pip
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/configuration/verl_grpo_rollout_top_p_off_policy/">
+<a href="tasks/configuration/trl_grpo_checkpoint_temp_override/">
 <img src="assets/task-configuration.jpeg" alt="Configuration" width="100%">
 </a>
 <strong>Configuration</strong> · issue · solution<br>
-<a href="tasks/configuration/verl_grpo_rollout_top_p_off_policy/"><b>Nucleus-sampled rollouts trained as if on-policy</b></a><br>
-Sampling rollouts with <code>top_p=0.5</code> while the update scores the full softmax; entropy derails a fifth of the rollouts.
+<a href="tasks/configuration/trl_grpo_checkpoint_temp_override/"><b>Checkpoint generation defaults silently override GRPO rollout temperature</b></a><br>
+The checkpoint's generation_config overrides GRPOConfig temperature=1.0 and top_p=1.0 to 0.6 and 0.95, quietly collapsing rollout diversity.
 </td>
 <td width="50%" valign="top">
 <a href="tasks/reward/slime_retool_length_reward_bonus/">
@@ -102,30 +102,30 @@ An unconditional length bonus teaches the policy to write longer, not better.
 About 40% of TACO training rows bundle expected outputs that fail their own tests, so correctly solved rollouts still score 0.
 </td>
 <td width="50%" valign="top">
-<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/">
+<a href="tasks/algorithm/verl_grpo_grouped_whiten_order/">
 <img src="assets/task-algorithm.jpeg" alt="Algorithm" width="100%">
 </a>
-<strong>Algorithm</strong> · issue<br>
-<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/"><b>KPop binary-KL masks saturated tokens</b></a><br>
-The binary-KL metric clamps probabilities to exactly 1.0 in float32, so every saturated token gets a NaN metric and is silently masked.
+<strong>Algorithm</strong> · issue · solution<br>
+<a href="tasks/algorithm/verl_grpo_grouped_whiten_order/"><b>GRPO advantage gather misaligns prompts while KL straight-through squares sequence ratios</b></a><br>
+Standardized advantages are gathered in the forward sort order, and the KL straight-through branch squares the sequence-summed log-ratio: forward loss looks clean while backward gradients swamp the update.
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/environment/sandbox_admission_starvation/">
+<a href="tasks/environment/slime_review_turn_drops_think/">
 <img src="assets/task-environment.jpeg" alt="Environment" width="100%">
 </a>
-<strong>Environment</strong> · issue · solution<br>
-<a href="tasks/environment/sandbox_admission_starvation/"><b>Sandbox admission gate starves async rollouts</b></a><br>
-An admission gate admits rollouts strictly in order, so asynchronous generation starves later slots.
+<strong>Environment</strong> · issue<br>
+<a href="tasks/environment/slime_review_turn_drops_think/"><b>Chat-template re-render drops the review turn's context</b></a><br>
+Re-rendering the message list with the Qwen3 chat template strips the first answer's thinking, so the review turn never sees the reasoning it is supposed to review.
 </td>
 <td width="50%" valign="top">
-<a href="tasks/infrastructure/verl_moe_token_normalization/">
+<a href="tasks/infrastructure/verl_fsdp_bf16_master_weights/">
 <img src="assets/task-infrastructure.jpeg" alt="Infrastructure" width="100%">
 </a>
 <strong>Infrastructure</strong> · issue · solution<br>
-<a href="tasks/infrastructure/verl_moe_token_normalization/"><b>MoE auxiliary gradients miss token normalization</b></a><br>
-The per-token loss callback omits the token count, so MoE z-loss gradients are never normalized.
+<a href="tasks/infrastructure/verl_fsdp_bf16_master_weights/"><b>bf16 master weights round away AdamW updates</b></a><br>
+The launcher sets the FSDP actor to bf16, so lr-sized AdamW updates round away and learning stalls at 0.4655 against 0.5580.
 </td>
 </tr>
 </table>

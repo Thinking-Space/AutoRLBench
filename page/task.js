@@ -73,17 +73,9 @@
             file: 'environment-search_r1_zero_query_embedding',
             alt: 'Held-out exact match over training'
         },
-        'infrastructure/verl_moe_token_normalization': {
-            file: 'infrastructure-verl_moe_token_normalization',
-            alt: 'Held-out accuracy per checkpoint, defective and repaired'
-        },
         'infrastructure/qwen3vl_geo3k': {
             file: 'infrastructure-qwen3vl_geo3k',
             alt: 'Held-out geometry3k accuracy, recorded run vs control'
-        },
-        'reward/slime_search_r1_nomask': {
-            file: 'reward-slime_search_r1_nomask',
-            alt: 'Held-out NQ test accuracy as response length collapses'
         },
         'infrastructure/verl_checkpoint_host_memory_oom': {
             file: 'infrastructure-verl_checkpoint_host_memory_oom',

@@ -925,7 +925,7 @@ class HarborRunnerTests(unittest.TestCase):
     def test_staging_parent_cannot_expose_catalog_identity(self):
         unit = make_unit(self.package, "issue")
         for component in (self.package.task_id.upper().replace("_", "-"),
-                          "b410425e", "TRL-DAPO-ACCUMULATION-NORMALIZATION"):
+                          "4ea8db25", "VERL-FSDP-BF16-MASTER-WEIGHTS"):
             with self.subTest(component=component), self.assertRaisesRegex(ValueError, "task identity"):
                 HarborEvaluator._make_run_dir([unit], Path(self._fixture.name) / component)
 

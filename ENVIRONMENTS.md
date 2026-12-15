@@ -52,7 +52,7 @@ start. Its jobs, in rough order of frequency:
 1. **Fetch assets** — models and datasets via the task-local fetcher (`fetch_hf.py`), pinning
 
    repo, revision, and sha256. Example:
-            [areal_kpop_binary_kl_fp32_nan_mask](tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/environment/prepare.sh).
+            [trl_granite_gsm8k_grpo](tasks/algorithm/trl_granite_gsm8k_grpo/environment/prepare.sh).
 2. **Verify staged evidence** — some tasks diagnose a frozen snapshot and only check the files
 
    are present and non-empty. Minimal example:
@@ -62,8 +62,8 @@ start. Its jobs, in rough order of frequency:
    installed package) into `$AUTORLBENCH_PREPARED/pysite`, exposed to later stages through a
             `PYTHONPATH` line in `$AUTORLBENCH_PREPARED/env`. This is how a task gets framework or
             dependency versions the shared image does not carry, without touching the image. Example:
-            [verl_moe_token_normalization](tasks/infrastructure/verl_moe_token_normalization/environment/prepare.sh),
-            which copies the image's megatron out, patches it, and stages it under `$AUTORLBENCH_PREPARED`.
+            [verl_fsdp_bucketed_weight_sync](tasks/infrastructure/verl_fsdp_bucketed_weight_sync/environment/prepare.sh),
+            which installs its pinned pure-Python stack under `$AUTORLBENCH_PREPARED/pysite`.
 
 What a task needs in between — a couple of run-time variables — goes in `[environment.env]` in
 `task.toml`, not into any of the above.

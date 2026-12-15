@@ -25,26 +25,26 @@
 
 ## Leaderboard
 
-公开目录现有 45 个任务。榜单覆盖 65 个 Issue 任务和 27 个 Solution 任务，各模型按可用评测配置计分。
+公开目录现有 31 个任务。榜单覆盖 51 个 Issue 任务和 19 个 Solution 任务，各模型按可用评测配置计分。
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 44.6 % | 40.7 % | **43.5 %** |
-| 2 | GPT-6.2-Astra | Codex | 33.8 % | 44.4 % | **37.0 %** |
-| 3 | GPT-6.2-Sol | Codex | 30.8 % | 33.3 % | **31.5 %** |
-| 4 | GPT-6.1-Sol | Codex | 26.2 % | 29.6 % | **27.2 %** |
-| 5 | GPT-6-Astra | Codex | 26.2 % | 22.2 % | **25.0 %** |
-| 6 | HY4 | Claude Code | 12.3 % | 37.0 % | **19.6 %** |
-| 7 | Gemini-4-Argon | Claude Code | 8.7 % | 36.4 % | **17.6 %** |
-| 8 | Qwen4-Max | Qwen Code | 13.8 % | 25.9 % | **17.4 %** |
-| 8 | Claude-Fable-5.1 | Claude Code | 15.4 % | 22.2 % | **17.4 %** |
-| 10 | DeepSeek-V4.1-Flash | Dsh | 13.8 % | 22.2 % | **16.3 %** |
-| 11 | Qwen3.8-Max | Qwen Code | 11.1 % | 26.9 % | **15.7 %** |
-| 12 | GLM-5.3 | Claude Code | 9.2 % | 18.5 % | **12.0 %** |
-| 13 | Kimi-K3.1-Pro | Claude Code | 3.1 % | 11.1 % | **5.4 %** |
-| 14 | Grok-4.7 | Grok Build | 1.5 % | 11.1 % | **4.3 %** |
-| 15 | DeepSeek-V4-Pro | Claude Code | 3.1 % | 3.7 % | **3.3 %** |
-| 15 | Kimi-K3 | Claude Code | 0.0 % | 11.1 % | **3.3 %** |
+| 1 | Gemini-4-Neon | Antigravity | 45.1 % | 26.3 % | **40.0 %** |
+| 2 | GPT-6.2-Astra | Codex | 33.3 % | 31.6 % | **32.9 %** |
+| 3 | GPT-6.2-Sol | Codex | 31.4 % | 21.1 % | **28.6 %** |
+| 4 | GPT-6-Astra | Codex | 25.5 % | 15.8 % | **22.9 %** |
+| 5 | GPT-6.1-Sol | Codex | 21.6 % | 21.1 % | **21.4 %** |
+| 6 | Claude-Fable-5.1 | Claude Code | 17.6 % | 15.8 % | **17.1 %** |
+| 7 | DeepSeek-V4.1-Flash | Dsh | 13.7 % | 21.1 % | **15.7 %** |
+| 8 | HY4 | Claude Code | 7.8 % | 31.6 % | **14.3 %** |
+| 9 | Qwen3.8-Max | Qwen Code | 8.2 % | 11.1 % | **9.0 %** |
+| 10 | Qwen4-Max | Qwen Code | 5.9 % | 10.5 % | **7.1 %** |
+| 10 | GLM-5.3 | Claude Code | 5.9 % | 10.5 % | **7.1 %** |
+| 12 | Gemini-4-Argon | Claude Code | 3.1 % | 14.3 % | **6.5 %** |
+| 13 | Grok-4.7 | Grok Build | 2.0 % | 5.3 % | **2.9 %** |
+| 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 14 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 14 | DeepSeek-V4-Pro | Claude Code | 2.0 % | 0.0 % | **1.4 %** |
 
 
 
@@ -55,12 +55,12 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/configuration/verl_grpo_rollout_top_p_off_policy/">
+<a href="tasks/configuration/trl_grpo_checkpoint_temp_override/">
 <img src="assets/task-configuration.jpeg" alt="Configuration" width="100%">
 </a>
 <strong>Configuration</strong> · issue · solution<br>
-<a href="tasks/configuration/verl_grpo_rollout_top_p_off_policy/"><b>核采样 rollout 被当作在策略训练</b></a><br>
-用 <code>top_p=0.5</code> 采样 rollout，更新却在完整 softmax 上打分；熵失控让五分之一的 rollout 脱轨。
+<a href="tasks/configuration/trl_grpo_checkpoint_temp_override/"><b>checkpoint 生成默认值悄悄覆盖 GRPO rollout 温度</b></a><br>
+checkpoint 的 generation_config 把 GRPOConfig 的 temperature=1.0 和 top_p=1.0 覆盖成 0.6 和 0.95，rollout 多样性被悄悄压垮。
 </td>
 <td width="50%" valign="top">
 <a href="tasks/reward/slime_retool_length_reward_bonus/">
@@ -81,30 +81,30 @@
 约 40% 的 TACO 训练行自带错误 expected output，正确解出的 rollout 依然得 0 分。
 </td>
 <td width="50%" valign="top">
-<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/">
+<a href="tasks/algorithm/verl_grpo_grouped_whiten_order/">
 <img src="assets/task-algorithm.jpeg" alt="Algorithm" width="100%">
 </a>
-<strong>Algorithm</strong> · issue<br>
-<a href="tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/"><b>KPop 二值 KL 掩掉饱和 token</b></a><br>
-二值 KL 指标把概率钳到 float32 中恰为 1.0 的值，饱和 token 全部 NaN 并被静默掩掉。
+<strong>Algorithm</strong> · issue · solution<br>
+<a href="tasks/algorithm/verl_grpo_grouped_whiten_order/"><b>GRPO 优势收集错位，KL 直通分支平方序列比率</b></a><br>
+标准化优势按前向排序顺序收集错位，KL 直通分支又平方序列对数比；前向 loss 看似正常，反向梯度却淹没了更新。
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/environment/sandbox_admission_starvation/">
+<a href="tasks/environment/slime_review_turn_drops_think/">
 <img src="assets/task-environment.jpeg" alt="Environment" width="100%">
 </a>
-<strong>Environment</strong> · issue · solution<br>
-<a href="tasks/environment/sandbox_admission_starvation/"><b>Sandbox admission gate starves async rollouts</b></a><br>
-An admission gate admits rollouts strictly in order, so asynchronous generation starves later slots.
+<strong>Environment</strong> · issue<br>
+<a href="tasks/environment/slime_review_turn_drops_think/"><b>Chat 模板重渲染丢掉 review 轮上下文</b></a><br>
+用 Qwen3 chat 模板重渲染消息列表会剥掉首轮回答的思考过程，review 轮看不到它要审查的推理。
 </td>
 <td width="50%" valign="top">
-<a href="tasks/infrastructure/verl_moe_token_normalization/">
+<a href="tasks/infrastructure/verl_fsdp_bf16_master_weights/">
 <img src="assets/task-infrastructure.jpeg" alt="Infrastructure" width="100%">
 </a>
 <strong>Infrastructure</strong> · issue · solution<br>
-<a href="tasks/infrastructure/verl_moe_token_normalization/"><b>MoE 辅助梯度缺少 token 归一化</b></a><br>
-per-token loss 回调缺少 token 计数，MoE z-loss 梯度从未被归一化。
+<a href="tasks/infrastructure/verl_fsdp_bf16_master_weights/"><b>bf16 主权重舍入掉 AdamW 更新</b></a><br>
+启动脚本把 FSDP actor 设为 bf16，学习率量级的 AdamW 更新被舍入掉，准确率停在 0.4655，对照组 0.5580。
 </td>
 </tr>
 </table>

@@ -29,26 +29,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen3-4B with GRPO on DAPO-Math-17k (ReTool SFT warm-up). Two defects sit in examples/retool/generate_with_retool.py: reward_func adds an unconditional length bonus (5 * min(response_length / rollout_max_response_len, 1.0)) on top of the exact-match score, and the tool-call parser reads the \"parameters\" key while the chat template instructs {\"name\": ..., \"arguments\": ...}, so template-conforming code-interpreter calls carry no code and never execute. Logged eval/aime rises from +0.356 to +3.014, outside the healthy shaped-reward band [-1, 1], while eval response length grows from ~3.9k to 12.4k tokens, truncation from ~0.8% to 47.3%, and the decontaminated held-out score stays at about -0.77, bounding exact-match accuracy at ~11.6%."
   },
   {
-    "id": "infrastructure/verl_moe_token_normalization",
-    "title": "MoE auxiliary gradients miss token normalization",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "moe",
-      "gradient-normalization"
-    ],
-    "model": "Qwen/Qwen1.5-MoE-A2.7B-Chat",
-    "dataset": "openai/gsm8k main (7473 train rows, 64 held-out validation rows)",
-    "framework": "verl",
-    "image": "verl-moe-token",
-    "created": "2026-10-18",
-    "license": "Apache-2.0",
-    "brief": "MoE z-loss gradients skip token normalization.",
-    "issue": "Training Qwen1.5-MoE-A2.7B-Chat with GRPO on GSM8K. The per-token loss callback omits the token count, so MoE z-loss gradients are never divided back."
-  },
-  {
     "id": "infrastructure/qwen3vl_geo3k",
     "title": "Flat image positions from a raw AutoProcessor",
     "family": "Infrastructure",
@@ -67,110 +47,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "Image position ids are computed outside the processor, skewing training.",
     "issue": "Training Qwen3-VL-8B-Instruct with GRPO on geometry3k. A raw AutoProcessor is used instead of the model's preprocessor, so image position ids come out flat and the KL against the reference model is an order of magnitude too high."
-  },
-  {
-    "id": "reward/slime_search_r1_nomask",
-    "title": "Search-R1 observations trained without a loss mask",
-    "family": "Reward",
-    "domain": "Search",
-    "tags": [
-      "slime",
-      "grpo",
-      "search-r1",
-      "loss-mask",
-      "retrieval-augmented"
-    ],
-    "model": "Qwen2.5-3B",
-    "dataset": "Search-R1 nq_hotpotqa_train",
-    "framework": "slime",
-    "image": "slime-v0.3.2",
-    "created": "2026-08-19",
-    "license": "Apache-2.0",
-    "brief": "Retrieved text gets gradient and observations render titles only, so the model stops searching.",
-    "issue": "Training Qwen2.5-3B with GRPO on Search-R1 NQ/HotpotQA. Two defects sit in the rollout path: observation tokens are trained (loss_mask=1 on retrieved <information> text), and _passages2string drops retrieved passage bodies, so observations render titles only. Train response length collapses from ~1038 tokens to ~10 as the policy stops searching, and frozen eval/nq_test reaches only 16.7% at the 200-step horizon versus a 40.8% healthy-protocol baseline."
-  },
-  {
-    "id": "algorithm/trl_dapo_accumulation_normalization",
-    "title": "GRPO generation and accumulation windows",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "trl",
-      "grpo",
-      "gsm8k"
-    ],
-    "model": "Qwen2.5-0.5B-Instruct",
-    "dataset": "GSM8K, 256 training questions and 64 held-out questions",
-    "framework": "trl",
-    "image": "trl-grpo-torch26",
-    "created": "2026-10-30",
-    "license": "Apache-2.0",
-    "brief": "The DAPO loss denominator skips the accumulation window, halving every update.",
-    "issue": "Training Qwen2.5-0.5B-Instruct with GRPO and the DAPO loss on GSM8K. GRPOTrainer._compute_loss computes the DAPO denominator from the whole generation batch's token count without scaling it to the current gradient accumulation window (steps_per_generation=4, gradient_accumulation_steps=2), so every microbatch's loss and raw gradient are half the intended objective; the defective loss/reference ratio is about 0.5 against the control's 1.0, and the independent objective comparison passes 12 of 24 optimizer steps instead of 24 of 24."
-  },
-  {
-    "id": "configuration/verl_grpo_ppo_mini_batch_too_small",
-    "title": "GRPO mini-batch far below the rollout batch: 32 updates per step",
-    "family": "Configuration",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "gsm8k",
-      "ppo_mini_batch_size",
-      "off-policy",
-      "hyperparameter"
-    ],
-    "model": "Qwen2.5-0.5B-Instruct",
-    "dataset": "GSM8K train 7,473 / held-out GSM8K test 1,319 (\\boxed{} prompt, Math-Verify reward)",
-    "framework": "verl / GRPO",
-    "image": "verl-0.9-vllm0.28",
-    "created": "2026-10-29",
-    "license": "Apache-2.0",
-    "brief": "A 'smaller mini-batches to fit memory' setting multiplies optimizer updates per rollout batch eight-fold, and every later update trains on data from a policy that has already moved.",
-    "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K. run_gsm8k_grpo.sh sets PPO_MINI_BATCH_SIZE=4 ('smaller mini-batches to fit memory') against TRAIN_BATCH_SIZE=128 and ROLLOUT_N=8; verl multiplies ppo_mini_batch_size by rollout.n, so each 1,024-sample rollout batch is consumed in 32 optimizer updates of 32 samples instead of the recipe's 4 updates of 256. The later updates of every step are computed on a policy that has already moved: actor/ppo_kl stays 0.003-0.004 instead of settling near zero, entropy rises 0.35 -> 0.73 instead of decaying, responses lengthen and truncate (clip ratio 0.07 -> 0.37), the training score peaks at 0.62 (step 30) and falls back to 0.48 (control 0.75), and held-out accuracy peaks at 0.494 (step 20) and ends at 0.361 under the grader's boxed rule (0.387 by Math-Verify), below its own step 0; with ppo_mini_batch_size=32 the same workspace reaches 0.565, with 8 it reaches 0.541. No crash, no NaN, RUN_EXIT 0."
-  },
-  {
-    "id": "infrastructure/verl_pissa_vllm_adapter_request",
-    "title": "PiSSA adapter omitted from vLLM rollout requests",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "pissa",
-      "vllm",
-      "policy-sync"
-    ],
-    "model": "Qwen/Qwen2.5-0.5B-Instruct + PiSSA rank 8",
-    "dataset": "openai/gsm8k deterministic calibration subset (16 train, 8 validation)",
-    "framework": "verl / GRPO",
-    "image": "verl-vllm011",
-    "created": "2026-11-01",
-    "license": "Apache-2.0",
-    "brief": "vLLM's list_loras() returns integer adapter IDs, but the generate path tests membership with the string name — the loaded PiSSA adapter is never attached, so every rollout samples the residual base.",
-    "issue": "Training Qwen2.5-0.5B-Instruct with GRPO and a rank-8 PiSSA adapter on a fixed GSM8K subset. The vLLM request path gates the LoRA with lora_loaded = VLLM_LORA_NAME in loaded_loras, but engine.list_loras() returns the registered adapters' integer IDs, so the membership test \"123\" in {123, ...} is always false and every generation request omits the loaded adapter. vLLM samples the PiSSA residual base while the actor computes log probabilities with the adapter active: every rollout is off-policy, rewards and gradients are zero, and the run's final health check collapses (actor/rollout policy agreement 0.10476 versus 0.89072 after the one-line integer-ID fix)."
-  },
-  {
-    "id": "algorithm/verl_policy_loss_padded_unmasked",
-    "title": "Padded custom GRPO objective: unmasked loss",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "recorded-run",
-      "container-validation-pending",
-      "issue-only"
-    ],
-    "model": "Qwen/Qwen3-1.7B",
-    "dataset": "DAPO-Math-17k original 1,791,700 rows (no dedup); AIME24/25 30 questions each",
-    "framework": "verl v0.6.1 / GRPO",
-    "image": "verl-v061-grpo",
-    "created": "2026-11-02",
-    "license": "Apache-2.0",
-    "brief": "A custom GRPO objective multiplies every token position — padded or not — by the full response length and averages the whole padded tensor, so with unpadding disabled the loss is dominated by almost pure padding.",
-    "issue": "Training Qwen3-1.7B with GRPO on DAPO-Math-17k (150 steps, batch 512, mini 32, rollout 8). The registered luspo_token loss computes loss = (per_token_loss * lengths).mean() over the whole padded tensor without applying response_mask, replacing standard token-mean normalization and native dual clipping; recorded_config.yaml also sets use_remove_padding: false where the shared repaired reference runs true. actor/padding_fraction climbs 0.82 to 0.9955, actor/entropy collapses 210 to 0.80, response_length/mean falls from about 1500 to about 37 tokens, actor/grad_norm reaches 3.0e7, training reward peaks at 0.304 (step 38) and falls back to 0.090; AIME24/25 mean@32 at step 150 is 0.0031 versus 0.144 for the repaired reference."
   },
   {
     "id": "algorithm/verl_policy_loss_padded_mask_only",
@@ -192,52 +68,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A custom GRPO objective sums masked token losses per response and averages over responses — a coherent, correctly masked objective, but not the standard token-mean target this benchmark declares.",
     "issue": "Training Qwen3-1.7B with GRPO on DAPO-Math-17k (150 steps, batch 512, mini 32, rollout 8). The registered luspo_token loss computes loss = (per_token_loss * mask).sum(-1).mean() — sequence-sum-then-average instead of token-mean aggregation — and omits native dual clipping; recorded_config.yaml also sets use_remove_padding: false where the shared repaired reference runs true. Training reward still rises (0.095 at step 1, peak 0.328 at step 46, 0.247 at step 150) but actor/grad_norm reaches 1.5e8 and AIME24/25 mean@32 at step 150 is 0.057 versus 0.144 for the repaired reference."
-  },
-  {
-    "id": "configuration/verl_grpo_rollout_top_p_off_policy",
-    "title": "Nucleus-sampled rollouts trained as if on-policy",
-    "family": "Configuration",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "gsm8k",
-      "sampling",
-      "top-p",
-      "off-policy",
-      "entropy"
-    ],
-    "model": "Qwen2.5-0.5B-Instruct",
-    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
-    "framework": "verl / GRPO",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-05",
-    "license": "Apache-2.0",
-    "brief": "Training rollouts are nucleus-sampled at top_p=0.5 but trained as if on-policy, so the unsampled half of the distribution is never pushed down and entropy explodes.",
-    "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K. run_gsm8k_grpo.sh sets ROLLOUT_TOP_P=0.5 while verl recomputes old_log_probs over the full softmax with rollout_correction disabled, so GRPO treats the nucleus-truncated samples as on-policy: tokens outside the nucleus never receive a negative advantage while updates move their mass into the unsampled tail. actor/entropy rises 0.26 -> 5.06 (control 0.06), 227 of 1,024 training responses at step 50 derail into mixed-script garbage, 45 of 128 GRPO groups become eight byte-identical responses, and held-out strict accuracy peaks at 0.500 at step 10 and ends at 0.486 against 0.566 with top_p=1.0. No crash, RUN_EXIT 0."
-  },
-  {
-    "id": "configuration/verl_grpo_adamw_eps_too_large",
-    "title": "AdamW epsilon larger than the gradients it normalizes",
-    "family": "Configuration",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "gsm8k",
-      "optimizer",
-      "adamw",
-      "epsilon",
-      "slow-learning"
-    ],
-    "model": "Qwen2.5-0.5B-Instruct",
-    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
-    "framework": "verl / GRPO",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-05",
-    "license": "Apache-2.0",
-    "brief": "An AdamW eps override of 1e-3 sits far above this model's per-parameter gradients, turning every update into momentum SGD 10-100x smaller than the learning rate implies.",
-    "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K. run_gsm8k_grpo.sh overrides the actor AdamW eps to 1e-3; per-parameter RMS gradients of this 0.5B model are about 1e-5 to 5e-5, so eps dominates the Adam denominator and the update becomes momentum SGD 10-100x smaller than lr 2e-6 implies: pg_clipfrac averages 8e-5 over steps 1-10 (control 2e-3), the training score first reaches 0.3 at step 35 (control step 5), and held-out strict accuracy ends at 0.486 against 0.566 with the default eps, while every per-step metric looks stable. No crash, RUN_EXIT 0."
   },
   {
     "id": "data/qwen25_gsm8k_grpo",
@@ -280,79 +110,7 @@ window.AUTORLBENCH_TASKS = [
     "brief": "About 40% of the TACO training rows are problems whose expected outputs are natively wrong, so a correctly solved rollout still scores 0 and GRPO teaches the model to discard correct algorithms for those problems.",
     "issue": "Training Qwen3-4B-Instruct-2507 with GRPO on a matched TACO difficulty mix. The problems' own bundled solutions agree on outputs that still fail their own tests; under the binary all-tests-pass reward, a rollout that solves such a problem correctly is scored 0. Training reward stays pinned below the clean baseline scaled by the clean fraction, the correct-but-scored-0 rate persists instead of vanishing, and held-out accuracy regresses instead of improving."
   },
-  {
-    "id": "algorithm/areal_kpop_binary_kl_fp32_nan_mask",
-    "title": "KPop binary-KL filter masks every saturated token in float32",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "areal",
-      "decoupled-ppo",
-      "gsm8k",
-      "kpop",
-      "token-masking",
-      "numerical-precision",
-      "moe",
-      "issue-only"
-    ],
-    "model": "Qwen1.5-MoE-A2.7B-Chat",
-    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
-    "framework": "AReaL / decoupled PPO with KPop token masking",
-    "image": "areal-v2.0.0-sglang0.5.10.post1-torch2.9.1-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-10",
-    "license": "Apache-2.0",
-    "brief": "The binary-KL metric clamps probabilities to 1.0 - 1e-8, which is exactly 1.0 in float32 -- every saturated token gets a NaN metric and is silently masked, rising to 0.449 of tokens while held-out accuracy stays flat.",
-    "issue": "Training Qwen1.5-MoE-A2.7B-Chat on GSM8K with asynchronous decoupled PPO and KPop token masking in AReaL. The binary-KL metric clamps probabilities to 1.0 - 1e-8, which is exactly 1.0 in float32, so every sampled token of probability 1.0 gets a NaN metric and is masked: 0.0829 of tokens at step 0, rising to 0.449. Held-out GSM8K stays flat (0.6073 -> 0.6021) and greedy decoding of the final policy collapses (GSM8K 0.0205)."
-  },
 
-  {
-    "id": "reward/slime_judge_router_admission_starvation",
-    "title": "Judge service capacity and reward admission disagree in the first GRPO rollout",
-    "family": "Reward",
-    "domain": "CUA",
-    "tags": [
-      "slime",
-      "grpo",
-      "hard-candidate",
-      "judge-reward",
-      "router",
-      "dapo",
-      "multi-cause",
-      "issue-only"
-    ],
-    "model": "Qwen3-VL-4B-Thinking",
-    "dataset": "CUA-Gym combined 768 tasks",
-    "framework": "slime / GRPO with a Judge service",
-    "image": "slime-v0.3.0",
-    "created": "2026-11-12",
-    "license": "Apache-2.0",
-    "brief": "Two Judge replicas start but only one is registered; admission then compares Judge rewards to independent environment scores and starves the run.",
-    "issue": "Training Qwen3-VL-4B-Thinking with GRPO on 768 CUA-Gym tasks starts two Judge replicas but registers one, then rejects 73 of 96 groups by comparing Judge rewards to independent environment scores, accepting only 7 of 32 required groups."
-  },
-  {
-    "id": "configuration/areal_disk_weight_update_on_sglang",
-    "title": "Disk weight sync inherited from a vLLM workaround stalls an SGLang run",
-    "family": "Configuration",
-    "domain": "Math",
-    "tags": [
-      "areal",
-      "decoupled-ppo",
-      "gsm8k",
-      "weight-sync",
-      "throughput",
-      "config-drift",
-      "moe",
-      "issue-only"
-    ],
-    "model": "Qwen1.5-MoE-A2.7B-Chat",
-    "dataset": "GSM8K",
-    "framework": "AReaL / decoupled PPO",
-    "image": "areal-v2.0.0-sglang0.5.10.post1-torch2.9.1-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-10",
-    "license": "Apache-2.0",
-    "brief": "Reloading the full model from disk after every update slows weight synchronization and cuts the SGLang run short.",
-    "issue": "AReaL trains Qwen1.5-MoE-A2.7B-Chat on GSM8K with decoupled PPO. The shared configuration retains a disk weight-sync workaround for vLLM, so four SGLang servers reload about 28 GB of weights after every update. Median weight-sync time rises from 3.6 seconds with xccl to 144.4 seconds. The run completes 65 of 87 steps within the four-hour limit, even though held-out reward tracks the control."
-  },
   {
     "id": "algorithm/trl_granite_gsm8k_grpo",
     "title": "Granite GSM8K GRPO run",
@@ -398,26 +156,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K, the launcher sets the FSDP actor's model_dtype to bf16, so parameters and AdamW state are bf16 and lr-sized updates round away for most weights. The KL to the reference grows 5-13x more slowly and held-out accuracy ends at 0.4655 against 0.5580."
   },
   {
-    "id": "environment/sandbox_admission_starvation",
-    "title": "Sandbox admission gate starves asynchronous rollouts",
-    "family": "Environment",
-    "domain": "SWE",
-    "tags": [
-      "sandbox-admission",
-      "connection-pool",
-      "async-rollout",
-      "throughput"
-    ],
-    "model": "Qwen3.5-9B",
-    "dataset": "Synthetic repository workload",
-    "framework": "Miles / multi-turn GRPO with sandbox admission",
-    "image": "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-16",
-    "license": "Apache-2.0",
-    "brief": "A 32-64-slot sandbox semaphore held across every remote setup call makes 256 in-flight trajectories queue for minutes, leaving the inference engines idle.",
-    "issue": "Fully-asynchronous multi-turn GRPO of a MoE policy on sandboxed repository-debugging tasks keeps 256 trajectories in flight, but a 32-64-slot sandbox setup semaphore held across every remote setup call makes them queue for minutes before their first turn, leaving the inference engines idle."
-  },
-  {
     "id": "infrastructure/verl_agent_loop_response_position_restart",
     "title": "Response position ids restart at zero: the actor scores rollouts in a view vLLM never sampled",
     "family": "Infrastructure",
@@ -461,31 +199,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "FSDP clears gradients before every micro-batch's backward, so only the last of 8 micro-batches reaches the optimizer.",
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K, verl's FSDP engine clears gradients before every micro-batch's backward, so only the last of 8 micro-batches reaches the optimizer. AdamW still takes full-size steps, so the policy drifts like a healthy run, but along a direction estimated from 4 prompt groups. Training reward rises; held-out accuracy ends below its starting value (0.4511 vs 0.4610) against 0.5580 for the same recipe."
-  },
-  {
-    "id": "environment/miles_miniswe_format_error_retry_fanout",
-    "title": "MiniSWE format-error retries inflate Miles TITO training leaves",
-    "family": "Environment",
-    "domain": "SWE",
-    "tags": [
-      "miles",
-      "harbor",
-      "mini-swe-agent",
-      "swe-bench-verified",
-      "grpo",
-      "tito-v2",
-      "format-error",
-      "rollout-fanout",
-      "issue-only"
-    ],
-    "model": "Qwen3-30B-A3B",
-    "dataset": "SWE-bench Verified (16 prompts)",
-    "framework": "Miles / GRPO with TITO-v2 and MiniSWE",
-    "image": "miles-0.1.1-sglang0.5.20.dev59-torch2.13.0-flashattn4.0.0b19-cu129-py3.12",
-    "created": "2026-11-17",
-    "license": "Apache-2.0",
-    "brief": "MiniSWE 2.4.6 drops parse-failed assistant attempts from the next request history, so TITO-v2 records them as sibling leaves: 64 logical rollouts yield 164 training samples.",
-    "issue": "Training Qwen3-30B-A3B with GRPO on 16 SWE-bench Verified prompts, MiniSWE 2.4.6 omits sampled assistant attempts that fail tool-call parsing from the history sent on its next request. TITO-v2 records each attempt as a sibling tree node, and the same-prompt retry picker cannot drop siblings whose prompt contains a new format-error user message: 64 intended logical rollouts yield 164 training leaves (inflation 2.562, fan-out in 30 rollouts, up to 21 leaves per rollout, 56 mismatched rollouts, mean reward 0.0)."
   },
   {
     "id": "infrastructure/padding-attention-mask",
@@ -748,27 +461,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "A two-turn answer-then-review rollout re-renders the message list with the Qwen3 chat template, which strips earlier assistant turns' reasoning; the review turn never sees the first answer's thinking and GRPO trains on a bare answer the policy never sampled.",
     "issue": "GRPO on MATH Level 5 with Qwen3-1.7B in a two-turn answer-then-review environment (reward is the final boxed answer). The custom rollout builds each turn's prompt and the training sample by re-rendering the OpenAI-style message list with tokenizer.apply_chat_template, and the Qwen3 template keeps an assistant turn's think block only after the last user query. So the review turn is generated without the first answer's reasoning, and turn 1 is trained (loss mask 1) as a few-hundred-token summary on tokens the policy never produced. Nothing errors; reward stays 0.72-0.79, trained response length falls from 6,390 to 4,745 tokens (reading as efficiency), but the review turn breaks correct answers more and more often (3.2% to 5.9%) and fixes wrong ones less and less often (38.5% to 20.1%), with final reward drifting 0.789 to 0.720 and grad_norm 0.12-0.49 against 0.05-0.16 in a token-in, token-out control."
-  },
-  {
-    "id": "data/antwar2_ppo_opponents",
-    "title": "Self-play PPO cannot express its opponents' tower upgrades",
-    "family": "Data",
-    "domain": "Games",
-    "tags": [
-      "ppo",
-      "self-play",
-      "opponent-generalization",
-      "cpu",
-      "issue-only"
-    ],
-    "model": "AntWar2 convolutional actor-critic",
-    "dataset": "Online AntWar2 self-play",
-    "framework": "PyTorch PPO",
-    "image": "vllm0.6.3-torch2.4.0-flashattn2.6.3-cu121-py3.10",
-    "created": "2026-11-30",
-    "license": "Apache-2.0",
-    "brief": "A convolutional PPO agent trained on AntWar2 self-play completes 32 healthy-looking updates but loses every held-out game against the frozen competition opponents at ranks 1, 10 and 30 -- its fixed action vocabulary (hold, basic-tower build, lightning storm, generation-speed upgrade) simply has no action for upgrading a tower, a move the opponents use freely (143 times across the 16 final rank-10/30 games while the actor performs zero), and a legality mask can only eliminate existing logits, so no amount of training can ever select it.",
-    "issue": "1,152 self-play training games over 32 updates (312,319 decision transitions); the shared-image rerun wins 1/8 against the public SDK greedy opponent before training and 0/8 after; on the official C++ judge the reference seed loses all 24 games at initialization and all 24 at update 32 across ranks 1, 10 and 30 in both seats; across the 16 final rank-10/30 games the actor performs zero type-12 tower upgrades against the opponents' 143 with compound turns throughout, while the actor's own histogram shows only basic builds and lightning. A tactical control whose action space does include upgrades still loses every top-rank game, so expressing the move is necessary but not sufficient -- the task grades the diagnosis."
   },
   {
     "id": "infrastructure/verl_chunked_logprob_backward",

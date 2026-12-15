@@ -281,7 +281,7 @@ external_assets_not_in_git:
   - <asset delivered by prepare.sh, one-line description>
 ```
 
-When the same framework already has a more complete `task.yaml` (e.g. `infrastructure/verl_moe_token_normalization`), reuse that skeleton, but still write in every root cause from this diff.
+When the same framework already has a more complete `task.yaml` (e.g. `infrastructure/qwen3vl_geo3k`), reuse that skeleton, but still write in every root cause from this diff.
 
 ## solution/oracle/standard_answer.txt
 

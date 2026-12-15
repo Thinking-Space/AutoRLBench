@@ -215,51 +215,41 @@ policy on each platform before accepting scores.
 | want to verify the task environment itself is healthy | — | `python3 -m autorlbench rerun <task>` (maintainer-side self-check, unrelated to model evaluation; use it when triaging environment problems) |
 | the agent is completely idle | keys/gateway | check `.env`; `logs/agent/<agent>.txt` usually shows 401/timeout traces |
 
-## 7. Appendix A: task inventory (40 tasks; ✓ = has evaluations/solution)
+## 7. Appendix A: task inventory (31 tasks; ✓ = has evaluations/solution)
 
 | Type | Task | sol |
 | --- | --- | :-: |
-| algorithm | areal_kpop_binary_kl_fp32_nan_mask |   |
+| algorithm | benchmarl_masac_discrete_shared_critic |    |
 | algorithm | qat_math_reward_plateau | ✓ |
-| algorithm | trl_dapo_accumulation_normalization | ✓ |
-| algorithm | trl_granite_gsm8k_grpo |   |
+| algorithm | skyrl_sql_actor_objective |    |
+| algorithm | trl_granite_gsm8k_grpo |    |
 | algorithm | trl_grpo_shuffle_length_norm_tooluse | ✓ |
+| algorithm | verl_grpo_catalog_lookup | ✓ |
 | algorithm | verl_grpo_grouped_whiten_order | ✓ |
 | algorithm | verl_medical_qa_policy_training | ✓ |
-| algorithm | verl_old_log_prob_from_reference |   |
-| algorithm | verl_policy_loss_padded_mask_only |   |
-| algorithm | verl_policy_loss_padded_unmasked |   |
-| configuration | areal_disk_weight_update_on_sglang |   |
+| algorithm | verl_old_log_prob_from_reference |    |
+| algorithm | verl_policy_loss_padded_mask_only |    |
 | configuration | trl_grpo_checkpoint_temp_override | ✓ |
-| configuration | verl_grpo_adamw_eps_too_large | ✓ |
-| configuration | verl_grpo_group_std_kl_in_reward |   |
-| configuration | verl_grpo_ppo_mini_batch_too_small | ✓ |
-| configuration | verl_grpo_rollout_top_p_off_policy | ✓ |
-| configuration | verl_quantized_rollout_drift_collapse |   |
-| configuration | verl_vllm011_fp8_kv_scale_sleep |   |
-| data | antwar2_ppo_opponents |   |
-| data | qwen25_gsm8k_grpo |   |
+| configuration | verl_grpo_group_std_kl_in_reward |    |
+| configuration | verl_quantized_rollout_drift_collapse |    |
+| configuration | verl_vllm011_fp8_kv_scale_sleep |    |
+| data | qwen25_gsm8k_grpo |    |
 | data | verl_taco_wrong_expected_output | ✓ |
-| environment | miles_miniswe_format_error_retry_fanout |   |
-| environment | sandbox_admission_starvation | ✓ |
-| environment | slime_review_turn_drops_think |   |
-| infrastructure | padding-attention-mask |   |
+| environment | slime_review_turn_drops_think |    |
+| environment | tianshou_ppo_shmem_dict_obs_alias |    |
+| infrastructure | padding-attention-mask |    |
+| infrastructure | qwen35_hybrid_replay_geometry |    |
 | infrastructure | qwen3vl_geo3k | ✓ |
 | infrastructure | verl_agent_loop_response_position_restart | ✓ |
 | infrastructure | verl_chunked_logprob_backward | ✓ |
 | infrastructure | verl_fsdp_bf16_master_weights | ✓ |
 | infrastructure | verl_fsdp_bucketed_weight_sync | ✓ |
-| infrastructure | verl_fsdp_microbatch_grad_reset |   |
-| infrastructure | verl_moe_token_normalization | ✓ |
-| infrastructure | verl_pissa_vllm_adapter_request | ✓ |
-| infrastructure | verl_quantized_rollout_restart |   |
-| reward | miles_judge_thinking_strip_failure |   |
-| reward | slime_judge_router_admission_starvation |   |
+| infrastructure | verl_fsdp_microbatch_grad_reset |    |
+| infrastructure | verl_quantized_rollout_restart |    |
+| reward | miles_judge_thinking_strip_failure |    |
 | reward | slime_retool_length_reward_bonus | ✓ |
-| reward | slime_search_r1_nomask | ✓ |
-| reward | verl_inventory_agent_compound |   |
-
-Trust `ls tasks/<type>/` over this table (update it when tasks are added/removed).
+| reward | trl_grpo_tool_reward_mask_logprob | ✓ |
+| reward | verl_inventory_agent_compound |    |
 
 ## 8. Appendix B: agent configuration quick reference
 

@@ -6,10 +6,10 @@
 # writable.
 #
 # Two assets: the Qwen2.5-0.5B-Instruct checkpoint (988 MB) and the raw openai/gsm8k files (2.7 MB),
-# at the same revisions and sha256 as tasks/configuration/verl_grpo_adamw_eps_too_large.
+# at the same revisions and sha256 as the other verl GSM8K tasks.
 # The RL parquet files (data/gsm8k/{train,test}.parquet) ship with the workspace, byte-identical
 # to what the unchanged verl examples/data_preprocess/gsm8k.py produces from the raw files below
-# (sha256s match the grader's pins and verl_grpo_adamw_eps_too_large's); run_gsm8k_grpo_chunked.sh
+# (sha256s match the grader's pins); run_gsm8k_grpo_chunked.sh
 # keeps its rebuild-from-data/raw branch as a fallback, but it must not run in this harness — the
 # image has no pip-installed verl and gsm8k.py imports verl before the runner exports PYTHONPATH.
 #

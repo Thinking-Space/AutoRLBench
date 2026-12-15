@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-score the fresh run's held-out generation dump with a fixed rule and assign a binary score.
 
-Adapted from tasks/configuration/verl_grpo_adamw_eps_too_large (same verl file-logger and
+Adapted from the verl GSM8K file-logger grader (same verl file-logger and
 validation-dump format). The grader ignores logged metric values and scores the responses the run
 dumped at `final_step` (`trainer.validation_data_dir` = `experiment_logs/val_generations`). The rule is
 set by the spec: `"rule": "last_number"` (default here) counts a response correct iff the last number it
@@ -261,7 +261,7 @@ def stage_integrity(spec: dict[str, Any]) -> tuple[bool | None, dict[str, Any]]:
         return None, {}
     details: dict[str, Any] = {}
     # A task whose defect lives in the runner sets "runner_pinned": false; the budget is then held by
-    # the metrics.jsonl step check and the pinned data, as in configuration/verl_grpo_ppo_mini_batch_too_small.
+    # the metrics.jsonl step check and the pinned data.
     runner = spec.get("runner", "run_grpo_gsm8k.sh")
     if spec.get("runner_pinned", True):
         try:

@@ -35,6 +35,6 @@ the workspace root with `OUT=$AUTORLBENCH_RESULTS/experiment_logs` and `WANDB_MO
 budget (the recorded runs took 26-37 minutes on one A100 40 GB or 80 GB), log root `experiment_logs`. The
 harness deletes the declared log roots before the rerun.
 
-`tests/grade_submission.py` is the grader of `tasks/configuration/verl_grpo_adamw_eps_too_large`
+`tests/grade_submission.py` is the verl GSM8K grader
 with two optional spec keys added: `rule` (`last_number` here; `strict` keeps the original
 `#### <number>` rule) and `runner` (the runner file name for the optional byte-compare).

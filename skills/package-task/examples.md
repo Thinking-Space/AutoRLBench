@@ -9,69 +9,67 @@ The scoring keys in this example (from `metric_key` down) are needed **only when
 ## Evaluation score only
 
 ```yaml
-source_workspace: /home/gaoyuan/verl
-output_dir: tasks/infrastructure/verl_moe_token_normalization
-task_id: verl_moe_token_normalization
-title: "MoE auxiliary gradients miss token normalization"
-type: infrastructure
-submitter_name: Yuan Gao
-submitter_github: Zaogezi
-model_name: Qwen/Qwen1.5-MoE-A2.7B-Chat
+source_workspace: /home/wuyuhao/trl
+output_dir: tasks/configuration/trl_grpo_checkpoint_temp_override
+task_id: trl_grpo_checkpoint_temp_override
+title: "Checkpoint generation defaults silently override GRPO rollout temperature"
+type: configuration
+submitter_name: YuHao Wu
+submitter_github: Wchanging
+model_name: Qwen/Qwen3-1.7B
 dataset_name: openai/gsm8k
-framework: verl
+framework: TRL
 algo: grpo
 
-git_repo: /home/gaoyuan/verl
+git_repo: /home/wuyuhao/trl
 buggy_commit: aaaa1111
 baseline_commit: bbbb2222
 ignore_hunks: []
 
-launch_script: scripts/train.sh
+launch_script: run_training.sh
 launch_args: []
 launch_env:
   WANDB_MODE: offline
-model_path: /workspace/models/Qwen1.5-MoE-A2.7B-Chat
-train_path: /workspace/data/gsm8k/train.parquet
-val_path: /workspace/data/gsm8k/validation64.parquet
+model_path: /workspace/model
+train_path: /workspace/data/train.parquet
+val_path: /workspace/data/test.parquet
 failure_logs:
-  - logs/train.log
-include_wandb: true
+  - experiment_logs/train.log
+include_wandb: false
 
-image: verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12
-gpus: 2
+image: vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12
+gpus: 1
 
 assets:
   - kind: hf
-    repo: Qwen/Qwen1.5-MoE-A2.7B-Chat
+    repo: Qwen/Qwen3-1.7B
     type: model
-    revision: ec052fda178e241c7c443468d2fa1db6618996be
-    dest: models/Qwen1.5-MoE-A2.7B-Chat
+    revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    dest: model
     why_this_path: >-
-      scripts/train.sh exports PYTHONPATH from $W and the resolved config
-      reads the model from $W/models/Qwen1.5-MoE-A2.7B-Chat, which prepare
-      fills.
+      run_training.sh passes --model model to train.py from
+      $AUTORLBENCH_WORKSPACE, where prepare.sh fetches the checkpoint.
   - kind: hf
     repo: openai/gsm8k
     type: dataset
     revision: 740312add88f781978c0658806c59bc2815b9866
-    dest: data/raw/gsm8k
+    dest: data
     why_this_path: >-
-      scripts/prepare_gsm8k.py converts the raw parquet into
-      data/gsm8k/{train,validation64}.parquet with a fixed 2026-seed split.
+      prepare.sh links the main parquet files to data/train.parquet and
+      data/test.parquet under $AUTORLBENCH_WORKSPACE, which train.py reads.
 
-metric_key: val-core/openai/gsm8k/acc/mean@1
-metric_source: wandb_history
-log_sample: '{"_step": 150, "val-core/openai/gsm8k/acc/mean@1": 0.0}'
-final_step: 150
-historical_final_baseline: "0"
-required_final_score: "0.4"
+metric_key: mean_unique_completion_ratio
+metric_source: metrics_rank0.jsonl
+log_sample: '{"step": 24, "train/unique_completion_ratio": 0.9518}'
+final_step: 24
+historical_final_baseline: "0.9518"
+required_final_score: "0.985"
 
 historical_eval_points:
-  - { step: 100, eval_score: 0.0 }
-  - { step: 150, eval_score: 0.0 }
+  - { step: 24, eval_score: 0.9518 }
 ```
 
-A `failure_reason` written from this diff would look like: `the per-token loss callback returns (loss, metrics) instead of the native (loss sum, token count, metrics), so MCore never normalizes the MoE z-loss gradients; final val-core is 0.0`. The exact wording follows the filtered diff.
+A `failure_reason` written from this diff would look like: `unmodified TRL calls model.generate without use_model_defaults=False under transformers 4.57.6, so Qwen3-1.7B's checkpoint generation_config silently overrides GRPOConfig temperature=1.0 and top_p=1.0 to 0.6 and 0.95 during rollout sampling; mean unique_completion_ratio ends at 0.9518 against 0.9987 in control and step-24 held-out accuracy at 69.5% vs 75.0%`. The exact wording follows the filtered diff.
 
 Each entry in `assets` becomes one `fetch_hf.py` call in `environment/prepare.sh`, with `$AUTORLBENCH_WORKSPACE/` prefixed to `dest`; `revision` becomes the pinned-sha comment next to the call. `why_this_path` becomes the comment in the script, because a wrong path only blows up midway through training.
 ## No scoring method given

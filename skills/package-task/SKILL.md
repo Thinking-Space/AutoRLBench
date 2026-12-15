@@ -26,7 +26,7 @@ Packages one faulty RL training run into `tasks/<type>/<task_id>/`, then creates
 
 Authoritative sources in the repo: `autorlbench/tasks/validator.py` (validation rules), `ENVIRONMENTS.md` (the eight fixed shared images).
 For finished tasks, see `tasks/reward/slime_retool_length_reward_bonus/` (issue + solution) and
-`tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask/` (issue only).
+`tasks/algorithm/trl_granite_gsm8k_grpo/` (issue only).
 
 ## Outputs
 
