@@ -42,7 +42,7 @@ const TEAM = [
     { name: 'Mingzhe Li', handle: 'Mubuky', affiliation: 'Fudan University, Shanghai Innovation Institute' },
     { name: 'Jiankai Sun', handle: 'Jiankai-Sun', affiliation: 'Independent Researcher' },
     { name: 'Jiaye Lin', handle: 'ljy2222', affiliation: 'Tsinghua University' },
-    { name: 'Gloria Tan', handle: 'gloriaowowo', affiliation: 'Independent Researcher' },
+    { name: 'Yuanyuan Tan', handle: 'gloriaowowo', affiliation: 'Independent Researcher' },
     { name: 'Zhizhou Wang', handle: 'Jeffjeno', affiliation: 'Southwest Jiaotong University' },
     { name: 'Tommaso Cerruti', handle: 'tommasocerruti', affiliation: 'Stanford University, ETH Zurich' },
     { name: 'YuHao Wu', handle: 'Wchanging', affiliation: 'Independent Researcher' },

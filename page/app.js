@@ -37,7 +37,7 @@ const LEADERBOARD_MODELS = [
     { model: 'Qwen4-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'GPT-6.2-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.2-Sol', agent: 'Codex', logo: 'openai' },
-    { model: 'DeepSeek-V4.1-Flash', agent: 'Dsh', logo: 'deepseek' },
+    { model: 'DeepSeek-V4.1-Flash-1017', agent: 'Dsh', logo: 'deepseek' },
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
     { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' }
 ];
@@ -204,12 +204,16 @@ function renderTaskCatalog() {
 
 const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
+function sortedLeaderboardRows() {
+    return leaderboardResults()
+        .map((result, index) => ({ ...result, overall: 100 * result.passed / result.total, index }))
+        .sort((a, b) => b.overall - a.overall || a.index - b.index);
+}
+
 function renderLeaderboard() {
     const mount = document.querySelector('.leaderboard-list');
     if (!mount) return;
-    const rows = leaderboardResults()
-        .map((result, index) => ({ ...result, overall: 100 * result.passed / result.total, index }))
-        .sort((a, b) => b.overall - a.overall || a.index - b.index);
+    const rows = sortedLeaderboardRows();
     if (!rows.length) {
         mount.innerHTML = '<tr><td colspan="7">Latest results could not be loaded. Please reload the page.</td></tr>';
         return;
@@ -242,7 +246,185 @@ function renderLeaderboard() {
         `}).join('');
 }
 
-function initLeaderboard() {}
+// Organization palette for the leaderboard score chart. Colors follow the
+// company of each model (matching the reference chart), so bars keep their
+// color when scores or ranks change.
+const MODEL_ORGS = {
+    anthropic: { name: 'Anthropic', color: '#BA5B3C' },
+    openai: { name: 'OpenAI', color: '#000000' },
+    googlegemini: { name: 'Google', color: '#1771E8' },
+    kimi: { name: 'Moonshot AI', color: '#002F5B' },
+    xai: { name: 'xAI', color: '#636363' },
+    glm: { name: 'Zhipu AI', color: '#141618' },
+    deepseek: { name: 'DeepSeek', color: '#3042D3' },
+    qwen: { name: 'Alibaba Qwen', color: '#615CED' },
+    hunyuan: { name: 'Tencent Hunyuan', color: '#00A3E0' }
+};
+
+const CHART_NS = 'http://www.w3.org/2000/svg';
+
+function svgNode(tag, attrs, parent) {
+    const node = document.createElementNS(CHART_NS, tag);
+    if (attrs) Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    if (parent) parent.appendChild(node);
+    return node;
+}
+
+function showLeaderboardTip(mount, row, org, ev) {
+    let tip = mount.querySelector('.chart-bar-tip');
+    if (!tip) {
+        tip = document.createElement('div');
+        tip.className = 'chart-bar-tip';
+        tip.setAttribute('role', 'tooltip');
+        mount.appendChild(tip);
+    }
+    tip.textContent = '';
+    const title = document.createElement('strong');
+    title.textContent = row.model;
+    const meta = document.createElement('span');
+    meta.textContent = `${org.name} · ${row.agent}`;
+    const overall = document.createElement('span');
+    overall.textContent = `Overall ${row.overall.toFixed(1)}% · ${row.passed}/${row.total} tasks`;
+    const levels = document.createElement('span');
+    levels.textContent = `Issue ${row.issue.toFixed(1)}% · Solution ${row.solution_tasks ? row.solution.toFixed(1) + '%' : '—'}`;
+    tip.append(title, meta, overall, levels);
+    tip.setAttribute('aria-hidden', 'false');
+    tip.classList.add('is-open');
+    const box = mount.getBoundingClientRect();
+    const tx = ev.clientX - box.left + mount.scrollLeft;
+    const ty = ev.clientY - box.top + mount.scrollTop;
+    const maxLeft = mount.scrollWidth - tip.offsetWidth - 8;
+    tip.style.left = Math.min(Math.max(tx + 14, 6), Math.max(maxLeft, 6)) + 'px';
+    tip.style.top = Math.max(ty - tip.offsetHeight - 12, 4) + 'px';
+}
+
+function hideLeaderboardTip(mount) {
+    const tip = mount.querySelector('.chart-bar-tip');
+    if (tip) {
+        tip.classList.remove('is-open');
+        tip.setAttribute('aria-hidden', 'true');
+    }
+}
+
+function renderLeaderboardChart() {
+    const mount = document.getElementById('leaderboard-chart');
+    if (!mount) return;
+    const rows = sortedLeaderboardRows();
+    if (!rows.length) return;
+
+    const W = 1000, H = 456;
+    const x0 = 84, x1 = 980, plotTop = 42, yBase = 296;
+    const plotW = x1 - x0, plotH = yBase - plotTop, maxScore = 60;
+    const y = value => yBase - (value / maxScore) * plotH;
+    const step = plotW / rows.length;
+    const barWidth = Math.min(step * 0.56, 48);
+    mount.textContent = '';
+    const chartLabel = 'Overall pass rate by model: ' + rows.map(row => `${row.model} ${row.overall.toFixed(1)}%`).join(', ');
+    mount.setAttribute('aria-label', chartLabel);
+
+    const svg = svgNode('svg', {
+        viewBox: `0 0 ${W} ${H}`,
+        role: 'img',
+        'aria-label': chartLabel,
+        preserveAspectRatio: 'xMidYMid meet'
+    }, mount);
+
+    [0, 10, 20, 30, 40, 50, 60].forEach(tick => {
+        svgNode('line', { x1: x0, y1: y(tick), x2: x1, y2: y(tick), class: 'lb-chart-grid' }, svg);
+        const label = svgNode('text', { x: x0 - 12, y: y(tick) + 4, class: 'lb-chart-axis', 'text-anchor': 'end' }, svg);
+        label.textContent = String(tick);
+    });
+    svgNode('line', { x1: x0, y1: yBase, x2: x1, y2: yBase, class: 'lb-chart-axis-line' }, svg);
+
+    rows.forEach((row, i) => {
+        const org = MODEL_ORGS[row.logo] || { name: row.logo || 'Other', color: '#243447' };
+        const cx = x0 + step * (i + 0.5);
+        const bx = cx - barWidth / 2;
+        const by = y(row.overall);
+        const delay = 80 + i * 70;
+
+        const col = svgNode('g', { class: 'lb-chart-col' }, svg);
+
+        const bh = Math.max(yBase - by, 0.5);
+        const radius = Math.min(4, barWidth / 2, bh / 2);
+        const bar = svgNode('path', {
+            d: `M ${bx} ${yBase} L ${bx} ${by + radius} Q ${bx} ${by} ${bx + radius} ${by}`
+                + ` L ${bx + barWidth - radius} ${by} Q ${bx + barWidth} ${by} ${bx + barWidth} ${by + radius}`
+                + ` L ${bx + barWidth} ${yBase} Z`,
+            fill: org.color, class: 'lb-chart-bar'
+        }, col);
+        bar.style.setProperty('--delay', `${delay}ms`);
+
+        const value = svgNode('text', {
+            x: cx, y: by - 10, class: 'lb-chart-value lb-chart-fade', 'text-anchor': 'middle'
+        }, col);
+        value.style.setProperty('--delay', `${delay + 220}ms`);
+        value.textContent = row.overall.toFixed(1);
+
+        const logo = svgNode('image', {
+            x: cx - 11, y: yBase + 14, width: 22, height: 22,
+            href: `images/logos/${row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
+            class: 'lb-chart-logo'
+        }, col);
+        logo.style.setProperty('--delay', `${delay + 80}ms`);
+
+        const anchorY = yBase + 48;
+        const label = svgNode('text', {
+            x: cx, y: anchorY, class: 'lb-chart-x-label', 'text-anchor': 'end',
+            transform: `rotate(-45 ${cx} ${anchorY})`
+        }, col);
+        const modelText = document.createElementNS(CHART_NS, 'tspan');
+        modelText.setAttribute('x', cx);
+        modelText.textContent = row.model;
+        const agentText = document.createElementNS(CHART_NS, 'tspan');
+        agentText.setAttribute('x', cx);
+        agentText.setAttribute('dy', '13');
+        agentText.setAttribute('class', 'lb-chart-x-agent');
+        agentText.textContent = `(${row.agent})`;
+        label.append(modelText, agentText);
+
+        const hit = svgNode('rect', {
+            x: x0 + step * i, y: plotTop, width: step, height: plotH,
+            fill: 'transparent', class: 'lb-chart-hit'
+        }, col);
+        const title = svgNode('title', {}, hit);
+        title.textContent = `${row.model} — ${row.overall.toFixed(1)}% overall`;
+        const show = ev => showLeaderboardTip(mount, row, org, ev);
+        hit.addEventListener('mouseenter', show);
+        hit.addEventListener('mousemove', show);
+        hit.addEventListener('mouseleave', () => hideLeaderboardTip(mount));
+    });
+}
+
+function initLeaderboardChart() {
+    const charts = [...document.querySelectorAll('.lb-score-chart')];
+    if (!charts.length) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+        charts.forEach(chart => chart.classList.add('is-visible'));
+        return;
+    }
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const chart = entry.target;
+            if (entry.isIntersecting) {
+                chart.classList.remove('is-reset');
+                requestAnimationFrame(() => chart.classList.add('is-visible'));
+            } else {
+                chart.classList.add('is-reset');
+                chart.classList.remove('is-visible');
+                void chart.offsetWidth;
+                chart.classList.remove('is-reset');
+            }
+        });
+    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    charts.forEach(chart => observer.observe(chart));
+}
+
+function initLeaderboard() {
+    renderLeaderboardChart();
+    initLeaderboardChart();
+}
 
 function initScrollMotion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

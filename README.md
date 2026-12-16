@@ -56,7 +56,7 @@ The public catalog contains 30 tasks. The leaderboard covers 52 Issue tasks and 
 | 4 | GPT-6-Astra | Codex | 25.0 % | 15.8 % | **22.5 %** |
 | 5 | GPT-6.1-Sol | Codex | 19.2 % | 21.1 % | **19.7 %** |
 | 6 | Claude-Fable-5.1 | Claude Code | 17.3 % | 15.8 % | **16.9 %** |
-| 6 | DeepSeek-V4.1-Flash | Dsh | 15.4 % | 21.1 % | **16.9 %** |
+| 6 | DeepSeek-V4.1-Flash-1017 | Dsh | 15.4 % | 21.1 % | **16.9 %** |
 | 8 | HY4 | Claude Code | 7.7 % | 31.6 % | **14.1 %** |
 | 9 | Qwen4-Max | Qwen Code | 7.7 % | 10.5 % | **8.5 %** |
 | 10 | Qwen3.8-Max | Qwen Code | 6.0 % | 11.1 % | **7.4 %** |

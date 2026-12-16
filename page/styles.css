@@ -4837,33 +4837,9 @@ body.home-page .tasks-grid { text-align: left; }
     body.home-page > section:not(.hero) { padding: 2.6rem 1.4rem 2.5rem; }
 }
 
-/* Leaderboard analysis charts — card shell mirrors .task-card */
-.lb-analysis {
-    margin-top: 3rem;
-}
-.lb-subtitle {
-    margin-bottom: 1.2rem;
-    color: var(--text-secondary);
-    font-family: 'SFMono-Regular', Consolas, monospace;
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-.lb-chart-row {
-    display: flex;
-    gap: 1.2rem;
-}
-/* flex-grow = image aspect ratio and flex-basis = image padding,
-   so both chart images render at the same height */
-.lb-chart-row .lb-chart {
-    flex-basis: 2rem;
-    min-width: 0;
-}
-.lb-chart {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
+/* Leaderboard score chart — card shell mirrors the task cards. */
+.lb-score-figure {
+    margin: 0 0 1.2rem;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -4871,41 +4847,96 @@ body.home-page .tasks-grid { text-align: left; }
     box-shadow: inset 0 1px 0 #ffffff, var(--shadow-xs);
     text-align: left;
 }
-.lb-chart-image {
-    box-sizing: border-box;
-    padding: 0.75rem 1rem;
-    background: #fcfcfb; /* matches the chart PNG background */
+.lb-score-chart {
+    position: relative;
+    overflow-x: auto;
+    padding: 0.9rem 0.6rem 0.2rem;
+    background: #fcfcfb;
 }
-.lb-chart-wide .lb-chart-image {
-    padding-top: 1.75rem;
-}
-.lb-chart-image img {
+.lb-score-chart svg {
     display: block;
     width: 100%;
     height: auto;
+    min-width: 760px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
 }
-.lb-chart figcaption {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1.2rem 1.3rem;
+.lb-score-figure figcaption {
+    padding: 1rem 1.3rem 1.1rem;
     border-top: 1px solid var(--border);
 }
-.lb-chart figcaption h4 {
-    margin: 0;
+.lb-score-figure figcaption h4 {
+    margin: 0 0 0.35rem;
     font-size: 0.95rem;
     font-weight: 600;
 }
-.lb-chart figcaption p {
+.lb-score-figure figcaption p {
     margin: 0;
     color: var(--text-secondary);
     font-size: 0.8rem;
     line-height: 1.45;
 }
-@media (max-width: 768px) {
-    .lb-chart-row { flex-direction: column; }
-    .lb-chart-row .lb-chart { flex: none !important; }
+.lb-chart-grid { stroke: #dce5e8; stroke-width: 1; }
+.lb-chart-axis-line { stroke: #afbbc0; stroke-width: 1; }
+.lb-chart-axis { fill: #53616b; font-size: 12px; font-variant-numeric: tabular-nums; }
+.lb-chart-value { fill: #243447; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.lb-chart-x-label { fill: #243447; font-size: 12px; font-weight: 500; }
+.lb-chart-x-agent { fill: #68727c; font-weight: 400; }
+.lb-chart-col > * { pointer-events: none; }
+.lb-chart-col .lb-chart-hit { pointer-events: all; cursor: default; }
+.lb-chart-col:hover .lb-chart-bar { filter: brightness(0.9); }
+/* Scroll-triggered entrance, matching the blog charts: marks start hidden
+   and animate in when the chart enters the viewport, replaying on re-entry. */
+.lb-score-chart .lb-chart-bar {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: scaleY(0);
+    transition: transform 0.72s cubic-bezier(0.22, 0.8, 0.2, 1), opacity 0.3s ease;
+    transition-delay: var(--delay, 0ms);
+}
+.lb-score-chart .lb-chart-fade {
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    transition-delay: var(--delay, 0ms);
+}
+.lb-score-chart .lb-chart-logo {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.35);
+    transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.2, 1), opacity 0.35s ease;
+    transition-delay: var(--delay, 0ms);
+}
+.lb-score-chart.is-visible .lb-chart-bar { opacity: 1; transform: scaleY(1); }
+.lb-score-chart.is-visible .lb-chart-fade { opacity: 1; }
+.lb-score-chart.is-visible .lb-chart-logo { opacity: 1; transform: scale(1); }
+.lb-score-chart.is-reset * { transition: none !important; }
+.lb-score-figure .chart-bar-tip {
+    position: absolute;
+    z-index: 6;
+    display: grid;
+    gap: 0.12rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(36, 52, 71, 0.22);
+    border-radius: 10px;
+    background: rgba(251, 250, 248, 0.98);
+    box-shadow: 0 10px 24px rgba(36, 52, 71, 0.16);
+    color: #243447;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-size: 0.78rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+.lb-score-figure .chart-bar-tip.is-open { opacity: 1; transform: translateY(0); }
+.lb-score-figure .chart-bar-tip strong { font-size: 0.82rem; letter-spacing: 0.02em; }
+.lb-score-figure .chart-bar-tip span { color: #53616b; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+    .lb-score-chart .lb-chart-bar,
+    .lb-score-chart .lb-chart-fade,
+    .lb-score-chart .lb-chart-logo { opacity: 1; transform: none; }
 }
 
 /* Contribute page: dated timeline, merged into the hero grid — it sits on its
