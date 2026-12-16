@@ -4939,6 +4939,81 @@ body.home-page .tasks-grid { text-align: left; }
     .lb-score-chart .lb-chart-logo { opacity: 1; transform: none; }
 }
 
+/* Pareto frontier scatter chart, placed below the leaderboard table. */
+.lb-pareto-figure { margin: 1.2rem 0 0; }
+.lb-pareto-chart { padding: 0.9rem 0.6rem 0.2rem; background: #fcfcfb; }
+.lb-pareto-plot { padding: 0; background: transparent; }
+.lb-pareto-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0 0.35rem 0.75rem;
+}
+.lb-pareto-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.lb-pareto-tab {
+    padding: 0.48rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #ffffff;
+    color: #243447;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.lb-pareto-tab:hover { border-color: var(--border-strong); }
+.lb-pareto-tab.is-active { background: #1d1d1b; border-color: #1d1d1b; color: #ffffff; }
+.lb-pareto-count {
+    color: #53616b;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.lb-pareto-grid-v { stroke: #e8eef1; stroke-width: 1; }
+.lb-pareto-frontier {
+    fill: none;
+    stroke: #243447;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    transition-delay: var(--delay, 0ms);
+}
+.lb-score-chart.is-visible .lb-pareto-frontier { opacity: 0.85; }
+.lb-pareto-fleet { stroke: #9aa5aa; stroke-width: 1; stroke-dasharray: 4 4; }
+.lb-pareto-fleet-label {
+    fill: #68727c;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-size: 11px;
+}
+.lb-pareto-point-label {
+    fill: #243447;
+    font-size: 12px;
+    font-weight: 500;
+    paint-order: stroke;
+    stroke: #fcfcfb;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+.lb-pareto-axis-title {
+    fill: #53616b;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-size: 12px;
+}
+.lb-pareto-empty {
+    fill: #68727c;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    font-size: 13px;
+}
+.lb-pareto-point > * { pointer-events: none; }
+.lb-pareto-point .lb-pareto-hit { pointer-events: all; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+    .lb-pareto-frontier { opacity: 0.85; }
+}
+
 /* Contribute page: dated timeline, merged into the hero grid — it sits on its
    own full-width row directly under the "How to submit" link / required card.
    The track spans the outer content column: the first dot sits on the left

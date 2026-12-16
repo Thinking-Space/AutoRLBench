@@ -29,14 +29,15 @@ const LEADERBOARD_MODELS = [
     { model: 'Claude-Fable-5.1', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'GLM-5.3', agent: 'Claude Code', logo: 'glm' },
     { model: 'DeepSeek-V4-Pro', agent: 'Claude Code', logo: 'deepseek' },
-    { model: 'Kimi-K3', agent: 'Claude Code', logo: 'kimi' },
     { model: 'Kimi-K3.1-Pro', agent: 'Claude Code', logo: 'kimi' },
+    { model: 'Kimi-K3', agent: 'Claude Code', logo: 'kimi' },
     { model: 'Gemini-4-Argon', agent: 'Claude Code', logo: 'googlegemini' },
     { model: 'Qwen3.8-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'Grok-4.7', agent: 'Grok Build', logo: 'xai' },
     { model: 'Qwen4-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'GPT-6.2-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.2-Sol', agent: 'Codex', logo: 'openai' },
+    { model: 'GPT-6.3-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'DeepSeek-V4.1-Flash-1017', agent: 'Dsh', logo: 'deepseek' },
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
     { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' }
@@ -206,8 +207,11 @@ const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
 function sortedLeaderboardRows() {
     return leaderboardResults()
-        .map((result, index) => ({ ...result, overall: 100 * result.passed / result.total, index }))
-        .sort((a, b) => b.overall - a.overall || a.index - b.index);
+        .map((result, index) => {
+            const overall = 100 * result.passed / result.total;
+            return { ...result, overall, rankKey: overall.toFixed(1), index };
+        })
+        .sort((a, b) => Number(b.rankKey) - Number(a.rankKey) || a.index - b.index);
 }
 
 function renderLeaderboard() {
@@ -222,10 +226,10 @@ function renderLeaderboard() {
     let prevScore = null;
     let prevRank = 0;
     mount.innerHTML = rows.map((result, position) => {
-        if (result.overall !== prevScore) {
+        if (result.rankKey !== prevScore) {
             displayedRank = position + 1;
             prevRank = displayedRank;
-            prevScore = result.overall;
+            prevScore = result.rankKey;
         } else {
             displayedRank = prevRank;
         }
@@ -396,6 +400,308 @@ function renderLeaderboardChart() {
     });
 }
 
+
+function trajectoryTimeStats() {
+    const runs = (window.AUTORLBENCH_RUNS || []).concat(window.AUTORLBENCH_RETRY_RUNS || []);
+    const acc = {};
+    runs.forEach(run => {
+        if (!run.model || !(run.durationMs > 0)) return;
+        const entry = acc[run.model] || (acc[run.model] = { total: 0, count: 0 });
+        entry.total += run.durationMs;
+        entry.count += 1;
+    });
+    const stats = {};
+    Object.entries(acc).forEach(([model, entry]) => {
+        stats[model] = { minutes: entry.total / entry.count / 60000, samples: entry.count, sampleLabel: 'trajectories' };
+    });
+    return stats;
+}
+
+function showParetoTip(mount, row, time, ev) {
+    let tip = mount.querySelector('.chart-bar-tip');
+    if (!tip) {
+        tip = document.createElement('div');
+        tip.className = 'chart-bar-tip';
+        tip.setAttribute('role', 'tooltip');
+        mount.appendChild(tip);
+    }
+    tip.textContent = '';
+    const org = MODEL_ORGS[row.logo] || { name: row.logo || 'Other' };
+    const title = document.createElement('strong');
+    title.textContent = row.model;
+    const meta = document.createElement('span');
+    meta.textContent = `${org.name} · ${row.agent}`;
+    const scores = document.createElement('span');
+    scores.textContent = `Overall ${row.overall.toFixed(1)}% · Issue ${row.issue.toFixed(1)}% · Solution ${row.solution_tasks ? row.solution.toFixed(1) + '%' : '—'}`;
+    const timing = document.createElement('span');
+    timing.textContent = `Avg wall-clock ${time.minutes.toFixed(1)} min · ${time.samples} ${time.sampleLabel}`;
+    tip.append(title, meta, scores, timing);
+    tip.setAttribute('aria-hidden', 'false');
+    tip.classList.add('is-open');
+    const box = mount.getBoundingClientRect();
+    const tx = ev.clientX - box.left + mount.scrollLeft;
+    const ty = ev.clientY - box.top + mount.scrollTop;
+    const maxLeft = mount.scrollWidth - tip.offsetWidth - 8;
+    tip.style.left = Math.min(Math.max(tx + 14, 6), Math.max(maxLeft, 6)) + 'px';
+    tip.style.top = Math.max(ty - tip.offsetHeight - 12, 4) + 'px';
+}
+
+function renderLeaderboardParetoChart() {
+    const mount = document.getElementById('leaderboard-pareto');
+    if (!mount) return;
+    const rows = sortedLeaderboardRows();
+    if (!rows.length) return;
+    const timeStats = trajectoryTimeStats();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const modes = [
+        { key: 'overall', label: 'Overall Pass', field: 'overall', axis: 'overall pass rate' },
+        { key: 'issue', label: 'Issue Pass', field: 'issue', axis: 'issue pass rate' },
+        { key: 'solution', label: 'Solution Pass', field: 'solution', axis: 'solution pass rate' }
+    ];
+    const state = { mode: 'overall' };
+
+    mount.textContent = '';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'lb-pareto-toolbar';
+    const tabs = document.createElement('div');
+    tabs.className = 'lb-pareto-tabs';
+    const tabButtons = {};
+    modes.forEach(mode => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'lb-pareto-tab' + (mode.key === state.mode ? ' is-active' : '');
+        button.textContent = mode.label;
+        button.dataset.mode = mode.key;
+        button.addEventListener('click', () => {
+            if (state.mode === mode.key) return;
+            state.mode = mode.key;
+            Object.entries(tabButtons).forEach(([key, node]) => node.classList.toggle('is-active', key === state.mode));
+            redraw(true);
+        });
+        tabButtons[mode.key] = button;
+        tabs.appendChild(button);
+    });
+    const count = document.createElement('span');
+    count.className = 'lb-pareto-count';
+    toolbar.append(tabs, count);
+    mount.append(toolbar);
+    const plot = document.createElement('div');
+    plot.className = 'lb-score-chart lb-pareto-plot';
+    mount.appendChild(plot);
+
+    function redraw(animate) {
+        hideLeaderboardTip(plot);
+        plot.querySelectorAll('svg').forEach(node => node.remove());
+        const mode = modes.find(item => item.key === state.mode);
+        const valueOf = row => {
+            if (mode.field === 'solution') return row.solution_tasks ? row.solution : null;
+            return row[mode.field];
+        };
+        const points = rows
+            .map(row => {
+                const value = valueOf(row);
+                const time = timeStats[row.model];
+                if (value == null || !time) return null;
+                return { row, value, time };
+            })
+            .filter(Boolean);
+        count.textContent = `Models (${points.length}/${rows.length})`;
+
+        const W = 1000, H = 540;
+        const plotLeft = 66, plotRight = 974, plotTop = 28, plotBottom = 430;
+        const plotW = plotRight - plotLeft, plotH = plotBottom - plotTop;
+        const maxScore = 60;
+        const xTicks = [
+            { time: 80, x: plotLeft },
+            // Manually compress the 80→40 and 40→20 min spans.
+            { time: 40, x: plotLeft + plotW * 0.17 },
+            { time: 20, x: plotLeft + plotW * 0.34 },
+            { time: 10, x: plotRight }
+        ];
+        const xTime = minutes => {
+            const t = Math.min(Math.max(minutes, 10), 80);
+            for (let i = 0; i < xTicks.length - 1; i++) {
+                const left = xTicks[i], right = xTicks[i + 1];
+                if (t <= left.time && t >= right.time) {
+                    const frac = (Math.log(left.time) - Math.log(t)) / (Math.log(left.time) - Math.log(right.time));
+                    return left.x + frac * (right.x - left.x);
+                }
+            }
+            return t >= 80 ? xTicks[0].x : xTicks[xTicks.length - 1].x;
+        };
+        const yScore = value => plotBottom - (Math.max(0, Math.min(value, maxScore)) / maxScore) * plotH;
+        const labelText = `Pareto frontier, ${mode.axis}: ` + points.slice().sort((a, b) => b.value - a.value)
+            .map(point => `${point.row.model} ${point.value.toFixed(1)}% at ${point.time.minutes.toFixed(1)} min`).join(', ');
+        plot.setAttribute('aria-label', labelText);
+        const svg = svgNode('svg', {
+            viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': labelText,
+            preserveAspectRatio: 'xMidYMid meet'
+        }, plot);
+
+        [0, 10, 20, 30, 40, 50, 60].forEach(tick => {
+            svgNode('line', { x1: plotLeft, y1: yScore(tick), x2: plotRight, y2: yScore(tick), class: 'lb-chart-grid' }, svg);
+            const label = svgNode('text', { x: plotLeft - 12, y: yScore(tick) + 4, class: 'lb-chart-axis', 'text-anchor': 'end' }, svg);
+            label.textContent = `${tick}%`;
+        });
+        xTicks.forEach(tick => {
+            const xx = tick.x;
+            svgNode('line', { x1: xx, y1: plotTop, x2: xx, y2: plotBottom, class: 'lb-pareto-grid-v' }, svg);
+            const label = svgNode('text', { x: xx, y: plotBottom + 42, class: 'lb-chart-axis', 'text-anchor': 'middle' }, svg);
+            label.textContent = `${tick.time} min`;
+        });
+        svgNode('line', { x1: plotLeft, y1: plotBottom, x2: plotRight, y2: plotBottom, class: 'lb-chart-axis-line' }, svg);
+        const yTitle = svgNode('text', {
+            x: 18, y: plotTop + plotH / 2, class: 'lb-pareto-axis-title', 'text-anchor': 'middle',
+            transform: `rotate(-90 18 ${plotTop + plotH / 2})`
+        }, svg);
+        yTitle.textContent = mode.axis;
+        const xTitle = svgNode('text', {
+            x: (plotLeft + plotRight) / 2, y: plotBottom + 72, class: 'lb-pareto-axis-title', 'text-anchor': 'middle'
+        }, svg);
+        xTitle.textContent = 'avg agent wall-clock per rollout (log)';
+
+        if (!points.length) {
+            const empty = svgNode('text', {
+                x: (plotLeft + plotRight) / 2, y: (plotTop + plotBottom) / 2, class: 'lb-pareto-empty', 'text-anchor': 'middle'
+            }, svg);
+            empty.textContent = 'No models selected';
+        } else {
+            const mean = points.reduce((sum, point) => sum + point.value, 0) / points.length;
+            const meanLine = svgNode('line', {
+                x1: plotLeft, y1: yScore(mean), x2: plotRight, y2: yScore(mean),
+                class: 'lb-pareto-fleet lb-chart-fade'
+            }, svg);
+            meanLine.style.setProperty('--delay', '140ms');
+            const meanLabel = svgNode('text', {
+                x: plotRight - 4, y: yScore(mean) - 6, class: 'lb-pareto-fleet-label lb-chart-fade', 'text-anchor': 'end'
+            }, svg);
+            meanLabel.style.setProperty('--delay', '180ms');
+            meanLabel.textContent = `mean ${mean.toFixed(1)}%`;
+
+            const frontier = points.filter(point => !points.some(other => other !== point
+                && other.time.minutes <= point.time.minutes && other.value >= point.value
+                && (other.time.minutes < point.time.minutes || other.value > point.value)))
+                .sort((a, b) => b.time.minutes - a.time.minutes);
+            if (frontier.length >= 2) {
+                const d = frontier.map((point, index) => `${index ? 'L' : 'M'}${xTime(point.time.minutes).toFixed(1)},${yScore(point.value).toFixed(1)}`).join(' ');
+                const path = svgNode('path', { d, class: 'lb-pareto-frontier' }, svg);
+                path.style.setProperty('--delay', '260ms');
+            }
+
+            const coords = points.map(point => ({ ...point, x: xTime(point.time.minutes), y: yScore(point.value) }));
+            const logoSize = 20, half = logoSize / 2;
+            for (let round = 0; round < 24; round++) {
+                let moved = false;
+                for (let a = 0; a < coords.length; a++) {
+                    for (let b = a + 1; b < coords.length; b++) {
+                        const p = coords[a], q = coords[b];
+                        const dx = q.x - p.x, dy = q.y - p.y;
+                        if (Math.abs(dx) >= logoSize || Math.abs(dy) >= logoSize) continue;
+                        const gapX = (logoSize - Math.abs(dx)) / 2;
+                        const gapY = (logoSize - Math.abs(dy)) / 2;
+                        if (gapX <= gapY) {
+                            const s = dx >= 0 ? 1 : -1;
+                            p.x -= s * gapX; q.x += s * gapX;
+                        } else {
+                            const s = dy >= 0 ? 1 : -1;
+                            p.y -= s * gapY; q.y += s * gapY;
+                        }
+                        moved = true;
+                    }
+                }
+                coords.forEach(point => {
+                    point.x = Math.max(plotLeft + half + 1, Math.min(plotRight - half - 1, point.x));
+                    point.y = Math.max(plotTop + half + 1, Math.min(plotBottom - half - 1, point.y));
+                });
+                if (!moved) break;
+            }
+            const logoBoxes = coords.map(point => ({ x: point.x - half - 1, y: point.y - half - 1, w: logoSize + 2, h: logoSize + 2 }));
+            const placed = [];
+            const intersects = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+            const labelBottom = plotBottom + 18;
+            const insidePlot = box => box.x >= plotLeft + 2 && box.x + box.w <= plotRight - 2 && box.y >= plotTop + 2 && box.y + box.h <= labelBottom;
+            const measureCanvas = document.createElement('canvas');
+            const measureCtx = measureCanvas.getContext('2d');
+            const labelWidth = text => {
+                let measured = 0;
+                if (measureCtx) {
+                    measureCtx.font = "500 12px -apple-system, BlinkMacSystemFont, 'Inter', sans-serif";
+                    measured = measureCtx.measureText(text).width;
+                }
+                return Math.max(32, Math.ceil(text.length * 6.5 + 4), Math.ceil(measured) + 3);
+            };
+            [...coords].sort((a, b) => a.y - b.y || a.x - b.x).forEach(point => {
+                const w = Math.max(32, labelWidth(point.row.model)), h = 15;
+                const gap = half + 4;
+                const make = (lx, ly, anchor) => ({
+                    lx, ly, anchor,
+                    box: { x: anchor === 'start' ? lx : anchor === 'end' ? lx - w : lx - w / 2, y: ly - 11, w, h }
+                });
+                const candidates = [
+                    make(point.x + gap, point.y + 4, 'start'),
+                    make(point.x - gap, point.y + 4, 'end'),
+                    make(point.x, point.y - half - 5, 'middle'),
+                    make(point.x, point.y + half + 10, 'middle'),
+                    make(point.x + gap, point.y - half + 1, 'start'),
+                    make(point.x + gap, point.y + half + 10, 'start'),
+                    make(point.x - gap, point.y - half + 1, 'end'),
+                    make(point.x - gap, point.y + half + 10, 'end'),
+                    make(point.x, point.y - half - 20, 'middle'),
+                    make(point.x, point.y + half + 24, 'middle'),
+                    make(point.x + gap, point.y - half - 14, 'start'),
+                    make(point.x + gap, point.y + half + 24, 'start'),
+                    make(point.x - gap, point.y - half - 14, 'end'),
+                    make(point.x - gap, point.y + half + 24, 'end')
+                ];
+                const hits = box => {
+                    const logoHits = logoBoxes.filter(other => intersects(box, other)).length;
+                    const labelHits = placed.filter(other => intersects(box, other)).length;
+                    return { total: logoHits + labelHits, cost: logoHits * 3 + labelHits };
+                };
+                const cost = candidate => (insidePlot(candidate.box) ? 0 : 10) + hits(candidate.box).cost;
+                const spot = candidates.find(candidate => insidePlot(candidate.box) && hits(candidate.box).total === 0)
+                    || candidates.slice().sort((a, b) => cost(a) - cost(b))[0];
+                placed.push(spot.box);
+                point.labelX = spot.lx; point.labelY = spot.ly; point.anchor = spot.anchor;
+            });
+            coords.forEach((point, index) => {
+                const delay = 80 + index * 55;
+                const group = svgNode('g', { class: 'lb-pareto-point' }, svg);
+                const logo = svgNode('image', {
+                    x: point.x - half, y: point.y - half, width: logoSize, height: logoSize,
+                    href: `images/logos/${point.row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
+                    class: 'lb-chart-logo'
+                }, group);
+                logo.style.setProperty('--delay', `${delay}ms`);
+                const label = svgNode('text', {
+                    x: point.labelX, y: point.labelY, class: 'lb-pareto-point-label lb-chart-fade',
+                    'text-anchor': point.anchor
+                }, group);
+                label.style.setProperty('--delay', `${delay + 160}ms`);
+                label.textContent = point.row.model;
+                const hit = svgNode('circle', {
+                    cx: point.x, cy: point.y, r: half + 4, fill: 'transparent', class: 'lb-pareto-hit'
+                }, group);
+                const title = svgNode('title', {}, hit);
+                title.textContent = `${point.row.model} — ${point.value.toFixed(1)}% at ${point.time.minutes.toFixed(1)} min`;
+                const show = ev => showParetoTip(plot, point.row, point.time, ev);
+                hit.addEventListener('mouseenter', show);
+                hit.addEventListener('mousemove', show);
+                hit.addEventListener('mouseleave', () => hideLeaderboardTip(plot));
+            });
+        }
+        if (animate && !reduced && plot.classList.contains('is-visible')) {
+            plot.classList.add('is-reset');
+            plot.classList.remove('is-visible');
+            void plot.offsetWidth;
+            plot.classList.remove('is-reset');
+            requestAnimationFrame(() => plot.classList.add('is-visible'));
+        }
+    }
+
+    redraw(false);
+}
+
 function initLeaderboardChart() {
     const charts = [...document.querySelectorAll('.lb-score-chart')];
     if (!charts.length) return;
@@ -423,6 +729,7 @@ function initLeaderboardChart() {
 
 function initLeaderboard() {
     renderLeaderboardChart();
+    renderLeaderboardParetoChart();
     initLeaderboardChart();
 }
 
