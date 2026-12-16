@@ -1,0 +1,25 @@
+task_id: trl_opsd_judge_kl_drift
+category: configuration
+framework: TRL 0.27.0 + vLLM 0.24.0
+launch_script: launch.sh
+model: Qwen3.5-4B
+dataset: HelpSteer3 preference/validation pilot
+algo: OPSD
+expected_verdict: unhealthy
+evidence_kind: historical_paired_run
+eval_metric_key: kl_reduction_from_initial
+last_eval_step: 7
+runs_per_side: 1
+seed: 42
+causes:
+  - path: config.json:objective.tau
+    kind: hparam
+    observed: "1e-6; upper cap on signed vocabulary terms before summation"
+    expected: "null; uncapped full-vocabulary forward KL"
+key_files:
+  - config.json
+  - objective.py
+external_assets_not_in_git:
+  - "Qwen/Qwen3.5-4B @ 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  - "nvidia/HelpSteer3 @ f6d145777bcbde96137596340fab89793acd1031"
+  - "Verified json5 0.17.3, json_repair 0.64.10, fla-core 0.4.1 wheels"
