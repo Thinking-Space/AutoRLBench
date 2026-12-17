@@ -28,6 +28,7 @@ const LEADERBOARD_MODELS = [
     { model: 'GPT-6.1-Sol', agent: 'Codex', logo: 'openai' },
     { model: 'Claude-Fable-5.1', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'GLM-5.3', agent: 'Claude Code', logo: 'glm' },
+    { model: 'GLM-5.4', agent: 'Claude Code', logo: 'glm' },
     { model: 'DeepSeek-V4-Pro', agent: 'Claude Code', logo: 'deepseek' },
     { model: 'Kimi-K3.1-Pro', agent: 'Claude Code', logo: 'kimi' },
     { model: 'Kimi-K3', agent: 'Claude Code', logo: 'kimi' },
@@ -35,10 +36,12 @@ const LEADERBOARD_MODELS = [
     { model: 'Qwen3.8-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'Grok-4.7', agent: 'Grok Build', logo: 'xai' },
     { model: 'Qwen4-Max', agent: 'Qwen Code', logo: 'qwen' },
+    { model: 'MiniMax-M4', agent: 'Minimax Code', logo: 'minimax' },
     { model: 'GPT-6.2-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.2-Sol', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.3-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'DeepSeek-V4.1-Flash-1017', agent: 'Dsh', logo: 'deepseek' },
+    { model: 'DeepSeek-V4.1-Flash-1214', agent: 'Dsh', logo: 'deepseek' },
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
     { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' }
 ];
@@ -262,6 +265,7 @@ const MODEL_ORGS = {
     glm: { name: 'Zhipu AI', color: '#141618' },
     deepseek: { name: 'DeepSeek', color: '#3042D3' },
     qwen: { name: 'Alibaba Qwen', color: '#615CED' },
+    minimax: { name: 'MiniMax', color: '#E73562' },
     hunyuan: { name: 'Tencent Hunyuan', color: '#00A3E0' }
 };
 
