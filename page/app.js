@@ -38,8 +38,8 @@ const LEADERBOARD_MODELS = [
     { model: 'GPT-6.2-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.2-Sol', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.3-Astra', agent: 'Codex', logo: 'openai' },
-    { model: 'DeepSeek-V4.1-Flash-1017', agent: 'Dsh', logo: 'deepseek' },
-    { model: 'DeepSeek-V4.1-Flash-1214', agent: 'Dsh', logo: 'deepseek' },
+    { model: 'DeepSeek-V4.1-Flash-1017', agent: 'DeepSeek Harness', logo: 'deepseek' },
+    { model: 'DeepSeek-V4.1-Flash-1214', agent: 'DeepSeek Harness', logo: 'deepseek' },
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
     { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' }
 ];

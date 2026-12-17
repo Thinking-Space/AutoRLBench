@@ -143,7 +143,7 @@ window.AUTORLBENCH_RESULTS = {
     },
     {
       "model": "DeepSeek-V4.1-Flash-1017",
-      "agent": "Dsh",
+      "agent": "DeepSeek Harness",
       "issue_pass": 8,
       "issue_tasks": 53,
       "solution_pass": 4,
@@ -155,7 +155,7 @@ window.AUTORLBENCH_RESULTS = {
     },
     {
       "model": "DeepSeek-V4.1-Flash-1214",
-      "agent": "Dsh",
+      "agent": "DeepSeek Harness",
       "issue_pass": 7,
       "issue_tasks": 53,
       "solution_pass": 4,
