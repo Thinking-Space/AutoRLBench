@@ -515,9 +515,9 @@ function renderLeaderboardParetoChart() {
         const maxScore = 60;
         const xTicks = [
             { time: 80, x: plotLeft },
-            // Manually compress the 80→40 and 40→20 min spans.
-            { time: 40, x: plotLeft + plotW * 0.17 },
-            { time: 20, x: plotLeft + plotW * 0.34 },
+            // Keep the 40 min gridline as a quiet reference without a label.
+            { time: 40, x: plotLeft + plotW * 0.14, label: false },
+            { time: 20, x: plotLeft + plotW * 0.28 },
             { time: 10, x: plotRight }
         ];
         const xTime = minutes => {
@@ -548,9 +548,12 @@ function renderLeaderboardParetoChart() {
         xTicks.forEach(tick => {
             const xx = tick.x;
             svgNode('line', { x1: xx, y1: plotTop, x2: xx, y2: plotBottom, class: 'lb-pareto-grid-v' }, svg);
+            if (tick.label === false) return;
+            svgNode('line', { x1: xx, y1: plotBottom, x2: xx, y2: plotBottom + 6, class: 'lb-pareto-tick' }, svg);
             const label = svgNode('text', { x: xx, y: plotBottom + 42, class: 'lb-chart-axis', 'text-anchor': 'middle' }, svg);
             label.textContent = `${tick.time} min`;
         });
+        svgNode('line', { x1: plotLeft, y1: plotTop, x2: plotLeft, y2: plotBottom, class: 'lb-chart-axis-line' }, svg);
         svgNode('line', { x1: plotLeft, y1: plotBottom, x2: plotRight, y2: plotBottom, class: 'lb-chart-axis-line' }, svg);
         const yTitle = svgNode('text', {
             x: 18, y: plotTop + plotH / 2, class: 'lb-pareto-axis-title', 'text-anchor': 'middle',
@@ -586,21 +589,23 @@ function renderLeaderboardParetoChart() {
                 .sort((a, b) => b.time.minutes - a.time.minutes);
             if (frontier.length >= 2) {
                 const d = frontier.map((point, index) => `${index ? 'L' : 'M'}${xTime(point.time.minutes).toFixed(1)},${yScore(point.value).toFixed(1)}`).join(' ');
+                const halo = svgNode('path', { d, class: 'lb-pareto-frontier-halo lb-chart-fade' }, svg);
+                halo.style.setProperty('--delay', '220ms');
                 const path = svgNode('path', { d, class: 'lb-pareto-frontier' }, svg);
-                path.style.setProperty('--delay', '260ms');
+                path.style.setProperty('--delay', '280ms');
             }
 
             const coords = points.map(point => ({ ...point, x: xTime(point.time.minutes), y: yScore(point.value) }));
-            const logoSize = 20, half = logoSize / 2;
-            for (let round = 0; round < 24; round++) {
+            const logoSize = 20, badgeSize = 26, badgeRadius = badgeSize / 2;
+            for (let round = 0; round < 28; round++) {
                 let moved = false;
                 for (let a = 0; a < coords.length; a++) {
                     for (let b = a + 1; b < coords.length; b++) {
                         const p = coords[a], q = coords[b];
                         const dx = q.x - p.x, dy = q.y - p.y;
-                        if (Math.abs(dx) >= logoSize || Math.abs(dy) >= logoSize) continue;
-                        const gapX = (logoSize - Math.abs(dx)) / 2;
-                        const gapY = (logoSize - Math.abs(dy)) / 2;
+                        if (Math.abs(dx) >= badgeSize || Math.abs(dy) >= badgeSize) continue;
+                        const gapX = (badgeSize - Math.abs(dx)) / 2;
+                        const gapY = (badgeSize - Math.abs(dy)) / 2;
                         if (gapX <= gapY) {
                             const s = dx >= 0 ? 1 : -1;
                             p.x -= s * gapX; q.x += s * gapX;
@@ -612,15 +617,15 @@ function renderLeaderboardParetoChart() {
                     }
                 }
                 coords.forEach(point => {
-                    point.x = Math.max(plotLeft + half + 1, Math.min(plotRight - half - 1, point.x));
-                    point.y = Math.max(plotTop + half + 1, Math.min(plotBottom - half - 1, point.y));
+                    point.x = Math.max(plotLeft + badgeRadius + 1, Math.min(plotRight - badgeRadius - 1, point.x));
+                    point.y = Math.max(plotTop + badgeRadius + 1, Math.min(plotBottom - badgeRadius - 1, point.y));
                 });
                 if (!moved) break;
             }
-            const logoBoxes = coords.map(point => ({ x: point.x - half - 1, y: point.y - half - 1, w: logoSize + 2, h: logoSize + 2 }));
+            const logoBoxes = coords.map(point => ({ x: point.x - badgeRadius - 1, y: point.y - badgeRadius - 1, w: badgeSize + 2, h: badgeSize + 2 }));
             const placed = [];
             const intersects = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-            const labelBottom = plotBottom + 18;
+            const labelBottom = plotBottom - 2;
             const insidePlot = box => box.x >= plotLeft + 2 && box.x + box.w <= plotRight - 2 && box.y >= plotTop + 2 && box.y + box.h <= labelBottom;
             const measureCanvas = document.createElement('canvas');
             const measureCtx = measureCanvas.getContext('2d');
@@ -632,45 +637,56 @@ function renderLeaderboardParetoChart() {
                 }
                 return Math.max(32, Math.ceil(text.length * 6.5 + 4), Math.ceil(measured) + 3);
             };
-            [...coords].sort((a, b) => a.y - b.y || a.x - b.x).forEach(point => {
+            [...coords].sort((a, b) => b.y - a.y || a.x - b.x).forEach(point => {
                 const w = Math.max(32, labelWidth(point.row.model)), h = 15;
-                const gap = half + 4;
+                const gap = badgeRadius + 4;
                 const make = (lx, ly, anchor) => ({
                     lx, ly, anchor,
                     box: { x: anchor === 'start' ? lx : anchor === 'end' ? lx - w : lx - w / 2, y: ly - 11, w, h }
                 });
-                const candidates = [
-                    make(point.x + gap, point.y + 4, 'start'),
-                    make(point.x - gap, point.y + 4, 'end'),
-                    make(point.x, point.y - half - 5, 'middle'),
-                    make(point.x, point.y + half + 10, 'middle'),
-                    make(point.x + gap, point.y - half + 1, 'start'),
-                    make(point.x + gap, point.y + half + 10, 'start'),
-                    make(point.x - gap, point.y - half + 1, 'end'),
-                    make(point.x - gap, point.y + half + 10, 'end'),
-                    make(point.x, point.y - half - 20, 'middle'),
-                    make(point.x, point.y + half + 24, 'middle'),
-                    make(point.x + gap, point.y - half - 14, 'start'),
-                    make(point.x + gap, point.y + half + 24, 'start'),
-                    make(point.x - gap, point.y - half - 14, 'end'),
-                    make(point.x - gap, point.y + half + 24, 'end')
-                ];
+                const yOffsets = [4, -badgeRadius - 5, badgeRadius + 13, -badgeRadius - 21, badgeRadius + 29, -badgeRadius - 37, badgeRadius + 45];
+                const xStartOffsets = [gap, gap + 36, gap + 78, gap + 124, gap + 172];
+                const candidates = [];
+                xStartOffsets.forEach(dx => yOffsets.forEach(dy => candidates.push(make(point.x + dx, point.y + dy, 'start'))));
+                xStartOffsets.forEach(dx => yOffsets.forEach(dy => candidates.push(make(point.x - dx, point.y + dy, 'end'))));
+                [0, 36, -36, 78, -78].forEach(dx => yOffsets.forEach(dy => candidates.push(make(point.x + dx, point.y + dy, 'middle'))));
                 const hits = box => {
                     const logoHits = logoBoxes.filter(other => intersects(box, other)).length;
                     const labelHits = placed.filter(other => intersects(box, other)).length;
                     return { total: logoHits + labelHits, cost: logoHits * 3 + labelHits };
                 };
-                const cost = candidate => (insidePlot(candidate.box) ? 0 : 10) + hits(candidate.box).cost;
-                const spot = candidates.find(candidate => insidePlot(candidate.box) && hits(candidate.box).total === 0)
-                    || candidates.slice().sort((a, b) => cost(a) - cost(b))[0];
+                const distance = box => {
+                    const dx = Math.max(box.x - point.x, 0, point.x - (box.x + box.w));
+                    const dy = Math.max(box.y - point.y, 0, point.y - (box.y + box.h));
+                    return Math.hypot(dx, dy);
+                };
+                const rank = candidate => {
+                    const h = hits(candidate.box);
+                    return (insidePlot(candidate.box) ? 0 : 1e6) + h.total * 1e4 + h.cost * 100 + distance(candidate.box);
+                };
+                const spot = candidates.slice().sort((a, b) => rank(a) - rank(b))[0];
                 placed.push(spot.box);
                 point.labelX = spot.lx; point.labelY = spot.ly; point.anchor = spot.anchor;
+                const bx = Math.max(spot.box.x, Math.min(point.x, spot.box.x + spot.box.w));
+                const by = Math.max(spot.box.y, Math.min(point.y, spot.box.y + spot.box.h));
+                const dist = Math.hypot(bx - point.x, by - point.y);
+                if (dist > badgeRadius + 5) {
+                    point.leader = {
+                        x1: point.x + (bx - point.x) / dist * (badgeRadius + 1),
+                        y1: point.y + (by - point.y) / dist * (badgeRadius + 1),
+                        x2: bx, y2: by
+                    };
+                }
             });
             coords.forEach((point, index) => {
                 const delay = 80 + index * 55;
                 const group = svgNode('g', { class: 'lb-pareto-point' }, svg);
+                const badge = svgNode('circle', {
+                    cx: point.x, cy: point.y, r: badgeRadius, class: 'lb-pareto-badge lb-chart-fade'
+                }, group);
+                badge.style.setProperty('--delay', `${delay}ms`);
                 const logo = svgNode('image', {
-                    x: point.x - half, y: point.y - half, width: logoSize, height: logoSize,
+                    x: point.x - logoSize / 2, y: point.y - logoSize / 2, width: logoSize, height: logoSize,
                     href: `images/logos/${point.row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
                     class: 'lb-chart-logo'
                 }, group);
@@ -682,7 +698,7 @@ function renderLeaderboardParetoChart() {
                 label.style.setProperty('--delay', `${delay + 160}ms`);
                 label.textContent = point.row.model;
                 const hit = svgNode('circle', {
-                    cx: point.x, cy: point.y, r: half + 4, fill: 'transparent', class: 'lb-pareto-hit'
+                    cx: point.x, cy: point.y, r: badgeRadius + 3, fill: 'transparent', class: 'lb-pareto-hit'
                 }, group);
                 const title = svgNode('title', {}, hit);
                 title.textContent = `${point.row.model} — ${point.value.toFixed(1)}% at ${point.time.minutes.toFixed(1)} min`;

@@ -16,8 +16,8 @@ const TEAM = [
     { name: 'Yaohui Li', handle: 'lif1014', affiliation: 'Tsinghua University' },
     { name: 'Jiarui Yuan', handle: '1rubbishyuan', affiliation: 'Tsinghua University' },
     { name: 'Yuan Gao', handle: 'Zaogezi', affiliation: 'Tsinghua University' },
-    { name: 'Yicheng He', handle: 'hyc6666hyc', affiliation: 'Tsinghua University' },
     { name: 'Xin Huang', handle: 'NaCresp', affiliation: 'Tsinghua University' },
+    { name: 'Yicheng He', handle: 'hyc6666hyc', affiliation: 'Tsinghua University' },
     { name: 'Hao Peng', handle: 'h-peng17', affiliation: 'Tsinghua University' },
     { name: 'Zixuan Fu', handle: 'Zixuan-Fu', affiliation: 'Tsinghua University' },
     { name: 'Yaxuan Li', handle: 'YaxuanLi-cn', affiliation: 'Tsinghua University' },
@@ -25,41 +25,51 @@ const TEAM = [
     { name: 'Junlin Yang', handle: 'YangJL2003', affiliation: 'Tsinghua University' },
     { name: 'Jinyang Wu', handle: 'jinyangwu', affiliation: 'Tsinghua University' },
     { name: 'Shouzheng Huang', handle: 'Huangsz2021', affiliation: 'Independent Researcher' },
+    { name: 'Haoxuan Pan', handle: 'merak0514', affiliation: 'Tsinghua University' },
     
     // Contributors ranked by accepted task count
+    // 6 tasks
     { name: 'Maoqi Liu', handle: 'Estrellajer', affiliation: 'Independent Researcher' },
-    { name: 'Yong Yan', handle: 'RADLEWIS', affiliation: 'Tsinghua University' },
-    { name: 'Pengyi Li', handle: 'lipengyi0829', affiliation: 'FusionBrain Lab' },
+
+    // 3 tasks
     { name: 'Shulin Tian', handle: 'shulin16', affiliation: 'Nanyang Technological University' },
     { name: 'Lingfeng Jin', handle: 'LingFengJ', affiliation: 'ETH Zurich' },
     { name: 'Minchul Kang', handle: 'kangtegong', affiliation: 'Korea University' },
-    { name: 'Kaixiang Zhao', handle: 'kzhao5', affiliation: 'Brigham Young University' },
+    { name: 'Jiankai Sun', handle: 'Jiankai-Sun', affiliation: 'Independent Researcher' },
+    { name: 'Jianing Yin', handle: 'CatherineYin1213', affiliation: 'University of Pennsylvania' },
+
+    // 2 tasks
+    { name: 'Pengyi Li', handle: 'lipengyi0829', affiliation: 'FusionBrain Lab' },
     { name: 'Sikuan Yan', handle: 'yansikuan', affiliation: 'LMU Munich' },
-    { name: 'Haoyang Su', handle: 'Hoyant-Su', affiliation: 'Fudan University, Shanghai Innovation Institute' },
-    { name: 'Dengzhe Hou', handle: 'dengzhe-hou', affiliation: 'Tohoku University' },
     { name: 'Bo Chen', handle: 'bochencs', affiliation: 'University of Hong Kong' },
     { name: 'Ming Liu', handle: 'pkulium', affiliation: 'Iowa State University' },
     { name: 'Mingzhe Li', handle: 'Mubuky', affiliation: 'Fudan University, Shanghai Innovation Institute' },
-    { name: 'Jiankai Sun', handle: 'Jiankai-Sun', affiliation: 'Independent Researcher' },
     { name: 'Jiaye Lin', handle: 'ljy2222', affiliation: 'Tsinghua University' },
     { name: 'Yuanyuan Tan', handle: 'gloriaowowo', affiliation: 'Independent Researcher' },
-    { name: 'Zhizhou Wang', handle: 'Jeffjeno', affiliation: 'Southwest Jiaotong University' },
+
+    // 1 task
+    { name: 'Yong Yan', handle: 'RADLEWIS', affiliation: 'Tsinghua University' },
+    { name: 'Haoyang Su', handle: 'Hoyant-Su', affiliation: 'Fudan University, Shanghai Innovation Institute' },
     { name: 'Tommaso Cerruti', handle: 'tommasocerruti', affiliation: 'Stanford University, ETH Zurich' },
     { name: 'YuHao Wu', handle: 'Wchanging', affiliation: 'Independent Researcher' },
-    { name: 'Jialin Ren', handle: 'BugSmith', affiliation: 'Tsinghua University' },
     { name: 'Bingxu An', handle: 'Alstratic', affiliation: 'University of Chinese Academy of Sciences' },
     { name: 'Xuyang Yuan', handle: 'yuan-xuyang', affiliation: 'Shanghai Jiao Tong University' },
+    { name: 'Junwei He', handle: 'jweihe', affiliation: 'University of Chinese Academy of Sciences' },
+    { name: 'Xing Wang', handle: 'XWang20', affiliation: 'Tsinghua University' },
+    { name: 'Pengqi Sun', handle: 'PengqiSun', affiliation: 'THUNLP' },
+    { name: 'Xinyue Tan', handle: 'tanxy2024', affiliation: 'ShanghaiTech and THUNLP' },
+    { name: 'Lin Xu', handle: 'xvlincaigou', affiliation: 'Tsinghua University' },
+
+    // 0 tasks (no current accepted tasks; includes early contributors whose tasks were later retired)
+    { name: 'Kaixiang Zhao', handle: 'kzhao5', affiliation: 'Brigham Young University' },
+    { name: 'Dengzhe Hou', handle: 'dengzhe-hou', affiliation: 'Tohoku University' },
+    { name: 'Zhizhou Wang', handle: 'Jeffjeno', affiliation: 'Southwest Jiaotong University' },
+    { name: 'Jialin Ren', handle: 'BugSmith', affiliation: 'Tsinghua University' },
     { name: 'Ruijia Zhang', handle: 'Richard-ZZZ', affiliation: 'Johns Hopkins University' },
     { name: 'Ziqi Zhou', handle: 'ziqi-zhou02', affiliation: 'Duke University' },
-    { name: 'Junwei He', handle: 'jweihe', affiliation: 'University of Chinese Academy of Sciences' },
     { name: 'Qingle Liu', handle: 'Aoraku', affiliation: 'Tsinghua University' },
-    { name: 'Xing Wang', handle: 'XWang20', affiliation: 'Tsinghua University' },
-
-    // Early contributors whose tasks were later retired, by accepted count
-    { name: 'Jianing Yin', handle: 'CatherineYin1213', affiliation: 'University of Pennsylvania' },
     { name: 'Purva Chiniya', handle: 'PurvaChiniya', affiliation: 'Independent Researcher' },
     { name: 'Yaolun Zhang', handle: 'Mercury7353', affiliation: 'Oregon State University' },
-    { name: 'Haoxuan Pan', handle: 'merak0514', affiliation: 'Tsinghua University' },
     { name: 'Pengcheng Huang', handle: 'passionate11', affiliation: 'Northeastern University' },
     { name: 'Qingfeng He', handle: 'heqf21', affiliation: 'Tsinghua University' },
     { name: 'Yanzhou Yang', handle: 'enjoythelogic-cloud', affiliation: 'Tsinghua University' },
