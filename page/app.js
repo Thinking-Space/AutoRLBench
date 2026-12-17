@@ -32,8 +32,6 @@ const LEADERBOARD_MODELS = [
     { model: 'DeepSeek-V4-Pro', agent: 'Claude Code', logo: 'deepseek' },
     { model: 'Kimi-K3.1-Pro', agent: 'Claude Code', logo: 'kimi' },
     { model: 'Kimi-K3', agent: 'Claude Code', logo: 'kimi' },
-    { model: 'Gemini-4-Argon', agent: 'Claude Code', logo: 'googlegemini' },
-    { model: 'Qwen3.8-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'Grok-4.7', agent: 'Grok Build', logo: 'xai' },
     { model: 'Qwen4-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'MiniMax-M4', agent: 'Minimax Code', logo: 'minimax' },

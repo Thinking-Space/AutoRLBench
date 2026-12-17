@@ -90,8 +90,7 @@
     }
 
     function displayModelName(name) {
-        const value = String(name || '—');
-        return /qwen[- ]?3\.8[- ]?max/i.test(value) ? 'Qwen3.8-Max' : value;
+        return String(name || '—');
     }
 
     /* ---- Trace indexing --------------------------------------------- */

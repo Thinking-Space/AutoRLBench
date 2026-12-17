@@ -42,13 +42,11 @@
 | 11 | GLM-5.4 | Claude Code | 9.4 % | 15.8 % | **11.1 %** |
 | 12 | Qwen4-Max | Qwen Code | 7.5 % | 10.5 % | **8.3 %** |
 | 12 | MiniMax-M4 | Minimax Code | 5.7 % | 15.8 % | **8.3 %** |
-| 14 | Qwen3.8-Max | Qwen Code | 5.9 % | 11.1 % | **7.2 %** |
-| 15 | Gemini-4-Argon | Claude Code | 3.2 % | 14.3 % | **6.7 %** |
-| 16 | GLM-5.3 | Claude Code | 3.8 % | 10.5 % | **5.6 %** |
-| 17 | Grok-4.7 | Grok Build | 1.9 % | 5.3 % | **2.8 %** |
-| 18 | DeepSeek-V4-Pro | Claude Code | 1.9 % | 0.0 % | **1.4 %** |
-| 18 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
-| 18 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 14 | GLM-5.3 | Claude Code | 3.8 % | 10.5 % | **5.6 %** |
+| 15 | Grok-4.7 | Grok Build | 1.9 % | 5.3 % | **2.8 %** |
+| 16 | DeepSeek-V4-Pro | Claude Code | 1.9 % | 0.0 % | **1.4 %** |
+| 16 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
+| 16 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
 
 
 
