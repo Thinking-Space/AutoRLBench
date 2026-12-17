@@ -1,0 +1,37 @@
+{
+  "source": {
+    "upstream": "huggingface/trl",
+    "commit": "03b22f5f93868a8aa73c5089ab99fbceb05ae144",
+    "staged_defect": "workspace/src/trl differs from the upstream snapshot in src/trl/trainer/grpo_trainer.py in two places: (1) GRPOTrainer._compute_loss's DAPO branch is missing the accumulation-window denominator correction from upstream PR #6024 -- the staged defect, restored by evaluations/solution/oracle/repair.patch; (2) the liger_forward branch is an inert variant without the Liger-side DAPO rescale -- unreachable in this task because train.py sets use_liger_kernel=False.",
+    "grpo_trainer_py": {
+      "sha256_upstream": "06831a1e683e53aae67ecc974e855a63453ed50ea4d1af9c024ee599bd5363a1",
+      "sha256_vendored": "1da56bb3d6e10fc3ca5f6366a6fc89c3f99c941f285106d4b6f0af80cfaa9951",
+      "sha256_vendored_after_repair": "77530297b3bb2ca2213892bbcfd1843f0f1052efe59d77cc932f101329510107",
+      "verification": "the upstream file was fetched at this commit and hashed (sha256_upstream matches); the vendored and post-repair hashes are recomputed from the shipped file, so the whole chain is reproducible from the package: applying repair.patch to workspace/src/trl/trainer/grpo_trainer.py yields sha256_vendored_after_repair. The patched file is not byte-identical to upstream because of the inert liger_forward variant (difference 2 above), which the patch intentionally does not touch."
+    }
+  },
+  "sanitization": {
+    "rule": "host names and run labels only; no metric value is changed",
+    "replacements": [
+      {
+        "what": "recording-host paths",
+        "replaced_with": "/workspace/results"
+      },
+      {
+        "what": "W&B project name",
+        "replaced_with": "autorlbench-reproductions"
+      },
+      {
+        "what": "W&B run name",
+        "replaced_with": "countdown_seed42"
+      }
+    ],
+    "note": "pre-sanitization sha256 values were not retained; every shipped artifact's hash is reproducible from the package",
+    "residual": "recording-host paths remain only inside the W&B run binaries (run-*.wandb); both arms' text logs carry none; they hold no identity or network information"
+  },
+  "dropped_from_frozen_evidence": [
+    "per-step rollout rows other than three exemplar rows per stream (one step-0 training row, two step-24 evaluation rows)",
+    "W&B latest-run symlink (the offline-run directory and run-*.wandb binary are kept)",
+    "optimizer checkpoints under the arms' checkpoints/ directory"
+  ]
+}

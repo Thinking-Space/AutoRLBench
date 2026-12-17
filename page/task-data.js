@@ -664,5 +664,48 @@ window.AUTORLBENCH_TASKS = [
     "license": "MIT",
     "brief": "The shared discrete critic emits one action-value vector and broadcasts it to all agents, imposing one action ranking and producing a silent performance plateau.",
     "issue": "With share_param_critic enabled, Masac.get_discrete_value_module emits one n_actions vector and expands it unchanged across agents. Every agent is therefore trained against the same action ranking, and VMAS balance plateaus near 47 while a critic with one Q row per agent reaches about 64."
+  },
+
+  {
+    "id": "algorithm/areal_gsm8k_greedy_collapse",
+    "title": "GSM8K RL run trains cleanly but greedy decoding of the final policy collapses",
+    "family": "Algorithm",
+    "domain": "Math",
+    "tags": [
+      "areal",
+      "decoupled-ppo",
+      "gsm8k",
+      "moe",
+      "issue-only"
+    ],
+    "model": "Qwen1.5-MoE-A2.7B-Chat",
+    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
+    "framework": "AReaL",
+    "image": "areal-v2.0.0-sglang0.5.10.post1-torch2.9.1-flashattn2.8.3-cu129-py3.12",
+    "created": "2026-12-08",
+    "license": "Apache-2.0",
+    "brief": "AReaL decoupled PPO with KPop token masking on GSM8K completes all 87 steps with rising training reward, yet the final policy's greedy decoding collapses.",
+    "issue": "Training Qwen1.5-MoE-A2.7B-Chat on GSM8K with decoupled PPO and KPop masking. compute_binary_kl_divergence clamps probabilities in float32 with eps=1e-8, but 1.0 - 1e-8 rounds to 1.0, so sampled tokens with probability exactly 1.0 yield a NaN/inf binary KL; the KPop bounds check rejects those metrics and masks the saturated tokens from the loss (rs_filtered_fraction rises from 0.0829 at step 0 to 0.4487). Training reward rises from 0.718 to 0.875 while held-out reward stays flat and final greedy GSM8K collapses to 0.0205 (base 0.5550)."
+  },
+
+  {
+    "id": "algorithm/trl_grpo_countdown_objective_normalization",
+    "title": "GRPO generation and accumulation windows on Countdown",
+    "family": "Algorithm",
+    "domain": "Math",
+    "tags": [
+      "trl",
+      "grpo",
+      "countdown"
+    ],
+    "model": "Llama-3.2-1B-Instruct",
+    "dataset": "Countdown-Tasks-3to4",
+    "framework": "TRL",
+    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
+    "created": "2026-12-04",
+    "license": "Apache-2.0",
+    "brief": "GRPO with DAPO loss on Countdown divides the loss by the full generation batch's token count without scaling to the gradient accumulation window, under-weighting the objective by one third.",
+    "issue": "Llama-3.2-1B-Instruct trained with GRPO (DAPO loss) on Countdown. In GRPOTrainer._compute_loss the DAPO denominator uses the token count of the whole generation batch without scaling to the current gradient accumulation window: with steps_per_generation=6 and gradient_accumulation_steps=2, the objective and raw gradients are one third of the intended accumulation-window objective. Both arms run 24 optimizer steps; the defective run passes 19/24 objective comparisons (the passing steps compare zero-valued objectives) versus 24/24 in the control.",
+    "solution": "Scale the generation token denominator by current_gradient_accumulation_steps / steps_per_generation in the training path while evaluation keeps the unsplit batch denominator. The verifier re-runs training and recomputes each optimizer step's DAPO objective from recorded per-token probabilities, advantages and completion masks; all 24 steps (48 records) must match within tolerance and at least one nonzero objective comparison must pass."
   }
 ];

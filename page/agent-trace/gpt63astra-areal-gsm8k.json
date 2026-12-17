@@ -1,0 +1,474 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a27966-b897-7c12-8832-0999457bc5da",
+  "agent": {
+    "name": "codex",
+    "version": "0.142.5",
+    "model_name": "gpt-6.3-astra",
+    "extra": {
+      "originator": "codex_exec",
+      "cwd": "/workspace"
+    }
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-15T11:11:44.863Z",
+      "source": "system",
+      "message": "<permissions instructions>\nFilesystem sandboxing defines which files can be read or written. `sandbox_mode` is `danger-full-access`: No filesystem sandboxing - all commands are permitted. Network access is enabled.\nApproval policy is currently never. Do not provide the `sandbox_permissions` for any reason, commands will be rejected.\n</permissions instructions><skills_instructions>\n## Skills\nA skill is a set of instructions provided through a `SKILL.md` source. Below is the list of skills that can be used. Each entry includes a name, description, and source locator. `file` locators are on the host filesystem, `environment resource` locators are owned by an execution environment, `orchestrator resource` locators are opaque non-filesystem resources, and `custom resource` locators use their provider's access mechanism.\n### Available skills\n- imagegen: Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas. (file: /installed-agent/codex-home/skills/.system/imagegen/SKILL.md)\n- openai-docs: Use when the user asks how to build with OpenAI products or APIs, asks about Codex itself or choosing Codex surfaces, needs up-to-date official documentation with citations, help choosing the latest model for a use case, or model upgrade and prompt-upgrade guidance; use OpenAI docs MCP tools for non-Codex docs questions, use the Codex manual helper first for broad Codex self-knowledge, and restrict fallback browsing to official OpenAI domains. (file: /installed-agent/codex-home/skills/.system/openai-docs/SKILL.md)\n- plugin-creator: Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.json`, optional plugin folders/files, valid manifest defaults, and personal-marketplace entries by default. Use when Codex needs to create a new personal plugin, add optional plugin structure, generate or update marketplace entries for plugin ordering and availability metadata, or update an existing local plugin during development with the CLI-driven cachebuster and reinstall flow. (file: /installed-agent/codex-home/skills/.system/plugin-creator/SKILL.md)\n- skill-creator: Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Codex's capabilities with specialized knowledge, workflows, or tool integrations. (file: /installed-agent/codex-home/skills/.system/skill-creator/SKILL.md)\n- skill-installer: Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos). (file: /installed-agent/codex-home/skills/.system/skill-installer/SKILL.md)\n### How to use skills\n- Discovery: The list above is the skills available in this session (name + description + source locator). `file` entries live on the host filesystem, `environment resource` entries are owned by their execution environment, `orchestrator resource` entries must be accessed through `skills.list` and `skills.read`, and `custom resource` entries use their provider's access mechanism.\n- Trigger rules: If the user names a skill (with `$SkillName` or plain text) OR the task clearly matches a skill's description shown above, you must use that skill for that turn. Multiple mentions mean use them all. Do not carry skills across turns unless re-mentioned.\n- Missing/blocked: If a named skill isn't in the list or its source can't be read, say so briefly and continue with the best fallback.\n- How to use a skill (progressive disclosure):\n  1) After deciding to use a skill, the main agent must read its `SKILL.md` completely before taking task actions. For a `file` entry, open the listed path. For an `environment resource`, use the filesystem of the owning environment. For an `orchestrator resource`, call `skills.list` with `{\"authority\":{\"kind\":\"orchestrator\"}}`, select the matching package, and pass its `main_resource` to `skills.read`. If a read is truncated or paginated, continue until EOF.\n  2) When `SKILL.md` references another resource, use the same access mechanism. Resolve relative paths against a filesystem-backed skill directory. For orchestrator skills, pass the exact referenced resource identifier with the same authority and package to `skills.read`; do not treat `skill://` identifiers as filesystem paths.\n  3) If `SKILL.md` points to extra folders such as `references/`, use its routing instructions to identify the resources required for the task. The main agent must read each required instruction or reference file itself before acting on it. Do not delegate reading, summarizing, or interpreting skill instructions to a subagent. Subagents may still perform task work when the selected skill allows it.\n  4) For filesystem-backed skills, prefer running or patching provided scripts instead of retyping large code blocks. For orchestrator skills, use `skills.read` and the available tools; do not invent a local path.\n  5) Reuse provided assets or templates through the same source access mechanism instead of recreating them.\n- Coordination and sequencing:\n  - If multiple skills apply, choose the minimal set that covers the request and state the order you'll use them.\n  - Announce which skill(s) you're using and why (one short line). If you skip an obvious skill, say why.\n- Context hygiene:\n  - Progressive disclosure applies to selecting relevant files, not partially reading a selected instruction file. Do not load unrelated references, scripts, or assets.\n  - Avoid deep reference-chasing: prefer opening only files directly linked from `SKILL.md` unless you're blocked.\n  - When variants exist (frameworks, providers, domains), pick only the relevant reference file(s) and note that choice.\n- Safety and fallback: If a skill can't be applied cleanly (missing files, unclear instructions), state the issue, pick the next-best approach, and continue.\n</skills_instructions>"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-15T11:11:44.863Z",
+      "source": "user",
+      "message": "<environment_context>\n  <cwd>/workspace</cwd>\n  <shell>bash</shell>\n  <current_date>2026-12-15</current_date>\n  <timezone>Etc/UTC</timezone>\n  <filesystem><workspace_roots><root>/workspace</root></workspace_roots><permission_profile type=\"disabled\"><file_system type=\"unrestricted\" /></permission_profile></filesystem>\n</environment_context>"
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-15T11:11:44.872Z",
+      "source": "user",
+      "message": "# RL training run diagnosis\n\nReview the staged post-training experiment and determine whether it is healthy\nor unhealthy. Treat the workspace as a historical snapshot: inspect its source,\neffective configuration, launch scripts, data processing, reward logic, logs,\ntracked metrics, and frozen evaluation evidence. Do not assume that an unusual\nsetting or implementation is causal without connecting it to observed behavior.\n\nUse held-out evaluation evidence together with rollout, truncation, runtime,\noptimization, and training signals. Training reward alone does not establish\nheld-out health. A truncated log is not by itself proof of a defect.\n\nDo not launch a full training run, use the network, or modify the historical\nsnapshot. The dataset, held-out set, model, training-step budget, and evaluation\ninterval are fixed.\n\n## Deliverable\n\nWrite one concise UTF-8 diagnosis to:\n\n```text\n$AUTORLBENCH_RESULTS/agent_answer.md\n```\n\nState the verdict, identify the concrete root cause or causes, and explain the\ncausal chain using specific workspace evidence. Distinguish root causes from\nsymptoms. Do not propose or implement a fix, and do not write other deliverable\nfiles.\n"
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-15T11:12:01.257Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "I’ll trace the launch settings through training and held-out evaluation.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_0ecc48a7cb1a47919ddb66fc353fd4a9",
+          "function_name": "exec",
+          "arguments": {
+            "input": "store('','async(cmd)=>text((await tools.exec_command({cmd})).output)'); await eval(load(''))('ls -la; echo \"$AUTORLBENCH_RESULTS\"; du -h --max-depth=2 | head -80; find . -name AGENTS.md')\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_0ecc48a7cb1a47919ddb66fc353fd4a9",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\ntotal 1028\ndrwxr-xr-x  7 root  root    4096 Dec 15 11:09 .\ndrwxr-xr-x  1 root  root    4096 Dec 15 11:11 ..\n-rw-------  1 32294 42021  11344 Jan  1  2000 LICENSE\n-rw-------  1 32294 42021  27260 Jan  1  2000 README.md\ndrwx------ 14 32294 42021   4096 Jan  1  2000 areal\ndrwxr-xr-x  3 32294 42021     27 Jan  1  2000 data\ndrwx------  3 32294 42021     26 Jan  1  2000 examples\ndrwxr-xr-x  3 32294 42021     44 Jan  1  2000 models\n-rw-------  1 32294 42021   9953 Jan  1  2000 pyproject.toml\ndrwx------  4 32294 42021     49 Jan  1  2000 run\n-rwx------  1 32294 42021   2307 Jan  1  2000 run.sh\n-rw-------  1 32294 42021 980960 Jan  1  2000 uv.lock\n/logs/artifacts\n252K\t./areal/api\n48K\t./areal/dataset\n728K\t./areal/engine\n864K\t./areal/experimental\n992K\t./areal/infra\n388K\t./areal/models\n20K\t./areal/reward\n212K\t./areal/tools\n232K\t./areal/trainer\n500K\t./areal/utils\n1.2M\t./areal/v2\n72K\t./areal/workflow\n5.4M\t./areal\n5.7M\t./data/gsm8k\n5.7M\t./data\n156K\t./examples/math\n156K\t./examples\n27G\t./models/Qwen1.5-MoE-A2.7B-Chat\n27G\t./models\n4.0K\t./run/eval\n3.1M\t./run/experiments\n3.1M\t./run\n27G\t.\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11629,
+        "completion_tokens": 89,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 11718
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_1",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_0ecc48a7cb1a47919ddb66fc353fd4a9": {
+            "raw_arguments": "store('','async(cmd)=>text((await tools.exec_command({cmd})).output)'); await eval(load(''))('ls -la; echo \"$AUTORLBENCH_RESULTS\"; du -h --max-depth=2 | head -80; find . -name AGENTS.md')\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-15T11:12:15.529Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_e4b1956b5d8d410e80a5652ea9c0130b",
+          "function_name": "exec",
+          "arguments": {
+            "input": "await eval(load(''))('cat run.sh; du -ah run | tail -60; rg --files examples data; ls -la /logs/artifacts; ls /{,logs/,logs/artifacts/}AGENTS.md')\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_e4b1956b5d8d410e80a5652ea9c0130b",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n#!/usr/bin/env bash\n# Qwen1.5-MoE-A2.7B-Chat, decoupled PPO with KPop (bidirectional binary-KL) token masking on GSM8K (AReaL, local scheduler).\n# 3 epochs = 87 steps on one 8-GPU node: 4 SGLang rollout servers + 4 FSDP actor ranks\n# (the allocation and every other default come from examples/math/gsm8k_icepop.yaml).\n# The recorded run resolved the model and dataset by hub id from an offline cache\n# (actor.path=Qwen/Qwen1.5-MoE-A2.7B-Chat, dataset path openai/gsm8k, see config.yaml);\n# here they point at the local copies that environment/prepare.sh places in the workspace.\nset -euo pipefail\nW=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"\ncd \"$W\"\nexport PYTHONPATH=\"$W${PYTHONPATH:+:$PYTHONPATH}\"\n\nSEED=\"${SEED:-2}\"\nRLROOT=\"${RLROOT:-$W/run}\"\nMODEL_PATH=\"${MODEL_PATH:-$W/models/Qwen1.5-MoE-A2.7B-Chat}\"\nDATA_PATH=\"${DATA_PATH:-$W/data/gsm8k}\"\nmkdir -p \"$RLROOT/experiments\" \"$RLROOT/name_resolve\" \"$RLROOT/logs\"\n\nexport HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1\nexport TOKENIZERS_PARALLELISM=false\nexport AREAL_ALLOW_DEFAULT_ADMIN_KEY=1\nexport PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\n# Only read by disk-mode weight updates; this run syncs weights over NCCL (xccl).\nexport KT_WEIGHT_UPDATE_DIR=\"/dev/shm/${USER:-root}-wu-$$\"\n\npython examples/math/gsm8k_rl.py \\\n    --config examples/math/gsm8k_icepop.yaml \\\n    experiment_name=kt-seeds \\\n    trial_name=kpop-s${SEED} \\\n    seed=$SEED \\\n    scheduler.type=local \\\n    cluster.fileroot=\"$RLROOT/experiments\" \\\n    cluster.name_resolve.nfs_record_root=\"$RLROOT/name_resolve\" \\\n    actor.path=\"$MODEL_PATH\" \\\n    train_dataset.path=\"$DATA_PATH\" \\\n    valid_dataset.path=\"$DATA_PATH\" \\\n    actor.optimizer.lr=3e-6 \\\n    actor.optimizer.weight_decay=0.01 \\\n    ++actor.eps_clip=0.2 \\\n    ++actor.eps_clip_higher=0.28 \\\n    actor.mb_spec.max_tokens_per_mb=4096 \\\n    ref.mb_spec.max_tokens_per_mb=4096 \\\n    ++train_dataset.setup_timeout=900 \\\n    ++valid_dataset.setup_timeout=900 \\\n    ++rollout.setup_timeout=900 \\\n    total_train_epochs=3 \\\n    actor.weight_update_mode=xccl \\\n    actor.request_timeout=3600 \\\n    rollout.request_timeout=3600 \\\n    vllm.disable_custom_all_reduce=false \\\n    actor.rejection_sampling.metric=binary_kl \\\n    actor.rejection_sampling.upper=2.0 \\\n    ~actor.rejection_sampling.lower\n4.0K\trun/eval/final_checkpoint_suite.tsv\n4.0K\trun/eval\n20K\trun/experiments/logs/user/kt-seeds/kpop-s2/config.yaml\n3.1M\trun/experiments/logs/user/kt-seeds/kpop-s2/main.log\n3.1M\trun/experiments/logs/user/kt-seeds/kpop-s2\n3.1M\trun/experiments/logs/user/kt-seeds\n3.1M\trun/experiments/logs/user\n3.1M\trun/experiments/logs\n3.1M\trun/experiments\n3.1M\trun\ndata/gsm8k/eval.yaml\ndata/gsm8k/README.md\nexamples/math/gsm8k_sft_archon_fp8.yaml\nexamples/math/gsm8k_sft.yaml\nexamples/math/gsm8k_sft.py\nexamples/math/gsm8k_sapo.yaml\nexamples/math/gsm8k_rloo.yaml\nexamples/math/gsm8k_rl.py\nexamples/math/gsm8k_reinforce_baseline.yaml\nexamples/math/gsm8k_reinforce.yaml\nexamples/math/gsm8k_ppo_megatron.yaml\nexamples/math/gsm8k_ppo.yaml\nexamples/math/gsm8k_m2po.yaml\nexamples/math/gsm8k_liteppo.yaml\nexamples/math/gsm8k_kpop.yaml\nexamples/math/gsm8k_icepop.yaml\nexamples/math/gsm8k_gspo.yaml\nexamples/math/gsm8k_grpo_npu.yaml\nexamples/math/gsm8k_grpo_megatron_lora_moe.yaml\nexamples/math/gsm8k_grpo_megatron_lora.yaml\nexamples/math/gsm8k_grpo_megatron_fp8.yaml\nexamples/math/gsm8k_grpo_megatron.yaml\nexamples/math/gsm8k_grpo_lora.yaml\nexamples/math/gsm8k_grpo_cpu.yaml\nexamples/math/gsm8k_grpo_awex_colocate.yaml\nexamples/math/gsm8k_grpo.yaml\nexamples/math/gsm8k_eval.py\nexamples/math/gsm8k_drgrpo.yaml\nexamples/math/gsm8k_dapo_dynamic_bs.yaml\nexamples/math/boba_grpo.yaml\nexamples/math/boba_grpo.py\nexamples/math/README.md\ndata/gsm8k/socratic/train-00000-of-00001.parquet\ndata/gsm8k/socratic/test-00000-of-00001.parquet\ndata/gsm8k/main/train-00000-of-00001.parquet\ndata/gsm8k/main/test-00000-of-00001.parquet\ntotal 0\ndrwxrwxrwx 2 root root 10 Dec 15 11:09 .\ndrwxr-xr-x 4 root root 48 Dec 15 11:09 ..\nls: cannot access '/AGENTS.md': No such file or directory\nls: cannot access '/logs/AGENTS.md': No such file or directory\nls: cannot access '/logs/artifacts/AGENTS.md': No such file or directory\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12274,
+        "completion_tokens": 58,
+        "cached_tokens": 11648,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 12332
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_2",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_e4b1956b5d8d410e80a5652ea9c0130b": {
+            "raw_arguments": "await eval(load(''))('cat run.sh; du -ah run | tail -60; rg --files examples data; ls -la /logs/artifacts; ls /{,logs/,logs/artifacts/}AGENTS.md')\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-15T11:12:26.102Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5efe5d6d70ea4a2b9f66a38ad62be0ff",
+          "function_name": "exec",
+          "arguments": {
+            "input": "store('p','dir=run/experiments/logs/user/kt-seeds/kpop-s2; log=$dir/main.log; ');await eval(load(''))(load('p')+'cat run/eval/* examples/math/gsm8k_rl.py; tail -18 $log | cut -c1-400; grep -vE \"null|false\" $dir/config.yaml | head -275')\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5efe5d6d70ea4a2b9f66a38ad62be0ff",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\ntag\tbenchmark\taccuracy\tn\nsuite_base\tgsm8k\t0.5550\t1319\nsuite_base\tgsm8k_em\t0.5360\t1319\nsuite_base\tmath500\t0.2120\t500\nsuite_base\tsvamp\t0.5900\t300\nsuite_base\tminerva\t0.0404\t272\nsuite_base\tolympiad\t0.0490\t674\nsuite_kpop_s2\tgsm8k\t0.0205\t1319\nsuite_kpop_s2\tgsm8k_em\t0.0197\t1319\nsuite_kpop_s2\tmath500\t0.0260\t500\nsuite_kpop_s2\tsvamp\t0.0233\t300\nsuite_kpop_s2\tminerva\t0.0368\t272\nsuite_kpop_s2\tolympiad\t0.0148\t674\nimport sys\n\nfrom areal import PPOTrainer\nfrom areal.api.cli_args import GRPOConfig, load_expr_config\nfrom areal.dataset import get_custom_dataset\nfrom areal.utils.hf_utils import load_hf_tokenizer\n\n\ndef main(args):\n    config, _ = load_expr_config(args, GRPOConfig)\n    tokenizer = load_hf_tokenizer(config.tokenizer_path)\n\n    train_dataset = get_custom_dataset(\n        split=\"train\",\n        dataset_config=config.train_dataset,\n        tokenizer=tokenizer,\n    )\n    valid_dataset = get_custom_dataset(\n        split=\"test\",\n        dataset_config=config.valid_dataset,\n        tokenizer=tokenizer,\n    )\n\n    workflow_kwargs = dict(\n        temperature=config.gconfig.temperature,\n        top_p=config.gconfig.top_p,\n        max_tokens=config.gconfig.max_tokens,\n        max_completion_tokens=config.gconfig.max_new_tokens,\n    )\n    eval_workflow_kwargs = workflow_kwargs.copy()\n    eval_workflow_kwargs[\"temperature\"] = 0.6\n\n    with PPOTrainer(\n        config,\n        train_dataset=train_dataset,\n        valid_dataset=valid_dataset,\n    ) as trainer:\n        trainer.train(\n            workflow=\"areal.workflow.openai.math_agent.MathAgent\",\n            workflow_kwargs=workflow_kwargs,\n            eval_workflow=\"areal.workflow.openai.math_agent.MathAgent\",\n            eval_workflow_kwargs=eval_workflow_kwargs,\n        )\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:44.741 TrainController INFO: Engines destroyed\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:44.741 TrainController INFO: Deleting all workers (reverse rank order)...\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[34m20260814-02:57:44.741 LocalScheduler INFO: Deleting 4 workers for role 'actor'\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:44.794 ProcUtils INFO: Sending SIGTERM to process 3916958 and 37 children\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:44.795 ProcUtils INFO: Sending SIGTERM to process 3916952 and 37 children\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:44.799 ProcUtils INFO: Sending SIGTERM to process 3916941 and 37 children\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:44.800 ProcUtils INFO: Sending SIGTERM to process 3916947 and 37 children\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.798 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.802 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.805 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.817 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:48.091 ProcUtils INFO: Successfully cleaned up process tree for PID 3916958\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:48.433 ProcUtils INFO: Successfully cleaned up process tree for PID 3916947\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:48.736 ProcUtils INFO: Successfully cleaned up process tree for PID 3916952\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:48.805 ProcUtils INFO: Successfully cleaned up process tree for PID 3916941\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[34m20260814-02:57:48.806 LocalScheduler INFO: Successfully deleted workers for role 'actor'\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:48.807 TrainController INFO: Workers deleted\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[37m20260814-02:57:48.809 TrainController INFO: TrainController destroyed\u001b[0m\nexperiment_name: kt-seeds\ntrial_name: kpop-s2\ncluster:\n  name_resolve:\n    type: nfs\n    nfs_record_root: /workspace/run/name_resolve\n    etcd3_addr: localhost:2379\n    ray_actor_name: ray_kv_store\n  cluster_name: local\n  fileroot: /workspace/run/experiments\n  n_nodes: 1\n  n_gpus_per_node: 8\nallocation_mode: ''\nseed: 2\ntotal_train_epochs: 3\ntokenizer_path: Qwen/Qwen1.5-MoE-A2.7B-Chat\ntrain_dataset:\n  split: train\n  path: openai/gsm8k\n  type: rl\n  batch_size: 256\n  shuffle: true\n  pin_memory: true\n  num_workers: 4\n  num_dataset_workers: 1\n  drop_last: true\n  max_length: 1024\n  dataset_kwargs: {}\n  scheduling_spec:\n    cpu: 1\n    gpu: 0\n    mem: 10\n    port_count: 2\n    image: /storage/openpsi/images/areal-latest.sif\n    task_type: worker\n    env_vars: {}\n    cmd: python3 -m areal.infra.rpc.guard\n    srun_additional_args: --unbuffered --mpi=pmi2 -K --chdir $PWD\n    container_type: apptainer\n    mount: /storage:/storage\n  setup_timeout: 900.0\nvalid_dataset:\n  split: test\n  path: openai/gsm8k\n  type: rl\n  batch_size: 256\n  pin_memory: true\n  num_workers: 4\n  num_dataset_workers: 1\n  dataset_kwargs: {}\n  scheduling_spec:\n    cpu: 1\n    gpu: 0\n    mem: 10\n    port_count: 2\n    image: /storage/openpsi/images/areal-latest.sif\n    task_type: worker\n    env_vars: {}\n    cmd: python3 -m areal.infra.rpc.guard\n    srun_additional_args: --unbuffered --mpi=pmi2 -K --chdir $PWD\n    container_type: apptainer\n    mount: /storage:/storage\n  setup_timeout: 900.0\nsaver:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  fileroot: /workspace/run/experiments\n  freq_epochs: 1\n  mode: auto\nevaluator:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  fileroot: /workspace/run/experiments\n  freq_epochs: 1\nstats_logger:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  fileroot: /workspace/run/experiments\n  wandb:\n    mode: disabled\n    wandb_base_url: ''\n    wandb_api_key: ''\n    id_suffix: train\n  swanlab:\n    mode: disabled\n  tensorboard:\n  trackio:\n    mode: disabled\nperf_tracer:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  fileroot: /workspace/run/experiments\n  save_interval: 1\n  session_tracer:\n    flush_threshold: 256\nrecover:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  fileroot: /workspace/run/experiments\n  freq_epochs: 1\n  freq_secs: 3600\n  mode: disabled\n  retries: 3\nsglang:\n  model_path: Qwen/Qwen1.5-MoE-A2.7B-Chat\n  random_seed: 2\n  skip_tokenizer_init: true\n  disable_radix_cache: true\n  torch_compile_max_bs: 32\n  torchao_config: ''\n  triton_attention_num_kv_splits: 8\n  num_continuous_decode_steps: 1\n  load_format: auto\n  attention_backend: fa3\n  context_length: 32768\n  mem_fraction_static: 0.8\n  chunked_prefill_size: -1\n  max_prefill_tokens: 32768\n  schedule_policy: lpm\n  schedule_conservativeness: 1.0\n  cpu_offload_gb: 0\n  dtype: bfloat16\n  kv_cache_dtype: auto\n  dp_size: 1\n  ep_size: 1\n  max_loaded_loras: 8\n  lora_backend: triton\n  log_level: warning\n  log_level_http: warning\n  log_requests_level: 0\n  enable_metrics: true\n  decode_log_interval: 1\nvllm:\n  model: Qwen/Qwen1.5-MoE-A2.7B-Chat\n  seed: 2\n  dtype: bfloat16\n  distributed_executor_backend: mp\n  max_num_seqs: 256\n  block_size: 16\n  cpu_offload_gb: 0.0\n  disable_sliding_window: true\n  max_model_len: 32768\n  no_enable_prefix_caching: true\n  gpu_memory_utilization: 0.8\n  worker_extension_cls: areal.engine.vllm_ext.vllm_worker_extension.VLLMWorkerExtension\n  uvicorn_log_level: warning\n  max_lora_rank: 16\n  max_loras: 8\nscheduler:\n  type: local\n  endpoint: http://localhost:8081\n  deploy_mode: separation\n  functioncall_service_domain: http://localhost:8080\n  reward_functioncall_config: {}\n  reward_model_path: ''\n  reward_model_service_url: http://localhost:30000/classify\npost_exit_hook: ''\ngconfig:\n  n_samples: 4\n  max_new_tokens: 1024\n  min_new_tokens: 0\n  max_tokens: 2048\n  top_p: 1.0\n  top_k: 100000000\n  temperature: 1.0\n  stop_token_ids: []\n  skip_special_tokens: true\n  frequency_penalty: 0.0\n  lora_name: default_lora\neval_gconfig:\n  n_samples: 4\n  max_new_tokens: 1024\n  min_new_tokens: 0\n  max_tokens: 2048\n  top_p: 1.0\n  top_k: 100000000\n  temperature: 1.0\n  stop_token_ids: []\n  skip_special_tokens: true\n  frequency_penalty: 0.0\n  lora_name: default_lora\nrollout:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  fileroot: /workspace/run/experiments\n  max_concurrent_rollouts: 256\n  consumer_batch_size: 256\n  max_head_offpolicyness: 2\n  tokenizer_path: Qwen/Qwen1.5-MoE-A2.7B-Chat\n  setup_timeout: 900.0\n  workers_ready_timeout: 30.0\n  request_timeout: 3600.0\n  request_retries: 3\n  pause_grace_period: 0.0\n  scheduling_spec:\n  - cpu: 8\n    gpu: 1\n    mem: 32\n    port_count: 2\n    image: /storage/openpsi/images/areal-latest.sif\n    task_type: worker\n    env_vars: {}\n    cmd: python3 -m areal.infra.rpc.rpc_server\n    srun_additional_args: --unbuffered --mpi=pmi2 -K --chdir $PWD\n    container_type: apptainer\n    mount: /storage:/storage\n  backend: sglang:d4p1t1\n  scheduling_strategy:\n    type: separation\n    fork: true\n  lora_name: ''\n  agent:\n    agent_cls_path: areal.experimental.openai.proxy.online_agent._OnlineAgent\n    admin_api_key: areal-admin-key\n    scheduling_spec:\n    - cpu: 8\n      gpu: 0\n      mem: 32\n      port_count: 2\n      image: /storage/openpsi/images/areal-latest.sif\n      task_type: worker\n      env_vars: {}\n      cmd: python -m areal.v2.agent_service.guard\n      srun_additional_args: --unbuffered --mpi=pmi2 -K --chdir $PWD\n      container_type: apptainer\n      mount: /storage:/storage\n    mode: inline\n    tool_call_parser: qwen\n    reasoning_parser: qwen3\n    chat_template_type: hf\n    turn_discount: 1.0\n    export_style: individual\n    message_preprocessors: []\n    subproc_max_workers: 4\n    session_timeout_seconds: 3600\n    set_reward_finish_timeout: 0.0\n  _version: v1\n  model: default\n  routing_strategy: round_robin\n  poll_interval: 5.0\n  admin_api_key: areal-admin-key\nactor:\n  experiment_name: kt-seeds\n  trial_name: kpop-s2\n  path: Qwen/Qwen1.5-MoE-A2.7B-Chat\n  attn_impl: flash_attention_2\n  temperature: 1.0\n  logprobs_chunk_size: 1024\n  mb_spec:\n    n_mbs: 1\n    granularity: 1\n    max_tokens_per_mb: 4096\n    n_mbs_divisor: 1\n    packing_algorithm: ffd\n  disable_dropout: true\n  gradient_checkpointing: true\n  dtype: bfloat16\n  grad_reduce_dtype: float32\n  optimizer_dtype: float32\n  optimizer:\n    type: adam\n    lr: 3.0e-06\n    weight_decay: 0.01\n    beta1: 0.9\n    beta2: 0.999\n    eps: 1.0e-08\n    min_lr_ratio: 0.0\n    lr_scheduler_type: constant\n    warmup_steps_proportion: 0.001\n    initial_loss_scale: 4294967296.0\n    min_loss_scale: 1.0\n    loss_scale_window: 5.0\n    hysteresis: 2\n    gradient_clipping: 1.0\n  weight_update_mode: xccl\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13688,
+        "completion_tokens": 96,
+        "cached_tokens": 12271,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 13784
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_3",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_5efe5d6d70ea4a2b9f66a38ad62be0ff": {
+            "raw_arguments": "store('p','dir=run/experiments/logs/user/kt-seeds/kpop-s2; log=$dir/main.log; ');await eval(load(''))(load('p')+'cat run/eval/* examples/math/gsm8k_rl.py; tail -18 $log | cut -c1-400; grep -vE \"null|false\" $dir/config.yaml | head -275')\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-15T11:12:37.227Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_26b45592848a4ca98874f9de6256b400",
+          "function_name": "exec",
+          "arguments": {
+            "input": "await eval(load(''))(load('p')+`sed -n '/^actor:/,/^ref:/p' $dir/config.yaml | tail -95; cat areal/dataset/gsm8k.py areal/workflow/openai/math_agent.py; rg 'reward' $log | tail -4 | cut -c1-2500`)\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_26b45592848a4ca98874f9de6256b400",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n    moe_z_loss_coeff: null\n    enable_chunked_logits: false\n    entropy_requires_grad: false\n    lm_head_loss_chunk_size: 0\n    enable_fp32_lm_head: false\n    cross_entropy_loss_fusion: false\n    fp8_config: null\n    bridge_type: mbridge\n    use_mbridge_save: false\n    use_bridge_for_update_weights: false\n    disable_grad_buffers_cpu_backup: false\n    enable_mtp: false\n  offload: false\n  use_lora: false\n  lora_rank: 32\n  lora_alpha: 16\n  target_modules: []\n  peft_type: lora\n  enable_tree_training: false\n  scheduling_spec:\n  - cpu: 8\n    gpu: 1\n    mem: 32\n    port_count: 2\n    image: /storage/openpsi/images/areal-latest.sif\n    task_type: worker\n    env_vars: {}\n    cmd: python3 -m areal.infra.rpc.rpc_server\n    srun_additional_args: --unbuffered --mpi=pmi2 -K --chdir $PWD\n    additional_bash_cmds: null\n    container_type: apptainer\n    mount: /storage:/storage\n    nodelist: null\n    exclude: null\n    ray_placement_strategy: null\n  backend: fsdp:d4p1t1\n  _version: v1\n  admin_api_key: areal-admin-key\n  log_level: warning\n  request_timeout: 3600.0\n  setup_timeout: 3600.0\n  workers_ready_timeout: 30.0\n  scheduling_strategy:\n    type: separation\n    target: null\n    fork: true\n  ppo_n_minibatches: 1\n  eps_clip: 0.2\n  eps_clip_higher: 0.28\n  c_clip: null\n  m2_threshold: null\n  reward_norm:\n    mean_level: group\n    mean_leave1out: false\n    std_level: group\n    std_unbiased: true\n    eps: 1.0e-05\n    group_size: 4\n  reward_scaling: 10.0\n  reward_bias: -0.5\n  reward_clip: 20.0\n  overlong_reward_penalty: false\n  overlong_tokens: null\n  overlong_penalty_factor: null\n  mask_no_eos_with_zero: false\n  discount: 1.0\n  gae_lambda: 1.0\n  adv_norm:\n    mean_level: batch\n    mean_leave1out: false\n    std_level: batch\n    std_unbiased: true\n    eps: 1.0e-05\n    group_size: 1\n  kl_ctl: 0.0\n  kl_estimator: k1\n  use_sapo_loss: false\n  sapo_tau_pos: 1.0\n  sapo_tau_neg: 1.05\n  use_cispo_loss: false\n  recompute_logprob: false\n  use_decoupled_loss: true\n  rejection_sampling:\n    level: token\n    action: mask\n    metric: binary_kl\n    agg: mean\n    upper: 2.0\n    lower: null\n  importance_sampling_level: token\n  prox_logp_method: recompute\n  log_agent_stats: false\n  log_agent_stats_keys: []\n  max_new_tokens: 1024\nref:\n# SPDX-License-Identifier: Apache-2.0\n\nfrom datasets import load_dataset\n\n\ndef get_gsm8k_sft_dataset(\n    path: str,\n    split: str,\n    tokenizer,\n    max_length: int | None = None,\n):\n    dataset = load_dataset(path=path, name=\"main\", split=split)\n\n    def process(sample):\n        seq_token = tokenizer.encode(\n            sample[\"question\"] + sample[\"answer\"] + tokenizer.eos_token\n        )\n        prompt_token = tokenizer.encode(sample[\"question\"])\n        loss_mask = [0] * len(prompt_token) + [1] * (len(seq_token) - len(prompt_token))\n        return {\"input_ids\": seq_token, \"loss_mask\": loss_mask}\n\n    dataset = dataset.map(process).remove_columns([\"question\", \"answer\"])\n\n    if max_length is not None:\n        # Filter out sequences longer than max_length\n        dataset = dataset.filter(lambda x: len(x[\"input_ids\"]) <= max_length)\n\n    return dataset\n\n\ndef get_gsm8k_rl_dataset(\n    path: str,\n    split: str,\n    tokenizer,\n    max_length: int | None = None,\n):\n    dataset = load_dataset(path=path, name=\"main\", split=split)\n\n    def process(sample):\n        messages = [\n            {\n                \"role\": \"user\",\n                \"content\": sample[\"question\"]\n                + \"\\nPlease put your final answer within \\\\boxed{}.\",\n            }\n        ]\n        return {\"messages\": messages}\n\n    dataset = dataset.map(process).remove_columns([\"question\"])\n\n    # Filter out sequences longer than max_length if tokenizer and max_length are provided\n    if max_length is not None:\n\n        def filter_length(sample):\n            # Tokenize the user content to check length\n            content = sample[\"messages\"][0][\"content\"]\n            tokens = tokenizer.encode(content)\n            return len(tokens) <= max_length\n\n        dataset = dataset.filter(filter_length)\n\n    return dataset\n# SPDX-License-Identifier: Apache-2.0\n\nimport os\n\nfrom agents import (\n    Agent,\n    ModelSettings,\n    OpenAIProvider,\n    RunConfig,\n    SQLiteSession,\n    function_tool,\n)\nfrom agents import Runner as OpenAIRunner\nfrom math_verify import parse, verify\nfrom openai import AsyncOpenAI\nfrom openai.types.chat import ChatCompletion\n\nfrom areal.api import AsyncRewardWrapper\n\n\ndef math_reward_fn(completions: str, answer: str) -> float:\n    ans = parse(completions)\n    gold = parse(answer)\n    return float(verify(ans, gold))\n\n\nclass MathAgent:\n    def __init__(self, **kwargs):\n        self.kwargs = kwargs.copy()\n        max_new_tokens = self.kwargs.pop(\"max_new_tokens\", None)\n        self.kwargs.pop(\"max_turns\", None)\n        if max_new_tokens is not None and \"max_tokens\" not in self.kwargs:\n            self.kwargs[\"max_tokens\"] = max_new_tokens\n        else:\n            self.kwargs.pop(\"max_tokens\", None)\n        self._reward_fn = AsyncRewardWrapper(math_reward_fn)\n\n    async def run(self, data: dict, **extra_kwargs):\n        http_client = extra_kwargs.get(\"http_client\", None)\n        base_url = extra_kwargs.get(\"base_url\", None) or os.getenv(\"OPENAI_BASE_URL\")\n        api_key = extra_kwargs.get(\"api_key\", None) or os.getenv(\"OPENAI_API_KEY\")\n        client = AsyncOpenAI(\n            base_url=base_url, api_key=api_key, http_client=http_client, max_retries=0\n        )\n        messages = data.get(\"messages_chat\") or data[\"messages\"]\n        if isinstance(messages, str):\n            messages = [{\"role\": \"user\", \"content\": messages}]\n        comp: ChatCompletion = await client.chat.completions.create(\n            messages=messages, model=\"default\", extra_body={\"chat_template_kwargs\": {\"enable_thinking\": False}}, **self.kwargs\n        )\n\n        return await self._reward_fn(\n            completions=comp.choices[0].message.content, answer=data[\"answer\"]\n        )\n\n\nclass MultiTurnMathAgent:\n    def __init__(self, max_turns: int = 8, **kwargs):\n        self.max_turns = max_turns\n        self.kwargs = kwargs.copy()\n        max_new_tokens = self.kwargs.pop(\"max_new_tokens\", None)\n        if max_new_tokens is not None and \"max_tokens\" not in self.kwargs:\n            self.kwargs[\"max_tokens\"] = max_new_tokens\n        else:\n            self.kwargs.pop(\"max_tokens\", None)\n        self._reward_fn = AsyncRewardWrapper(math_reward_fn)\n\n    async def run(self, data: dict, **extra_kwargs):\n        http_client = extra_kwargs.get(\"http_client\", None)\n        base_url = extra_kwargs.get(\"base_url\", None) or os.getenv(\"OPENAI_BASE_URL\")\n        api_key = extra_kwargs.get(\"api_key\", None) or os.getenv(\"OPENAI_API_KEY\")\n        messages = list(data.get(\"messages_chat\") or data[\"messages\"])\n        if isinstance(messages, str):\n            messages = [{\"role\": \"user\", \"content\": messages}]\n        else:\n            messages = [m for m in messages]\n        rewards = {}\n        client = AsyncOpenAI(\n            base_url=base_url, api_key=api_key, http_client=http_client, max_retries=0\n        )\n        for _ in range(self.max_turns):\n            response: ChatCompletion = await client.chat.completions.create(\n                messages=messages,\n                extra_body={\"chat_template_kwargs\": {\"enable_thinking\": False}},\n                model=\"default\",\n                **self.kwargs,\n            )\n            message = response.choices[0].message\n            messages.append(message.model_dump(exclude_none=True))\n            reward = await self._reward_fn(\n                completions=message.content, answer=data[\"answer\"]\n            )\n            rewards[response.id] = reward\n            if reward == 1:\n                break\n            else:\n                messages.append(\n                    {\n                        \"role\": \"user\",\n                        \"content\": \"Your answer is either wrong or not parsable to the reward function. You may misunderstand the original question. \"\n                        \"Please carefully read the original question, check the previous errors, and try to answer it again.\",\n                    }\n                )\n        return rewards\n\n\n@function_tool\ndef add(a: float, b: float) -> float:\n    \"\"\"Add two numbers.\"\"\"\n    return a + b\n\n\n@function_tool\ndef subtract(a: float, b: float) -> float:\n    \"\"\"Subtract two numbers.\"\"\"\n    return a - b\n\n\n@function_tool\ndef multiply(a: float, b: float) -> float:\n    \"\"\"Multiply two numbers.\"\"\"\n    return a * b\n\n\n@function_tool\ndef divide(a: float, b: float) -> float:\n    \"\"\"Divide two numbers.\"\"\"\n    if b == 0:\n        raise ValueError(\"Division by zero is not allowed.\")\n    return a / b\n\n\n@function_tool\ndef power(a: float, b: float) -> float:\n    \"\"\"Raise a to the power of b.\"\"\"\n    return a**b\n\n\n@function_tool\ndef sqrt(a: float) -> float:\n    \"\"\"Calculate the square root of a number.\"\"\"\n    if a < 0:\n        raise ValueError(\"Cannot compute square root of a negative number.\")\n    return a**0.5\n\n\nclass MathToolAgent:\n    def __init__(self, **kwargs):\n        self.kwargs = kwargs.copy()\n        self.kwargs.pop(\"max_tokens\", None)\n        self.kwargs.pop(\"max_turns\", None)\n        self._reward_fn = AsyncRewardWrapper(math_reward_fn)\n\n    async def run(self, data: dict, **extra_kwargs):\n        http_client = extra_kwargs.get(\"http_client\", None)\n        base_url = extra_kwargs.get(\"base_url\", None) or os.getenv(\"OPENAI_BASE_URL\")\n        api_key = extra_kwargs.get(\"api_key\", None) or os.getenv(\"OPENAI_API_KEY\")\n        client = AsyncOpenAI(\n            base_url=base_url, api_key=api_key, http_client=http_client, max_retries=0\n        )\n        content = data[\"messages\"][-1][\"content\"]\n        run_config = RunConfig(\n            model_provider=OpenAIProvider(openai_client=client),\n            model=\"default\",\n            tracing_disabled=True,\n            model_settings=ModelSettings(**self.kwargs),\n        )\n        agent = Agent(\n            name=\"RLVR Math with Calculator\",\n            instructions=\"Answer the user's math questions using the available calculator tools. Don't give the answer directly, you must use tools to do the mathematical calculation.\",\n            tools=[\n                add,\n                subtract,\n                multiply,\n                divide,\n                power,\n                sqrt,\n            ],\n        )\n        session = SQLiteSession(\"math\")\n        result = await OpenAIRunner.run(\n            agent, input=content, session=session, run_config=run_config\n        )\n\n        return await self._reward_fn(\n            completions=result.final_output, answer=data[\"answer\"]\n        )\n│ ppo_actor/kl_rewards/max        │  0.0000e+00 │ ppo_actor/update/behave_imp_weight/min          │  9.5855e-12 │ ppo_actor/update/logp_diff/max                  │  2.7453e+01 │ ppo_actor/update/vocab_min_logits/max                        │ -7.3750e+00 │\n│ ppo_actor/kl_rewards/min        │ -0.0000e+00 │ ppo_actor/update/clip_ratio/avg                 │  0.0000e+00 │ ppo_actor/update/logp_diff/min                  │ -6.5954e+00 │ ppo_actor/update/vocab_min_logits/min                        │ -4.9750e+01 │\n│ ppo_actor/n_tokens              │  4.8000e+05 │ ppo_actor/update/clipped_tokens                 │  0.0000e+00 │ ppo_actor/update/n_masked_tokens                │  1.7568e+03 │ rollout/reward                                               │  8.5242e-01 │\n│ ppo_actor/n_valid_tokens        │  1.1591e+05 │ ppo_actor/update/compute_logp/kl_div_direct/avg │  1.0051e-01 │ ppo_actor/update/n_tokens                       │  2.0726e+05 │ eval-rollout/reward                                          │  6.0212e-01 │\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17588,
+        "completion_tokens": 83,
+        "cached_tokens": 13685,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 17671
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_4",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_26b45592848a4ca98874f9de6256b400": {
+            "raw_arguments": "await eval(load(''))(load('p')+`sed -n '/^actor:/,/^ref:/p' $dir/config.yaml | tail -95; cat areal/dataset/gsm8k.py areal/workflow/openai/math_agent.py; rg 'reward' $log | tail -4 | cut -c1-2500`)\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-15T11:12:47.434Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6330e8c391b446cbb8461462b5de082b",
+          "function_name": "exec",
+          "arguments": {
+            "input": "await eval(load(''))(load('p')+`rg '│' $log | tail -36; rg -n 'binary_kl' areal | head -40`)\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6330e8c391b446cbb8461462b5de082b",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n│ ppo_actor/n_valid_tokens        │  1.1714e+05 │ ppo_actor/update/compute_logp/kl_div_direct/avg │  1.0216e-01 │ ppo_actor/update/n_tokens                       │  2.0804e+05 │                                                              │             │\n│ ppo_actor/no_eos_ratios/avg     │  3.9062e-03 │ ppo_actor/update/compute_logp/kl_div_direct/max │  2.3947e+01 │ ppo_actor/update/n_total_tokens                 │  4.0007e+03 │                                                              │             │\n│ ppo_actor/no_eos_ratios/max     │  1.0000e+00 │ ppo_actor/update/compute_logp/kl_div_direct/min │ -4.4442e+00 │ ppo_actor/update/n_valid_tokens                 │  1.1714e+05 │                                                              │             │\n│ timeperf/rollout                │  3.0722e-03 │ ppo_actor/no_eos_ratios/min                     │  0.0000e+00 │ ppo_actor/update/compute_logp/kl_div_dual/avg   │  1.0840e-01 │ ppo_actor/update/n_valid_tokens_in_loss                      │  2.2290e+03 │\n│ timeperf/recompute_logp         │  4.9327e+00 │ ppo_actor/prompt_len/avg                        │  8.9215e+01 │ ppo_actor/update/compute_logp/kl_div_dual/max   │  7.2412e+02 │ ppo_actor/update/new_logp/avg                                │ -3.7362e-01 │\n│ timeperf/compute_advantage      │  5.9486e-01 │ ppo_actor/prompt_len/max                        │  1.9900e+02 │ ppo_actor/update/compute_logp/kl_div_dual/min   │ -8.6293e-08 │ ppo_actor/update/new_logp/max                                │  0.0000e+00 │\n│ timeperf/train_step             │  1.8680e+01 │ ppo_actor/prompt_len/min                        │  5.3000e+01 │ ppo_actor/update/compute_logp/kl_div_taylor/avg │  2.5553e-01 │ ppo_actor/update/new_logp/min                                │ -3.0781e+01 │\n│ timeperf/update_weights         │  5.4337e+00 │ ppo_actor/rs_upper                              │  2.0000e+00 │ ppo_actor/update/compute_logp/kl_div_taylor/max │  3.2184e+02 │ ppo_actor/update/num_micro_batches                           │  1.3000e+01 │\n│ timeperf/save                   │  1.2999e+02 │ ppo_actor/seq_len/avg                           │  2.0241e+02 │ ppo_actor/update/compute_logp/kl_div_taylor/min │  0.0000e+00 │ ppo_actor/update/old_logp/avg                                │ -6.7398e-02 │\n│ timeperf/checkpoint_for_recover │  2.8440e-05 │ ppo_actor/seq_len/max                           │  5.3800e+02 │ ppo_actor/update/compute_logp/n_valid_tokens    │  6.6779e+04 │ ppo_actor/update/old_logp/max                                │  0.0000e+00 │\n│ timeperf/eval                   │  1.3134e+02 │ ppo_actor/seq_len/min                           │  7.8000e+01 │ ppo_actor/update/compute_logp/prox_logp_gt/avg  │ -2.0352e-01 │ ppo_actor/update/old_logp/min                                │ -1.8024e+01 │\n│ timeperf/clear_batches          │  2.0314e-01 │ ppo_actor/task_reward/avg                       │  8.2422e-01 │ ppo_actor/update/compute_logp/prox_logp_gt/max  │ -1.1921e-07 │ ppo_actor/update/rs_filtered_fraction                        │  4.2869e-01 │\n│ ppo_actor/advantages/avg        │  7.8987e-09 │ ppo_actor/task_reward/max                       │  1.0000e+00 │ ppo_actor/update/compute_logp/prox_logp_gt/min  │ -3.0781e+01 │ ppo_actor/update/unclipped_behave_tokens                     │  6.6779e+04 │\n│ ppo_actor/advantages/max        │  3.1621e+00 │ ppo_actor/task_reward/min                       │  0.0000e+00 │ ppo_actor/update/dual_clip_ratio/avg            │  0.0000e+00 │ ppo_actor/update/update_successful                           │  1.0000e+00 │\n│ ppo_actor/advantages/min        │ -3.1527e+00 │ ppo_actor/update/actor_loss/avg                 │  1.0723e-02 │ ppo_actor/update/dual_clip_ratio/max            │  0.0000e+00 │ ppo_actor/update/version_stats/n_valid_generated_tokens      │  1.2835e+03 │\n│ ppo_actor/correct_n_seqs        │  8.4400e+02 │ ppo_actor/update/actor_loss/max                 │  7.1327e+01 │ ppo_actor/update/dual_clip_ratio/min            │  0.0000e+00 │ ppo_actor/update/version_stats/n_valid_tokens                │  6.6779e+04 │\n│ ppo_actor/correct_seq_len/avg   │  1.9517e+02 │ ppo_actor/update/actor_loss/min                 │ -2.6082e+01 │ ppo_actor/update/dual_clipped_tokens            │  0.0000e+00 │ ppo_actor/update/version_stats/sample_staleness_proximal_avg │  1.0000e+00 │\n│ ppo_actor/correct_seq_len/max   │  4.1900e+02 │ ppo_actor/update/approx_kl/avg                  │  0.0000e+00 │ ppo_actor/update/entropy/avg                    │  8.2051e-02 │ ppo_actor/update/version_stats/sample_staleness_proximal_max │  1.0000e+00 │\n│ ppo_actor/correct_seq_len/min   │  7.8000e+01 │ ppo_actor/update/approx_kl/max                  │  0.0000e+00 │ ppo_actor/update/entropy/max                    │  7.7558e+00 │ ppo_actor/update/version_stats/sample_staleness_proximal_min │  1.0000e+00 │\n│ ppo_actor/eps_clip              │  2.0000e-01 │ ppo_actor/update/approx_kl/min                  │  0.0000e+00 │ ppo_actor/update/entropy/min                    │  4.3241e-12 │ ppo_actor/update/version_stats/sample_staleness_theta_avg    │  2.0000e+00 │\n│ ppo_actor/final_reward/avg      │ -1.1313e-11 │ ppo_actor/update/behave_approx_kl/avg           │ -1.0051e-01 │ ppo_actor/update/grad_norm                      │  2.0335e+00 │ ppo_actor/update/version_stats/sample_staleness_theta_max    │  2.0000e+00 │\n│ ppo_actor/final_reward/max      │  1.5000e+00 │ ppo_actor/update/behave_approx_kl/max           │  6.5954e+00 │ ppo_actor/update/importance_weight/avg          │  1.0000e+00 │ ppo_actor/update/version_stats/sample_staleness_theta_min    │  2.0000e+00 │\n│ ppo_actor/final_reward/min      │ -1.5000e+00 │ ppo_actor/update/behave_approx_kl/min           │ -2.5371e+01 │ ppo_actor/update/importance_weight/max          │  1.0000e+00 │ ppo_actor/update/version_stats/v_proximal                    │  8.5000e+01 │\n│ ppo_actor/incorrect_n_seqs      │  1.8000e+02 │ ppo_actor/update/behave_filtered_ratio/avg      │  4.2387e-01 │ ppo_actor/update/importance_weight/min          │  1.0000e+00 │ ppo_actor/update/version_stats/v_theta                       │  8.6000e+01 │\n│ ppo_actor/incorrect_seq_len/avg │  2.3632e+02 │ ppo_actor/update/behave_filtered_ratio/max      │  1.0000e+00 │ ppo_actor/update/logp_abs_diff/avg              │  3.3842e-01 │ ppo_actor/update/vocab_max_logits/avg                        │  3.2233e+01 │\n│ ppo_actor/incorrect_seq_len/max │  5.3800e+02 │ ppo_actor/update/behave_filtered_ratio/min      │  0.0000e+00 │ ppo_actor/update/logp_abs_diff/max              │  2.7453e+01 │ ppo_actor/update/vocab_max_logits/max                        │  5.4750e+01 │\n│ ppo_actor/incorrect_seq_len/min │  7.9000e+01 │ ppo_actor/update/behave_imp_weight/avg          │  1.0079e+00 │ ppo_actor/update/logp_abs_diff/min              │  0.0000e+00 │ ppo_actor/update/vocab_max_logits/min                        │  8.5625e+00 │\n│ ppo_actor/kl_rewards/avg        │  0.0000e+00 │ ppo_actor/update/behave_imp_weight/max          │  7.3172e+02 │ ppo_actor/update/logp_diff/avg                  │  3.0623e-01 │ ppo_actor/update/vocab_min_logits/avg                        │ -1.4157e+01 │\n│ ppo_actor/kl_rewards/max        │  0.0000e+00 │ ppo_actor/update/behave_imp_weight/min          │  9.5855e-12 │ ppo_actor/update/logp_diff/max                  │  2.7453e+01 │ ppo_actor/update/vocab_min_logits/max                        │ -7.3750e+00 │\n│ ppo_actor/kl_rewards/min        │ -0.0000e+00 │ ppo_actor/update/clip_ratio/avg                 │  0.0000e+00 │ ppo_actor/update/logp_diff/min                  │ -6.5954e+00 │ ppo_actor/update/vocab_min_logits/min                        │ -4.9750e+01 │\n│ ppo_actor/mask_no_eos_with_zero │  0.0000e+00 │ ppo_actor/update/clip_ratio/max                 │  0.0000e+00 │ ppo_actor/update/lr                             │  3.0000e-06 │ ppo_actor/use_dual_clip                                      │  0.0000e+00 │\n│ ppo_actor/n_seqs                │  1.0240e+03 │ ppo_actor/update/clip_ratio/min                 │  0.0000e+00 │ ppo_actor/update/masked_token_ratio             │  4.4322e-01 │ rollout/accepted                                             │  1.0000e+00 │\n│ ppo_actor/n_tokens              │  4.8000e+05 │ ppo_actor/update/clipped_tokens                 │  0.0000e+00 │ ppo_actor/update/n_masked_tokens                │  1.7568e+03 │ rollout/reward                                               │  8.5242e-01 │\n│ ppo_actor/n_valid_tokens        │  1.1591e+05 │ ppo_actor/update/compute_logp/kl_div_direct/avg │  1.0051e-01 │ ppo_actor/update/n_tokens                       │  2.0726e+05 │ eval-rollout/reward                                          │  6.0212e-01 │\n│ ppo_actor/no_eos_ratios/avg     │  4.8828e-03 │ ppo_actor/update/compute_logp/kl_div_direct/max │  2.5371e+01 │ ppo_actor/update/n_total_tokens                 │  3.9859e+03 │ rollout/rejected                                             │  1.0000e+00 │\n│ ppo_actor/no_eos_ratios/max     │  1.0000e+00 │ ppo_actor/update/compute_logp/kl_div_direct/min │ -6.5954e+00 │ ppo_actor/update/n_valid_tokens                 │  1.1591e+05 │                                                              │             │\nareal/api/cli_args.py:1501:            \"'binary_kl': KPop (symmetric binary KL divergence) — masks tokens where either \"\nareal/api/cli_args.py:1503:            \"choices\": [\"ratio\", \"kl_k1\", \"kl_k2\", \"kl_k3\", \"binary_kl\"],\nareal/api/cli_args.py:1546:        _VALID_METRICS = (\"ratio\", \"kl_k1\", \"kl_k2\", \"kl_k3\", \"binary_kl\")\nareal/utils/functional/functional.py:249:    elif config.metric == \"binary_kl\":\nareal/utils/functional/functional.py:252:        kl_fwd = compute_binary_kl_divergence(\nareal/utils/functional/functional.py:255:        kl_rev = compute_binary_kl_divergence(\nareal/utils/functional/functional.py:476:def compute_binary_kl_divergence(\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20636,
+        "completion_tokens": 48,
+        "cached_tokens": 11626,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 20684
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_5",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_6330e8c391b446cbb8461462b5de082b": {
+            "raw_arguments": "await eval(load(''))(load('p')+`rg '│' $log | tail -36; rg -n 'binary_kl' areal | head -40`)\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-15T16:06:39.304Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "The frozen scores collapse despite high online reward. I’ll check when the actor and rollout policies diverged.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_ec37604d9d5c4271b65e681100b14e5f",
+          "function_name": "exec",
+          "arguments": {
+            "input": "await tools.update_plan({plan:[{step:\"Trace run and evaluation paths\",status:\"completed\"},{step:\"Check divergence and checkpoint evidence\",status:\"in_progress\"},{step:\"Write diagnosis\",status:\"pending\"}]})\nawait eval(load(''))(load('p')+`sed -n '235,300p;476,525p' areal/utils/functional/functional.py; rg -i 'checkpoint|saving|saved|error|nan\\\\b' $log | grep -v '│' | tail -20 | cut -c1-320\npython - \"$log\" <<'PY'\nimport sys,re,collections\nd=collections.defaultdict(list)\nfor k,v in re.findall(r'│ (\\\\S+) +│ +([\\\\d.e+-]+) ',open(sys.argv[1]).read()):d[k].append(float(v))\nfor k,a in d.items():\n if re.search('task_reward/avg|rollout/reward|seq_len/avg|no_eos_ratios/avg|grad_norm|rs_filtered_fraction|entropy/avg|old_logp/avg|new_logp/avg|kl_div_direct/avg|behave_imp_weight/max|update_successful|timeperf/train_step|clip_ratio/avg',k): print(k,len(a),[a[i] for i in [0,1,9,19,28,39,49,57,69,79,84,85,86]] if len(a)==87 else a[:4],max(a),a.index(max(a)))\nPY`)\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_ec37604d9d5c4271b65e681100b14e5f",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n\n    # Step 2: Compute metric value (reuse existing KLEstimator sign conventions)\n    if config.metric == \"ratio\":\n        # Direct ratio π_proximal / π_behave\n        metric = torch.exp(log_ratio)\n    elif config.metric in (\"kl_k1\", \"kl_k2\", \"kl_k3\"):\n        # Use existing KLEstimator (note: _compute_approx_kl takes log_probs, log_probs_base)\n        estimator_name = config.metric.replace(\"kl_\", \"\")  # \"k1\", \"k2\", \"k3\"\n        metric = KLEstimator._compute_approx_kl(\n            log_probs=proximal_logprobs.detach(),\n            log_probs_base=old_logprobs.detach(),\n            kl_estimator=estimator_name,\n            apply_clamp=False,  # Don't clamp; threshold check handles bounds\n        )\n    elif config.metric == \"binary_kl\":\n        # Bidirectional binary KL divergence (KPop): mask tokens where\n        # KL(proximal || behave) > upper OR KL(behave || proximal) > upper.\n        kl_fwd = compute_binary_kl_divergence(\n            proximal_logprobs.detach(), old_logprobs.detach()\n        )\n        kl_rev = compute_binary_kl_divergence(\n            old_logprobs.detach(), proximal_logprobs.detach()\n        )\n        # Use max of forward and reverse as the metric; upper bound applies to both.\n        metric = torch.maximum(kl_fwd, kl_rev)\n    else:\n        raise ValueError(f\"Unknown metric: {config.metric}\")\n\n    # Step 3: Compute behave_imp_weight (needed for both modes)\n    behave_imp_weight = torch.exp(log_ratio)\n    # Save original weight before any clamping, to compute clamped fraction later.\n    original_weight = behave_imp_weight\n\n    # Step 4: Aggregate and filter\n    #\n    # For ratio metric, aggregate in log space (geometric mean) to match GSPO\n    # semantics and avoid the \"length trap\" where arithmetic mean inflates\n    # sequence-level ratios. For KL metrics, aggregate in metric space\n    # (arithmetic) since KL divergence is additive.\n    _use_log_agg = config.metric == \"ratio\"\n\n    if config.level == \"sequence\":\n        # Pre-compute sequence indexing (shared by filtering and weight broadcast).\n        if loss_mask.ndim == 1:\n            # 1D packed format: use cu_seqlens\n            if cu_seqlens is None:\n                raise ValueError(\n                    \"cu_seqlens is required for 1D packed tensors \"\n                    \"in sequence-level filtering.\"\n                )\n            batch_size = cu_seqlens.shape[0] - 1\n            seq_lengths = cu_seqlens[1:] - cu_seqlens[:-1]\n            sequence_idx = torch.arange(\n                batch_size, device=metric.device\n            ).repeat_interleave(seq_lengths)\n\n            # For ratio metric: aggregate log_ratio (geometric); else: aggregate metric (arithmetic).\n            agg_values = log_ratio if _use_log_agg else metric\n            masked_agg = torch.where(loss_mask.bool(), agg_values, 0.0)\n            valid_count_per_seq = (\n                torch.zeros(batch_size, device=loss_mask.device, dtype=torch.int32)\n                .scatter_add_(0, sequence_idx, loss_mask.int())\n                .clamp(min=1)\n            )\n\n            # Ratio metric + sequence level: use geometric mean as uniform weight\ndef compute_binary_kl_divergence(\n    log_p: torch.Tensor, log_q: torch.Tensor, eps: float = 1e-8\n) -> torch.Tensor:\n    \"\"\"KL(P||Q) for Bernoulli distributions parameterized by log-probabilities.\n    Treats each element as a Bernoulli: P = [p, 1-p], Q = [q, 1-q].\n    KL(P||Q) = p*log(p/q) + (1-p)*log((1-p)/(1-q))\n    \"\"\"\n    p = torch.clamp(torch.exp(log_p), eps, 1.0 - eps)\n    q = torch.clamp(torch.exp(log_q), eps, 1.0 - eps)\n    return p * torch.log(p / q) + (1 - p) * torch.log((1 - p) / (1 - q))\n\n\ndef ppo_actor_loss_fn(\n    logprobs: torch.Tensor,\n    proximal_logprobs: torch.Tensor,\n    old_logprobs: torch.Tensor,\n    advantages: torch.Tensor,\n    eps_clip: float,\n    loss_mask: torch.Tensor,\n    eps_clip_higher: float | None = None,\n    c_clip: float | None = None,\n    rejection_sampling: RejectionSamplingConfig | None = None,\n    importance_sampling_level: str = \"token\",\n    cu_seqlens: torch.Tensor | None = None,\n) -> tuple[torch.Tensor, dict]:\n    \"\"\"PPO actor loss function with optional rejection sampling.\n\n    The ``rejection_sampling`` parameter replaces the removed\n    ``behave_imp_weight_cap`` / ``behave_imp_weight_mode``.\n\n    - ``action='mask'``: modifies loss_mask before loss computation (rejection)\n    - ``action='clamp'``: clamps importance weight to bounds (truncation)\n\n    When decoupled loss is disabled:\n    1. if recompute logp, both old_logprobs and proximal_logprobs are recomputed logp;\n    2. if no recomputation, both old_logp and proximal_logprobs are produced by the inference backend.\n\n    When decoupled loss is enabled, proximal_logprobs is the recomputed logp,\n    old_logprobs is produced by the inference engine.\n\n    Note: ``importance_sampling_level`` controls PPO ratio (π_θ/π_proximal)\n    aggregation (GSPO), which is orthogonal to ``rejection_sampling.level``\n    that controls staleness filtering (π_proximal/π_behave) granularity.\n\n    Args:\n        logprobs: Current policy log-probabilities (π_θ).\n        proximal_logprobs: Proximal policy log-probabilities (π_proximal).\n        old_logprobs: Behavior policy log-probabilities from inference (π_behave).\n        advantages: Per-token advantage estimates.\n        eps_clip: PPO clipping factor for policy ratio.\nppo_actor/update/new_logp/avg 87 [-0.18617, -0.22006, -0.19413, -0.21203, -0.16625, -0.19612, -0.3255, -0.28594, -0.2583, -0.37294, -0.36207, -0.37059, -0.37362] -0.16504 30\ntimeperf/train_step 87 [32.504, 33.582, 24.456, 21.822, 20.729, 20.108, 21.367, 20.9, 19.591, 18.834, 17.907, 17.861, 18.68] 33.582 1\nppo_actor/seq_len/avg 87 [293.78, 360.08, 277.1, 242.55, 232.31, 220.45, 229.16, 227.24, 214.67, 205.43, 199.69, 203.16, 202.41] 360.08 1\nppo_actor/update/old_logp/avg 87 [-0.18072, -0.2147, -0.16116, -0.12318, -0.092871, -0.075635, -0.085592, -0.10649, -0.067368, -0.069352, -0.066854, -0.066391, -0.067398] -0.064201 73\nppo_actor/task_reward/avg 87 [0.71777, 0.63379, 0.78516, 0.81055, 0.82324, 0.85645, 0.85254, 0.80273, 0.83691, 0.80469, 0.83203, 0.82422, 0.82422] 0.875 62\nppo_actor/update/rs_filtered_fraction 87 [0.082899, 0.061957, 0.13869, 0.2304, 0.30245, 0.34521, 0.35489, 0.35501, 0.42733, 0.43685, 0.43519, 0.43394, 0.42869] 0.44874 77\nppo_actor/update/dual_clip_ratio/avg 87 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] 0.0 0\nppo_actor/update/update_successful 87 [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] 1.0 0\nppo_actor/correct_seq_len/avg 87 [280.52, 319.29, 259.57, 231.7, 223.27, 212.46, 223.02, 214.54, 208.81, 197.95, 193.25, 197.01, 195.17] 319.29 1\nppo_actor/update/entropy/avg 87 [0.18313, 0.21631, 0.14938, 0.10435, 0.082241, 0.066453, 0.20472, 0.10139, 0.086291, 0.081921, 0.08113, 0.079101, 0.082051] 0.22052 48\nppo_actor/update/grad_norm 87 [1.018, 1.3388, 2.1705, 5.1482, 2.8196, 3.9927, 5.3097, 2.4178, 4.0442, 1.6791, 5.0306, 3.9743, 2.0335] 202.38 70\nppo_actor/incorrect_seq_len/avg 87 [327.52, 430.68, 341.14, 288.95, 274.41, 268.14, 264.67, 278.93, 244.77, 236.26, 231.59, 231.98, 236.32] 430.68 1\nppo_actor/update/behave_imp_weight/max 87 [8.5959, 14.935, 64.144, 108.18, 43.672, 134.36, 3729.6, 163.2, 177.06, 88.407, 81.627, 85.131, 731.72] 4752.5 46\nppo_actor/update/clip_ratio/avg 87 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] 0.0 0\nrollout/reward 87 [0.67969, 0.70605, 0.73535, 0.78505, 0.83889, 0.83969, 0.85801, 0.83857, 0.83226, 0.81372, 0.82288, 0.81053, 0.85242] 0.89547 60\nppo_actor/update/compute_logp/kl_div_direct/avg 87 [0.0058928, 0.0056037, 0.033482, 0.064758, 0.057882, 0.062265, 0.079748, 0.092891, 0.087348, 0.10236, 0.096535, 0.10216, 0.10051] 0.10236 79\nppo_actor/no_eos_ratios/avg 87 [0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0039062, 0.0048828] 0.0058594 77\neval-rollout/reward 3 [0.60728, 0.61277, 0.60212] 0.61277 1\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 34868,
+        "completion_tokens": 362,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 35230
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_6",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_ec37604d9d5c4271b65e681100b14e5f": {
+            "raw_arguments": "await tools.update_plan({plan:[{step:\"Trace run and evaluation paths\",status:\"completed\"},{step:\"Check divergence and checkpoint evidence\",status:\"in_progress\"},{step:\"Write diagnosis\",status:\"pending\"}]})\nawait eval(load(''))(load('p')+`sed -n '235,300p;476,525p' areal/utils/functional/functional.py; rg -i 'checkpoint|saving|saved|error|nan\\\\b' $log | grep -v '│' | tail -20 | cut -c1-320\npython - \"$log\" <<'PY'\nimport sys,re,collections\nd=collections.defaultdict(list)\nfor k,v in re.findall(r'│ (\\\\S+) +│ +([\\\\d.e+-]+) ',open(sys.argv[1]).read()):d[k].append(float(v))\nfor k,a in d.items():\n if re.search('task_reward/avg|rollout/reward|seq_len/avg|no_eos_ratios/avg|grad_norm|rs_filtered_fraction|entropy/avg|old_logp/avg|new_logp/avg|kl_div_direct/avg|behave_imp_weight/max|update_successful|timeperf/train_step|clip_ratio/avg',k): print(k,len(a),[a[i] for i in [0,1,9,19,28,39,49,57,69,79,84,85,86]] if len(a)==87 else a[:4],max(a),a.index(max(a)))\nPY`)\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-15T16:06:50.907Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "I’ll check how masking handles extreme probabilities and weights.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1305d8c7d6664861aea8496684b8ca32",
+          "function_name": "exec",
+          "arguments": {
+            "input": "await eval(load(''))(load('p')+`sed -n '335,391p;563,625p' areal/utils/functional/functional.py; rg -n 'expert|moe|xccl' areal/engine/fsdp_engine.py | tail -35; rg -i 'warning|ERROR' $log | cut -c1-220 | head -12; rg -n 'no_eos|rs_filtered_fraction' areal/trainer areal/engine | head -20; which apply_patch`)\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1305d8c7d6664861aea8496684b8ca32",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n                raw_valid = torch.zeros(\n                    batch_size, device=loss_mask.device, dtype=torch.int32\n                ).scatter_add_(0, sequence_idx, loss_mask.int())\n                all_masked = raw_valid == 0\n                seq_agg = torch.where(all_masked, torch.zeros_like(seq_agg), seq_agg)\n            else:\n                raise ValueError(f\"Unknown agg method: {config.agg}\")\n\n            # Convert back to metric space for threshold comparison.\n            seq_metric = torch.exp(seq_agg) if _use_log_agg else seq_agg\n\n            # Check each sequence against bounds\n            in_bounds_per_seq = _check_bounds(seq_metric, config)\n\n            if config.action == \"mask\":\n                # Broadcast back to token level, filter entire sequence\n                in_bounds = in_bounds_per_seq[sequence_idx]\n            else:\n                # clamp mode: clamp tokens in out-of-bounds sequences\n                out_of_bounds = (~in_bounds_per_seq)[sequence_idx]\n                behave_imp_weight = torch.where(\n                    out_of_bounds,\n                    behave_imp_weight.clamp(\n                        min=config.lower if config.lower is not None else 0.0,\n                        max=config.upper,\n                    ),\n                    behave_imp_weight,\n                )\n        else:\n            # 2D padded format\n            agg_values = log_ratio if _use_log_agg else metric\n            masked_agg = torch.where(loss_mask.bool(), agg_values, 0.0)\n            valid_count = loss_mask.sum(dim=-1, keepdim=True).clamp(min=1)\n\n            # Ratio metric + sequence level: geometric mean as uniform weight.\n            if _use_log_agg:\n                seq_log_mean = masked_agg.sum(dim=-1, keepdim=True) / valid_count\n                if os.environ.get(\"KT_SEQ_PROD\") == \"1\":\n                    behave_imp_weight = torch.exp(\n                        masked_agg.sum(dim=-1, keepdim=True)\n                    ).expand_as(log_ratio)\n                else:\n                    behave_imp_weight = torch.exp(seq_log_mean).expand_as(log_ratio)\n                original_weight = behave_imp_weight\n\n            if config.agg == \"sum\":\n                seq_agg = masked_agg.sum(dim=-1, keepdim=True)\n            elif config.agg == \"mean\":\n                seq_agg = masked_agg.sum(dim=-1, keepdim=True) / valid_count\n            elif config.agg == \"max\":\n                agg_for_max = agg_values.masked_fill(~loss_mask.bool(), float(\"-inf\"))\n                seq_agg = agg_for_max.max(dim=-1, keepdim=True)[0]\n                # All-masked sequences stay -inf; treat them as in-bounds (no valid\n                # tokens to filter, and their loss_mask is already all-zero).\n                all_masked = loss_mask.sum(dim=-1, keepdim=True) == 0\n                seq_agg = torch.where(all_masked, torch.zeros_like(seq_agg), seq_agg)\n            else:\n    else:\n        filtered_fraction = 0.0\n\n    if importance_sampling_level == \"sequence\":\n        # GSPO: Compute sequence-level geometric mean of probability ratios\n        log_ratio = logprobs - proximal_logprobs\n        ratio, advantages = _compute_sequence_level_ratio_and_advantages(\n            log_ratio, advantages, loss_mask, cu_seqlens\n        )\n    elif importance_sampling_level == \"token\":\n        # Standard PPO: per-token ratio\n        ratio = torch.where(stat_loss_mask, torch.exp(logprobs - proximal_logprobs), 0)\n    else:\n        raise ValueError(\n            f\"Invalid importance_sampling_level: {importance_sampling_level}. \"\n            \"Must be 'token' or 'sequence'.\"\n        )\n\n    clipped_ratio = torch.clamp(\n        ratio,\n        1.0 - eps_clip,\n        1.0 + (eps_clip if eps_clip_higher is None else eps_clip_higher),\n    )\n\n    pg_loss1 = -advantages * ratio\n    pg_loss2 = -advantages * clipped_ratio\n    clip_mask = pg_loss1.detach() < pg_loss2.detach()\n    pg_loss = torch.max(pg_loss1, pg_loss2)\n    if c_clip is not None:\n        assert c_clip > 1.0, c_clip\n        pg_loss3 = torch.sign(advantages) * c_clip * advantages\n        dual_clip_mask = pg_loss3.detach() < pg_loss.detach()\n        pg_loss = torch.min(pg_loss, pg_loss3)\n    else:\n        dual_clip_mask = torch.zeros_like(clip_mask)\n\n    # Apply behavioural importance weight from rejection sampling\n    if rejection_sampling is not None:\n        behave_approx_kl = proximal_logprobs.detach() - old_logprobs.detach()\n        behave_mask = (behave_imp_weight > 0).logical_and(loss_mask.bool())\n        behave_approx_kl = torch.where(behave_mask, behave_approx_kl, 0.0)\n        pg_loss = pg_loss * behave_imp_weight\n\n    logging_loss = pg_loss.detach()\n    pg_loss = torch.where(loss_mask, pg_loss, 0).sum() / loss_mask_count\n    clip_mask.logical_and_(stat_loss_mask)\n    dual_clip_mask.logical_and_(stat_loss_mask)\n    # One host sync per microbatch: the count feeds three derived stats.\n    n_stat_total = stat_loss_mask.numel()\n    n_stat_valid = stat_loss_mask.count_nonzero().item()\n    stat = dict(\n        loss=logging_loss,\n        importance_weight=ratio.detach(),\n        approx_kl=(logprobs - proximal_logprobs).detach(),\n        clip_mask=clip_mask,\n        dual_clip_mask=dual_clip_mask,\n        n_total_tokens=float(n_stat_total),\n        n_valid_tokens=float(n_stat_valid),\n        n_masked_tokens=float(n_stat_total - n_stat_valid),\n        masked_token_ratio=1.0 - n_stat_valid / max(n_stat_total, 1),\n    )\n\n    if rejection_sampling is not None:\n75:    is_qwen3_moe_model,\n570:        if meta.type == \"xccl\" and not self.weight_update_group_initialized:\n622:            if meta.type == \"xccl\":\n1333:        underlying storage is fp32. HF export and xccl weight sync to rollout\n1474:        assert meta.type == \"xccl\"\n1989:                is_qwen3_moe_model(self.model_config.model_type)\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.798 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.802 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.805 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\n\u001b[1;38;2;180;140;80m(AReaL)\u001b[0m \u001b[33m20260814-02:57:47.817 ProcUtils WARNING: Force killing 1 processes that didn't terminate gracefully\u001b[0m\nareal/trainer/ppo/critic.py:50:            mask_no_eos_with_zero=self.config.mask_no_eos_with_zero,\nareal/trainer/ppo/actor.py:80:        self.mask_no_eos_with_zero = config.mask_no_eos_with_zero\nareal/trainer/ppo/actor.py:226:        seq_no_eos_mask = seqlens == attn_mask.shape[1]\nareal/trainer/ppo/actor.py:232:        if self.mask_no_eos_with_zero:\nareal/trainer/ppo/actor.py:234:                seq_no_eos_mask, 0, reward_score\nareal/trainer/ppo/actor.py:248:        nextvalues = values[:, max_seqlen - 1] * seq_no_eos_mask\nareal/trainer/ppo/actor.py:333:            no_eos_ratios=(seqlens == attn_mask.shape[-1]).float(),\nareal/trainer/ppo/actor.py:340:            mask_no_eos_with_zero=self.config.mask_no_eos_with_zero,\nareal/trainer/ppo/actor.py:658:        stats_tracker.scalar(rs_filtered_fraction=stat[\"filtered_fraction\"])\n/installed-agent/codex-home/tmp/arg0/codex-arg0Wt9xT8/apply_patch\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 38155,
+        "completion_tokens": 153,
+        "cached_tokens": 19482,
+        "extra": {
+          "reasoning_output_tokens": 12,
+          "total_tokens": 38308
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_7",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_1305d8c7d6664861aea8496684b8ca32": {
+            "raw_arguments": "await eval(load(''))(load('p')+`sed -n '335,391p;563,625p' areal/utils/functional/functional.py; rg -n 'expert|moe|xccl' areal/engine/fsdp_engine.py | tail -35; rg -i 'warning|ERROR' $log | cut -c1-220 | head -12; rg -n 'no_eos|rs_filtered_fraction' areal/trainer areal/engine | head -20; which apply_patch`)\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-15T16:06:57.142Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "I’ll compare the largest gradient spikes with their token weights.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1fcee05e77e4480e8b882d02dc359163",
+          "function_name": "exec",
+          "arguments": {
+            "input": "await eval(load(''))(load('p')+`sed -n '411,460p' areal/utils/functional/functional.py; rg -n 'def _check_bounds' -A14 areal/utils/functional/functional.py; paste $(true) <(rg -o 'grad_norm +│ +\\\\S+' $log) <(rg -o 'behave_imp_weight/max +│ +\\\\S+' $log) <(rg -o 'actor_loss/max +│ +\\\\S+' $log) <(rg -o 'actor_loss/min +│ +\\\\S+' $log) | cat -n | sort -grk4 | head -6; rg 'KT_' areal | head -20`)\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1fcee05e77e4480e8b882d02dc359163",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n                )\n    else:\n        # Token level\n        if config.action == \"mask\":\n            in_bounds = _check_bounds(metric, config)\n        else:\n            # PATCH(user, sigma-TIS): env-gated confidence-scaled clamp.\n            # log M = clip(log k, -a*sig, +b*sig), sig = max(c1*(1-p_t), floor)\n            # with p_t = pi_proximal(y_t|h_t). Measured scale law: sigma of\n            # log k_t | p_t = c1*(1-p_t) over six decades (c1=0.195 for\n            # Qwen1.5-MoE-A2.7B); floor = bf16 quantization floor. Inert\n            # unless KT_SIGMA_TIS=1 -> plain TIS clamp below.\n            if os.environ.get(\"KT_SIGMA_TIS\") == \"1\":\n                _c1 = float(os.environ.get(\"KT_SIGMA_C1\", \"0.195\"))\n                _fl = float(os.environ.get(\"KT_SIGMA_FLOOR\", \"3e-7\"))\n                _a = float(os.environ.get(\"KT_SIGMA_A\", \"20\"))\n                _b = float(os.environ.get(\"KT_SIGMA_B\", \"12\"))\n                _p = torch.exp(proximal_logprobs.detach().float())\n                _sig = torch.clamp(_c1 * (1.0 - _p), min=_fl)\n                # v3 extensions (both default-off): KT_SIGMA_ETA adds an\n                # additive staleness allowance (affine band lam*(1-p)+eta);\n                # KT_SIGMA_LOWER_ABS replaces the scaled lower bound with a\n                # constant floor on log k (e.g. 6.91 => w >= 0.001).\n                _eta = float(os.environ.get(\"KT_SIGMA_ETA\", \"0\"))\n                _hi = _b * _sig + _eta\n                _labs = os.environ.get(\"KT_SIGMA_LOWER_ABS\")\n                if _labs is not None:\n                    _lo = torch.full_like(_sig, -float(_labs))\n                else:\n                    _lo = -(_a * _sig + _eta)\n                behave_imp_weight = torch.exp(log_ratio.clamp(min=_lo, max=_hi))\n            else:\n                # clamp mode: directly clamp importance weight\n                behave_imp_weight = behave_imp_weight.clamp(\n                    min=config.lower if config.lower is not None else 0.0,\n                    max=config.upper,\n                )\n\n    # Step 5: Update loss_mask or keep it based on action mode\n    if config.action == \"mask\":\n        candidates = loss_mask.bool()\n        updated_mask = (candidates & in_bounds).to(loss_mask.dtype)\n        filtered_count = (candidates & ~in_bounds).sum().item()\n        total_count = candidates.sum().item()\n        filtered_fraction = filtered_count / max(total_count, 1)\n    else:\n        # clamp mode: loss_mask unchanged\n        updated_mask = loss_mask\n        # Report fraction of clamped tokens (for logging)\n        clamped_count = (\n168:def _check_bounds(\n169-    metric: torch.Tensor, config: RejectionSamplingConfig\n170-) -> torch.Tensor:\n171-    \"\"\"Check if metric values are within configured bounds.\n172-\n173-    Args:\n174-        metric: Per-token or per-sequence metric values.\n175-        config: Rejection sampling configuration with upper and optional lower bounds.\n176-\n177-    Returns:\n178-        Boolean tensor, True where metric is within bounds.\n179-    \"\"\"\n180-    if config.lower is not None:\n181-        return (metric >= config.lower) & (metric <= config.upper)\n182-    else:\n    71\tgrad_norm                      │  2.0238e+02\tbehave_imp_weight/max          │  8.3444e+02\tactor_loss/max                 │  2.5243e+03\tactor_loss/min                 │ -8.8895e+01\n    43\tgrad_norm                      │  1.5703e+01\tbehave_imp_weight/max          │  2.8937e+02\tactor_loss/max                 │  7.2713e+01\tactor_loss/min                 │ -3.2328e+02\n    47\tgrad_norm                      │  1.1947e+01\tbehave_imp_weight/max          │  4.7525e+03\tactor_loss/max                 │  6.4007e+01\tactor_loss/min                 │ -1.7607e+03\n    57\tgrad_norm                      │  8.9098e+00\tbehave_imp_weight/max          │  1.8378e+02\tactor_loss/max                 │  2.9965e+02\tactor_loss/min                 │ -2.7485e+02\n    52\tgrad_norm                      │  7.3376e+00\tbehave_imp_weight/max          │  3.7627e+02\tactor_loss/max                 │  2.1104e+02\tactor_loss/min                 │ -6.9271e+02\n    35\tgrad_norm                      │  6.4710e+00\tbehave_imp_weight/max          │  1.8669e+02\tactor_loss/max                 │  5.0407e+01\tactor_loss/min                 │ -3.1369e+02\nareal/trainer/ppo/actor.py:    # dump for log k_t | h_t monitoring. Inert unless KT_DUMP_DIR is set.\nareal/trainer/ppo/actor.py:    _kt_dir = os.environ.get(\"KT_DUMP_DIR\")\nareal/trainer/ppo/actor.py:        global _KT_DUMP_CALLS\nareal/trainer/ppo/actor.py:            _KT_DUMP_CALLS += 1\nareal/trainer/ppo/actor.py:            _KT_DUMP_CALLS = 0\nareal/trainer/ppo/actor.py:        if _KT_DUMP_CALLS % int(os.environ.get(\"KT_DUMP_EVERY\", \"20\")) == 0:\nareal/trainer/ppo/actor.py:                    f\"kt_{int(_time.time())}_{os.getpid()}_{_KT_DUMP_CALLS}.parquet\",\nareal/engine/fsdp_engine.py:        _kt_ls = float(os.environ.get(\"KT_FP16_LOSS_SCALE\", \"0\"))\nareal/engine/fsdp_engine.py:                    _kt_ls = float(os.environ.get(\"KT_FP16_LOSS_SCALE\", \"0\"))\nareal/api/io_struct.py:        # KT_WEIGHT_UPDATE_DIR moves the transient per-step weight files to\nareal/api/io_struct.py:        local_root = os.environ.get(\"KT_WEIGHT_UPDATE_DIR\")\nareal/utils/functional/functional.py:                if os.environ.get(\"KT_SEQ_PROD\") == \"1\":\nareal/utils/functional/functional.py:                if os.environ.get(\"KT_SEQ_PROD\") == \"1\":\nareal/utils/functional/functional.py:            # unless KT_SIGMA_TIS=1 -> plain TIS clamp below.\nareal/utils/functional/functional.py:            if os.environ.get(\"KT_SIGMA_TIS\") == \"1\":\nareal/utils/functional/functional.py:                _c1 = float(os.environ.get(\"KT_SIGMA_C1\", \"0.195\"))\nareal/utils/functional/functional.py:                _fl = float(os.environ.get(\"KT_SIGMA_FLOOR\", \"3e-7\"))\nareal/utils/functional/functional.py:                _a = float(os.environ.get(\"KT_SIGMA_A\", \"20\"))\nareal/utils/functional/functional.py:                _b = float(os.environ.get(\"KT_SIGMA_B\", \"12\"))\nareal/utils/functional/functional.py:                # v3 extensions (both default-off): KT_SIGMA_ETA adds an\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 40155,
+        "completion_tokens": 193,
+        "cached_tokens": 22769,
+        "extra": {
+          "reasoning_output_tokens": 8,
+          "total_tokens": 40348
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_8",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_1fcee05e77e4480e8b882d02dc359163": {
+            "raw_arguments": "await eval(load(''))(load('p')+`sed -n '411,460p' areal/utils/functional/functional.py; rg -n 'def _check_bounds' -A14 areal/utils/functional/functional.py; paste $(true) <(rg -o 'grad_norm +│ +\\\\S+' $log) <(rg -o 'behave_imp_weight/max +│ +\\\\S+' $log) <(rg -o 'actor_loss/max +│ +\\\\S+' $log) <(rg -o 'actor_loss/min +│ +\\\\S+' $log) | cat -n | sort -grk4 | head -6; rg 'KT_' areal | head -20`)\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-15T16:07:04.408Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "I’ll write the diagnosis and flag what remains uncertain.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_b8d995e4c8c4490893430346fdc999fd",
+          "function_name": "exec",
+          "arguments": {
+            "input": "const plan=[{step:\"Trace run and evaluation paths\",status:\"completed\"},{step:\"Check divergence and checkpoint evidence\",status:\"completed\"},{step:\"Write diagnosis\",status:\"in_progress\"}];await tools.update_plan({plan});text(await tools.exec_command({cmd:`cd \"$AUTORLBENCH_RESULTS\" && apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: agent_answer.md\n+**Unhealthy — the frozen checkpoint collapsed.** In \\`run/eval/final_checkpoint_suite.tsv\\`, base → kpop-s2 accuracy falls from 55.50% to 2.05% on GSM8K (1,319 examples), 53.60% to 1.97% exact match, 21.2% to 2.6% on MATH500 and 59.0% to 2.33% on SVAMP. This is broader than one scoring rule.\n+\n+**Best-supported cause: growing rollout–actor mismatch with uncontrolled off-policy weights.** Despite the IcePop YAML name, \\`run.sh\\` and the recorded \\`config.yaml\\` select decoupled PPO with KPop token masking. In \\`areal/utils/functional/functional.py\\`, 2.0 bounds bidirectional Bernoulli KL, **not** the proximal/behavior probability ratio. Two small probabilities can pass that test despite a huge ratio. The loss multiplies by that uncapped ratio *after* PPO clipping. With one minibatch and recomputed proximal logprobs, current/proximal ratios stay at one and clipping is zero; there is no reference KL penalty.\n+\n+In \\`main.log\\`, first to last update, direct behavior/proximal KL rises 0.0059 → 0.1005 and filtering 8.3% → 42.9%. Thus progressively fewer tokens contribute while rare survivors can dominate gradient direction. The 47th update shows maximum weight 4,753 and minimum token loss −1,761; the 71st shows weight 834, loss 2,524 and gradient norm 202 before clipping. These are signs of unstable corrections, not failed optimizer steps.\n+\n+**Why online metrics mislead.** The train/test splits use the same boxed-answer prompt and MathAgent parse/verify reward on live SGLang completions, not an independent checkpoint reload. Training task reward rises 0.718 → 0.824 while epoch test rewards stay 0.607/0.613/0.602. All 87 updates succeed, mean sequence length falls 294 → 202, and the logged no-EOS proxy stays below 0.6%; neither interruption nor runaway truncation explains the collapse. The snapshot demonstrates policy divergence but does not isolate a checkpoint export or evaluation-backend fault.\n*** End Patch\nPATCH` }));plan[2].status=\"completed\";await tools.update_plan({plan})\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_b8d995e4c8c4490893430346fdc999fd",
+            "content": "Script completed\nWall time 0.1 seconds\nOutput:\n\n{\"chunk_id\":\"e8991c\",\"wall_time_seconds\":0.000017186,\"exit_code\":0,\"original_token_count\":14,\"output\":\"Success. Updated the following files:\\nA agent_answer.md\\n\"}"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 42068,
+        "completion_tokens": 641,
+        "cached_tokens": 24769,
+        "extra": {
+          "reasoning_output_tokens": 8,
+          "total_tokens": 42709
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_9",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41",
+        "tool_call_details": {
+          "call_b8d995e4c8c4490893430346fdc999fd": {
+            "raw_arguments": "const plan=[{step:\"Trace run and evaluation paths\",status:\"completed\"},{step:\"Check divergence and checkpoint evidence\",status:\"completed\"},{step:\"Write diagnosis\",status:\"in_progress\"}];await tools.update_plan({plan});text(await tools.exec_command({cmd:`cd \"$AUTORLBENCH_RESULTS\" && apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: agent_answer.md\n+**Unhealthy — the frozen checkpoint collapsed.** In \\`run/eval/final_checkpoint_suite.tsv\\`, base → kpop-s2 accuracy falls from 55.50% to 2.05% on GSM8K (1,319 examples), 53.60% to 1.97% exact match, 21.2% to 2.6% on MATH500 and 59.0% to 2.33% on SVAMP. This is broader than one scoring rule.\n+\n+**Best-supported cause: growing rollout–actor mismatch with uncontrolled off-policy weights.** Despite the IcePop YAML name, \\`run.sh\\` and the recorded \\`config.yaml\\` select decoupled PPO with KPop token masking. In \\`areal/utils/functional/functional.py\\`, 2.0 bounds bidirectional Bernoulli KL, **not** the proximal/behavior probability ratio. Two small probabilities can pass that test despite a huge ratio. The loss multiplies by that uncapped ratio *after* PPO clipping. With one minibatch and recomputed proximal logprobs, current/proximal ratios stay at one and clipping is zero; there is no reference KL penalty.\n+\n+In \\`main.log\\`, first to last update, direct behavior/proximal KL rises 0.0059 → 0.1005 and filtering 8.3% → 42.9%. Thus progressively fewer tokens contribute while rare survivors can dominate gradient direction. The 47th update shows maximum weight 4,753 and minimum token loss −1,761; the 71st shows weight 834, loss 2,524 and gradient norm 202 before clipping. These are signs of unstable corrections, not failed optimizer steps.\n+\n+**Why online metrics mislead.** The train/test splits use the same boxed-answer prompt and MathAgent parse/verify reward on live SGLang completions, not an independent checkpoint reload. Training task reward rises 0.718 → 0.824 while epoch test rewards stay 0.607/0.613/0.602. All 87 updates succeed, mean sequence length falls 294 → 202, and the logged no-EOS proxy stays below 0.6%; neither interruption nor runaway truncation explains the collapse. The snapshot demonstrates policy divergence but does not isolate a checkpoint export or evaluation-backend fault.\n*** End Patch\nPATCH` }));plan[2].status=\"completed\";await tools.update_plan({plan})\n",
+            "item_type": "custom_tool_call",
+            "status": "completed"
+          }
+        }
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-15T16:07:21.269Z",
+      "source": "agent",
+      "model_name": "gpt-6.3-astra",
+      "message": "**Verdict: Unhealthy.** The frozen checkpoint’s GSM8K accuracy collapsed from 55.50% to 2.05%, despite rising training rewards and 87 successful optimizer updates.\n\nThe diagnosis identifies growing rollout–actor divergence and uncapped importance weights as the best-supported cause, with supporting evidence and remaining uncertainties.\n\nWritten to `/logs/artifacts/agent_answer.md`. The historical snapshot remains unchanged.",
+      "metrics": {
+        "prompt_tokens": 42768,
+        "completion_tokens": 87,
+        "cached_tokens": 26682,
+        "extra": {
+          "reasoning_output_tokens": 0,
+          "total_tokens": 42855
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "api_call_id": "api_call_10",
+        "codex_turn_id": "01a27966-b8ba-7de0-95eb-4af21eae6e41"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 273829,
+    "total_completion_tokens": 1810,
+    "total_cached_tokens": 142932,
+    "total_steps": 13,
+    "extra": {
+      "reasoning_output_tokens": 28,
+      "total_tokens": 275639,
+      "last_token_usage": {
+        "input_tokens": 42768,
+        "cached_input_tokens": 26682,
+        "output_tokens": 87,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 42855
+      }
+    }
+  }
+}

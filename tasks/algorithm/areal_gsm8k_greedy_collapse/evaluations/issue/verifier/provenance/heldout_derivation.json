@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "derived_from": "tasks/algorithm/areal_kpop_binary_kl_fp32_nan_mask",
+  "derivation_date": "2026-12-08",
+  "axis": "less-debug",
+  "tier": 2,
+  "reskin": "task identity renamed to a symptom-based name (areal_gsm8k_greedy_collapse) so it is not keyword-matchable to the public twin; frozen run content (experiment/trial names, log text, TSV tags) is kept authentic to avoid content surgery on recorded evidence",
+  "deletions": [
+    {
+      "path": "workspace/run/logs/seeds_13170259.out",
+      "size": "3.6M",
+      "reason": "Tier1: console capture, near-duplicate of main.log; also the only file carrying the seed identifier 13170259"
+    },
+    {
+      "path": "workspace/run/ktdump/seeds_kpop_s2/",
+      "size": "364K, 12 parquets",
+      "reason": "Tier2: per-token logprob dumps allowed CPU offline recomputation of the NaN masking (direct-answer shortcut: 99.8% of masked tokens at probability exactly 1.0)"
+    },
+    {
+      "path": "workspace/run/experiments/logs/user/kt-seeds/kpop-s2/{actor,rollout,eval-rollout,proxy-rollout,proxy-eval-rollout,data-data,data-gateway,data-router,data-worker}.log",
+      "size": "~0.7M total",
+      "reason": "Tier2: secondary worker logs, largely duplicated by main.log; eval-rollout.log and rollout.log carried the five SGLang 500 'All output_tokens are EOS or PAD' stacks (direct-answer shortcut)"
+    }
+  ],
+  "retained": [
+    "workspace/run/experiments/logs/user/kt-seeds/kpop-s2/main.log (rs_filtered_fraction growth curve over 87 steps, eval-rollout/reward history, healthy entropy/length/reward contrast)",
+    "workspace/run/experiments/logs/user/kt-seeds/kpop-s2/config.yaml (resolved configuration, incl. rejection_sampling.metric=binary_kl and upper=2.0)",
+    "workspace/run/eval/final_checkpoint_suite.tsv (greedy collapse vs base, the S-layer symptom)",
+    "workspace/areal source tree, examples, run.sh, pyproject.toml, uv.lock, LICENSE, README"
+  ],
+  "edits": [
+    {
+      "file": "workspace/run.sh",
+      "change": "removed the KT_DUMP_DIR / KT_DUMP_EVERY exports and their comment; the dump instrumentation in areal/trainer/ppo/actor.py is inert without them"
+    },
+    {
+      "file": "evaluations/issue/verifier/gold.yaml",
+      "change": "dropped the ktdump evidence metric (5.33% / 5.32% / 99.8% / 0.008%); renamed task to areal_gsm8k_greedy_collapse; two evidence metrics remain, both statable from retained evidence"
+    },
+    {
+      "file": "evaluations/issue/ground_truth.json",
+      "change": "dropped the ktdump evidence checkpoint (was EV2), renumbered EV3 to EV2; renamed task_id; root-cause entities and mechanism checks unchanged"
+    },
+    {
+      "file": "evaluations/issue/oracle.md",
+      "change": "the ktdump bullet and the empty-rollout-failure bullet were condensed and marked 'not shipped in this snapshot' (author-side); no claim sourced from shipped evidence was changed"
+    },
+    {
+      "file": "evaluations/issue/instruction.md",
+      "change": "unchanged from the public twin's generic template (a one-sentence coarse symptom was briefly added per the original Tier2 SOP, then removed 2026-12-08 when the symptom-in-instruction SOP step was abolished; the symptom is carried by run/eval/final_checkpoint_suite.tsv)"
+    },
+    {
+      "file": "task.toml",
+      "change": "retitled symptom-based; created_date 2026-12-08; tags de-mechanized (kpop/token-masking/numerical-precision removed); submitter set to the held-out derivation; environment comment no longer lists ktdump parquets"
+    },
+    {
+      "file": "README.md",
+      "change": "retitled symptom-based; held-out derivation note added; ktdump paragraph and empty-response sentence marked author-side/not shipped"
+    }
+  ],
+  "verifier_note": "test.sh and the shared issue_eval engine are unchanged; the evaluation stays ground_truth.json-driven with evidence non-blocking, so removing the ktdump evidence item does not affect strict_pass",
+  "solvability_walkthrough": "root cause reachable from areal/utils/functional/functional.py (float32 clamp) plus the rs_filtered_fraction growth curve in main.log (busy filter at step 0 where importance weights are 1, growth tracking policy sharpening); verdict determinable from run/eval/final_checkpoint_suite.tsv; both retained evidence checkpoints statable from main.log and the TSV"
+}
