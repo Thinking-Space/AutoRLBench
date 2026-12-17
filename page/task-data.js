@@ -70,25 +70,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen3-1.7B with GRPO on DAPO-Math-17k (150 steps, batch 512, mini 32, rollout 8). The registered luspo_token loss computes loss = (per_token_loss * mask).sum(-1).mean() — sequence-sum-then-average instead of token-mean aggregation — and omits native dual clipping; recorded_config.yaml also sets use_remove_padding: false where the shared repaired reference runs true. Training reward still rises (0.095 at step 1, peak 0.328 at step 46, 0.247 at step 150) but actor/grad_norm reaches 1.5e8 and AIME24/25 mean@32 at step 150 is 0.057 versus 0.144 for the repaired reference."
   },
   {
-    "id": "data/qwen25_gsm8k_grpo",
-    "title": "Qwen2.5 GSM8K GRPO run",
-    "family": "Data",
-    "domain": "Math",
-    "tags": [
-      "input-contamination",
-      "data-preprocessing",
-      "issue-only"
-    ],
-    "model": "Qwen2.5-1.5B-Instruct",
-    "dataset": "GSM8K (7,473 train / 1,319 test; 256-row held-out validation subset)",
-    "framework": "verl / GRPO",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-07",
-    "license": "Apache-2.0",
-    "brief": "A preprocessing regression appends each selected training row's own gold answer to about 20% of prompts; nothing crashes and the run improves, but reward flows to copying the disclosed answer.",
-    "issue": "Training Qwen2.5-1.5B-Instruct with GRPO on GSM8K completes 40 steps. The preprocessor appends the same row's gold answer to 1,494 of 7,473 training prompts; all labels, row order and 1,319 test rows remain unchanged. The affected subset's online accuracy rises from 9.5% at step 1 to 96.0% at step 40; a recorded rollout computes 55/6 and then explicitly adopts the reference answer; clean test accuracy reaches 78.09%. The native scorer is correct -- the run looks healthy and is not."
-  },
-  {
     "id": "data/verl_taco_wrong_expected_output",
     "title": "Native wrong expected outputs in the training labels silence correct solutions",
     "family": "Data",
