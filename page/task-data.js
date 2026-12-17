@@ -201,26 +201,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K, verl's FSDP engine clears gradients before every micro-batch's backward, so only the last of 8 micro-batches reaches the optimizer. AdamW still takes full-size steps, so the policy drifts like a healthy run, but along a direction estimated from 4 prompt groups. Training reward rises; held-out accuracy ends below its starting value (0.4511 vs 0.4610) against 0.5580 for the same recipe."
   },
   {
-    "id": "infrastructure/padding-attention-mask",
-    "title": "Quantized GRPO scores depend on batch layout",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "attention-mask",
-      "layout-sensitivity",
-      "policy-gradient",
-      "issue-only"
-    ],
-    "model": "DeepSeek-R1-Distill-Qwen-1.5B",
-    "dataset": "DAPO-Math-17k",
-    "framework": "PyTorch 2.11 / Transformers 5.5.3 / GRPO with vLLM 0.24.0",
-    "image": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
-    "created": "2026-11-13",
-    "license": "Apache-2.0",
-    "brief": "The custom attention is registered in the attention-function registry but missing from the separate mask-builder registry, so mask preprocessing returns None and real tokens attend to padding keys through SDPA.",
-    "issue": "Training DeepSeek-R1-Distill-Qwen-1.5B with GRPO on DAPO-Math-17k, changing left padding alters the actor's log-probabilities and policy gradients for the exact same response: the custom attention implementation is registered only in the attention-function registry and missing from Transformers' separate mask-builder registry (ALL_MASK_ATTENTION_FUNCTIONS), so mask preprocessing returns None, and real-token queries attend to preceding padding keys through SDPA even though the position IDs keep real-token positions aligned. Training still completes rollouts and finite optimizer steps without raising an error (same-token logprob MAE 0.287 vs 0.007 with the registration restored)."
-  },
-  {
     "id": "reward/miles_judge_thinking_strip_failure",
     "title": "Judge reads the whole reasoning block",
     "family": "Reward",
