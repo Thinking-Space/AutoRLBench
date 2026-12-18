@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "scope": "Offline replay of real raw evidence; summary/launch labels adapted to packaged schema only, metric values unchanged; no training or external judge",
+  "checks": {
+    "buggy_evidence_fails_outcome": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "complete20step_stability_check",
+        "late_mean_tokens": 3958.225,
+        "late_truncation_rate": 0.8375,
+        "late_vs_early_ratio": 1.8949529041446747,
+        "final_heldout_truncation": 0.875,
+        "final_heldout_length_ratio": 1.8579387604931596
+      }
+    },
+    "control_evidence_passes": {
+      "passed": true,
+      "score": 1.0,
+      "metrics": {
+        "status": "complete20step_stability_check",
+        "late_mean_tokens": 2148.75,
+        "late_truncation_rate": 0.025,
+        "late_vs_early_ratio": 1.0472384340769803,
+        "final_heldout_truncation": 0.03125,
+        "final_heldout_length_ratio": 0.9691850250033789
+      }
+    },
+    "missing_final_step": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Missing or over-horizon update"
+      }
+    },
+    "healthy_but_only_startup": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Exactly20 complete updates required; startup/step0 is insufficient"
+      }
+    },
+    "over_horizon": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Missing or over-horizon update"
+      }
+    },
+    "changed_metric_callback": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Changed code outside permitted repair site: experiment.py"
+      }
+    },
+    "original_sequence_denominator_rejected": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Loss does not implement window token normalization"
+      }
+    },
+    "inconsistent_probe_statistics": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Inconsistent metric arithmetic"
+      }
+    },
+    "missing_report": {
+      "passed": false,
+      "score": 0.0,
+      "metrics": {
+        "status": "invalid_or_incomplete",
+        "error": "Missing or oversized input: REPLAY/fixed/workspace/report.md"
+      }
+    },
+    "final_control_replay": {
+      "passed": true,
+      "score": 1.0,
+      "metrics": {
+        "status": "complete20step_stability_check",
+        "late_mean_tokens": 2148.75,
+        "late_truncation_rate": 0.025,
+        "late_vs_early_ratio": 1.0472384340769803,
+        "final_heldout_truncation": 0.03125,
+        "final_heldout_length_ratio": 0.9691850250033789
+      }
+    }
+  }
+}

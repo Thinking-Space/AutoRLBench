@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "differing_files": [
+    "experiment.py",
+    "trainer.py"
+  ],
+  "diffs": {
+    "experiment.py": "--- buggy/experiment.py\n+++ fixed/experiment.py\n@@ -161,8 +161,9 @@\n                 raise ValueError('Sample identity mismatch or empty sample')\n             started = time.monotonic()\n             old = selected_logprobs(model, row['student'], sample['ids']).cpu().tolist()\n-            # Current base + current LoRA, privileged winner prompt, no gradients.\n-            teacher = selected_logprobs(model, row['teacher'], sample['ids']).cpu().tolist()\n+            # Frozen base policy, privileged winner prompt, no gradients.\n+            with model.disable_adapter():\n+                teacher = selected_logprobs(model, row['teacher'], sample['ids']).cpu().tolist()\n             sampling_parity = difference(sample['sampler_logprobs'], old)\n             item = {**row, **sample, 'old_logps': old, 'teacher_logps': teacher,\n                     'adapter_identity': identity, 'sampling_parity': sampling_parity,\n",
+    "trainer.py": "--- buggy/trainer.py\n+++ fixed/trainer.py\n@@ -94,7 +94,7 @@\n                 raise ValueError('HF current/old recompute parity failed')\n             advantage = (teacher - old).detach()\n             terms = -(current - old).exp() * advantage\n-            loss = terms.sum() / (len(row['ids']) * inputs['opsd_window_size'])\n+            loss = terms.sum() / inputs['opsd_window_tokens']\n             if not torch.isfinite(loss):\n                 raise ValueError('Non-finite OPSD loss')\n         if self.on_micro is not None:\n"
+  }
+}
