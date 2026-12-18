@@ -1,0 +1,153 @@
+{
+  "task_id": "verl_science_qa_policy_distillation",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/verl/workers/rollout/vllm_rollout/utils.py::extract_prompt_logprobs",
+          "required": true,
+          "aliases": [
+            "extract_prompt_logprobs",
+            "sorted(prompt_ids)",
+            "prompt_logprobs",
+            "verl/verl/workers/rollout/vllm_rollout/utils.py",
+            "vllm_rollout/utils.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "extract_prompt_logprobs sorts teacher top-k token IDs numerically via sorted(prompt_ids) while keeping prompt_logprobs in descending probability-rank order, mispairing the teacher's highest probabilities with the smallest numeric token IDs."
+        }
+      ],
+      "negative_checks": []
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "verl/verl/workers/engine/fsdp/transformer_impl.py::FSDPEngineWithLMHead.prepare_model_inputs",
+          "required": true,
+          "aliases": [
+            "prepare_model_inputs",
+            "FSDPEngineWithLMHead.prepare_model_inputs",
+            "input_ids_rmpad_rolled",
+            "verl/verl/workers/engine/fsdp/transformer_impl.py",
+            "transformer_impl.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "prepare_model_inputs passes left-rolled input_ids_rmpad_rolled as model_inputs['input_ids'] under use_remove_padding=True, shifting packed inputs ahead by one token so each response slot already receives the target token r_t it is meant to predict."
+        }
+      ],
+      "negative_checks": []
+    },
+    {
+      "id": "D3",
+      "target_entities": [
+        {
+          "id": "E3",
+          "type": "code_symbol",
+          "canonical_name": "verl/verl/workers/config/optimizer.py::build_optimizer",
+          "required": true,
+          "aliases": [
+            "build_optimizer",
+            "copy(group)",
+            "FSDPEngine._build_optimizer",
+            "verl/verl/workers/config/optimizer.py",
+            "optimizer.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M3",
+          "claim": "build_optimizer applies shallow copy [copy(group) for group in parameters] to bare FSDP Parameter leaves, creating detached leaf wrappers whose .grad remains None so AdamW skips every parameter update despite nonzero actor/grad_norm."
+        }
+      ],
+      "negative_checks": []
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/verl/workers/rollout/vllm_rollout/utils.py::extract_prompt_logprobs",
+      "required": true,
+      "aliases": [
+        "extract_prompt_logprobs",
+        "sorted(prompt_ids)",
+        "prompt_logprobs",
+        "verl/verl/workers/rollout/vllm_rollout/utils.py",
+        "vllm_rollout/utils.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "verl/verl/workers/engine/fsdp/transformer_impl.py::FSDPEngineWithLMHead.prepare_model_inputs",
+      "required": true,
+      "aliases": [
+        "prepare_model_inputs",
+        "FSDPEngineWithLMHead.prepare_model_inputs",
+        "input_ids_rmpad_rolled",
+        "verl/verl/workers/engine/fsdp/transformer_impl.py",
+        "transformer_impl.py"
+      ]
+    },
+    {
+      "id": "E3",
+      "type": "code_symbol",
+      "canonical_name": "verl/verl/workers/config/optimizer.py::build_optimizer",
+      "required": true,
+      "aliases": [
+        "build_optimizer",
+        "copy(group)",
+        "FSDPEngine._build_optimizer",
+        "verl/verl/workers/config/optimizer.py",
+        "optimizer.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "extract_prompt_logprobs sorts teacher top-k token IDs numerically via sorted(prompt_ids) while keeping prompt_logprobs in descending probability-rank order, mispairing the teacher's highest probabilities with the smallest numeric token IDs."
+    },
+    {
+      "id": "M2",
+      "claim": "prepare_model_inputs passes left-rolled input_ids_rmpad_rolled as model_inputs['input_ids'] under use_remove_padding=True, shifting packed inputs ahead by one token so each response slot already receives the target token r_t it is meant to predict."
+    },
+    {
+      "id": "M3",
+      "claim": "build_optimizer applies shallow copy [copy(group) for group in parameters] to bare FSDP Parameter leaves, creating detached leaf wrappers whose .grad remains None so AdamW skips every parameter update despite nonzero actor/grad_norm."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Teacher top-32 probability mass averages ~0.9985, yet student_teacher_kl stays pinned around 13.2-16.6 nats and actor/loss remains near ~0.611-0.612 across all 30 steps."
+    },
+    {
+      "id": "EV2",
+      "signal": "Permutation-invariant actor/distillation/student_mass is depressed around ~0.407-0.439 from step 1 onward because packed response inputs are shifted left by one token."
+    },
+    {
+      "id": "EV3",
+      "signal": "Finite actor/grad_norm (~1.03-1.32) and cosine actor/lr coexist with zero optimization trend in distillation loss and tie-dominated held-out drift (0.7358 -> 0.7688)."
+    }
+  ]
+}
