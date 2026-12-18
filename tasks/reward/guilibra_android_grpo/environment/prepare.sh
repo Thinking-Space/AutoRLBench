@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${AUTORLBENCH_ENVIRONMENT:?}" "${AUTORLBENCH_WORKSPACE:?}" "${AUTORLBENCH_PREPARED:?}"
+export PYTHONDONTWRITEBYTECODE=1
+python3 "$AUTORLBENCH_ENVIRONMENT/prepare.py"
