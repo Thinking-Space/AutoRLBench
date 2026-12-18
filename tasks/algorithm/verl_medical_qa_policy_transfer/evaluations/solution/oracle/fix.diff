@@ -1,0 +1,33 @@
+--- a/verl/verl/experimental/teacher_loop/teacher_manager.py
++++ b/verl/verl/experimental/teacher_loop/teacher_manager.py
+@@ -233,7 +233,7 @@
+         digest = hashlib.sha256(text.encode("utf-8")).digest()
+         slot = int.from_bytes(digest[:2], "big") & 4095
+         entry = cache.get(slot)
+-        hit = entry is not None
++        hit = entry is not None and entry[0] == digest
+         return entry[1] if hit else text
+ 
+     def _project_cached_rubric(self, record: dict[str, Any]) -> dict[str, Any]:
+--- a/verl/verl/trainer/ppo/ray_trainer.py
++++ b/verl/verl/trainer/ppo/ray_trainer.py
+@@ -1334,7 +1334,7 @@
+         batch.meta_info["temperature"] = rollout_config.temperature
+         # update actor
+         batch_td = batch.to_tensordict()
+-        ext_key = "kd_block_count"
++        ext_key = "kd_token_count"
+         if ext_key in batch.non_tensor_batch:
+             ext_vals = np.asarray(batch.non_tensor_batch[ext_key], dtype=np.int64)
+             valid = batch_td["response_mask"].bool()
+--- a/verl/verl/workers/config/optimizer.py
++++ b/verl/verl/workers/config/optimizer.py
+@@ -361,7 +361,7 @@
+                 opt._init_group(group, [], [], [], [], [], [])
+                 for p in fresh:
+                     sq = opt.state[p]["exp_avg_sq"]
+-                    sq.copy_(p.detach()).mul_(p.detach())
++                    sq.zero_()
+ 
+         optimizer.register_step_pre_hook(_bootstrap_missing_state)
+     return optimizer
