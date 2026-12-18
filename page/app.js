@@ -27,6 +27,8 @@ const LEADERBOARD_MODELS = [
     { model: 'GPT-6-Astra', agent: 'Codex', logo: 'openai' },
     { model: 'GPT-6.1-Sol', agent: 'Codex', logo: 'openai' },
     { model: 'Claude-Fable-5.1', agent: 'Claude Code', logo: 'anthropic' },
+    { model: 'Claude-Fable-5.2', agent: 'Claude Code', logo: 'anthropic' },
+    { model: 'Claude-Opus-5.5', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'GLM-5.3', agent: 'Claude Code', logo: 'glm' },
     { model: 'GLM-5.4', agent: 'Claude Code', logo: 'glm' },
     { model: 'DeepSeek-V4-Pro', agent: 'Claude Code', logo: 'deepseek' },

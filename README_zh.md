@@ -38,15 +38,17 @@
 | 7 | Claude-Fable-5.1 | Claude Code | 15.4 % | 15.0 % | **15.3 %** |
 | 8 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 11.5 % | 20.0 % | **13.9 %** |
 | 8 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 11.5 % | 20.0 % | **13.9 %** |
-| 10 | HY4 | Claude Code | 3.8 % | 30.0 % | **11.1 %** |
-| 10 | GLM-5.4 | Claude Code | 9.6 % | 15.0 % | **11.1 %** |
-| 12 | MiniMax-M4 | Minimax Code | 3.8 % | 15.0 % | **6.9 %** |
-| 12 | Qwen4-Max | Qwen Code | 5.8 % | 10.0 % | **6.9 %** |
-| 14 | GLM-5.3 | Claude Code | 1.9 % | 10.0 % | **4.2 %** |
-| 15 | Grok-4.7 | Grok Build | 1.9 % | 5.0 % | **2.8 %** |
-| 16 | Kimi-K3 | Claude Code | 0.0 % | 5.0 % | **1.4 %** |
-| 16 | DeepSeek-V4-Pro | Claude Code | 1.9 % | 0.0 % | **1.4 %** |
-| 16 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.0 % | **1.4 %** |
+| 8 | Claude-Fable-5.2 | Claude Code | 15.4 % | 10.0 % | **13.9 %** |
+| 11 | Claude-Opus-5.5 | Claude Code | 11.5 % | 15.0 % | **12.5 %** |
+| 12 | HY4 | Claude Code | 3.8 % | 30.0 % | **11.1 %** |
+| 12 | GLM-5.4 | Claude Code | 9.6 % | 15.0 % | **11.1 %** |
+| 14 | MiniMax-M4 | Minimax Code | 3.8 % | 15.0 % | **6.9 %** |
+| 14 | Qwen4-Max | Qwen Code | 5.8 % | 10.0 % | **6.9 %** |
+| 16 | GLM-5.3 | Claude Code | 1.9 % | 10.0 % | **4.2 %** |
+| 17 | Grok-4.7 | Grok Build | 1.9 % | 5.0 % | **2.8 %** |
+| 18 | Kimi-K3 | Claude Code | 0.0 % | 5.0 % | **1.4 %** |
+| 18 | DeepSeek-V4-Pro | Claude Code | 1.9 % | 0.0 % | **1.4 %** |
+| 18 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.0 % | **1.4 %** |
 
 
 
