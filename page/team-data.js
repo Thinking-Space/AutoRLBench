@@ -46,6 +46,7 @@ const TEAM = [
     { name: 'Mingzhe Li', handle: 'Mubuky', affiliation: 'Fudan University, Shanghai Innovation Institute' },
     { name: 'Jiaye Lin', handle: 'ljy2222', affiliation: 'Tsinghua University' },
     { name: 'Yuanyuan Tan', handle: 'gloriaowowo', affiliation: 'Independent Researcher' },
+    { name: 'Lin Xu', handle: 'xvlincaigou', affiliation: 'Tsinghua University' },
 
     // 1 task
     { name: 'Yong Yan', handle: 'RADLEWIS', affiliation: 'Tsinghua University' },
@@ -58,7 +59,6 @@ const TEAM = [
     { name: 'Xing Wang', handle: 'XWang20', affiliation: 'Tsinghua University' },
     { name: 'Pengqi Sun', handle: 'PengqiSun', affiliation: 'THUNLP' },
     { name: 'Xinyue Tan', handle: 'tanxy2024', affiliation: 'ShanghaiTech and THUNLP' },
-    { name: 'Lin Xu', handle: 'xvlincaigou', affiliation: 'Tsinghua University' },
 
     // 0 tasks (no current accepted tasks; includes early contributors whose tasks were later retired)
     { name: 'Kaixiang Zhao', handle: 'kzhao5', affiliation: 'Brigham Young University' },
