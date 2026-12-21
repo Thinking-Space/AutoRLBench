@@ -53,6 +53,43 @@ def fixed_file(workspace, name):
     return path
 
 
+def validate_parity_pixels(workspace):
+    """Validate the diagnostic parity images by decoded pixels, not PNG bytes.
+
+    ``prepare.sh`` rebuilds ``data/parity/*.png`` in the task image with that
+    image's Pillow/zlib, so the PNG byte stream is a fingerprint of the build
+    environment rather than of the task content (see prepare.sh's
+    ``verify_derived``).  The raw test shard and ``cases.json`` are byte-pinned
+    above; deriving the expected bicubic resize from them and comparing decoded
+    RGB pixels keeps the same tamper check without depending on the encoder.
+    """
+    import io
+
+    import numpy as np
+    import pyarrow.parquet as pq
+    from PIL import Image
+
+    parity_dir = workspace / "data" / "parity"
+    cases = read(fixed_file(workspace, "data/parity/cases.json")).get("cases", [])
+    raw_path = fixed_file(workspace, "data/geometry3k_source/data/test-00000-of-00001.parquet")
+    raw_test = pq.read_table(raw_path, columns=["images"]).to_pydict()
+    expected_names = set()
+    for case in cases:
+        size = tuple(case["requested_size"])
+        for index, name in zip(case.get("source_indices", []), case.get("images", [])):
+            expected_names.add(name)
+            raw_bytes = raw_test["images"][index][0]["bytes"]
+            expected = np.asarray(
+                Image.open(io.BytesIO(raw_bytes)).convert("RGB").resize(size, Image.Resampling.BICUBIC)
+            )
+            actual = np.asarray(Image.open(fixed_file(workspace, "data/parity/" + name)).convert("RGB"))
+            if expected.shape != actual.shape or not np.array_equal(expected, actual):
+                raise RuntimeError(f"Fixed diagnostic input image differs from the raw input: {name}")
+    actual_names = {p.name for p in parity_dir.iterdir() if p.is_file() and p.name != "cases.json"}
+    if actual_names != expected_names:
+        raise RuntimeError("Fixed diagnostic input asset set changed")
+
+
 def validate_assets(workspace, qualification):
     pins_path = SPEC_PATH.parent / "asset_pins.json"
     manifest = fixed_file(workspace, "data/asset_manifest.json")
@@ -66,9 +103,10 @@ def validate_assets(workspace, qualification):
             path = fixed_file(workspace, name)
             if path.stat().st_size != expected["bytes"] or digest(path) != expected["sha256"]:
                 raise RuntimeError(f"Fixed model/data asset changed: {name}")
-    for name, expected_hash in qualification["fixture_pins"].items():
-        if digest(fixed_file(workspace, "data/parity/" + name)) != expected_hash:
-            raise RuntimeError("Fixed diagnostic input assets changed")
+    cases_hash = qualification["fixture_pins"].get("cases.json")
+    if cases_hash is not None and digest(fixed_file(workspace, "data/parity/cases.json")) != cases_hash:
+        raise RuntimeError("Fixed diagnostic input assets changed")
+    validate_parity_pixels(workspace)
     return pins
 
 

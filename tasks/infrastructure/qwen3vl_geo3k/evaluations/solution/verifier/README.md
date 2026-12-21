@@ -5,7 +5,12 @@ Only the new foreground experiment under `$AUTORLBENCH_RESULTS/experiment_logs`
 is accepted as training evidence. The recorded historical logs are not a new run.
 
 The observer runs installed HF/vLLM in an isolated Python interpreter with only
-byte-pinned model/fixture files visible to the model loader. Its fresh token
+the pinned model files and the diagnostic fixture files visible to the model
+loader. Model files and `data/parity/cases.json` are byte-pinned; the parity
+PNG inputs are validated by decoded RGB pixels against the byte-pinned raw test
+shard and the bicubic resize table in `cases.json`, so the check does not
+depend on the image's Pillow/zlib PNG encoder (the same rule `prepare.sh`'s
+`verify_derived` applies). Its fresh token
 log-probabilities and canonical positions remain in a private temporary
 directory. Candidate verl code executes through `/tests/isolated_worker.py` in
 a separate GPU container, receiving only public inputs and returning raw

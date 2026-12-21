@@ -42,8 +42,9 @@ ENV_KEYS = frozenset({
     # forwards it when explicitly set, so every other config is unaffected.
     "MAX_THINKING_TOKENS",
     # antigravity-cli (agy) drives its model traffic through the fixed inference
-    # broker as an enterprise model gateway (OpenAI wire protocol on the loopback
-    # relay). The URL and key cross the namespace boundary exactly like the other
+    # broker as an enterprise model gateway (OpenAI wire protocol or Gemini
+    # genai wire protocol on the loopback relay). The URL and key cross the
+    # namespace boundary exactly like the other
     # CLI credentials; the tier vars pin auxiliary background tasks to the
     # operator-selected model so the broker's model gate never rejects them.
     "AGY_LLM_GATEWAY_URL", "AGY_LLM_GATEWAY_API_KEY", "AGY_LLM_GATEWAY_MODELS",
@@ -663,7 +664,7 @@ def main(argv: list[str] | None = None) -> int:
         # when the namespace exits, including timeout paths.
         endpoints = {
             key: os.environ.pop(f"AUTORLBENCH_BROKER_{key.upper()}_URL", "")
-            for key in ("anthropic", "openai")
+            for key in ("anthropic", "openai", "google")
         }
         selected = {value for key in ("MODEL", "OPENAI_MODEL", "GROK_MODEL", "ANTHROPIC_MODEL")
                     if (value := os.environ.get(key))}

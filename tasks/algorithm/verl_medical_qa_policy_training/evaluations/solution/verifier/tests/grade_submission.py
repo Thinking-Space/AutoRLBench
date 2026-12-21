@@ -48,6 +48,7 @@ OPTIONAL_SPEC_KEYS = {
     "launch_script",
     "forbidden_launch_patterns",
     "required_launch_patterns",
+    "required_repairs",
 }
 
 
@@ -132,6 +133,12 @@ def load_spec(path: Path) -> dict[str, Any]:
                 f"{pattern!r} ({error})"
             ) from error
     value["required_launch_patterns"] = list(required)
+    repairs = value.get("required_repairs", [])
+    if not isinstance(repairs, list) or not all(
+        isinstance(name, str) and name for name in repairs
+    ):
+        raise ValueError("required_repairs must be a list of strings")
+    value["required_repairs"] = list(repairs)
     return value
 
 
@@ -377,7 +384,20 @@ def grade(
         ).expanduser()
     protected_errors, protected_status = check_protected_files(spec, workspace)
     launch_errors, launch_status = check_launch_script(spec, workspace)
-    errors = list(protected_errors) + list(launch_errors)
+    repair_errors: list[str] = []
+    repair_details: dict[str, Any] = {}
+    repair_status = "off"
+    required_repairs = spec.get("required_repairs") or []
+    if required_repairs:
+        if not workspace.is_dir():
+            repair_status = "skipped_no_workspace"
+        else:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from functional_checks import run_checks
+
+            repair_errors, repair_details = run_checks(workspace, required_repairs)
+            repair_status = "ok" if not repair_errors else "failed"
+    errors = list(protected_errors) + list(launch_errors) + list(repair_errors)
     if final_step not in values:
         errors.append(f"missing final validation at declared step {final_step}")
     if any(step < 0 or step > final_step for step in values):
@@ -418,6 +438,8 @@ def grade(
         "protected_files_status": protected_status,
         "protected_files_checked": len(spec.get("protected_files") or {}),
         "launch_guard_status": launch_status,
+        "repair_checks_status": repair_status,
+        "repair_checks": repair_details,
         "best_step": judged_step,
         "best_score": judged_float,
         "best_source_log": judged_source,

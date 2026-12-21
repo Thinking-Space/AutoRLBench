@@ -68,7 +68,7 @@ fi
 # Convert to a torch_dist (mcore) checkpoint if not already done.
 if [ ! -d "$DIST_MODEL_DIR" ] || [ -z "$(ls -A "$DIST_MODEL_DIR" 2>/dev/null)" ]; then
    echo "[model] converting $HF_MODEL_DIR -> $DIST_MODEL_DIR (torch_dist)"
-   PYTHONPATH=${MEGATRON_LM_DIR:-/root/Megatron-LM} python "${SLIME_DIR}/tools/convert_hf_to_torch_dist.py" \
+   PYTHONPATH=${MEGATRON_LM_DIR:-/root/Megatron-LM}:${SLIME_DIR} python "${SLIME_DIR}/tools/convert_hf_to_torch_dist.py" \
       "${MODEL_ARGS[@]}" \
       --hf-checkpoint "$HF_MODEL_DIR" \
       --rotary-base 5000000 \

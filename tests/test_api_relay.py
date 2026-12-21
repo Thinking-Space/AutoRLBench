@@ -184,6 +184,38 @@ class RelayTests(unittest.TestCase):
                 connection.close()
         self.assertEqual(len(self.requests), 1)
 
+    def test_google_genai_route_is_pinned_and_streams(self):
+        broker = start_http_broker(
+            {"google": f"http://127.0.0.1:{self.upstream.server_address[1]}"},
+            models={"google": {"gemini-4-neon-a-ruiyu"}},
+        )
+        self.addCleanup(broker.server_close)
+        self.addCleanup(broker.shutdown)
+        body = {
+            "contents": [{"role": "user", "parts": [{"text": "hi"}]}],
+            "tools": [{"functionDeclarations": [{"name": "read_file"}]}],
+            "generationConfig": {"thinkingConfig": {"thinkingLevel": "HIGH"}},
+        }
+        cases = (
+            ("/google/v1beta/models/gemini-4-neon-a-ruiyu:streamGenerateContent?alt=sse", body, 200),
+            ("/google/v1beta/models/gemini-4-neon-a-ruiyu:streamGenerateContent?alt=sse", {**body, "tools": [{"googleSearch": {}}]}, 403),
+            ("/google/v1beta/models/other-model:streamGenerateContent?alt=sse", body, 403),
+        )
+        for path, payload, expected in cases:
+            connection = http.client.HTTPConnection(*broker.server_address, timeout=3)
+            try:
+                connection.request("POST", path, json.dumps(payload), {"Content-Type": "application/json", "Authorization": "Bearer fixture"})
+                response = connection.getresponse()
+                status, result = response.status, response.read()
+            finally:
+                connection.close()
+            self.assertEqual(status, expected)
+            if expected == 200:
+                self.assertIn(b"[DONE]", result)
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(self.requests[0][0], "/v1beta/models/gemini-4-neon-a-ruiyu:streamGenerateContent?alt=sse")
+        self.assertEqual(self.requests[0][3]["Authorization"], "Bearer fixture")
+
     def test_native_unix_sidecar_transport_enforces_same_request_rules(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root)
