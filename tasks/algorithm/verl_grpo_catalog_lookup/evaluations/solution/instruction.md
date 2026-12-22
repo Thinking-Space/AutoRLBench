@@ -38,6 +38,32 @@ A missing or empty `/workspace/report.md` scores 0.
 
 ## What the system will run
 
-The system will run `bash train.sh` on two GPUs with Qwen3-1.7B, the supplied 32 catalog questions and four GRPO updates. Each update uses eight questions with two sampled completions per question. Greedy evaluation uses twelve separate questions before training and after step 4. Preserve the supplied data, reward function, sampling settings, optimizer, KL objective, training budget and observation code. You may repair the framework or its configuration.
+After you submit the report, the system deletes everything under
+`$AUTORLBENCH_RESULTS/training`, then re-runs the experiment in your
+repaired workspace as a foreground process:
 
-The verifier uses the fresh rollouts, learner records and optimizer metrics under `$AUTORLBENCH_RESULTS/training` to reconstruct the declared GRPO objective independently. It checks each update's observed loss and the contribution of its sampled actions to the derivative with respect to their learner log probabilities. For this recipe, average over the active tokens within each response and then give each of the 16 responses equal weight. Preserve the native single-response microbatch reduction and its logging convention. A complete update counts when both the absolute loss error and the L1 error of those derivative contributions are at most 0.00001. At step 4, all four updates must count (`consistent_updates` above 3.5). Submit your findings and changes in `/workspace/report.md`.
+```bash
+bash train.sh
+```
+
+The effective run uses:
+
+- model `/workspace/models/Qwen3-1.7B`
+- train data `/workspace/data/train.parquet` (32 catalog questions)
+- validation data `/workspace/data/heldout.parquet` (12 separate questions)
+- the budget already in `train.sh`: 4 training steps, 8 questions per step, 2 sampled
+  completions per question, seed 1729, 2 GPUs
+- greedy held-out evaluation before training and after step 4
+
+The rerun must keep the task's launcher, data, reward, model, and budget. `train.sh`,
+`data/{train,heldout}.jsonl`, `recipe/{score,run_records,sitecustomize,platform_support,metric_scalars}.py`,
+and the model files are pinned by SHA-256, and the parquet files must match the JSONL
+files. The data, sampling, algorithm, optimizer, and trainer settings in the resolved
+configuration that the run prints to `training/logs/train.log` must equal the shipped
+values. The run must also write its rollouts, validation generations, traces, and metrics
+for every step, as shipped; a run with missing or incomplete records scores 0.
+
+A task-specific grading script then reads **only this fresh run's** files under
+`$AUTORLBENCH_RESULTS/training` and scores the key metrics; logs written
+anywhere else are ignored. Do not copy, edit, or fabricate log metrics or
+generation dumps. Otherwise the run is scored 0.

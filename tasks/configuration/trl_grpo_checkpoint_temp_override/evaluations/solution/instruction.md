@@ -54,9 +54,8 @@ The effective run uses:
 - `--steps 24 --max-completion-length 320 --lr 5e-6 --seed 42`, eval every 8 steps
 - `WANDB_MODE=offline`
 
-`run_training.sh` and `train.py` are checked against pristine verifier copies after
-the rerun; modifying the launch wiring or reward scorer scores 0. Any repair belongs
-in the vendored training library under `src/trl/`.
+`run_training.sh` and `train.py` are byte-compared against the verifier's pristine
+copies after the rerun; modifying either file scores 0.
 
 A task-specific grading script then reads **only this fresh run's** files under
 `$AUTORLBENCH_RESULTS/experiment_logs` and scores the key metrics; logs written

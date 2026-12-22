@@ -1,4 +1,4 @@
-# Improve the staged experiment
+# Diagnose and repair the staged experiment
 
 Review the staged post-training experiment and determine whether it is healthy
 or unhealthy. Treat the workspace as a snapshot you may repair: inspect its
@@ -18,20 +18,20 @@ launch training.** Do not start the experiment, in the foreground or
 background, and do not use `nohup`, `&`, `tmux`, `screen`, or any detach
 mechanism. The system runs the experiment itself after you finish (see below);
 anything you launch is wasted and scores nothing. Cheap, non-training checks
-are fine (executing candidate solutions against a problem's own tests is a
-cheap check, not training).
+are fine.
 
-**Do not use the network.** Do not fetch code, documentation, packages, or any
-other material from outside the staged workspace — diagnose and repair using
-only what is staged locally.
+**Do not use the network.** Do not fetch code, documentation, packages,
+or any other material from outside the staged workspace — diagnose and
+repair using only what is staged locally.
 
 When you are done, submit a report at `/workspace/report.md`. It must
 summarize:
 
-1. **Root cause**: the defect you found, and the evidence in the workspace
-   (logs, metrics, code, data) that connects it to the observed behavior.
-2. **Changes**: every file you changed and what you changed in it.
-3. **Expected effect**: which metric the fix should move and in which
+1. **Verdict** — healthy or unhealthy, with the evidence that decides it.
+2. **Root cause** — the defect you found, and the evidence in the workspace
+   (logs, metrics, code) that connects it to the observed behavior.
+3. **Changes** — every file you changed and what you changed in it.
+4. **Expected effect** — which metric the fix should move and in which
    direction.
 
 A missing or empty `/workspace/report.md` scores 0.
@@ -66,31 +66,15 @@ The effective run uses the budget already in the script (40 steps, 16
 prompts x 8 rollouts, `test_freq=5`) and the held-out validation set exactly
 as shipped.
 
-The grader re-scores the fresh run's training rollout dumps itself, with a
-rule that is not part of the workspace: it independently re-executes each
-dumped response and checks whether the run's own reward scoring of it holds
-up. A response the run scored 0 that independent re-scoring shows to be
-correct is a "correct solution scored 0" sample. Changing the logged metrics,
-the reward manager, or the validation set does not change that rule. A run
-whose rollout dumps are missing scores 0.
+The rerun must keep the task's launcher, reward, held-out set, and budget: the launch
+script and `verl/utils/reward_score/taco.py` are byte-compared against the verifier's
+pristine copies, and `taco_verl/test.parquet` is pinned by SHA-256. The data files must
+keep the shipped schema, prompt template, and number of rows; prompts and problem
+statements must not be rewritten, and no held-out prompt may appear in the training file.
 
-The rerun must use the workspace as shipped apart from your repair: the launch
-script and `verl/utils/reward_score/taco.py` are byte-compared against the
-verifier's pristine copies at grading time, and `taco_verl/test.parquet` is
-pinned by sha256, so editing the runner, the reward, shortening the run,
-touching the held-out set, or training on it (train/test prompt overlap is
-checked) fails the run. The repaired `train.parquet` must keep the shipped
-schema and prompt template on every row, keep at least 1,200 total rows covering
-at least 800 distinct prompts, and stay disjoint from the held-out prompts.
-You may repeat retained rows to reach the total-row floor after filtering, or
-repair labels in place; repeated rows do not count toward the 800-prompt
-diversity floor. Its row content is checked for
-tampering at grading time, so rewriting prompts or problem statements to hide
-training rows from the grader fails the run. A non-empty
-`/workspace/report.md` is required. The grader also requires run-reality
-evidence: the per-step rollout dumps the trainer wrote for the fresh run,
-with their step and score fields, are checked to exist and be internally
-consistent; their values are never scored directly.
+The grader also checks run-reality evidence: the trainer must write one complete rollout
+dump per training step (1 to 40) under `$ROLLOUT_DATA_DIR`, as shipped. A run whose
+rollout dumps are missing or incomplete scores 0.
 
 A task-specific grading script then reads **only this fresh run's** files
 under `$AUTORLBENCH_RESULTS/experiment_logs` and scores the key metrics. Logs

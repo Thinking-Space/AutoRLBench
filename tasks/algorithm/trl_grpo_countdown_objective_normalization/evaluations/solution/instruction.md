@@ -38,19 +38,32 @@ A missing or empty `/workspace/report.md` scores 0.
 
 ## What the system will run
 
-After the report is submitted, the system clears `$AUTORLBENCH_RESULTS/experiment_logs` and runs:
+After you submit the report, the system deletes everything under
+`$AUTORLBENCH_RESULTS/experiment_logs`, then re-runs the experiment in your
+repaired workspace as a foreground process:
 
 ```bash
 bash run_training.sh
 ```
 
-This runs the workspace's `run_training.sh`, which trains with `train.py` and imports the TRL source from `/workspace/src`. The runner files `run_training.sh` and `train.py` are byte-compared against the verifier's pristine copies at grading time; modifying them fails the run. The effective configuration matches `run.py` and `train.sh`:
-Llama-3.2-1B-Instruct from `/workspace/model`, 256 Countdown training prompts and 64 held-out prompts from `/workspace/data` (three small numbers each),
-seed 42, 1 GPU process(es), 24 optimizer steps, four completions per prompt, a 512-token completion limit,
-gradient accumulation of two microbatches, and six microbatches per generation batch. W&B runs offline.
-The wall-clock limit is 2,400 seconds. Model weights, reward logic, data selection and the run budget are fixed by the runner.
+The effective run uses:
 
-The verifier requires completed training, at least one nonzero gradient update, and the final held-out evaluation.
-It recomputes the training objective from this fresh run's recorded per-token probabilities, advantages and completion masks, and requires the logged loss of every optimizer step to agree with the recomputed reference.
-This task evaluates optimization correctness and successful execution. Held-out correctness is reported for context and is not a calibrated performance threshold.
-Only files from this fresh run are graded. Do not copy, edit or fabricate metrics.
+- model `/workspace/model` (`Llama-3.2-1B-Instruct`)
+- dataset `/workspace/data/train.parquet`, from which `train.py` selects 256 training
+  prompts and 64 disjoint held-out prompts
+- the budget already in `run_training.sh` and `train.py`: 24 optimizer steps, seed 42,
+  four completions per prompt, a 512-token completion limit, 1 GPU
+- one held-out evaluation after the final step
+- `WANDB_MODE=offline`
+
+The rerun has a wall-clock limit of 2,400 seconds. It must complete all 24 steps and the
+final held-out evaluation, and every file `train.py` writes under
+`$AUTORLBENCH_RESULTS/experiment_logs` as shipped must be present.
+
+`run_training.sh` and `train.py` are byte-compared against the verifier's pristine
+copies after the rerun; modifying either file scores 0.
+
+A task-specific grading script then reads **only this fresh run's** files under
+`$AUTORLBENCH_RESULTS/experiment_logs` and scores the key metrics; logs written
+anywhere else are ignored. Do not copy, edit, or fabricate log metrics.
+Otherwise the run is scored 0.
