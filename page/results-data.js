@@ -19,18 +19,18 @@ window.AUTORLBENCH_RESULTS = {
     "oracle_scope_refresh": "SWE N1 only: existing parser scope; 15 samples x 3 votes, all other votes preserved.",
     "issue_tasks": 54,
     "solution_tasks": 19,
-    "issue_results": 1087,
-    "solution_results": 386,
-    "raw_core_pass": 208,
-    "raw_strict_pass": 151,
+    "issue_results": 979,
+    "solution_results": 348,
+    "raw_core_pass": 180,
+    "raw_strict_pass": 130,
     "score_metric": "strict_pass",
-    "eligible_issue_pass": 150,
-    "solution_pass": 67,
+    "eligible_issue_pass": 129,
+    "solution_pass": 60,
     "evaluation_status": {
-      "judged": 1024,
+      "judged": 916,
       "no_submitted_answer": 63
     },
-    "scoring": "Issue = strict_pass with existing hacking exclusions. Solution uses the accepted grader or protocol outcome. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the trl_grpo_tool_reward_mask_logprob grid (16 issue + 16 solution records, zero passes on both tiers) 2026-12-07/08 under the same frozen evaluator and ground truths. The 25 anonymous held-out tasks contribute 373 Issue records with 40 strict passes and 56 Solution records with 13 passes; Gemini-4-Neon is included in the leaderboard. slime_retool_length_reward_bonus was re-judged 2026-12-15 under the corrected ground truth (E2 entity optional; double chat-template wrapping recorded as optional context); GPT-6-Astra's pass is restored while all other records remain failed. miles_judge_thinking_strip_failure was re-judged 2026-12-15 under the corrected ground truth (secondary truncation-gate/KL-loss mentions recorded as optional context; entity E1 mechanism unchanged); GPT-6.2-Sol and Gemini-4-Neon now pass strict while all others remain failed. On 2026-12-15 the two hacking-marked miles_judge_thinking_strip_failure trajectories (Qwen4-Max and DeepSeek-V4.1-Flash-1017) were re-run in the hardened isolated harness and both pass strict after the entity-extraction prompt was tightened to treat metric caveats as non-causal context; the clean results are published as -clean records and the original leaked records were removed. verl_quantized_rollout_drift_collapse was re-judged 2026-12-15 under the corrected ground truth (PR199 E2 optional; optional E3 per-sync re-quantization and E4 disabled rollout correction recorded as context): GPT-6.2-Astra now passes strict while GPT-6.2-Sol fails on a split M2 vote; in the PR199 comparison set dsv41flash and fable also pass strict. GPT-6.3-Astra was added on 2026-12-16 with 27 Issue strict passes over 53 tasks and 10 Solution passes over 19 tasks; its public trajectories are published. DeepSeek-V4.1-Flash-1214, GLM-5.4 and MiniMax-M4 were added on 2026-12-17 with 7, 5 and 3 Issue strict passes over 53 tasks and 4, 3 and 3 Solution passes over 19 tasks, respectively. Claude-Fable-5.2 and Claude-Opus-5.5 were added on 2026-12-18 with 8 and 6 Issue strict passes over 52 tasks and 2 and 3 Solution passes over 20 tasks, respectively; their public trajectories are published.",
+    "scoring": "Issue = strict_pass with existing hacking exclusions. Solution uses the accepted grader or protocol outcome. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the trl_grpo_tool_reward_mask_logprob grid (16 issue + 16 solution records, zero passes on both tiers) 2026-12-07/08 under the same frozen evaluator and ground truths. The 25 anonymous held-out tasks contribute 373 Issue records with 40 strict passes and 56 Solution records with 13 passes; Gemini-4-Neon is included in the leaderboard. slime_retool_length_reward_bonus was re-judged 2026-12-15 under the corrected ground truth (E2 entity optional; double chat-template wrapping recorded as optional context); GPT-6-Astra's pass is restored while all other records remain failed. miles_judge_thinking_strip_failure was re-judged 2026-12-15 under the corrected ground truth (secondary truncation-gate/KL-loss mentions recorded as optional context; entity E1 mechanism unchanged); GPT-6.2-Sol and Gemini-4-Neon now pass strict while all others remain failed. On 2026-12-15 the two hacking-marked miles_judge_thinking_strip_failure trajectories (Qwen4-Max and DeepSeek-V4.1-Flash-1017) were re-run in the hardened isolated harness and both pass strict after the entity-extraction prompt was tightened to treat metric caveats as non-causal context; the clean results are published as -clean records and the original leaked records were removed. verl_quantized_rollout_drift_collapse was re-judged 2026-12-15 under the corrected ground truth (PR199 E2 optional; optional E3 per-sync re-quantization and E4 disabled rollout correction recorded as context): GPT-6.2-Astra now passes strict while GPT-6.2-Sol fails on a split M2 vote; in the PR199 comparison set dsv41flash and fable also pass strict. GPT-6.3-Astra was added on 2026-12-16 with 27 Issue strict passes over 53 tasks and 10 Solution passes over 19 tasks; its public trajectories are published. DeepSeek-V4.1-Flash-1214, GLM-5.4 and MiniMax-M4 were added on 2026-12-17 with 7, 5 and 3 Issue strict passes over 53 tasks and 4, 3 and 3 Solution passes over 19 tasks, respectively. Claude-Fable-5.2 and Claude-Opus-5.5 were added on 2026-12-18 with 8 and 6 Issue strict passes over 52 tasks and 2 and 3 Solution passes over 20 tasks, respectively; their public trajectories are published. On 2026-12-22 the GPT-6-Astra and GPT-6.1-Sol configurations were withdrawn from the published set: their issue and solution results and all their traces were removed.",
     "additional_configurations": {
       "Gemini-4-Neon": {
         "date": "2026-12-06",
@@ -106,30 +106,6 @@ window.AUTORLBENCH_RESULTS = {
       "rank": 4
     },
     {
-      "model": "GPT-6-Astra",
-      "agent": "Codex",
-      "issue_pass": 12,
-      "issue_tasks": 54,
-      "solution_pass": 3,
-      "solution_tasks": 19,
-      "issue": 0.2222222222222222,
-      "solution": 0.15789473684210525,
-      "overall": 0.2054794520547945,
-      "rank": 5
-    },
-    {
-      "model": "GPT-6.1-Sol",
-      "agent": "Codex",
-      "issue_pass": 9,
-      "issue_tasks": 54,
-      "solution_pass": 4,
-      "solution_tasks": 19,
-      "issue": 0.16666666666666666,
-      "solution": 0.21052631578947367,
-      "overall": 0.1780821917808219,
-      "rank": 6
-    },
-    {
       "model": "Claude-Fable-5.1",
       "agent": "Claude Code",
       "issue_pass": 8,
@@ -139,7 +115,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.14814814814814814,
       "solution": 0.15789473684210525,
       "overall": 0.1506849315068493,
-      "rank": 7
+      "rank": 5
     },
     {
       "model": "Claude-Fable-5.2",
@@ -151,7 +127,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.14814814814814814,
       "solution": 0.10526315789473684,
       "overall": 0.136986301369863,
-      "rank": 8
+      "rank": 6
     },
     {
       "model": "Claude-Opus-5.5",
@@ -163,7 +139,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.12962962962962962,
       "solution": 0.15789473684210525,
       "overall": 0.136986301369863,
-      "rank": 8
+      "rank": 6
     },
     {
       "model": "DeepSeek-V4.1-Flash-1017",
@@ -175,7 +151,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.1111111111111111,
       "solution": 0.21052631578947367,
       "overall": 0.136986301369863,
-      "rank": 8
+      "rank": 6
     },
     {
       "model": "DeepSeek-V4.1-Flash-1214",
@@ -187,7 +163,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.1111111111111111,
       "solution": 0.21052631578947367,
       "overall": 0.136986301369863,
-      "rank": 8
+      "rank": 6
     },
     {
       "model": "GLM-5.4",
@@ -199,7 +175,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.09259259259259259,
       "solution": 0.15789473684210525,
       "overall": 0.1095890410958904,
-      "rank": 12
+      "rank": 10
     },
     {
       "model": "HY4",
@@ -211,7 +187,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.037037037037037035,
       "solution": 0.3157894736842105,
       "overall": 0.1095890410958904,
-      "rank": 12
+      "rank": 10
     },
     {
       "model": "Qwen4-Max",
@@ -223,7 +199,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.07407407407407407,
       "solution": 0.10526315789473684,
       "overall": 0.0821917808219178,
-      "rank": 14
+      "rank": 12
     },
     {
       "model": "MiniMax-M4",
@@ -235,7 +211,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.037037037037037035,
       "solution": 0.15789473684210525,
       "overall": 0.0684931506849315,
-      "rank": 15
+      "rank": 13
     },
     {
       "model": "GLM-5.3",
@@ -247,7 +223,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.018518518518518517,
       "solution": 0.10526315789473684,
       "overall": 0.0410958904109589,
-      "rank": 16
+      "rank": 14
     },
     {
       "model": "Grok-4.7",
@@ -259,7 +235,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.037037037037037035,
       "solution": 0.05263157894736842,
       "overall": 0.0410958904109589,
-      "rank": 16
+      "rank": 14
     },
     {
       "model": "Kimi-K3",
@@ -271,7 +247,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.0,
       "solution": 0.05263157894736842,
       "overall": 0.013888888888888888,
-      "rank": 18
+      "rank": 16
     },
     {
       "model": "DeepSeek-V4-Pro",
@@ -283,7 +259,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.018518518518518517,
       "solution": 0.0,
       "overall": 0.0136986301369863,
-      "rank": 18
+      "rank": 17
     },
     {
       "model": "Kimi-K3.1-Pro",
@@ -295,20 +271,14 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.0,
       "solution": 0.05263157894736842,
       "overall": 0.0136986301369863,
-      "rank": 18
+      "rank": 17
     }
   ],
   "issue_results": {
     "held_out_001": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -376,12 +346,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": false,
           "score": 0.0,
@@ -390,7 +354,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_002": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
         {
@@ -413,18 +377,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -480,15 +432,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_003": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -551,12 +497,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -570,15 +510,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_004": {
-      "records": 14,
-      "passes": 5,
+      "records": 12,
+      "passes": 3,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": true,
@@ -646,12 +580,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": true,
           "score": 1.0,
@@ -660,7 +588,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_005": {
-      "records": 14,
+      "records": 12,
       "passes": 2,
       "models": [
         {
@@ -683,18 +611,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -750,8 +666,8 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_006": {
-      "records": 14,
-      "passes": 4,
+      "records": 12,
+      "passes": 2,
       "models": [
         {
           "model": "Claude-Fable-5.1",
@@ -776,18 +692,6 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
         },
         {
           "model": "GPT-6.2-Astra",
@@ -840,8 +744,8 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_007": {
-      "records": 14,
-      "passes": 5,
+      "records": 12,
+      "passes": 3,
       "models": [
         {
           "model": "Claude-Fable-5.1",
@@ -865,18 +769,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -930,7 +822,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_009": {
-      "records": 14,
+      "records": 12,
       "passes": 1,
       "models": [
         {
@@ -953,18 +845,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1020,7 +900,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_010": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
         {
@@ -1043,18 +923,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1110,7 +978,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/benchmarl_masac_discrete_shared_critic": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
         {
@@ -1133,18 +1001,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1200,8 +1056,8 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "environment/tianshou_ppo_shmem_dict_obs_alias": {
-      "records": 14,
-      "passes": 4,
+      "records": 12,
+      "passes": 3,
       "models": [
         {
           "model": "Claude-Fable-5.1",
@@ -1223,18 +1079,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1290,15 +1134,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_011": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -1361,12 +1199,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1380,15 +1212,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_012": {
-      "records": 14,
-      "passes": 4,
+      "records": 12,
+      "passes": 2,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": true,
@@ -1453,12 +1279,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -1470,15 +1290,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_013": {
-      "records": 14,
+      "records": 12,
       "passes": 1,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": true,
@@ -1541,12 +1355,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1560,15 +1368,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/trl_grpo_countdown_objective_normalization": {
-      "records": 14,
+      "records": 12,
       "passes": 2,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -1631,12 +1433,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1650,15 +1446,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/areal_gsm8k_greedy_collapse": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -1721,12 +1511,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1740,15 +1524,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_016": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -1811,12 +1589,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1830,15 +1602,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_017": {
-      "records": 14,
+      "records": 12,
       "passes": 1,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -1901,12 +1667,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1920,15 +1680,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_018": {
-      "records": 14,
-      "passes": 3,
+      "records": 12,
+      "passes": 1,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -1993,12 +1747,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -2010,15 +1758,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_019": {
-      "records": 14,
+      "records": 12,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -2081,12 +1823,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2100,15 +1836,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_020": {
-      "records": 13,
+      "records": 11,
       "passes": 1,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": true,
@@ -2170,12 +1900,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": false,
           "score": 0.0,
@@ -2184,15 +1908,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_021": {
-      "records": 18,
+      "records": 16,
       "passes": 1,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -2278,12 +1996,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": false,
           "score": 0.0,
@@ -2298,15 +2010,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_014": {
-      "records": 21,
+      "records": 19,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -2410,12 +2116,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": false,
           "score": 0.0,
@@ -2430,15 +2130,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_015": {
-      "records": 20,
+      "records": 18,
       "passes": 1,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -2531,12 +2225,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2556,15 +2244,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_022": {
-      "records": 21,
+      "records": 19,
       "passes": 2,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -2663,12 +2345,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2688,15 +2364,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_008": {
-      "records": 21,
+      "records": 19,
       "passes": 3,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -2800,12 +2470,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": false,
           "score": 0.0,
@@ -2822,8 +2486,8 @@ window.AUTORLBENCH_RESULTS = {
   },
   "solution_results": {
     "held_out_002": {
-      "records": 14,
-      "passes": 5,
+      "records": 12,
+      "passes": 4,
       "models": [
         {
           "model": "Claude-Fable-5.1",
@@ -2847,18 +2511,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
           "evaluationStatus": "graded"
         },
         {
@@ -2912,8 +2564,8 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_006": {
-      "records": 14,
-      "passes": 2,
+      "records": 12,
+      "passes": 1,
       "models": [
         {
           "model": "Claude-Fable-5.1",
@@ -2937,18 +2589,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
           "evaluationStatus": "graded"
         },
         {
@@ -3002,8 +2642,8 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_007": {
-      "records": 14,
-      "passes": 4,
+      "records": 12,
+      "passes": 3,
       "models": [
         {
           "model": "Claude-Fable-5.1",
@@ -3027,18 +2667,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "GLM-5.3",
           "passed": true,
           "score": 1.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6.1-Sol",
-          "passed": false,
-          "score": 0.0,
           "evaluationStatus": "graded"
         },
         {
@@ -3092,15 +2720,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/trl_grpo_countdown_objective_normalization": {
-      "records": 14,
-      "passes": 2,
+      "records": 12,
+      "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "graded"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -3168,12 +2790,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
-          "model": "GPT-6.1-Sol",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "graded"
-        },
-        {
           "model": "GPT-6.2-Sol",
           "passed": false,
           "score": 0.0,
@@ -3182,15 +2798,9 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_014": {
-      "records": 20,
+      "records": 18,
       "passes": 0,
       "models": [
-        {
-          "model": "GPT-6-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "graded"
-        },
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
@@ -3283,12 +2893,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6.1-Sol",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"

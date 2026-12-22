@@ -24,8 +24,6 @@ const CATEGORY_COUNTS = Object.fromEntries(
 );
 
 const LEADERBOARD_MODELS = [
-    { model: 'GPT-6-Astra', agent: 'Codex', logo: 'openai' },
-    { model: 'GPT-6.1-Sol', agent: 'Codex', logo: 'openai' },
     { model: 'Claude-Fable-5.1', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'Claude-Fable-5.2', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'Claude-Opus-5.5', agent: 'Claude Code', logo: 'anthropic' },
