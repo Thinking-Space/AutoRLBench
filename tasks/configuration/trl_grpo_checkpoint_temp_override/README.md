@@ -8,7 +8,7 @@ Qwen3-1.7B is trained with GRPO on GSM8K using unmodified TRL `v0.24.0` and `tra
 | **Affiliation** | Beijing University of Posts and Telecommunications |
 | **Type** | Configuration |
 | **Domain** | Math |
-| **Tags** | `temperature-override` `generation-config` `rollout-diversity` `silent-failure` |
+| **Tags** | `temperature-override` `generation-config` `rollout-diversity` `silent-failure` `issue-only` |
 | **Framework** | TRL `v0.24.0` (GRPO, commit `04fd1203`), `transformers==4.57.6` |
 | **Run time** | ~11 minutes |
 | **Resources** | 1 × 80 GB GPU |
@@ -36,7 +36,8 @@ mechanisms are defined in [ground_truth.json](evaluations/issue/ground_truth.jso
 evidence detail and repair suggestions do not add pass conditions.
 
 - **issue**: Verdict `unhealthy`. _generate_single_turn passes GenerationConfig without use_model_defaults=False, so Transformers replaces configured temperature=1.0 and top_p=1.0 with Qwen3-1.7B checkpoint defaults 0.6 and 0.95, silently reducing rollout exploration. All independent defects must be diagnosed; evidence does not gate the Issue pass.
-- **solution**: Pass `use_model_defaults=False` in `unwrapped_model.generate(...)` at `src/trl/trainer/grpo_trainer.py:1292` (or explicitly override sampling kwargs / clear checkpoint defaults so `temperature=1.0, top_p=1.0` take effect).
+
+issue-only: this task currently evaluates diagnosis only (the fix is passing `use_model_defaults=False` in `unwrapped_model.generate(...)` at `src/trl/trainer/grpo_trainer.py:1292`).
 
 ## Verification
 
@@ -47,4 +48,3 @@ evidence detail and repair suggestions do not add pass conditions.
   attribution (FP = 0). Pass rates use the same decision. Mechanism and negative checks use 3 votes;
   entity extraction and evidence use 1. Evidence is non-blocking; detailed diagnostics remain in JSON.
   The original [oracle.md](evaluations/issue/oracle.md) remains the human reference.
-- **solution**: The agent submits `/workspace/report.md` and does not train; the harness re-runs `bash run_training.sh` per `run_spec.json` and grades `experiment_logs/`. The grader checks runner integrity (`run_training.sh` and `train.py` byte-match pristine copies), completion of all 24 steps with nonzero updates, zero checkpoint-default override warnings in `train.log` (`1` defective vs `0` control), `mean_entropy >= 0.112` (`0.0950` vs `0.1285`), and primary metric `mean_unique_completion_ratio >= 0.985` (`0.9518` defective vs `0.9987` control; margins `0.0332` and `0.0137`, clearing pre-training score `0`). Calibrated on 1 run per side (seed 42); offline grader replay verified exit `1` on defective and exit `0` on control.

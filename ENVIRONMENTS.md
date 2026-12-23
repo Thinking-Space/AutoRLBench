@@ -52,7 +52,7 @@ start. Its jobs, in rough order of frequency:
 1. **Fetch assets** — models and datasets via the task-local fetcher (`fetch_hf.py`), pinning
 
    repo, revision, and sha256. Example:
-            [trl_granite_gsm8k_grpo](tasks/algorithm/trl_granite_gsm8k_grpo/environment/prepare.sh).
+            [trl_grpo_countdown_objective_normalization](tasks/algorithm/trl_grpo_countdown_objective_normalization/environment/prepare.sh).
 2. **Verify staged evidence** — some tasks diagnose a frozen snapshot and only check the files
 
    are present and non-empty. Minimal example:

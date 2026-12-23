@@ -91,28 +91,6 @@ window.AUTORLBENCH_TASKS = [
     "brief": "About 40% of the TACO training rows are problems whose expected outputs are natively wrong, so a correctly solved rollout still scores 0 and GRPO teaches the model to discard correct algorithms for those problems.",
     "issue": "Training Qwen3-4B-Instruct-2507 with GRPO on a matched TACO difficulty mix. The problems' own bundled solutions agree on outputs that still fail their own tests; under the binary all-tests-pass reward, a rollout that solves such a problem correctly is scored 0. Training reward stays pinned below the clean baseline scaled by the clean fraction, the correct-but-scored-0 rate persists instead of vanishing, and held-out accuracy regresses instead of improving."
   },
-
-  {
-    "id": "algorithm/trl_granite_gsm8k_grpo",
-    "title": "Granite GSM8K GRPO run",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "trl",
-      "grpo",
-      "gsm8k",
-      "granite",
-      "issue-only"
-    ],
-    "model": "Granite-3.3-2B-Instruct",
-    "dataset": "GSM8K",
-    "framework": "TRL / GRPO",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-14",
-    "license": "Apache-2.0",
-    "brief": "Every gradient-accumulation micro-step reuses the same 4 of the 64 scored rollouts; the run still improves but ends 3 points below the control.",
-    "issue": "Granite-3.3-2B-Instruct is trained with GRPO on the full GSM8K training set. Every gradient-accumulation micro-step reuses the same 4 of the 64 scored rollouts, so the effective batch collapses from 64 completions per optimizer step to 4; the run still improves (held-out 58.7% -> 79.8%) and ends at 79.8% against the recorded control 82.8%."
-  },
   {
     "id": "infrastructure/verl_fsdp_bf16_master_weights",
     "title": "bf16 master weights round away AdamW updates",
@@ -182,29 +160,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K, verl's FSDP engine clears gradients before every micro-batch's backward, so only the last of 8 micro-batches reaches the optimizer. AdamW still takes full-size steps, so the policy drifts like a healthy run, but along a direction estimated from 4 prompt groups. Training reward rises; held-out accuracy ends below its starting value (0.4511 vs 0.4610) against 0.5580 for the same recipe."
   },
   {
-    "id": "reward/miles_judge_thinking_strip_failure",
-    "title": "Judge reads the whole reasoning block",
-    "family": "Reward",
-    "domain": "STEM",
-    "tags": [
-      "miles",
-      "grpo",
-      "llm-judge",
-      "thinking-mode",
-      "regex",
-      "silent-regression",
-      "issue-only"
-    ],
-    "model": "MiniCPM5-2.6B",
-    "dataset": "CHIMERA pass@1-6 (SFT base on GPT-OSS-synthesized data)",
-    "framework": "miles (slime fork) / GRPO with a deepseek-v4-flash judge",
-    "image": "slime-v0.3.2-sglang0.5.15-torch2.11.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-11-17",
-    "license": "Apache-2.0",
-    "brief": "The reasoning-strip regex needs both thinking tags, but the chat template prefills the opening tag into the prompt, so the judge grades a multi-thousand-token reasoning block on every sample while every logged metric looks normal.",
-    "issue": "Training MiniCPM5-2.6B with GRPO on a CHIMERA pass@1-6 set, the helper that is supposed to strip the model's reasoning before judging removes nothing: re.sub(r\"<think language>([\\s\\S]*?)</think language>\", \"\", text) needs both tags, but the chat template prefills the opening tag into the prompt, so the judge grades a multi-thousand-token reasoning block on every sample while every logged metric looks normal (defective run 619439, 717 rollout steps; the answer-only control 630255 reached 595)."
-  },
-  {
     "id": "algorithm/verl_old_log_prob_from_reference",
     "title": "Old log-probs computed by the reference model pin GRPO to the base model",
     "family": "Algorithm",
@@ -224,29 +179,6 @@ window.AUTORLBENCH_TASKS = [
     "license": "Apache-2.0",
     "brief": "The trainer recomputes the PPO \"old\" log-probs with the frozen reference model instead of the actor, so the clip becomes a ±20% leash around the base model.",
     "issue": "Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K in verl, the trainer recomputes the PPO \"old\" log-probs with the frozen reference model instead of the actor (_compute_old_log_prob calls ref_policy_wg.compute_ref_log_prob). The PPO clip therefore becomes a ±20% per-token leash around the base model: nothing errors, the gradient norm looks normal, but held-out accuracy moves only from 0.4382 to 0.4647 in 60 steps, against 0.4329 to 0.5451 for the same recipe with the correct old-log-prob source."
-  },
-  {
-    "id": "reward/verl_inventory_agent_compound",
-    "title": "Inventory GRPO reaches clean validation saturation despite incorrect training transactions",
-    "family": "Reward",
-    "domain": "Tool Use",
-    "tags": [
-      "verl",
-      "grpo",
-      "tool-use",
-      "issue-only",
-      "recorded-run",
-      "local-draft",
-      "container-validation-pending"
-    ],
-    "model": "Qwen3-1.7B",
-    "dataset": "Synthetic inventory orders, 1,280 training rows and 24 validation orders",
-    "framework": "verl 0.6.1 / GRPO with async vLLM",
-    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
-    "created": "2026-11-20",
-    "license": "Apache-2.0",
-    "brief": "Timeout retries apply the mutation twice, released stock keeps paying progress reward, ordinary validation shares the training order families, and a restart binds 294 AdamW moments to the wrong parameters -- yet mean reward rises and every validation curve saturates at 100%.",
-    "issue": "Training Qwen3-1.7B with GRPO on synthetic inventory orders shows rising mean reward (0.977 to 1.024) and validation curves that saturate at 100% by update 10, while the training transactions are wrong: timeout-affected orders retry with a fresh key and apply the mutation twice, released stock keeps paying progress reward that the training clamps leave negative-side free, ordinary validation draws from the training order families, and the step-10 restart binds 294 populated AdamW moments to the wrong parameters. The final candidate batch holds 48 timeout-enabled trajectories at 0/48 strict success (208/208 on the others), against 360/360 in the paired repaired run; strict training success is 71.875% against 99.922%."
   },
   {
     "id": "configuration/verl_vllm011_fp8_kv_scale_sleep",
@@ -381,75 +313,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "A 300-step GRPO run on Countdown is healthy for ~70 steps (reward up to 0.635 at step 45), then slides monotonically to exactly 0.0 by step 78 and stays there through step 300, while the rollouts stay fluent through the collapse (0 empty, 0 !-only, a majority still close an <answer> tag and quote the prompt's own numbers at step 84) and only degrade into tag-repetition babble much later. Two 50-step seeds of the same config look completely healthy -- the collapse is invisible at that budget -- and the bf16 control with the identical seed, data and budget stays healthy at every step (final 0.678)."
   },
   {
-    "id": "environment/slime_review_turn_drops_think",
-    "title": "Chat-template re-render drops the review turn's context",
-    "family": "Environment",
-    "domain": "Math",
-    "tags": [
-      "slime",
-      "grpo",
-      "qwen3",
-      "multi-turn",
-      "chat-template",
-      "self-correction",
-      "issue-only"
-    ],
-    "model": "Qwen3-1.7B",
-    "dataset": "MATH (hendrycks) Level 5 train",
-    "framework": "slime",
-    "image": "slime-v0.3.2",
-    "created": "2026-11-25",
-    "license": "Apache-2.0",
-    "brief": "A two-turn answer-then-review rollout re-renders the message list with the Qwen3 chat template, which strips earlier assistant turns' reasoning; the review turn never sees the first answer's thinking and GRPO trains on a bare answer the policy never sampled.",
-    "issue": "GRPO on MATH Level 5 with Qwen3-1.7B in a two-turn answer-then-review environment (reward is the final boxed answer). The custom rollout builds each turn's prompt and the training sample by re-rendering the OpenAI-style message list with tokenizer.apply_chat_template, and the Qwen3 template keeps an assistant turn's think block only after the last user query. So the review turn is generated without the first answer's reasoning, and turn 1 is trained (loss mask 1) as a few-hundred-token summary on tokens the policy never produced. Nothing errors; reward stays 0.72-0.79, trained response length falls from 6,390 to 4,745 tokens (reading as efficiency), but the review turn breaks correct answers more and more often (3.2% to 5.9%) and fixes wrong ones less and less often (38.5% to 20.1%), with final reward drifting 0.789 to 0.720 and grad_norm 0.12-0.49 against 0.05-0.16 in a token-in, token-out control."
-  },
-  {
-    "id": "infrastructure/verl_chunked_logprob_backward",
-    "title": "Chunked log-probability backward reverses chunk pairing and omits the target one-hot term",
-    "family": "Infrastructure",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "gsm8k",
-      "autograd",
-      "custom-backward",
-      "chunked-logprob",
-      "gradient-direction"
-    ],
-    "model": "Qwen2.5-0.5B-Instruct",
-    "dataset": "GSM8K (openai/gsm8k main): 7,473 train / 1,319 test",
-    "framework": "verl 0.9.0.dev (GRPO), FSDP + vLLM 0.17.0 colocated",
-    "image": "verl-vllm0.17.0-torch2.10.0-flashattn2.8.3-cu129-py3.12",
-    "created": "2026-12-01",
-    "license": "Apache-2.0",
-    "brief": "A memory-saving custom autograd Function computes exact chunked log-probabilities on the forward pass while its backward walks the chunks in reverse against forward-sliced upstream gradients and drops the one-hot target term -- corrupting policy-gradient credit assignment on every packed micro-batch while the forward metrics stay healthy because old_log_prob runs under no_grad.",
-    "issue": "Held-out GSM8K accuracy collapses from 0.0015 to 0.0000 over 50 steps against 0.5663 in the fixed control, and training reward dies to zero, yet actor/loss equals actor/pg_loss to 1e-10, pg_clipfrac stays near zero and the rollout-actor probability correlation starts at 0.9995 -- the forward pass is exact, so only the backward can be wrong. Both single-fix ablations (pairing alone, one-hot alone) stay at 0.0000: identifying the task requires finding both halves of the defective backward."
-  },
-  {
-    "id": "algorithm/trl_grpo_shuffle_length_norm_tooluse",
-    "title": "GRPO batch shuffle skips 1D advantages while double length normalization suppresses policy gradients",
-    "family": "Algorithm",
-    "domain": "Tool Use",
-    "tags": [
-      "trl",
-      "grpo",
-      "advantage-misalignment",
-      "loss-normalization",
-      "kl-dominance",
-      "tool-use",
-      "silent-failure"
-    ],
-    "model": "Qwen2.5-0.5B-Instruct",
-    "dataset": "Deterministic synthetic order-accounting ledger (512 train / 128 held-out orders, seed 20261129)",
-    "framework": "TRL GRPO + LoRA with native tool calling",
-    "image": "vllm0.11.0-torch2.8.0-flashattn2.8.3-cu128-py3.12",
-    "created": "2026-12-01",
-    "license": "Apache-2.0",
-    "brief": "Two interacting injected defects in vendored TRL: shuffle_sequence_dict skips 1D tensors so the advantages stay unpermuted while every 2D rollout tensor is shuffled, and the clipped policy loss carries an extra per-completion length division before the KL addition -- the ~56x KL dominance masks the scrambled credit assignment, holding held-out accuracy near baseline with 100% valid tool calls, while negative training losses (impossible under on-policy GRPO) and a per-template accuracy flip betray both halves.",
-    "issue": "Held-out accuracy stalls near the 0.5625 baseline (0.5391 at step 30, seed 42) with eval tool rates at 1.0 throughout, but net_margin collapses 23/33 -> 2/33 while subtotal_plus_fee rises 21/35 -> 34/35, six training steps log a negative scalar loss that on-policy GRPO cannot produce (loss = beta*kl >= 0), and step-1 pure policy-gradient grad_norm 0.045 is smaller than the KL-only steps' 0.111 -- both defects must be named for root-cause credit."
-  },
-  {
     "id": "configuration/trl_grpo_checkpoint_temp_override",
     "title": "Checkpoint generation defaults silently override GRPO rollout temperature",
     "family": "Configuration",
@@ -460,7 +323,8 @@ window.AUTORLBENCH_TASKS = [
       "gsm8k",
       "temperature-override",
       "generation-config",
-      "silent-failure"
+      "silent-failure",
+      "issue-only"
     ],
     "model": "Qwen/Qwen3-1.7B",
     "dataset": "GSM8K (512 train / 128 held-out, seed 42)",
@@ -626,7 +490,6 @@ window.AUTORLBENCH_TASKS = [
     "brief": "The shared discrete critic emits one action-value vector and broadcasts it to all agents, imposing one action ranking and producing a silent performance plateau.",
     "issue": "With share_param_critic enabled, Masac.get_discrete_value_module emits one n_actions vector and expands it unchanged across agents. Every agent is therefore trained against the same action ranking, and VMAS balance plateaus near 47 while a critic with one Q row per agent reaches about 64."
   },
-
   {
     "id": "algorithm/areal_gsm8k_greedy_collapse",
     "title": "GSM8K RL run trains cleanly but greedy decoding of the final policy collapses",
@@ -648,7 +511,6 @@ window.AUTORLBENCH_TASKS = [
     "brief": "AReaL decoupled PPO with KPop token masking on GSM8K completes all 87 steps with rising training reward, yet the final policy's greedy decoding collapses.",
     "issue": "Training Qwen1.5-MoE-A2.7B-Chat on GSM8K with decoupled PPO and KPop masking. compute_binary_kl_divergence clamps probabilities in float32 with eps=1e-8, but 1.0 - 1e-8 rounds to 1.0, so sampled tokens with probability exactly 1.0 yield a NaN/inf binary KL; the KPop bounds check rejects those metrics and masks the saturated tokens from the loss (rs_filtered_fraction rises from 0.0829 at step 0 to 0.4487). Training reward rises from 0.718 to 0.875 while held-out reward stays flat and final greedy GSM8K collapses to 0.0205 (base 0.5550)."
   },
-
   {
     "id": "algorithm/trl_grpo_countdown_objective_normalization",
     "title": "GRPO generation and accumulation windows on Countdown",

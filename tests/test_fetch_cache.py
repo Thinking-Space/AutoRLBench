@@ -31,7 +31,7 @@ _SCRIPT = (
     Path(__file__).resolve().parents[1]
     / "tasks"
     / "algorithm"
-    / "trl_granite_gsm8k_grpo"
+    / "trl_grpo_countdown_objective_normalization"
     / "environment"
     / "fetch_hf.py"
 )

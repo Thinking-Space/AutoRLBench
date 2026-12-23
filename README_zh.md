@@ -25,28 +25,28 @@
 
 ## Leaderboard
 
-公开目录现有 30 个任务。榜单覆盖 57 个 Issue 任务和 19 个 Solution 任务，各模型按可用评测配置计分。
+公开目录现有 24 个任务。榜单覆盖 48 个 Issue 任务和 14 个 Solution 任务，各模型按可用评测配置计分。
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.3-Astra | Codex | 43.9 % | 52.6 % | **46.1 %** |
-| 2 | Gemini-4-Neon | Antigravity | 42.1 % | 26.3 % | **38.2 %** |
-| 3 | GPT-6.2-Astra | Codex | 31.6 % | 31.6 % | **31.6 %** |
-| 4 | GPT-6.2-Sol | Codex | 22.8 % | 21.1 % | **22.4 %** |
-| 5 | Claude-Fable-5.1 | Claude Code | 14.0 % | 15.8 % | **14.5 %** |
-| 6 | Claude-Fable-5.2 | Claude Code | 14.0 % | 10.5 % | **13.2 %** |
-| 6 | Claude-Opus-5.5 | Claude Code | 12.3 % | 15.8 % | **13.2 %** |
-| 6 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 10.5 % | 21.1 % | **13.2 %** |
-| 6 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 10.5 % | 21.1 % | **13.2 %** |
-| 10 | GLM-5.4 | Claude Code | 8.8 % | 15.8 % | **10.5 %** |
-| 10 | HY4 | Claude Code | 3.5 % | 31.6 % | **10.5 %** |
-| 12 | Qwen4-Max | Qwen Code | 7.0 % | 10.5 % | **7.9 %** |
-| 13 | MiniMax-M4 | Minimax Code | 3.5 % | 15.8 % | **6.6 %** |
-| 14 | GLM-5.3 | Claude Code | 1.8 % | 10.5 % | **3.9 %** |
-| 14 | Grok-4.7 | Grok Build | 3.5 % | 5.3 % | **3.9 %** |
-| 16 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.3 %** |
-| 17 | DeepSeek-V4-Pro | Claude Code | 1.8 % | 0.0 % | **1.3 %** |
-| 17 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.3 %** |
+| 1 | GPT-6.3-Astra | Codex | 35.4 % | 35.7 % | **35.5 %** |
+| 2 | Gemini-4-Neon | Antigravity | 37.5 % | 14.3 % | **32.3 %** |
+| 3 | GPT-6.2-Astra | Codex | 25.0 % | 21.4 % | **24.2 %** |
+| 4 | GPT-6.2-Sol | Codex | 18.8 % | 28.6 % | **21.0 %** |
+| 5 | Claude-Fable-5.2 | Claude Code | 10.4 % | 7.1 % | **9.7 %** |
+| 5 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 10.4 % | 7.1 % | **9.7 %** |
+| 7 | Claude-Fable-5.1 | Claude Code | 8.3 % | 7.1 % | **8.1 %** |
+| 7 | Claude-Opus-5.5 | Claude Code | 8.3 % | 7.1 % | **8.1 %** |
+| 7 | GLM-5.4 | Claude Code | 6.3 % | 14.3 % | **8.1 %** |
+| 10 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 8.3 % | 0.0 % | **6.5 %** |
+| 10 | HY4 | Claude Code | 2.1 % | 21.4 % | **6.5 %** |
+| 12 | Grok-4.7 | Grok Build | 4.2 % | 7.1 % | **4.8 %** |
+| 12 | Qwen4-Max | Qwen Code | 4.2 % | 7.1 % | **4.8 %** |
+| 14 | MiniMax-M4 | Minimax Code | 0.0 % | 14.3 % | **3.2 %** |
+| 15 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 7.1 % | **1.6 %** |
+| 16 | DeepSeek-V4-Pro | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
+| 16 | GLM-5.3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
+| 16 | Kimi-K3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
 
 ## 任务
 
@@ -58,7 +58,7 @@
 <a href="tasks/configuration/trl_grpo_checkpoint_temp_override/">
 <img src="assets/task-configuration.jpeg" alt="Configuration" width="100%">
 </a>
-<strong>Configuration</strong> · issue · solution<br>
+<strong>Configuration</strong> · issue<br>
 <a href="tasks/configuration/trl_grpo_checkpoint_temp_override/"><b>checkpoint 生成默认值悄悄覆盖 GRPO rollout 温度</b></a><br>
 checkpoint 的 generation_config 把 GRPOConfig 的 temperature=1.0 和 top_p=1.0 覆盖成 0.6 和 0.95，rollout 多样性被悄悄压垮。
 </td>
@@ -91,12 +91,12 @@ checkpoint 的 generation_config 把 GRPOConfig 的 temperature=1.0 和 top_p=1.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="tasks/environment/slime_review_turn_drops_think/">
+<a href="tasks/environment/tianshou_ppo_shmem_dict_obs_alias/">
 <img src="assets/task-environment.jpeg" alt="Environment" width="100%">
 </a>
 <strong>Environment</strong> · issue<br>
-<a href="tasks/environment/slime_review_turn_drops_think/"><b>Chat 模板重渲染丢掉 review 轮上下文</b></a><br>
-用 Qwen3 chat 模板重渲染消息列表会剥掉首轮回答的思考过程，review 轮看不到它要审查的推理。
+<a href="tasks/environment/tianshou_ppo_shmem_dict_obs_alias/"><b>共享内存 Dict 观测返回视图：PPO 存下 obs 等于 obs_next 并以 NaN 终止</b></a><br>
+共享内存 Dict 观测仍是 worker 缓冲区的视图，导致 PPO 存下的每条转移里 obs 都等于 obs_next，最终策略输出发散为 NaN。
 </td>
 <td width="50%" valign="top">
 <a href="tasks/infrastructure/verl_fsdp_bf16_master_weights/">
