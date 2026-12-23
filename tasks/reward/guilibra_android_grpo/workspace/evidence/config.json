@@ -1,0 +1,244 @@
+{
+  "data": {
+    "train_files": "data/train.parquet",
+    "val_files": "data/eval.parquet",
+    "prompt_key": "context",
+    "answer_key": "answer",
+    "image_key": "images",
+    "video_key": "videos",
+    "image_dir": null,
+    "video_fps": 2.0,
+    "max_prompt_length": 8092,
+    "max_response_length": 1500,
+    "rollout_batch_size": 8,
+    "mini_rollout_batch_size": null,
+    "val_batch_size": 8,
+    "format_prompt": "EasyR1/examples/format_prompt/guir1_r+g_notemplate.jinja",
+    "override_chat_template": null,
+    "shuffle": true,
+    "seed": 1,
+    "min_pixels": 262144,
+    "max_pixels": 2508800,
+    "filter_overlong_prompts": false,
+    "filter_overlong_prompts_workers": 16
+  },
+  "worker": {
+    "hybrid_engine": true,
+    "actor": {
+      "strategy": "fsdp",
+      "global_batch_size": 8,
+      "micro_batch_size_per_device_for_update": 1,
+      "micro_batch_size_per_device_for_experience": 1,
+      "max_grad_norm": 1.0,
+      "clip_ratio_low": 0.2,
+      "clip_ratio_high": 0.2,
+      "clip_ratio_dual": 3.0,
+      "loss_avg_mode": "token",
+      "loss_type": "default",
+      "ppo_epochs": 1,
+      "padding_free": true,
+      "dynamic_batching": false,
+      "ulysses_size": 1,
+      "use_torch_compile": false,
+      "model": {
+        "model_path": "model",
+        "tokenizer_path": "model",
+        "override_config": {},
+        "enable_gradient_checkpointing": true,
+        "trust_remote_code": false,
+        "freeze_vision_tower": false
+      },
+      "optim": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "weight_decay": 0.01,
+        "strategy": "adamw_bf16",
+        "lr_warmup_ratio": 0.0,
+        "lr_warmup_steps": null,
+        "min_lr_ratio": null,
+        "warmup_style": "constant",
+        "training_steps": 3
+      },
+      "fsdp": {
+        "enable_full_shard": false,
+        "enable_cpu_offload": false,
+        "enable_rank0_init": true,
+        "use_orig_params": false,
+        "torch_dtype": "bf16",
+        "fsdp_size": -1,
+        "mp_param_dtype": "bf16",
+        "mp_reduce_dtype": "fp32",
+        "mp_buffer_dtype": "fp32"
+      },
+      "offload": {
+        "offload_params": false,
+        "offload_optimizer": false
+      },
+      "global_batch_size_per_device": -1,
+      "disable_kl": false,
+      "use_kl_loss": true,
+      "kl_penalty": "low_var_kl",
+      "kl_coef": 0.001,
+      "use_action_weight": false,
+      "pg_loss_action_weight_coef": 1.0,
+      "pg_loss_grounding_weight_coef": 1.0,
+      "kl_loss_grounding_weight_coef": 1.0
+    },
+    "critic": {
+      "strategy": "fsdp",
+      "global_batch_size": 256,
+      "micro_batch_size_per_device_for_update": 4,
+      "micro_batch_size_per_device_for_experience": 16,
+      "max_grad_norm": 1.0,
+      "cliprange_value": 0.5,
+      "loss_avg_mode": "token",
+      "ppo_epochs": 1,
+      "padding_free": false,
+      "dynamic_batching": true,
+      "ulysses_size": 1,
+      "model": {
+        "model_path": null,
+        "tokenizer_path": null,
+        "override_config": {},
+        "enable_gradient_checkpointing": true,
+        "trust_remote_code": true,
+        "freeze_vision_tower": false
+      },
+      "optim": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "weight_decay": 0.01,
+        "strategy": "adamw",
+        "lr_warmup_ratio": 0.0,
+        "lr_warmup_steps": null,
+        "min_lr_ratio": null,
+        "warmup_style": "constant",
+        "training_steps": 3
+      },
+      "fsdp": {
+        "enable_full_shard": true,
+        "enable_cpu_offload": false,
+        "enable_rank0_init": true,
+        "use_orig_params": false,
+        "torch_dtype": null,
+        "fsdp_size": -1,
+        "mp_param_dtype": "bf16",
+        "mp_reduce_dtype": "fp32",
+        "mp_buffer_dtype": "fp32"
+      },
+      "offload": {
+        "offload_params": false,
+        "offload_optimizer": false
+      },
+      "global_batch_size_per_device": -1
+    },
+    "ref": {
+      "strategy": "fsdp",
+      "fsdp": {
+        "enable_full_shard": false,
+        "enable_cpu_offload": false,
+        "enable_rank0_init": true,
+        "use_orig_params": false,
+        "torch_dtype": null,
+        "fsdp_size": -1,
+        "mp_param_dtype": "bf16",
+        "mp_reduce_dtype": "fp32",
+        "mp_buffer_dtype": "fp32"
+      },
+      "offload": {
+        "offload_params": false,
+        "offload_optimizer": false
+      },
+      "micro_batch_size_per_device_for_experience": 1,
+      "padding_free": true,
+      "dynamic_batching": false,
+      "ulysses_size": 1,
+      "use_torch_compile": false
+    },
+    "reward": {
+      "reward_type": "sequential",
+      "reward_function": "EasyR1/examples/reward_function/r1gui.py",
+      "reward_function_kwargs": {},
+      "skip_special_tokens": true,
+      "num_cpus": 1,
+      "reward_function_name": "compute_score"
+    },
+    "rollout": {
+      "name": "vllm",
+      "n": 8,
+      "temperature": 1.0,
+      "top_p": 0.98,
+      "top_k": -1,
+      "seed": 1,
+      "limit_images": 1,
+      "dtype": "bf16",
+      "gpu_memory_utilization": 0.6,
+      "ignore_eos": false,
+      "enforce_eager": true,
+      "enable_chunked_prefill": false,
+      "tensor_parallel_size": 1,
+      "max_model_len": null,
+      "max_num_batched_tokens": 10240,
+      "disable_log_stats": true,
+      "disable_tqdm": false,
+      "val_override_config": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "n": 1
+      },
+      "prompt_length": 8092,
+      "response_length": 1500,
+      "trust_remote_code": false,
+      "use_action_weight": false
+    }
+  },
+  "algorithm": {
+    "gamma": 1.0,
+    "lam": 1.0,
+    "adv_estimator": "grpo_weighted_positive_negative",
+    "disable_kl": false,
+    "use_kl_loss": true,
+    "kl_penalty": "low_var_kl",
+    "kl_coef": 0.001,
+    "kl_type": "fixed",
+    "kl_horizon": 10000.0,
+    "kl_target": 0.1,
+    "online_filtering": false,
+    "filter_key": "overall",
+    "filter_low": 0.01,
+    "filter_high": 0.99,
+    "weighted_posneg_base": 0.5,
+    "weighted_posneg_coef": 1.5
+  },
+  "trainer": {
+    "total_epochs": 1,
+    "max_steps": 3,
+    "project_name": "gui_libra",
+    "experiment_name": "android",
+    "logger": [
+      "file",
+      "console"
+    ],
+    "nnodes": 1,
+    "n_gpus_per_node": 1,
+    "max_try_make_batch": 5,
+    "critic_warmup": 0,
+    "val_freq": -1,
+    "val_before_train": false,
+    "val_only": false,
+    "val_generations_to_log": 0,
+    "save_freq": 3,
+    "save_limit": 1,
+    "save_model_only": true,
+    "save_checkpoint_path": "evidence/checkpoints",
+    "load_checkpoint_path": null,
+    "ray_timeline": null,
+    "find_last_checkpoint": false
+  }
+}
