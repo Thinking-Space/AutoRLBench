@@ -41,7 +41,9 @@ const LEADERBOARD_MODELS = [
     { model: 'DeepSeek-V4.1-Flash-1017', agent: 'DeepSeek Harness', logo: 'deepseek' },
     { model: 'DeepSeek-V4.1-Flash-1214', agent: 'DeepSeek Harness', logo: 'deepseek' },
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
-    { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' }
+    { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' },
+    { model: 'Gemini-4-Carbon', agent: 'Antigravity', logo: 'googlegemini' },
+    { model: 'Gemini-4-Helium', agent: 'Antigravity', logo: 'googlegemini' }
 ];
 
 // Published from the frozen Issue v2 evaluation and the selected held-out
