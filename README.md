@@ -46,30 +46,28 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-The public catalog contains 30 tasks. The leaderboard covers 54 Issue tasks and 19 Solution tasks. Each model is scored on its available configurations.
+The public catalog contains 30 tasks. The leaderboard covers 57 Issue tasks and 19 Solution tasks. Each model is scored on its available configurations.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.3-Astra | Codex | 46.3 % | 52.6 % | **47.9 %** |
-| 2 | Gemini-4-Neon | Antigravity | 44.4 % | 26.3 % | **39.7 %** |
-| 3 | GPT-6.2-Astra | Codex | 29.6 % | 31.6 % | **30.1 %** |
-| 4 | GPT-6.2-Sol | Codex | 22.2 % | 21.1 % | **21.9 %** |
-| 5 | Claude-Fable-5.1 | Claude Code | 14.8 % | 15.8 % | **15.1 %** |
-| 6 | Claude-Fable-5.2 | Claude Code | 14.8 % | 10.5 % | **13.7 %** |
-| 6 | Claude-Opus-5.5 | Claude Code | 13.0 % | 15.8 % | **13.7 %** |
-| 6 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 11.1 % | 21.1 % | **13.7 %** |
-| 6 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 11.1 % | 21.1 % | **13.7 %** |
-| 10 | GLM-5.4 | Claude Code | 9.3 % | 15.8 % | **11.0 %** |
-| 10 | HY4 | Claude Code | 3.7 % | 31.6 % | **11.0 %** |
-| 12 | Qwen4-Max | Qwen Code | 7.4 % | 10.5 % | **8.2 %** |
-| 13 | MiniMax-M4 | Minimax Code | 3.7 % | 15.8 % | **6.8 %** |
-| 14 | GLM-5.3 | Claude Code | 1.9 % | 10.5 % | **4.1 %** |
-| 14 | Grok-4.7 | Grok Build | 3.7 % | 5.3 % | **4.1 %** |
-| 16 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
-| 17 | DeepSeek-V4-Pro | Claude Code | 1.9 % | 0.0 % | **1.4 %** |
-| 17 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.4 %** |
-
-
+| 1 | GPT-6.3-Astra | Codex | 43.9 % | 52.6 % | **46.1 %** |
+| 2 | Gemini-4-Neon | Antigravity | 42.1 % | 26.3 % | **38.2 %** |
+| 3 | GPT-6.2-Astra | Codex | 31.6 % | 31.6 % | **31.6 %** |
+| 4 | GPT-6.2-Sol | Codex | 22.8 % | 21.1 % | **22.4 %** |
+| 5 | Claude-Fable-5.1 | Claude Code | 14.0 % | 15.8 % | **14.5 %** |
+| 6 | Claude-Fable-5.2 | Claude Code | 14.0 % | 10.5 % | **13.2 %** |
+| 6 | Claude-Opus-5.5 | Claude Code | 12.3 % | 15.8 % | **13.2 %** |
+| 6 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 10.5 % | 21.1 % | **13.2 %** |
+| 6 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 10.5 % | 21.1 % | **13.2 %** |
+| 10 | GLM-5.4 | Claude Code | 8.8 % | 15.8 % | **10.5 %** |
+| 10 | HY4 | Claude Code | 3.5 % | 31.6 % | **10.5 %** |
+| 12 | Qwen4-Max | Qwen Code | 7.0 % | 10.5 % | **7.9 %** |
+| 13 | MiniMax-M4 | Minimax Code | 3.5 % | 15.8 % | **6.6 %** |
+| 14 | GLM-5.3 | Claude Code | 1.8 % | 10.5 % | **3.9 %** |
+| 14 | Grok-4.7 | Grok Build | 3.5 % | 5.3 % | **3.9 %** |
+| 16 | Kimi-K3 | Claude Code | 0.0 % | 5.3 % | **1.3 %** |
+| 17 | DeepSeek-V4-Pro | Claude Code | 1.8 % | 0.0 % | **1.3 %** |
+| 17 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 5.3 % | **1.3 %** |
 
 ## Tasks
 
