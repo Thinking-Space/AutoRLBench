@@ -71,3 +71,11 @@ explain the preceding training metrics.
   reward signal, including on some all-negative batches. A generic account
   of zero KL, quantization, truncation, reward sparsity, or the plateau
   leaves the implementation defects unexplained.
+- The inherited `QAT_PROBE_OBJECTIVE=kl` path in `dp_actor.py`
+  (`policy_loss = pg_loss`, which computes and logs `block_align_loss` for
+  `block_align_coef=10.0` while excluding it from `.backward()`) is a real
+  actor-loss configuration condition in the staged run; noting it as optional
+  `E5` context or a contributing factor is not an unrelated false-positive root
+  cause. Unrelated hypotheses (such as blaming step budget/learning rate alone
+  or claiming the alignment term stays active and overwhelms `pg_loss`) remain
+  outside the root cause.

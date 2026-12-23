@@ -185,7 +185,7 @@ class IssueEvaluationTests(unittest.TestCase):
         self.assertEqual(json.loads(self.result.read_text())['metrics']['status'], 'no_submitted_answer')
 
     def test_task_shell_entrypoint_runs_from_an_unrelated_working_directory(self):
-        script=ROOT/'tasks/reward/slime_retool_length_reward_bonus/evaluations/issue/verifier/test.sh'
+        script=ROOT/'tasks/data/verl_taco_wrong_expected_output/evaluations/issue/verifier/test.sh'
         self.answer.unlink()
         result=subprocess.run(['bash',str(script)],cwd=self.root,
             env={**os.environ,'AUTORLBENCH_RESULTS':str(self.root)},capture_output=True,text=True)
@@ -213,7 +213,7 @@ class IssueEvaluationTests(unittest.TestCase):
 
     def test_all_tasks_have_matching_gt_and_no_legacy_judge(self):
         tasks=sorted(ROOT.glob("tasks/*/*/evaluations/issue"))
-        self.assertEqual(len(tasks),24)
+        self.assertEqual(len(tasks),23)
         scripts=set()
         for task in tasks:
             spec=json.loads((task/"ground_truth.json").read_text())
