@@ -17,7 +17,8 @@ window.AUTORLBENCH_TASKS = [
       "reward-hacking",
       "length-bonus",
       "tool-call-parsing",
-      "aime"
+      "aime",
+      "solution-only"
     ],
     "model": "Qwen3-4B",
     "dataset": "DAPO-Math-17k (RL) + ReTool-SFT (SFT)",

@@ -46,30 +46,30 @@ A benchmark and open call for valuable, reproducible RL runs. Each task is a rea
 
 ## Leaderboard
 
-The public catalog contains 24 tasks. The leaderboard covers 52 Issue tasks and 15 Solution tasks. Each model is scored on its available configurations.
+The public catalog contains 24 tasks. The leaderboard covers 50 Issue tasks and 14 Solution tasks. Each model is scored on its available configurations.
 
 | # | Model | Agent | Issue Score | Solution Score | Overall |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 40.4 % | 20.0 % | **35.8 %** |
-| 2 | GPT-6.3-Astra | Codex | 32.7 % | 33.3 % | **32.8 %** |
-| 3 | GPT-6.2-Astra | Codex | 23.1 % | 20.0 % | **22.4 %** |
-| 4 | GPT-6.2-Sol | Codex | 17.3 % | 33.3 % | **20.9 %** |
-| 5 | Gemini-4-Carbon | Antigravity | 11.1 % | — | **11.1 %** |
-| 6 | Claude-Fable-5.2 | Claude Code | 9.6 % | 6.7 % | **9.0 %** |
-| 6 | Claude-Opus-5.5 | Claude Code | 7.7 % | 13.3 % | **9.0 %** |
-| 6 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 9.6 % | 6.7 % | **9.0 %** |
-| 9 | Claude-Fable-5.1 | Claude Code | 7.7 % | 6.7 % | **7.5 %** |
-| 9 | GLM-5.4 | Claude Code | 5.8 % | 13.3 % | **7.5 %** |
-| 11 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 7.7 % | 0.0 % | **6.0 %** |
-| 11 | HY4 | Claude Code | 1.9 % | 20.0 % | **6.0 %** |
-| 13 | Grok-4.7 | Grok Build | 3.8 % | 6.7 % | **4.5 %** |
-| 13 | Qwen4-Max | Qwen Code | 3.8 % | 6.7 % | **4.5 %** |
-| 15 | MiniMax-M4 | Minimax Code | 0.0 % | 13.3 % | **3.0 %** |
-| 16 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 6.7 % | **1.5 %** |
-| 17 | DeepSeek-V4-Pro | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
-| 17 | GLM-5.3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
-| 17 | Gemini-4-Helium | Antigravity | 0.0 % | — | **0.0 %** |
-| 17 | Kimi-K3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
+| 1 | Gemini-4-Neon | Antigravity | 42.0 % | 21.4 % | **37.5 %** |
+| 2 | GPT-6.3-Astra | Codex | 33.3 % | 35.7 % | **33.8 %** |
+| 3 | GPT-6.2-Astra | Codex | 24.0 % | 21.4 % | **23.4 %** |
+| 4 | GPT-6.2-Sol | Codex | 18.0 % | 35.7 % | **21.9 %** |
+| 5 | Gemini-4-Carbon | Antigravity | 20.8 % | — | **20.8 %** |
+| 6 | Gemini-4-Helium | Antigravity | 18.8 % | — | **18.8 %** |
+| 7 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 10.0 % | 7.1 % | **9.4 %** |
+| 8 | Claude-Fable-5.2 | Claude Code | 9.6 % | 7.1 % | **9.1 %** |
+| 8 | Claude-Opus-5.5 | Claude Code | 7.7 % | 14.3 % | **9.1 %** |
+| 10 | Claude-Fable-5.1 | Claude Code | 8.0 % | 7.1 % | **7.8 %** |
+| 11 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 9.8 % | 0.0 % | **7.7 %** |
+| 11 | GLM-5.4 | Claude Code | 5.9 % | 14.3 % | **7.7 %** |
+| 13 | HY4 | Claude Code | 2.0 % | 21.4 % | **6.2 %** |
+| 14 | Grok-4.7 | Grok Build | 4.0 % | 7.1 % | **4.7 %** |
+| 14 | Qwen4-Max | Qwen Code | 4.0 % | 7.1 % | **4.7 %** |
+| 16 | MiniMax-M4 | Minimax Code | 0.0 % | 14.3 % | **3.1 %** |
+| 17 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 7.1 % | **1.6 %** |
+| 18 | DeepSeek-V4-Pro | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
+| 18 | GLM-5.3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
+| 18 | Kimi-K3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
 
 ## Tasks
 

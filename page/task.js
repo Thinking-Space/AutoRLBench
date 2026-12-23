@@ -53,7 +53,7 @@
     const TABS = [
         { key: 'instruction', label: 'Instruction' },
         { key: 'environment', label: 'Environment' },
-        { key: 'issue-verifier', label: 'Issue Verifier' },
+        { key: 'issue-verifier', label: 'Issue Verifier', requiresIssue: true },
         { key: 'solution-verifier', label: 'Solution Verifier', requiresSolution: true }
     ];
 
@@ -84,6 +84,7 @@
     };
 
     const state = {
+        hasIssue: false,
         hasSolution: false,
         activeTab: null,
         tabs: {} // key -> { entries: [{path, label, text}], selected, missing, error }
@@ -276,10 +277,15 @@
 
         await detectBase();
 
-        state.hasSolution = await fetchText(`${taskDir}/evaluations/solution/instruction.md`) !== null;
+        const [issueInstr, solutionInstr] = await Promise.all([
+            fetchText(`${taskDir}/evaluations/issue/instruction.md`),
+            fetchText(`${taskDir}/evaluations/solution/instruction.md`)
+        ]);
+        state.hasIssue = issueInstr !== null;
+        state.hasSolution = solutionInstr !== null;
 
         renderShell();
-        const available = TABS.filter(t => !t.requiresSolution || state.hasSolution);
+        const available = TABS.filter(t => (!t.requiresIssue || state.hasIssue) && (!t.requiresSolution || state.hasSolution));
         const requested = params.get('tab');
         activateTab(available.some(t => t.key === requested) ? requested : 'instruction');
     }
@@ -330,12 +336,12 @@
 
             <div class="task-content-section">
                 <div class="task-tabs" role="tablist" aria-label="Task content">
-                    ${TABS.filter(t => !t.requiresSolution || state.hasSolution).map(t => `
+                    ${TABS.filter(t => (!t.requiresIssue || state.hasIssue) && (!t.requiresSolution || state.hasSolution)).map(t => `
                         <button class="task-tab" role="tab" type="button" data-tab="${t.key}" aria-selected="false" aria-controls="task-panel-${t.key}">${t.label}</button>
                     `).join('')}
                 </div>
                 <div class="task-panels">
-                    ${TABS.filter(t => !t.requiresSolution || state.hasSolution).map(t => `
+                    ${TABS.filter(t => (!t.requiresIssue || state.hasIssue) && (!t.requiresSolution || state.hasSolution)).map(t => `
                         <div class="task-tab-panel" role="tabpanel" id="task-panel-${t.key}" data-panel="${t.key}" hidden></div>
                     `).join('')}
                 </div>

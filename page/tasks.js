@@ -4,9 +4,9 @@
     /* Tasks index (tasks.html). Lists every task in the benchmark with the
        same card idiom as the home page's sample grid, but without images.
        A search box filters by title, a category dropdown filters by failure
-       category, and a level dropdown filters by evaluation level (all tasks
-       support issue-level evaluation; non-issue-only tasks also support
-       solution-level evaluation). Cards link to the task detail page. */
+       category, and a level dropdown filters by evaluation level (tasks may
+       support issue-level, solution-level, or both). Cards link to the task
+       detail page. */
 
     const TASKS = window.AUTORLBENCH_TASKS || [];
 
@@ -32,9 +32,13 @@
     }
 
     function taskCard(task) {
-        const levels = task.tags && task.tags.includes('issue-only')
-            ? '<span class="task-level-tag">Issue</span>'
-            : '<span class="task-level-tag">Issue</span><span class="task-level-tag">Solution</span>';
+        const tags = task.tags || [];
+        const hasIssue = !tags.includes('solution-only');
+        const hasSolution = !tags.includes('issue-only');
+        const levels = [
+            hasIssue ? '<span class="task-level-tag">Issue</span>' : '',
+            hasSolution ? '<span class="task-level-tag">Solution</span>' : ''
+        ].join('');
         return `
             <a href="task.html?id=${encodeURIComponent(task.id)}" class="task-card task-card--noimage">
                 <div class="task-card-body">
@@ -53,11 +57,10 @@
     }
 
     function matchesLevel(task) {
-        // Every task has an issue-level evaluation; only non-issue-only
-        // tasks also support solution-level evaluation.
-        return level === 'solution'
-            ? !(task.tags && task.tags.includes('issue-only'))
-            : true;
+        const tags = task.tags || [];
+        if (level === 'issue') return !tags.includes('solution-only');
+        if (level === 'solution') return !tags.includes('issue-only');
+        return true;
     }
 
     function filteredTasks() {
