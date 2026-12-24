@@ -77,11 +77,11 @@ window.AUTORLBENCH_RESULTS = {
       "agent": "Codex",
       "issue_pass": 18,
       "issue_tasks": 48,
-      "solution_pass": 5,
+      "solution_pass": 6,
       "solution_tasks": 14,
       "issue": 0.375,
-      "solution": 0.35714285714285715,
-      "overall": 0.3709677419354839,
+      "solution": 0.42857142857142855,
+      "overall": 0.3870967741935484,
       "rank": 1
     },
     {
@@ -89,11 +89,11 @@ window.AUTORLBENCH_RESULTS = {
       "agent": "Antigravity",
       "issue_pass": 18,
       "issue_tasks": 48,
-      "solution_pass": 3,
+      "solution_pass": 4,
       "solution_tasks": 14,
       "issue": 0.375,
-      "solution": 0.21428571428571427,
-      "overall": 0.3387096774193548,
+      "solution": 0.2857142857142857,
+      "overall": 0.3548387096774194,
       "rank": 2
     },
     {
@@ -113,11 +113,11 @@ window.AUTORLBENCH_RESULTS = {
       "agent": "Antigravity",
       "issue_pass": 13,
       "issue_tasks": 46,
-      "solution_pass": 2,
+      "solution_pass": 3,
       "solution_tasks": 14,
       "issue": 0.2826086956521739,
-      "solution": 0.14285714285714285,
-      "overall": 0.25,
+      "solution": 0.21428571428571427,
+      "overall": 0.26666666666666666,
       "rank": 4
     },
     {
@@ -137,11 +137,11 @@ window.AUTORLBENCH_RESULTS = {
       "agent": "Antigravity",
       "issue_pass": 9,
       "issue_tasks": 46,
-      "solution_pass": 3,
+      "solution_pass": 4,
       "solution_tasks": 14,
       "issue": 0.1956521739130435,
-      "solution": 0.21428571428571427,
-      "overall": 0.2,
+      "solution": 0.2857142857142857,
+      "overall": 0.21666666666666667,
       "rank": 6
     },
     {
@@ -181,6 +181,18 @@ window.AUTORLBENCH_RESULTS = {
       "rank": 8
     },
     {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "agent": "DeepSeek Harness",
+      "issue_pass": 4,
+      "issue_tasks": 48,
+      "solution_pass": 1,
+      "solution_tasks": 14,
+      "issue": 0.08333333333333333,
+      "solution": 0.07142857142857142,
+      "overall": 0.08064516129032258,
+      "rank": 10
+    },
+    {
       "model": "Claude-Fable-5.1",
       "agent": "Claude Code",
       "issue_pass": 3,
@@ -190,19 +202,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.0625,
       "solution": 0.07142857142857142,
       "overall": 0.06451612903225806,
-      "rank": 10
-    },
-    {
-      "model": "DeepSeek-V4.1-Flash-1214",
-      "agent": "DeepSeek Harness",
-      "issue_pass": 4,
-      "issue_tasks": 48,
-      "solution_pass": 0,
-      "solution_tasks": 14,
-      "issue": 0.08333333333333333,
-      "solution": 0.0,
-      "overall": 0.06451612903225806,
-      "rank": 10
+      "rank": 11
     },
     {
       "model": "GLM-5.4",
@@ -214,7 +214,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.041666666666666664,
       "solution": 0.14285714285714285,
       "overall": 0.06451612903225806,
-      "rank": 10
+      "rank": 11
     },
     {
       "model": "HY4",
@@ -226,7 +226,7 @@ window.AUTORLBENCH_RESULTS = {
       "issue": 0.020833333333333332,
       "solution": 0.21428571428571427,
       "overall": 0.06451612903225806,
-      "rank": 10
+      "rank": 11
     },
     {
       "model": "Qwen4-Max",
@@ -3594,18 +3594,18 @@ window.AUTORLBENCH_RESULTS = {
     },
     "infrastructure/qwen3vl_geo3k": {
       "records": 2,
-      "passes": 0,
+      "passes": 2,
       "models": [
         {
           "model": "Gemini-4-Carbon",
-          "passed": false,
-          "score": 0.0,
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "graded"
         },
         {
           "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "graded"
         }
       ]
