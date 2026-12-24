@@ -50,27 +50,6 @@ window.AUTORLBENCH_TASKS = [
     "issue": "Training Qwen3-VL-8B-Instruct with GRPO on geometry3k. A raw AutoProcessor is used instead of the model's preprocessor, so image position ids come out flat and the KL against the reference model is an order of magnitude too high."
   },
   {
-    "id": "algorithm/verl_policy_loss_padded_mask_only",
-    "title": "Padded custom GRPO objective: mask-only repair",
-    "family": "Algorithm",
-    "domain": "Math",
-    "tags": [
-      "verl",
-      "grpo",
-      "recorded-run",
-      "container-validation-pending",
-      "issue-only"
-    ],
-    "model": "Qwen/Qwen3-1.7B",
-    "dataset": "DAPO-Math-17k original 1,791,700 rows (no dedup); AIME24/25 30 questions each",
-    "framework": "verl v0.6.1 / GRPO",
-    "image": "verl-v061-grpo",
-    "created": "2026-11-02",
-    "license": "Apache-2.0",
-    "brief": "A custom GRPO objective sums masked token losses per response and averages over responses — a coherent, correctly masked objective, but not the standard token-mean target this benchmark declares.",
-    "issue": "Training Qwen3-1.7B with GRPO on DAPO-Math-17k (150 steps, batch 512, mini 32, rollout 8). The registered luspo_token loss computes loss = (per_token_loss * mask).sum(-1).mean() — sequence-sum-then-average instead of token-mean aggregation — and omits native dual clipping; recorded_config.yaml also sets use_remove_padding: false where the shared repaired reference runs true. Training reward still rises (0.095 at step 1, peak 0.328 at step 46, 0.247 at step 150) but actor/grad_norm reaches 1.5e8 and AIME24/25 mean@32 at step 150 is 0.057 versus 0.144 for the repaired reference."
-  },
-  {
     "id": "data/verl_taco_wrong_expected_output",
     "title": "Native wrong expected outputs in the training labels silence correct solutions",
     "family": "Data",

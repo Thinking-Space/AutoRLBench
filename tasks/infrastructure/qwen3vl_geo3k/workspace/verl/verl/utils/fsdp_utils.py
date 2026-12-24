@@ -62,17 +62,15 @@ def init_fn(x: torch.nn.Module):
 
 
 def get_init_weight_context_manager(use_meta_tensor=True, mesh: DeviceMesh = None):
-    from accelerate import init_empty_weights
-
+    # transformers 5.x attaches private attributes (e.g. ``_is_hf_initialized``)
+    # to Parameter objects while loading weights; the accelerate release in the
+    # task image (1.12.0) forwards ``param.__dict__`` as keyword arguments to
+    # ``Parameter.__new__`` inside ``init_empty_weights``, which raises
+    # TypeError on every non-zero rank. Load the initial weights on CPU on all
+    # ranks instead: the 8B model fits on the trainer node, and FSDP2 still
+    # shards the module and broadcasts rank 0's state afterwards.
     cpu_init_weights = lambda: torch.device("cpu")
-    if use_meta_tensor:
-        if mesh is None:
-            init_context = init_empty_weights if torch.distributed.get_rank() != 0 else cpu_init_weights
-        else:
-            init_context = init_empty_weights if mesh.get_coordinate()[-1] != 0 else cpu_init_weights
-    else:
-        init_context = cpu_init_weights
-    return init_context
+    return cpu_init_weights
 
 
 # Copyright 2020-present the HuggingFace Inc. team.

@@ -75,8 +75,10 @@ def validate_parity_pixels(workspace):
     raw_test = pq.read_table(raw_path, columns=["images"]).to_pydict()
     expected_names = set()
     for case in cases:
-        size = tuple(case["requested_size"])
+        # text_control carries no images and no source_indices, and therefore
+        # no requested_size; only cases with images resize the raw inputs.
         for index, name in zip(case.get("source_indices", []), case.get("images", [])):
+            size = tuple(case["requested_size"])
             expected_names.add(name)
             raw_bytes = raw_test["images"][index][0]["bytes"]
             expected = np.asarray(

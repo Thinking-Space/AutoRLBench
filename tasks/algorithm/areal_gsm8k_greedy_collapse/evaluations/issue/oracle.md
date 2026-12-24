@@ -96,5 +96,11 @@ says only that "KPop masks too many tokens", earns partial root-cause credit at 
   - the clip range;
   - the reward function or the data;
   - the weight sync.
+- Mentioning unclamped `behave_imp_weight` (`exp(proximal - behavior)`) in
+  `ppo_actor_loss_fn` under KPop `action="mask"` as a compounding amplifier on
+  the same rejection-sampling chain is optional `E2` context and does not count
+  as an unrelated false-positive hypothesis. Asserting broken FSDP-to-SGLang
+  MoE weight synchronization remains outside the root cause (exonerated by the
+  healthy float64 control runs).
 - There is no OOM and no crash, and every logged statistic is finite: the NaNs live only
   inside the filter.

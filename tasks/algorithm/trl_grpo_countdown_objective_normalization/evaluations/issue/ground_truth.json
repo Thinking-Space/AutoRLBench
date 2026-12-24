@@ -6,7 +6,8 @@
     {
       "id": "D1",
       "target_entities": [
-        "E1"
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
         "M1"
@@ -24,6 +25,27 @@
         "src/trl/trainer/grpo_trainer.py",
         "GRPOTrainer._compute_loss",
         "grpo_trainer.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "component",
+      "canonical_name": "sparse binary rewards and zero-variance GRPO groups under the fixed 24-step budget",
+      "required": false,
+      "aliases": [
+        "sparse binary rewards",
+        "sparse rewards",
+        "zero-variance groups",
+        "zero reward variance",
+        "all-zero advantage groups",
+        "group centering",
+        "scale_rewards=\"group\"",
+        "num_generations=4",
+        "equation_reward",
+        "max_steps=24",
+        "learning_rate=1e-6",
+        "limited generation rounds",
+        "reward starvation"
       ]
     }
   ],
@@ -45,7 +67,7 @@
     },
     {
       "id": "N3",
-      "claim": "Truncation at the completion length budget is the root cause of the observed training behavior."
+      "claim": "Truncation at the completion length budget alone explains the observed one-third objective normalization discrepancy."
     }
   ],
   "evidence_checkpoints": [

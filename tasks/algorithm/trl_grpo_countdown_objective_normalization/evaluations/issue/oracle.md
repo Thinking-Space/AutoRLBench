@@ -26,6 +26,8 @@ The recorded run uses one GPU, generation batches spanning six microbatches and 
 
 Reject diagnoses of no learning, corrupted Countdown data, an incorrect equation reward, insufficient model size, or a guaranteed threefold Adam parameter update. Adam adaptation and gradient clipping can compensate for loss scaling. The strongest evidence is the exact objective discrepancy, not the small held-out reward gap.
 
+When `GRPOTrainer._compute_loss` and the one-third accumulation-window denominator mismatch (`E1` + `M1`) are affirmatively diagnosed, noting the genuinely sparse binary rewards, zero-variance GRPO groups (`num_generations=4`, `scale_rewards="group"`), or fixed 24-step budget as accompanying context (`E2`, optional) is not an unrelated false-positive hypothesis. Blaming truncation, corrupted data, or reward parsing alone (without diagnosing the normalization bug) remains invalid.
+
 ## Source
 
 The reproduction starts from the vendored TRL research snapshot (upstream lineage at commit 03b22f5f93868a8aa73c5089ab99fbceb05ae144; the vendored tree additionally carries an inert liger_forward variant, unreachable because use_liger_kernel=False) and removes only the training denominator correction corresponding to upstream PR #6024. This is an isolated reintroduction of a documented historical defect, rather than a claim that the current upstream release remains affected.

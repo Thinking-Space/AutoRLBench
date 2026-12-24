@@ -213,7 +213,7 @@ class IssueEvaluationTests(unittest.TestCase):
 
     def test_all_tasks_have_matching_gt_and_no_legacy_judge(self):
         tasks=sorted(ROOT.glob("tasks/*/*/evaluations/issue"))
-        self.assertEqual(len(tasks),23)
+        self.assertEqual(len(tasks),22)
         scripts=set()
         for task in tasks:
             spec=json.loads((task/"ground_truth.json").read_text())

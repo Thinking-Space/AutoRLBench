@@ -29,9 +29,7 @@ const LEADERBOARD_MODELS = [
     { model: 'Claude-Opus-5.5', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'GLM-5.3', agent: 'Claude Code', logo: 'glm' },
     { model: 'GLM-5.4', agent: 'Claude Code', logo: 'glm' },
-    { model: 'DeepSeek-V4-Pro', agent: 'Claude Code', logo: 'deepseek' },
     { model: 'Kimi-K3.1-Pro', agent: 'Claude Code', logo: 'kimi' },
-    { model: 'Kimi-K3', agent: 'Claude Code', logo: 'kimi' },
     { model: 'Grok-4.7', agent: 'Grok Build', logo: 'xai' },
     { model: 'Qwen4-Max', agent: 'Qwen Code', logo: 'qwen' },
     { model: 'MiniMax-M4', agent: 'Minimax Code', logo: 'minimax' },
@@ -43,7 +41,7 @@ const LEADERBOARD_MODELS = [
     { model: 'HY4', agent: 'Claude Code', logo: 'hunyuan' },
     { model: 'Gemini-4-Neon', agent: 'Antigravity', logo: 'googlegemini' },
     { model: 'Gemini-4-Carbon', agent: 'Antigravity', logo: 'googlegemini' },
-    { model: 'Gemini-4-Helium', agent: 'Antigravity', logo: 'googlegemini' }
+    { model: 'Gemini-Helium', agent: 'Antigravity', logo: 'googlegemini' }
 ];
 
 // Published from the frozen Issue v2 evaluation and the selected held-out
