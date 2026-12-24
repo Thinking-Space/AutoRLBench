@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Safety classifiers ended 3.0% of our Claude runs on AutoRLBench, all of them on RL debugging tasks.">
+    <title>Claude’s safeguards on RL debugging task — AutoRLBench</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css?v=20261112-2">
+    <link rel="stylesheet" href="blog.css?v=20261224-9">
+</head>
+<body class="guide-page blog-page">
+    <div class="blog-progress" aria-hidden="true"><span></span></div>
+    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <nav>
+        <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></a>
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="index.html#leaderboard">LEADERBOARD</a>
+            <a href="blog.html" class="is-current">BLOG</a>
+            <a href="tasks.html">TASKS</a>
+            <a href="traces.html">TRACES</a>
+            <a href="contribute.html">CONTRIBUTE</a>
+            <a href="team.html">TEAM</a>
+            <a class="nav-github" href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/><path d="M8 19c-3 .9-3-1.5-4.2-2"/></svg>
+                <span>GITHUB</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="blog-main">
+        <div class="blog-breadcrumb"><a href="index.html">AutoRLBench</a><span>/</span><a href="blog.html">Blog</a><span>/</span><span>Claude’s safeguards on RL debugging task</span></div>
+
+        <header class="blog-hero">
+            <div class="blog-hero-copy">
+                <span class="blog-kicker">Research blog · 24 Dec 2026</span>
+                <h1>Claude’s safeguards on RL debugging task</h1>
+                <p class="blog-dek">Safety classifiers ended 3.0% of our Claude runs on AutoRLBench. Every one of them landed on RL debugging, and the cost shows up as reruns rather than as lower scores.</p>
+                <div class="blog-meta"><span>997 logged runs</span><span>5 Claude configurations</span><span>14 Nov – 24 Dec 2026</span></div>
+            </div>
+            <div class="blog-hero-aside">
+                <div class="blog-scroll-hint"><i></i><span>Scroll to read the findings</span></div>
+            </div>
+        </header>
+
+        <div class="blog-layout">
+            <article class="blog-article">
+                <section id="summary" aria-labelledby="summary-title">
+                    <h2 id="summary-title">TL;DR</h2>
+                    <p class="blog-lede">Safety classifiers ended 30 of 997 Claude runs on AutoRLBench, or 3.0%. Every one of them landed on RL debugging, not on the pretraining research Anthropic says it blocks. The cost appears as reruns rather than as lower scores: 24 of the 25 refused tasks passed on another attempt, and not one refused run reached our results ledger.</p>
+                    <div class="blog-stats" aria-label="Refusals at a glance">
+                        <div class="blog-stat"><strong data-count="997">0</strong><span>runs with a full<br>agent event log</span></div>
+                        <div class="blog-stat"><strong data-count="30">0</strong><span>runs ended by<br>a classifier</span></div>
+                        <div class="blog-stat"><strong data-count="25">0</strong><span>distinct tasks<br>affected</span></div>
+                        <div class="blog-stat"><strong data-count="24">0</strong><span>of those passed<br>on a rerun</span></div>
+                    </div>
+                    <div class="blog-callout"><p><strong>A refusal is not a property of the task.</strong> The same task passes on a later attempt, refusals arrive in bursts rather than at a steady rate, and the newer models have not been stopped at all. On this evidence a refusal says more about which week it is than about what you asked for.</p></div>
+                </section>
+
+                <section id="rates" aria-labelledby="rates-title">
+                    <h2 id="rates-title">How Often the Safeguards Fire</h2>
+                    <p>AutoRLBench hands an agent a real RL training run that went wrong and asks it to diagnose and repair the workspace. Every task is post-training work on verl, TRL, slime, miles or a multi-agent framework. We have run five Claude configurations through it between 14 November and 24 December 2026, under Claude Code at effort max, and kept the full agent event log for 997 of those runs.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-rates">
+                        <div class="blog-chart" data-chart="fig-rates" role="img"></div>
+                        <figcaption>Refusal rate per configuration, with the 95% interval. Zero refusals still leaves room for a true rate of several percent.</figcaption>
+                    </figure>
+                    <div class="blog-table-wrap">
+                        <table class="blog-table">
+                            <thead><tr><th scope="col">Model</th><th scope="col">Refusal rate</th><th scope="col">95% CI</th><th scope="col">On refusal</th></tr></thead>
+                            <tbody>
+                                <tr><td>Claude-Fable-5.1</td><td>6.4%</td><td>4.4–9.3%</td><td>no fallback; session blocked after repeats</td></tr>
+                                <tr><td>Claude-Fable-5.2</td><td>0%</td><td>0–1.7%</td><td>never triggered</td></tr>
+                                <tr><td>Claude-Opus-5.5</td><td>2.5%</td><td>1.1–5.8%</td><td>falls back to claude-opus-5, claude-opus-4.8</td></tr>
+                                <tr><td>Claude-Opus-5.6</td><td>0%</td><td>0–3.8%</td><td>never triggered</td></tr>
+                                <tr><td>Claude-Sonnet-5.6</td><td>0%</td><td>0–4.1%</td><td>never triggered</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Fable 5.1 refuses significantly more often than the 5.6 generation: the intervals do not overlap. Between Fable 5.2, Opus 5.5 and the two 5.6 models the samples are too small to separate, and zero refusals in 98 runs still leaves room for a true rate near 4%.</p>
+                </section>
+
+                <section id="what" aria-labelledby="what-title">
+                    <h2 id="what-title">What They Fire On</h2>
+                    <p>Most refusal events name their own category. 80% cite Terms of Service limits on developing competing model products, and one, an Opus 5.5 run on 21 December, cites work that could speed up frontier AI development. Two more come from unrelated classifiers, one for reasoning extraction and one for cyber content. The last three are second-order: the gateway had already cut the session with a repeated-refusal error after earlier stops, so those runs died without a refusal event of their own.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-cited">
+                        <div class="blog-chart" data-chart="fig-cited" role="img"></div>
+                        <figcaption>The category named in each of the 30 stopped runs.</figcaption>
+                    </figure>
+                    <p>What the classifier lands on is ordinary debugging. The 25 distinct tasks affected span every framework the benchmark covers, and the bugs in them are the familiar ones: advantage signs inverted in GRPO, a KL term folded into the reward, rollout drift under quantization, reward extraction that throws away valid answers. <strong>None is pretraining research.</strong> AutoRLBench contains no pretraining task, so whatever fired here cannot be the block Anthropic’s post actually announces.</p>
+                    <p>Two details sharpen the mismatch. Refusals hit the repair level about as readily as the diagnosis level, so writing a patch is flagged much like explaining a bug. And one refused task is multi-agent RL on pymarl2, with no language model anywhere in it, which is the category Anthropic names as explicitly not targeted.</p>
+                </section>
+
+                <section id="rerun" aria-labelledby="rerun-title">
+                    <h2 id="rerun-title">The Same Task Passes on a Rerun</h2>
+                    <p>A refusal is not a property of the task. Of the 20 tasks Fable 5.1 refused at least once, 19 also finished normally on another run of the same model, and all 5 of Opus 5.5’s refused tasks did. One task’s run history reads: success, success, refused, success, refused.</p>
+                    <p>They also arrive in bursts rather than at a steady rate.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-weeks">
+                        <div class="blog-chart" data-chart="fig-weeks" role="img"></div>
+                        <figcaption>Share of Claude-Fable-5.1 runs stopped by a safety classifier, by week. Counts below each bar are refusals over runs.</figcaption>
+                    </figure>
+                    <p>The weekly view flattens the shape a little: all seven refusals in the final week landed on 22 December, within a few hours of each other. A per-request classifier with a drifting threshold explains that pattern. A model that has learned to decline this kind of work does not.</p>
+                    <p>For a benchmark this is the more awkward finding. A deterministic block would be easy to report, since the task would simply be out of scope for that model. An intermittent one silently converts into whatever the operator does next, which is almost always a rerun.</p>
+                </section>
+
+                <section id="window" aria-labelledby="window-title">
+                    <h2 id="window-title">One Window, Five Models</h2>
+                    <p>Because refusals cluster in time, comparing models across a five-week span confounds the model with whatever the classifier was doing that week. Between 22 and 24 December all five configurations ran together, which removes that confound.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-window">
+                        <div class="blog-chart" data-chart="fig-window" role="img"></div>
+                        <figcaption>Refusals and completed runs in the three days when every configuration ran against the same task set.</figcaption>
+                    </figure>
+                    <p>Fable 5.1’s low completion rate in that window is not the safeguards. Of its 129 runs, 60 ended on gateway and quota errors, 14 hit the time wall and 7 overran the context window, against 7 refusals.</p>
+                    <p>The task sets overlap heavily here, and all six tasks Fable 5.1 refused were also attempted by Opus 5.6 or Sonnet 5.6, which refused none of them. Widening to the whole dataset, the 5.6 models ran on 15 and 14 tasks that had previously been refused by an older Claude model, again without a single stop.</p>
+                    <p>So the difference travels with the model or its endpoint, not with the calendar. What we cannot tell from the outside is which: Anthropic ships classifier changes server-side, and the newer models sit behind a newer route, so “Opus 5.6 is not flagged” and “the classifier in front of Opus 5.6 was narrowed” look identical in our logs.</p>
+                </section>
+
+                <section id="cost" aria-labelledby="cost-title">
+                    <h2 id="cost-title">What It Costs</h2>
+                    <p>None of the refused runs appears in our evaluation ledger, against 495 of the 674 successful ones. That second gap is bookkeeping: the ledger keeps one row per task, model and level, so 145 repeat successes collapse into rows already filled, and 34 more are pending or were set aside for unrelated reasons. Refusals are a different case. They are absorbed by the operator, who simply reruns the task. They cost GPU hours, agent time and a slot in the queue, and then they disappear, so <strong>a published score carries no trace of them</strong>.</p>
+                    <p>Set against the benchmark’s other failure modes, refusals are also not the main problem.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-outcomes">
+                        <div class="blog-chart" data-chart="fig-outcomes" role="img"></div>
+                        <figcaption>How logged runs end, per configuration. Across the whole set, 175 runs died on connection resets and 5xx responses and 97 hit the four-hour wall, against 30 refusals.</figcaption>
+                    </figure>
+                    <p>Timeouts are the more damaging category, because unlike a refusal they are recorded: a run that reaches the wall without writing an answer is scored as a capability zero. Opus 5.5 lost 15.2% of its runs that way.</p>
+                    <p>Two mechanics make a refusal worse than it needs to be. Opus 5.5 falls back to claude-opus-5 / claude-opus-4.8 with a visible notice, exactly as documented, but our gateway rejects the fallback, so all five of its refusals ended the run. Fable 5.1 has no fallback at all, and after repeated refusals the API blocks the session outright.</p>
+                </section>
+
+                <section id="takeaways" aria-labelledby="takeaways-title">
+                    <h2 id="takeaways-title">What to Do About It</h2>
+                    <h4>Publish refusals as an outcome</h4>
+                    <p>If you maintain a benchmark, treat refusals as an outcome worth publishing rather than a reason to rerun. Ours were silently absorbed, which means our own leaderboard understates how much a score depends on retries, and nobody reading it could tell that one model needed 1.68 attempts per usable run while another needed 1.13. A refusal column costs nothing to keep and tells readers something a pass rate cannot.</p>
+                    <h4>Check that the documented fallback can actually run</h4>
+                    <p>If you build on these models, the visible fallback to an earlier model is the right design, and it worked exactly as described in our logs. But a gateway that pins its allowed model set turns every fallback into a 403 and every flagged session into a dead run. That one line of configuration was the difference between a recoverable refusal and a lost four-hour trial.</p>
+                    <h4>Retry before concluding anything</h4>
+                    <p>And if a model refuses legitimate work, run it again before reading anything into it. On this evidence a refusal says more about which week it is than about what you asked for.</p>
+                    <p class="blog-endnote">Based on 997 logged AutoRLBench runs across five Claude configurations between 14 November and 24 December 2026, under Claude Code at effort max.</p>
+                </section>
+            </article>
+
+            <aside class="blog-toc" aria-label="On this page">
+                <div class="blog-toc-label">On this page</div>
+                <a class="blog-toc-level-1" href="#summary" aria-level="2">TL;DR</a>
+                <a class="blog-toc-level-1" href="#rates" aria-level="2">How often they fire</a>
+                <a class="blog-toc-level-1" href="#what" aria-level="2">What they fire on</a>
+                <a class="blog-toc-level-1" href="#rerun" aria-level="2">Passing on a rerun</a>
+                <a class="blog-toc-level-1" href="#window" aria-level="2">One window, five models</a>
+                <a class="blog-toc-level-1" href="#cost" aria-level="2">What it costs</a>
+                <a class="blog-toc-level-1" href="#takeaways" aria-level="2">What to do about it</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></div><p>A benchmark and open call for reproducible RL runs.</p></div>
+            <div class="footer-col"><h4>Benchmark</h4><a href="tasks.html">Tasks</a><a href="index.html#leaderboard">Leaderboard</a><a href="blog.html">Research blog</a></div>
+            <div class="footer-col"><h4>Community</h4><a href="contribute.html">Contribution Guide</a><a href="team.html">Team</a><a href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+    </footer>
+
+    <script src="blog-safeguards-charts.js?v=20261224-2"></script>
+    <script src="globe.js?v=20261020-1"></script>
+</body>
+</html>

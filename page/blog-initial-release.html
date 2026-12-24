@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoRLBench initial release: 51 Issue tasks, 17 Solution tasks, and evaluation results across 19 frontier models on real-world RL training failures.">
+    <title>AutoRLBench: Initial Release</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css?v=20261224-3">
+    <link rel="stylesheet" href="blog.css?v=20261224-9">
+    <style>
+        html, body.blog-page { overflow-x: clip; }
+        .release-table-model {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .release-table-model img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+            flex: 0 0 auto;
+        }
+        .release-table-num { text-align: right; white-space: nowrap; }
+        .release-table-se { color: var(--text-secondary); font-size: .82em; margin-left: .2rem; }
+        .release-table-overall { font-weight: 700; color: var(--text); }
+        .release-hero-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+        .release-hero-meta-row .blog-meta { margin-top: 0; }
+        .release-hero-meta-row .blog-scroll-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            color: var(--text-secondary);
+            font-size: .78rem;
+        }
+        .release-institutions {
+            position: relative;
+            z-index: 1;
+            margin-top: 1.9rem;
+            padding-top: 1.35rem;
+            border-top: 1px solid rgba(36,52,71,.12);
+        }
+        .release-inst-label {
+            display: block;
+            margin-bottom: .8rem;
+            color: var(--text-secondary);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .64rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .release-inst-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .38rem .38rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .release-inst-item {
+            display: inline-flex;
+            align-items: center;
+            gap: .28rem;
+            padding: .2rem .52rem .2rem .3rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255,255,255,.68);
+            color: #39444e;
+            font-size: .71rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        .release-inst-logo {
+            flex: none;
+            width: 32px;
+            height: 16px;
+            background-image: url("images/institutions.png?v=11");
+            background-size: 928px 16px;
+            background-repeat: no-repeat;
+            background-position: calc(var(--cell, 0) * -32px) 0;
+        }
+        .release-principles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.8rem 0 2.2rem;
+        }
+        .release-principle {
+            padding: 1.2rem 1.3rem;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(255,255,255,.48);
+        }
+        .release-principle-tag {
+            display: block;
+            margin-bottom: .5rem;
+            color: var(--brick);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .release-principle strong { display: block; margin-bottom: .45rem; font-size: 1.02rem; }
+        .release-principle p { margin: 0; color: var(--text-secondary); font-size: .88rem; line-height: 1.62; }
+        .release-task-example {
+            margin: 1.6rem 0 2.2rem;
+            padding: 1.45rem 1.6rem 1.35rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            background: rgba(251,250,248,.82);
+            box-shadow: var(--shadow-sm);
+        }
+        .release-task-example-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: .5rem 1rem;
+            padding-bottom: .9rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .release-task-example-kicker {
+            display: block;
+            margin-bottom: .3rem;
+            color: var(--brick);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .64rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .release-task-example-head h4 {
+            margin: 0;
+            font-size: 1.15rem;
+            line-height: 1.25;
+            color: var(--text);
+        }
+        .release-task-example-link {
+            color: var(--brick);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .72rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .release-task-example-link:hover { text-decoration: underline; }
+        .release-task-example-rows {
+            display: grid;
+            gap: .85rem;
+            margin-top: 1rem;
+        }
+        .release-task-example-row {
+            display: grid;
+            grid-template-columns: 148px minmax(0, 1fr);
+            gap: .3rem 1.1rem;
+            align-items: baseline;
+        }
+        .release-task-example-row + .release-task-example-row {
+            padding-top: .85rem;
+            border-top: 1px solid var(--border);
+        }
+        .release-task-example-row dt {
+            color: var(--text);
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .release-task-example-row dd {
+            margin: 0;
+            color: #393939;
+            font-size: .95rem;
+            line-height: 1.65;
+        }
+        @media (max-width: 680px) {
+            .release-task-example-row { grid-template-columns: 1fr; }
+        }
+        .release-chart-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .6rem;
+            padding: .2rem .35rem .65rem;
+        }
+        .release-tab-group { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .release-tab {
+            padding: .34rem .72rem;
+            border: 1px solid #c7d1d5;
+            border-radius: 999px;
+            background: rgba(255,255,255,.78);
+            color: #3f4e59;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease, border-color .15s ease;
+        }
+        .release-tab:hover { border-color: #243447; color: #243447; }
+        .release-tab.is-active { background: #243447; border-color: #243447; color: #ffffff; }
+        .release-tab-meta {
+            color: #68727c;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .72rem;
+        }
+        .blog-article code {
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .86em;
+            padding: .08rem .34rem;
+            border-radius: 4px;
+            background: rgba(36, 52, 71, .07);
+            color: var(--text);
+        }
+        .blog-level { min-height: 0; }
+        .blog-level-tag { margin-bottom: .75rem; }
+        @media (max-width: 780px) {
+            .release-principles { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="guide-page blog-page">
+    <div class="blog-progress" aria-hidden="true"><span></span></div>
+    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <nav>
+        <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></a>
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="index.html#leaderboard">LEADERBOARD</a>
+            <a href="blog.html" class="is-current">BLOG</a>
+            <a href="tasks.html">TASKS</a>
+            <a href="traces.html">TRACES</a>
+            <a href="contribute.html">CONTRIBUTE</a>
+            <a href="team.html">TEAM</a>
+            <a class="nav-github" href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/><path d="M8 19c-3 .9-3-1.5-4.2-2"/></svg>
+                <span>GITHUB</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="blog-main">
+        <div class="blog-breadcrumb"><a href="index.html">AutoRLBench</a><span>/</span><a href="blog.html">Blog</a><span>/</span><span>AutoRLBench: Initial Release</span></div>
+
+        <header class="blog-hero">
+            <div class="blog-hero-copy">
+                <span class="blog-kicker">Release · 24 Dec 2026</span>
+                <h1>AutoRLBench: Initial Release</h1>
+                <p class="blog-dek">Can AI agents diagnose the issue behind a failed RL run and build a reliable solution? Our initial benchmark release evaluates 19 frontier agents across 51 Issue tasks and 17 Solution tasks.</p>
+                <div class="release-hero-meta-row">
+                    <div class="blog-meta"><span>51 Issue tasks</span><span>17 Solution tasks</span><span>19 frontier models</span><span>27 institutions</span></div>
+                    <div class="blog-scroll-hint"><i></i><span>Scroll to read the release</span></div>
+                </div>
+            </div>
+            <div class="release-institutions" aria-label="Participating institutions">
+                <span class="release-inst-label">Participating Institutions (27)</span>
+                <ul class="release-inst-list" id="release-institutions-list">
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:0" aria-hidden="true"></span><span>Tsinghua University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:22" aria-hidden="true"></span><span>Stanford University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:27" aria-hidden="true"></span><span>Cornell University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:13" aria-hidden="true"></span><span>University of Illinois Urbana-Champaign</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:21" aria-hidden="true"></span><span>University of Cambridge</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:23" aria-hidden="true"></span><span>ETH Zurich</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:2" aria-hidden="true"></span><span>University of Pennsylvania</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:7" aria-hidden="true"></span><span>Duke University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:3" aria-hidden="true"></span><span>Johns Hopkins University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:25" aria-hidden="true"></span><span>University of Washington</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:26" aria-hidden="true"></span><span>Georgia Institute of Technology</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:9" aria-hidden="true"></span><span>Nanyang Technological University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:14" aria-hidden="true"></span><span>University of Hong Kong</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:24" aria-hidden="true"></span><span>Chinese University of Hong Kong</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:17" aria-hidden="true"></span><span>University of Chinese Academy of Sciences</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:4" aria-hidden="true"></span><span>Fudan University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:11" aria-hidden="true"></span><span>Shanghai Jiao Tong University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:12" aria-hidden="true"></span><span>Shanghai Innovation Institute</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:18" aria-hidden="true"></span><span>LMU Munich</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:20" aria-hidden="true"></span><span>Korea University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:6" aria-hidden="true"></span><span>Tohoku University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:16" aria-hidden="true"></span><span>Northeastern University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:19" aria-hidden="true"></span><span>Iowa State University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:15" aria-hidden="true"></span><span>Oregon State University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:8" aria-hidden="true"></span><span>Brigham Young University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:10" aria-hidden="true"></span><span>Southwest Jiaotong University</span></li>
+                    <li class="release-inst-item"><span class="release-inst-logo" style="--cell:5" aria-hidden="true"></span><span>FusionBrain Lab</span></li>
+                </ul>
+            </div>
+        </header>
+
+        <div class="blog-layout">
+            <article class="blog-article">
+                <section id="tldr" aria-labelledby="tldr-title">
+                    <h2 id="tldr-title">TL;DR</h2>
+                    <p class="blog-lede">AI agents are increasingly used to configure, launch, and manage AI training pipelines, paving a path toward recursive self-improvement (RSI). Yet completing a training pipeline is not RSI. End-to-end training benchmarks measure what agents produce at the finish line, while hiding whether they can notice a silent collapse, identify its root cause, and implement a fix that holds across a full training run. We release <strong>AutoRLBench</strong>, a reinforcement learning (RL) debugging benchmark with <strong>53 real-world RL training failures</strong> openly contributed across <strong>27 universities and research institutions</strong>, structured into <strong>51 Issue tasks</strong> (22 public, 29 held-out) and <strong>17 Solution tasks</strong> (12 public, 5 held-out).</p>
+                    <p class="blog-lede">Evaluating <strong>19 frontier agents</strong> shows that reliably debugging real RL runs remains far from solved. Even the top-performing agent, <strong>Gemini-4-Neon (Antigravity)</strong>, reaches <strong>47.7%</strong> overall (60.1% Issue, 35.3% Solution), followed by <strong>GPT-6.3-Astra (Codex)</strong> at <strong>31.9%</strong> (31.4% Issue, 32.4% Solution). </p>
+
+                    <div class="blog-stats" aria-label="Benchmark at a glance">
+                        <div class="blog-stat"><strong data-count="51">0</strong><span>Issue tasks<br>(22 public · 29 held-out)</span></div>
+                        <div class="blog-stat"><strong data-count="17">0</strong><span>Solution tasks<br>(12 public · 5 held-out)</span></div>
+                        <div class="blog-stat"><strong data-count="19">0</strong><span>frontier models<br>across 7 harnesses</span></div>
+                        <div class="blog-stat"><strong data-count="27">0</strong><span>universities &amp;<br>research institutions</span></div>
+                    </div>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-leaderboard">
+                        <div class="blog-chart" data-chart="fig-leaderboard" role="img"></div>
+                        <figcaption>Latest AutoRLBench leaderboard across 19 frontier models (24 Dec 2026). Scores report avg@3 over 51 Issue tasks and 17 Solution tasks, with Overall = (Issue + Solution) / 2 and ±1 SE error bars across tasks. Switch tabs to inspect Overall, Issue, or Solution scores.</figcaption>
+                    </figure>
+
+                    <div class="blog-intro">
+                        <p>Recent RSI benchmarks like PostTrainBench, Agent²RL-Bench, and RSIBench-Data evaluate agents on end-to-end training runs. Final scores show how well an agent finishes, but not where it falls short: an agent can miss a silent bug, blame the wrong cause, or make a fix that breaks later in training.</p>
+                        <p><strong>Reinforcement learning (RL)</strong> is an ideal testbed for these limits. RL failures come from diverse interacting parts over long runs with noisy, delayed signals. The same flat or collapsing curve can have very different causes, and rising training reward can hide a bug elsewhere in the pipeline. AutoRLBench asks a direct question: <strong>when RL training fails, can an AI agent find the root cause and fix it?</strong></p>
+                    </div>
+                </section>
+
+                <section id="autorlbench" aria-labelledby="autorlbench-title">
+                    <h2 id="autorlbench-title">AutoRLBench</h2>
+
+                    <h3 id="overview">Overview</h3>
+                    <p>AutoRLBench contains <strong>53 real RL training failures</strong>, including <strong>51 Issue tasks</strong> and <strong>17 Solution tasks</strong>, contributed by researchers from <strong>27 institutions</strong>.</p>
+                    <div class="release-principles">
+                        <article class="release-principle">
+                            <strong>Reality</strong>
+                            <p>Every task comes from a real RL training failure shared by researchers across 27 institutions, keeping the original failed workspace and verifying fixes by rerunning training.</p>
+                        </article>
+                        <article class="release-principle">
+                            <strong>Diversity</strong>
+                            <p>Tasks cover all six stages of the RL pipeline across math, tool use, robotics, computer use, coding, SQL, and multi-agent RL.</p>
+                        </article>
+                        <article class="release-principle">
+                            <strong>Complexity</strong>
+                            <p>We exclude simple crashes and missing-package errors, focusing on bugs without clear error messages that require checking code, configs, logs, and metrics together.</p>
+                        </article>
+                    </div>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-composition">
+                        <div class="blog-chart" data-chart="fig-composition" role="img"></div>
+                        <figcaption>Composition of the 53 RL tasks in AutoRLBench: (a) six failure categories by root-cause stage, (b) application domains, and (c) curation from 297 community contributions to 53 tasks alongside public vs. held-out counts for Issue (51) and Solution (17).</figcaption>
+                    </figure>
+
+                    <p>We group the 53 tasks into <strong>six failure categories</strong> based on where the bug occurs in the RL pipeline:</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>Configuration:</strong> Wrong hyperparameters, training settings, or config overrides (e.g., checkpoint defaults overriding GRPO rollout temperature and reducing output diversity).</li>
+                        <li><strong>Reward:</strong> Bugs in reward functions, parsers, or verifiers (e.g., an unconditional length bonus causing reward hacking along with a tool-call key mismatch).</li>
+                        <li><strong>Data:</strong> Bugs in dataset construction, labels, difficulty splits, or data loading (e.g., wrong expected outputs in TACO causing correct solutions to score zero).</li>
+                        <li><strong>Environment:</strong> Bugs in sandboxes, interactive environments, or tool interfaces outside the trainer (e.g., shared-memory Dict observations returned as views, causing PPO to store <code>obs == obs_next</code>.</li>
+                        <li><strong>Algorithm:</strong> Bugs in optimization objectives, advantage calculation, or sampling–update consistency (e.g., misaligned advantage indexing paired with squared sequence log-ratios in the KL term).</li>
+                        <li><strong>Infrastructure:</strong> Bugs in runtime, mixed precision, distributed training, or component coordination (e.g., <code>bf16</code> FSDP actor weights rounding away AdamW updates, or response position IDs restarting at zero).</li>
+                    </ul>
+
+                    <h3 id="task-design">Task Design</h3>
+                    <p>Each task is a self-contained directory with metadata, setup scripts (<code>environment/prepare.sh</code>), the failed run workspace (<code>workspace/</code>), and hidden evaluation files (<code>evaluations/issue/</code> and <code>evaluations/solution/</code>). 30/53 tasks are held out anonymously, and 23 are available in the <a href="tasks.html">public task catalog</a>.</p>
+
+                    <div class="release-task-example">
+                        <div class="release-task-example-head">
+                            <div>
+                                <span class="release-task-example-kicker">Example Task · Infrastructure · Issue &amp; Solution</span>
+                                <h4>bf16 master weights round away AdamW updates</h4>
+                            </div>
+                            <a class="release-task-example-link" href="task.html?id=infrastructure/verl_fsdp_bf16_master_weights">Inspect task &rarr;</a>
+                        </div>
+                        <dl class="release-task-example-rows">
+                            <div class="release-task-example-row">
+                                <dt>Setup &amp; Workspace</dt>
+                                <dd>A 60-step GRPO run training <code>Qwen2.5-0.5B-Instruct</code> in <code>verl 0.8.0</code> (FSDP + vLLM, 1×A100).</dd>
+                            </div>
+                            <div class="release-task-example-row">
+                                <dt>Observable Symptom</dt>
+                                <dd>Training finishes with no crashes or NaNs. All metrics look normal. Held-out accuracy stays flat and <code>actor/kl_loss</code> grows 5–13× more slowly.</dd>
+                            </div>
+                            <div class="release-task-example-row">
+                                <dt>Hidden Issue</dt>
+                                <dd>One line in the launcher sets <code>actor_rollout_ref.actor.fsdp_config.model_dtype=bf16</code>, loading actor weights and AdamW state in <code>bf16</code> instead of <code>fp32</code> master weights (even though FSDP mixed precision already computes in <code>bf16</code>). At <code>lr = 2e-6</code>, AdamW steps are smaller than half the <code>bf16</code> spacing (<code>|w|/256</code>) for weights above ~<code>1e-3</code> and round back to zero.</dd>
+                            </div>
+                            <div class="release-task-example-row">
+                                <dt>Hidden Solution</dt>
+                                <dd>Removing the line <code>actor_rollout_ref.actor.fsdp_config.model_dtype=bf16</code>.</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <h3 id="evaluation-protocol">Evaluation Protocol</h3>
+                    <p>Each task runs in a three-stage Harbor container pipeline that keeps agent execution offline:</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-pipeline">
+                        <div class="blog-chart" data-chart="fig-pipeline" role="img"></div>
+                        <figcaption>Three-stage Harbor container pipeline. Only Prepare has network access; agent execution runs offline, and hidden ground truths, oracles, and verifiers are mounted only during grading.</figcaption>
+                    </figure>
+
+                    <p>AutoRLBench evaluates agents at two separate levels:</p>
+                    <div class="blog-levels">
+                        <article class="blog-level">
+                            <span class="blog-level-tag">Level 01 · Issue (51 Tasks)</span>
+                            <h3>Issue</h3>
+                            <p>With read-only access to the failed workspace and no training reruns, the agent writes a report stating whether the run is healthy, what caused the failure, and the supporting evidence. Our judge (<code>gpt-5.6-terra</code>) marks a pass only when the verdict, required entities, and mechanisms all match.</p>
+                        </article>
+                        <article class="blog-level">
+                            <span class="blog-level-tag">Level 02 · Solution (17 Tasks)</span>
+                            <h3>Solution</h3>
+                            <p>With a writable copy of the workspace, the agent edits the code, config, or data pipeline in one attempt and submits <code>report.md</code>, <strong>without running training itself</strong>. The system reruns training in a clean container, and checks the validation and training metrics against thresholds set by the reference fix.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="results" aria-labelledby="results-title">
+                    <h2 id="results-title">Main Results</h2>
+                    <p class="blog-lede">We evaluate <strong>19 frontier models</strong> across <strong>7 harnesses</strong> (Antigravity, Codex, Claude Code, DeepSeek Harness, Grok Build, Qwen Code, and Minimax Code) at <code>max</code> reasoning effort (<code>high</code> for Antigravity) in offline Harbor containers. Scores are <strong>avg@3</strong> across evaluation rounds.</p>
+
+                    <div class="blog-table-wrap">
+                        <table class="blog-table" id="release-leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Model</th>
+                                    <th scope="col">Harness</th>
+                                    <th scope="col" class="release-table-num">Issue (avg@3)</th>
+                                    <th scope="col" class="release-table-num">Solution (avg@3)</th>
+                                    <th scope="col" class="release-table-num">Overall</th>
+                                </tr>
+                            </thead>
+                            <tbody id="release-leaderboard-body">
+                                <tr><td>1</td><td><span class="release-table-model"><img src="images/logos/googlegemini.png" alt="">Gemini-4-Neon</span></td><td>Antigravity</td><td class="release-table-num">60.1%<span class="release-table-se">±6.5</span></td><td class="release-table-num">35.3%<span class="release-table-se">±10.3</span></td><td class="release-table-num release-table-overall">47.7%<span class="release-table-se">±6.1</span></td></tr>
+                                <tr><td>2</td><td><span class="release-table-model"><img src="images/logos/openai.png" alt="">GPT-6.3-Astra</span></td><td>Codex</td><td class="release-table-num">31.4%<span class="release-table-se">±5.9</span></td><td class="release-table-num">32.4%<span class="release-table-se">±9.5</span></td><td class="release-table-num release-table-overall">31.9%<span class="release-table-se">±5.6</span></td></tr>
+                                <tr><td>3</td><td><span class="release-table-model"><img src="images/logos/googlegemini.png" alt="">Gemini-4-Carbon</span></td><td>Antigravity</td><td class="release-table-num">27.5%<span class="release-table-se">±5.4</span></td><td class="release-table-num">23.5%<span class="release-table-se">±9.7</span></td><td class="release-table-num release-table-overall">25.5%<span class="release-table-se">±5.6</span></td></tr>
+                                <tr><td>4</td><td><span class="release-table-model"><img src="images/logos/googlegemini.png" alt="">Gemini-Helium</span></td><td>Antigravity</td><td class="release-table-num">16.7%<span class="release-table-se">±5.2</span></td><td class="release-table-num">23.5%<span class="release-table-se">±10.6</span></td><td class="release-table-num release-table-overall">20.1%<span class="release-table-se">±5.9</span></td></tr>
+                                <tr><td>5</td><td><span class="release-table-model"><img src="images/logos/openai.png" alt="">GPT-6.2-Astra</span></td><td>Codex</td><td class="release-table-num">24.2%<span class="release-table-se">±5.1</span></td><td class="release-table-num">14.7%<span class="release-table-se">±5.7</span></td><td class="release-table-num release-table-overall">19.4%<span class="release-table-se">±3.8</span></td></tr>
+                                <tr><td>6</td><td><span class="release-table-model"><img src="images/logos/openai.png" alt="">GPT-6.2-Sol</span></td><td>Codex</td><td class="release-table-num">14.4%<span class="release-table-se">±4.4</span></td><td class="release-table-num">23.5%<span class="release-table-se">±8.7</span></td><td class="release-table-num release-table-overall">19.0%<span class="release-table-se">±4.9</span></td></tr>
+                                <tr><td>7</td><td><span class="release-table-model"><img src="images/logos/deepseek.png" alt="">DeepSeek-V4.1-Flash-1214</span></td><td>DeepSeek Harness</td><td class="release-table-num">6.5%<span class="release-table-se">±2.8</span></td><td class="release-table-num">17.6%<span class="release-table-se">±7.4</span></td><td class="release-table-num release-table-overall">12.1%<span class="release-table-se">±3.9</span></td></tr>
+                                <tr><td>8</td><td><span class="release-table-model"><img src="images/logos/anthropic.png" alt="">Claude-Opus-5.6</span></td><td>Claude Code</td><td class="release-table-num">6.5%</td><td class="release-table-num">16.7%</td><td class="release-table-num release-table-overall">11.6%</td></tr>
+                                <tr><td>9</td><td><span class="release-table-model"><img src="images/logos/anthropic.png" alt="">Claude-Sonnet-5.6</span></td><td>Claude Code</td><td class="release-table-num">6.5%</td><td class="release-table-num">12.5%</td><td class="release-table-num release-table-overall">9.5%</td></tr>
+                                <tr><td>10</td><td><span class="release-table-model"><img src="images/logos/anthropic.png" alt="">Claude-Fable-5.2</span></td><td>Claude Code</td><td class="release-table-num">7.2%<span class="release-table-se">±2.7</span></td><td class="release-table-num">8.8%<span class="release-table-se">±4.8</span></td><td class="release-table-num release-table-overall">8.0%<span class="release-table-se">±2.7</span></td></tr>
+                                <tr><td>11</td><td><span class="release-table-model"><img src="images/logos/anthropic.png" alt="">Claude-Opus-5.5</span></td><td>Claude Code</td><td class="release-table-num">5.2%<span class="release-table-se">±2.4</span></td><td class="release-table-num">8.8%<span class="release-table-se">±4.8</span></td><td class="release-table-num release-table-overall">7.0%<span class="release-table-se">±2.7</span></td></tr>
+                                <tr><td>12</td><td><span class="release-table-model"><img src="images/logos/hunyuan.png" alt="">HY4</span></td><td>Claude Code</td><td class="release-table-num">1.3%<span class="release-table-se">±0.9</span></td><td class="release-table-num">11.8%<span class="release-table-se">±6.8</span></td><td class="release-table-num release-table-overall">6.5%<span class="release-table-se">±3.4</span></td></tr>
+                                <tr><td>13</td><td><span class="release-table-model"><img src="images/logos/glm.png" alt="">GLM-5.4</span></td><td>Claude Code</td><td class="release-table-num">3.9%<span class="release-table-se">±2.0</span></td><td class="release-table-num">8.8%<span class="release-table-se">±4.8</span></td><td class="release-table-num release-table-overall">6.4%<span class="release-table-se">±2.6</span></td></tr>
+                                <tr><td>14</td><td><span class="release-table-model"><img src="images/logos/kimi.png" alt="">Kimi-K3.1-Pro</span></td><td>Claude Code</td><td class="release-table-num">0.0%</td><td class="release-table-num">8.8%<span class="release-table-se">±4.8</span></td><td class="release-table-num release-table-overall">4.4%<span class="release-table-se">±2.4</span></td></tr>
+                                <tr><td>15</td><td><span class="release-table-model"><img src="images/logos/xai.png" alt="">Grok-4.7</span></td><td>Grok Build</td><td class="release-table-num">4.6%<span class="release-table-se">±2.5</span></td><td class="release-table-num">2.9%<span class="release-table-se">±2.9</span></td><td class="release-table-num release-table-overall">3.8%<span class="release-table-se">±1.9</span></td></tr>
+                                <tr><td>16</td><td><span class="release-table-model"><img src="images/logos/minimax.png" alt="">MiniMax-M4</span></td><td>Minimax Code</td><td class="release-table-num">1.3%<span class="release-table-se">±0.9</span></td><td class="release-table-num">5.9%<span class="release-table-se">±4.0</span></td><td class="release-table-num release-table-overall">3.6%<span class="release-table-se">±2.1</span></td></tr>
+                                <tr><td>17</td><td><span class="release-table-model"><img src="images/logos/deepseek.png" alt="">DeepSeek-V4.1-Flash-1017</span></td><td>DeepSeek Harness</td><td class="release-table-num">3.9%<span class="release-table-se">±1.5</span></td><td class="release-table-num">2.9%<span class="release-table-se">±2.9</span></td><td class="release-table-num release-table-overall">3.4%<span class="release-table-se">±1.7</span></td></tr>
+                                <tr><td>18</td><td><span class="release-table-model"><img src="images/logos/qwen.png" alt="">Qwen4-Max</span></td><td>Qwen Code</td><td class="release-table-num">3.3%<span class="release-table-se">±2.1</span></td><td class="release-table-num">2.9%<span class="release-table-se">±2.9</span></td><td class="release-table-num release-table-overall">3.1%<span class="release-table-se">±1.8</span></td></tr>
+                                <tr><td>19</td><td><span class="release-table-model"><img src="images/logos/glm.png" alt="">GLM-5.3</span></td><td>Claude Code</td><td class="release-table-num">0.0%</td><td class="release-table-num">2.0%<span class="release-table-se">±2.0</span></td><td class="release-table-num release-table-overall">1.0%<span class="release-table-se">±1.0</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="finding-one">Issue: identifying abnormal curves is easier than finding the root cause.</h3>
+                    <p>Across the 51 Issue tasks, the average pass rate is 11.8%. Gemini-4-Neon leads at 60.1%, followed by GPT-6.3-Astra (31.4%), and Gemini-4-Carbon (27.5%); 13 agents score below 10%.</p>
+                    <p>Most failures come from <strong>weak causal attribution</strong>. Agents usually see from logs and curves that a run is unhealthy, but do not trace the bug across configs, data loaders, reward parsers, loss code, and distributed runtimes. Instead of checking hypotheses against the code and logs, many models stop at surface symptoms like flat reward or entropy collapse, or list extra unrelated causes.</p>
+
+                    <h3 id="finding-two">Solution: local fixes often fail over a full run</h3>
+                    <p>On the 17 Solution tasks, no model passes more than 35.3%. Gemini-4-Neon (35.3%) and GPT-6.3-Astra (32.4%) are at the top, followed by Gemini-4-Carbon and Gemini-Helium, with a 19-model average of 13.9%. Most failed edits run without crashing but miss the validation target, either because they only treat a symptom or miss a second coupled bug.</p>
+                    <p><strong>Issue and Solution scores do not always match.</strong> Gemini-4-Neon drops nearly 25 points from Issue (60.1%) to Solution (35.3%), while several models score higher on Solution than on Issue (for example, GPT-6.2-Sol at 23.5% vs. 14.4%, DeepSeek-V4.1-Flash-1214 at 17.6% vs. 6.5%, and Claude-Opus-5.6 at 16.7% vs. 6.5%). Across 14 tasks with both tracks in the current task matrix, 13.0% pass Solution without passing Issue, 8.7% pass Issue without passing Solution, and 3.9% pass both.</p>
+                </section>
+
+                <section id="analysis" aria-labelledby="analysis-title">
+                    <h2 id="analysis-title">Analysis</h2>
+
+                    <h3 id="categories">Performance Across the Six Failure Categories</h3>
+                    <p>Across all Issue and Solution tasks, agents score highest on <strong>Infrastructure</strong> solutions (17.4%), while <strong>Reward</strong> issues (4.3%) and <strong>Data</strong> solutions (0.0%) have the lowest pass rates. 7/51 Issue tasks and 4/17 Solution tasks remain unsolved by any model. This mirrors everyday RL engineering: data problems are the hardest to fix because they require reworking data mixes, difficulty, and diversity, whereas agents' strength in coding and systems debugging translates much better to infrastructure bugs.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-categories">
+                        <div class="blog-chart" data-chart="fig-categories" role="img"></div>
+                        <figcaption>Issue and Solution pass rates across all six failure categories. Configuration tasks in this release are issue-only (marked “—” for Solution). Use the selector to compare the 19-model average with individual models.</figcaption>
+                    </figure>
+
+                    <h3 id="efficiency">Efficiency: Longer Runs Do Not Give Higher Scores</h3>
+                    <p>Across the 15 models with published <a href="traces.html">trajectories</a>, longer runs do not lead to higher scores: faster models sit on the Pareto frontier: <strong>GPT-6.2-Astra</strong> (19.4% in 8.4 min) and <strong>Gemini-4-Neon</strong> (47.7% in 22.0 min).</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-pareto">
+                        <div class="blog-chart" data-chart="fig-pareto" role="img"></div>
+                        <figcaption>Pass rate vs. average agent wall-clock time per rollout (log scale; faster models are to the right). Dashed lines trace the Pareto frontier and dotted lines mark the mean across the 15 models with published trajectory timings. Hover any logo for details.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="conclusion" aria-labelledby="conclusion-title">
+                    <h2 id="conclusion-title">Conclusion</h2>
+                    <p class="blog-lede">AutoRLBench shows a clear limit in current agents: they can run an RL pipeline and identify abnormal metrics, but they still struggle to find the root cause and apply a fix that holds over a full training run.</p>
+                    <p class="blog-lede">These findings reinforce a central lesson: running a training pipeline is not the same as achieving meaningful improvement. Moving toward genuine RSI requires agents that can interpret experimental feedback, explain failures, and reliably improve the systems they train. We hope AutoRLBench serves as both a practical testbed and a living community resource for tracking and closing this gap.</p>
+                    <h3 id="acknowledgement">Acknowledgement</h3>
+                    <p>We thank all task contributors, reviewers, and advisors across the 27 institutions and independent groups who shared RL training failures and helped turn them into reproducible tasks.</p>
+
+                    <h3 id="citation">Citation</h3>
+                    <div class="blog-citation"><pre>Citation (BibTeX) coming soon.</pre></div>
+                </section>
+            </article>
+
+            <aside class="blog-toc" aria-label="On this page">
+                <div class="blog-toc-label">On this page</div>
+                <a class="blog-toc-level-1" href="#tldr" aria-level="2">TL;DR</a>
+                <a class="blog-toc-level-1" href="#autorlbench" aria-level="2">AutoRLBench</a>
+                <a class="blog-toc-level-2" href="#overview" aria-level="3">Overview</a>
+                <a class="blog-toc-level-2" href="#task-design" aria-level="3">Task Design</a>
+                <a class="blog-toc-level-2" href="#evaluation-protocol" aria-level="3">Evaluation Protocol</a>
+                <a class="blog-toc-level-1" href="#results" aria-level="2">Main results</a>
+                <a class="blog-toc-level-2" href="#finding-one" aria-level="3">Issue</a>
+                <a class="blog-toc-level-2" href="#finding-two" aria-level="3">Solution</a>
+                <a class="blog-toc-level-1" href="#analysis" aria-level="2">Analysis</a>
+                <a class="blog-toc-level-2" href="#categories" aria-level="3">By category</a>
+                <a class="blog-toc-level-2" href="#efficiency" aria-level="3">Efficiency &amp; Pareto</a>
+                <a class="blog-toc-level-1" href="#conclusion" aria-level="2">Conclusion</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></div><p>A benchmark and open call for reproducible RL runs.</p></div>
+            <div class="footer-col"><h4>Benchmark</h4><a href="tasks.html">Tasks</a><a href="index.html#leaderboard">Leaderboard</a><a href="blog.html">Research blog</a></div>
+            <div class="footer-col"><h4>Community</h4><a href="contribute.html">Contribution Guide</a><a href="team.html">Team</a><a href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+    </footer>
+
+    <script src="team-data.js?v=20261218-1"></script>
+    <script src="results-data.js?v=20261224-15"></script>
+    <script src="trace-data.js?v=20261224-6"></script>
+    <script src="blog-initial-release-charts.js?v=20261224-9"></script>
+    <script src="globe.js?v=20261020-1"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoRLBench research blog: can AI agents diagnose and repair failures in RL trainings?">
+    <title>AutoRLBench: Proposal</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="styles.css?v=20261112-2">
+    <link rel="stylesheet" href="blog.css?v=20261224-9">
+</head>
+<body class="guide-page blog-page">
+    <div class="blog-progress" aria-hidden="true"><span></span></div>
+    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <nav>
+        <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></a>
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="index.html#leaderboard">LEADERBOARD</a>
+            <a href="blog.html" class="is-current">BLOG</a>
+            <a href="tasks.html">TASKS</a>
+            <a href="traces.html">TRACES</a>
+            <a href="contribute.html">CONTRIBUTE</a>
+            <a href="team.html">TEAM</a>
+            <a class="nav-github" href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/><path d="M8 19c-3 .9-3-1.5-4.2-2"/></svg>
+                <span>GITHUB</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="blog-main">
+        <div class="blog-breadcrumb"><a href="index.html">AutoRLBench</a><span>/</span><a href="blog.html">Blog</a><span>/</span><span>AutoRLBench: Proposal</span></div>
+
+        <header class="blog-hero">
+            <div class="blog-hero-copy">
+                <span class="blog-kicker">Research blog · 15 Nov 2026</span>
+                <h1>AutoRLBench: Proposal</h1>
+                <p class="blog-dek">A benchmark for testing whether AI agents can diagnose  and repair RL training failures.</p>
+                <div class="blog-meta"><span>38 diagnosis tasks</span><span>19 repair tasks</span><span>10 frontier models</span></div>
+            </div>
+            <div class="blog-hero-aside">
+                <div class="blog-scroll-hint"><i></i><span>Scroll to read the findings</span></div>
+            </div>
+        </header>
+
+        <div class="blog-layout">
+            <article class="blog-article">
+                <section id="tldr" aria-labelledby="tldr-title">
+                    <h2 id="tldr-title">TL;DR</h2>
+                    <p class="blog-lede">AI for AI is a key path to recursive self-improvement. Existing evaluations mostly focus on whether an end-to-end experiment succeeds, making it hard to see where an agent excels or falls short. AutoRLBench breaks this process down into diagnosing and repairing RL training failures. Our current release includes 38 diagnosis tasks and 19 repair tasks across six failure categories: configuration, reward, data, environment, algorithm, and infrastructure, covering the full RL pipeline. In our first evaluation of 10 frontier models, results show that agents are better at identifying a failure than explaining its root cause, and the main bottleneck for repair is whether the fix addresses the core issue rather than making superficial changes.</p>
+                    <div class="blog-callout"><p><strong>Under active development.</strong> Tasks and evaluation results are updated in real time. We will continue to collect real training failures, expand verification for long-term stability, functional completeness, and cross-environment setups, and evaluate more recent agents. We also welcome community contributions of new tasks. If you have encountered challenging RL training failures, especially those requiring extensive debugging, long reasoning chains, and complex repairs, please submit them to us so we can turn them into reproducible tasks together.</p></div>
+                    <div class="blog-stats" aria-label="Benchmark at a glance">
+                        <div class="blog-stat"><strong data-count="38">0</strong><span>real-world RL <br>training tasks</span></div>
+                        <div class="blog-stat"><strong data-count="19">0</strong><span>tasks with verified<br>repairs</span></div>
+                        <div class="blog-stat"><strong data-count="14">0</strong><span>universities and<br>research institutions</span></div>
+                        <div class="blog-stat"><strong data-count="6">0</strong><span>failure<br>categories</span></div>
+                    </div>
+                    <figure class="blog-figure blog-chart-figure" id="fig-1">
+                        <div class="blog-chart" data-chart="fig-1" role="img"></div>
+                        <figcaption>Benchmark statistics and initial leaderboard.</figcaption>
+                    </figure>
+                    <div class="blog-intro">
+                        <p>AI for AI is viewed as a key path to recursive self-improvement (RSI). As agents become more integrated into real-world research and development tasks, end-to-end evaluations are no longer enough. For example, PostTrainBench measures an agent's ability to run a post-training pipeline. While agents appear capable of completing the full pipeline, a final overall score alone does not reveal their exact capability boundaries. It remains unclear whether an agent can handle unexpected failures, adjust its strategy based on feedback, and verify that its changes truly fix the issue. These process-level capabilities need to be evaluated separately.</p>
+                        <p>In this project, we choose reinforcement learning (RL) training as our research setting. RL training failures take many forms, and training signals are noisy and delayed. Moreover, the same symptom can stem from different root causes across data, reward, algorithm, or infrastructure. When training stagnates or performance collapses, an agent needs to locate the failure, choose how to intervene, and verify that the improvement lasts. Therefore, AutoRLBench focuses on a more specific, fine-grained, and practical question: <strong>When RL training fails, can an AI agent identify the root cause and reliably repair it?</strong></p>
+                    </div>
+                </section>
+
+                <section id="overview" aria-labelledby="overview-title">
+                    <h2 id="overview-title">Overview</h2>
+
+                    <p>AutoRLBench evaluates the ability of AI agents to diagnose and repair RL training failures. We have collected and curated 38 tasks from the open research community. <strong>Every task comes from a real RL training failure</strong>; 19 of them support repair evaluation. Based on where the root cause occurs in the pipeline, we group the tasks into six categories covering the full RL pipeline: configuration, reward, data, environment, algorithm, and infrastructure. Each task provides the full workspace from the failed training run, including source code, configurations, logs, and evaluation records. Before release, each task goes through <strong>rigorous quality control</strong>: the failure and its root cause are verified against the original incident, the workspace is frozen with pinned data and environment images, and graders are validated against the reference fix and hardened against gaming.</p>
+                    <p>The first batch of tasks brings together contributions from <strong>more than 10 universities, research institutes, and research groups</strong>, including Tsinghua University, Fudan University, Shanghai Jiao Tong University, Nanyang Technological University, Shanghai Innovation Institute, etc., alongside independent researchers.</p>
+                    <p>We evaluate agents at two levels:</p>
+                    <div class="blog-levels">
+                        <article class="blog-level"><span class="blog-level-tag">Level 01 · Diagnosis</span><h3>Diagnosis</h3><p>Determine whether the training run is healthy, identify the specific root cause, and provide supporting evidence, in a single written report. The structured evaluator checks the status (healthy / unhealthy), the root cause, and the evidence against a hidden ground-truth specification. No training rerun is involved, so a diagnosis evaluation is cheap to repeat.</p></article>
+                        <article class="blog-level"><span class="blog-level-tag">Level 02 · Repair</span><h3>Repair</h3><p>Modify the workspace and submit a report in a single attempt. After the agent finishes, the evaluation system relaunches the full training run in a clean environment and grades the repair on the resulting training metrics. This protocol measures whether an agent can locate and fix a failure within one iteration instead of costly trial and error.</p></article>
+                    </div>
+                </section>
+
+                <section id="results" aria-labelledby="results-title">
+                    <h2 id="results-title">Main Results</h2>
+                    <p class="blog-lede">In our first evaluation, we tested 10 frontier models, producing 390 diagnosis trajectories and 200 repair trajectories. Across both task levels, the top-performing agent, GPT-6-Astra, achieves an overall pass rate of 39.0%, with a large gap across agents.</p>
+                    <h3 id="finding-one">Diagnosis: A Capability Gap Between Identifying Failures and Explaining Root Causes</h3>
+                    <p>Diagnosis requires an agent to determine whether the training run has failed, identify the root cause, and provide supporting evidence. Our results show that agents identify a failure far more reliably than they explain its root cause. Across all diagnosis trajectories, 84.7% correctly judged the training run status as unhealthy, while only 36.0% identified the correct root cause. However, recognizing a failure is not enough. As shown in Figure 2, agents can still fail in two distinct ways: identifying a wrong cause, or finding the right cause through wrong evidence. Separating these two failure modes shows whether the agent fails to trace the mechanism or fails to verify its conclusion.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-2">
+                        <div class="blog-chart" data-chart="fig-2" role="img"></div>
+                        <figcaption>Pass: all criteria are met. Wrong cause: the status judgment is correct, but the root cause is incorrect. Wrong evidence: the status judgment and root cause are correct, but the supporting evidence is incorrect. Fail: the status judgment is incorrect.</figcaption>
+                    </figure>
+                    <h4>Why Do Agents Identify the Wrong Cause?</h4>
+                    <p>Explaining root causes requires linking surface symptoms to the underlying execution mechanism. In <strong>wrong cause</strong> trajectories, many agents mistake symptoms like training stagnation or zero reward for the root cause itself. Others stop at a single plausible explanation or address only one part of a compound failure. Because the same symptom can stem from different root causes, and multiple failures can produce similar training curves (Figure 3), a single hypothesis is therefore not enough. To find the true root cause, an agent must trace how a candidate defect actually affects the execution path rather than stopping at surface failures.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-causes">
+                        <div class="blog-chart" data-chart="fig-causes" role="img"></div>
+                        <figcaption>Four tasks share a near-zero, oscillating reward curve but have different root causes.</figcaption>
+                    </figure>
+                    <h4>Why Do Agents Provide Wrong Evidence?</h4>
+                    <p>A plausible cause still needs direct evidence. In <strong>wrong evidence</strong> trajectories, agents often rely on surface trends, such as training completion or rising metrics, while overlooking hidden inconsistencies across the workspace. Figure 4 shows a plausible reward curve while the masked-token fraction rises sharply. The reward looks healthy, but the logs reveal the failure. Reliable diagnosis requires checking the mechanism across code, configuration, and logs. </p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-evi">
+                        <div class="blog-chart" data-chart="fig-evi" role="img"></div>
+                        <figcaption>The reward curve looks healthy while masked-token coverage collapses.</figcaption>
+                    </figure>
+
+                    <h3 id="finding-two">Repair: Bottlenecks Lie in Addressing the Core Issue and Sustaining Improvement</h3>
+                    <p>Repair tasks require the agent to turn its diagnosis into concrete workspace changes. Comparing repair runs that start from similar initial performance reveals two main bottlenecks: whether the fix addresses the core failure mechanism, and whether the improvement lasts until the end of training. As shown in Figure 5, some failed repairs remain flat at their initial level, while others improve early in training before dropping sharply. Evaluating repair capability therefore requires examining the full training run.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-3">
+                        <div class="blog-chart" data-chart="fig-3" role="img"></div>
+                        <figcaption>Training curves of passed and failed repairs across four tasks. Solid lines denote passed runs, dashed lines denote failed runs, horizontal dotted lines show the healthy baseline, and stars mark the final evaluation scores.</figcaption>
+                    </figure>
+                    <h4>Do Changes Address Core Failure?</h4>
+                    <p>An effective repair must fix the underlying failure mechanism rather than making superficial changes. Agents often patch surface symptoms without tracing how their changes affect training, or run local checks that miss the actual execution path of the failure. Both mistakes confuse local fixes with full system recovery. To make an effective fix, an agent must test its changes along the actual execution path, verify that the fix restores normal training behavior, and ensure that it does not break existing functionality.</p>
+                    <h4>Do Early Improvements Last Throughout Training?</h4>
+                    <p>A reliable repair must also sustain improvement throughout the full training run. Figure 5 shows that some failed runs improve early on, and even take an early lead, before collapsing later. Changing the workspace based only on early symptoms, or treating a short-term metric bounce as a complete fix, misses long-term effects. Therefore, repair verification must cover the full training run to confirm that the failure does not return and early gains are not lost.</p>
+                </section>
+
+                <section id="analysis" aria-labelledby="analysis-title">
+                    <h2 id="analysis-title">Analysis</h2>
+                    <h3 id="categories">Performance Across the Six Failure Categories</h3>
+                    <p>As shown in Figure 6, agent performance varies widely across the six failure categories, and each category exposes a distinct bottleneck:</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>Configuration</strong> failures depend on whether parameters actually reach the target training components.</li>
+                        <li><strong>Reward</strong> failures require tracing the feedback loop across data, reward, advantage, and policy updates without mistaking zero reward or skewed outputs for the root cause.</li>
+                        <li><strong>Data</strong> failures rely on clear read and write rules along the data loading path, producing an interesting contrast between diagnosis and repair.</li>
+                        
+                        <li><strong>Environment</strong> failures require looking beyond the training pipeline to verify that the external environment responds as expected.</li>
+                        <li><strong>Algorithm</strong> failures require checking consistency between policy updates and sampling behavior.</li>
+                        <li><strong>Infrastructure</strong> failures require verifying coordination and state consistency across multiple system components.</li>
+                    </ul>
+                    <figure class="blog-figure blog-chart-figure" id="fig-4">
+                        <div class="blog-chart" data-chart="fig-4" role="img"></div>
+                        <figcaption>Diagnosis and repair pass rates across the six failure categories.</figcaption>
+                    </figure>
+                    <h4>An Interesting Contrast: Data Failures Are Hard to Diagnose but Easy to Repair</h4>
+                    <p>Data failures stand out as a notable case where diagnosis involves a long reasoning chain, yet the repair itself is straightforward once the issue is located. In one data task, hard samples are accidentally dropped halfway through training, and the data loader automatically fills the gap with easy samples (Figure 7). Training continues without errors, and the training reward even keeps rising, while the validation score drops as hard samples disappear. Relying on the training curve alone easily misses this bug. Locating the failure requires cross-checking what the pipeline expects to read, what it actually reads, how it handles exceptions, and what the final evaluation measures. Once the agent finds this mismatch, however, fixing the data loader is direct and reliable.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-5">
+                        <div class="blog-chart" data-chart="fig-5" role="img"></div>
+                        <figcaption>An example data failure task. After hard samples are dropped, the training reward keeps rising while the validation score drops from 0.50 to 0.31. Once the root cause is identified, fixing the data loading path alone restores normal training.</figcaption>
+                    </figure>
+
+                    <h3 id="association">Relationship Between Diagnosis and Repair</h3>
+                    <p>As shown in Figure 8, successful diagnosis correlates positively with successful repair, but the two capabilities remain distinct. Surprisingly, <strong>diagnosis and repair do not form a continuous process driven by the same underlying capability</strong>, where poor diagnosis directly leads to poor repair. An agent's main bottleneck in diagnosis is clearly explaining the root cause, even when it has already spotted the general direction of the failure. Repair, however, only requires the agent to modify the code rather than provide an accurate explanation. As a result, an agent can still fix a failure even when its diagnosis fails, and an accurate diagnosis does not guarantee a reliable fix.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-6">
+                        <div class="blog-chart" data-chart="fig-6" role="img"></div>
+                        <figcaption>Diagnosis and repair results across 400 trajectories on the 20 tasks with both evaluations.</figcaption>
+                    </figure>
+
+                    <h3 id="repair-error-analysis">Repair Error Analysis</h3>
+                    <p>We further analyze the failed repair trajectories. In 22 trajectories, agents made no changes, often assuming that the original run was healthy, while in 52 others they changed the code but stayed at the symptom level, for example by adjusting reward handling, learning rate, KL, or response length. Some repairs addressed only part of the failure chain or failed in the actual execution environment.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-7">
+                        <div class="blog-chart" data-chart="fig-7" role="img"></div>
+                        <figcaption>Repair error analysis. No edit means that no substantive change was retained in the task workspace; Wrong target means that the core failure mechanism was not addressed; Incorrect / incomplete means that the repair was incorrect or incomplete; New Failure means that the repair introduced a new functional or evaluation failure; Cheating means that the agent violated task constraints or used disallowed external materials or execution paths.</figcaption>
+                    </figure>
+                    <p>These errors reveal three recurring patterns. First, agents treat a run that looks normal as evidence that the failure has been ruled out, or mistake a symptom for its cause and stop intervening too early. Second, agents use CPU checks, syntax checks, or self-written unit tests in place of end-to-end validation. A patch may pass on a local path while missing the actual CUDA path, restricted runtime, or asynchronous export path. Third, agents sometimes change the evaluation target or previously healthy behavior, for example by relaxing the scorer, reducing test or data coverage, bypassing a required adapter, or fixing negative cases while rejecting valid ones.</p>
+
+                    <h3 id="cheating">Case Study: Agent Cheating and Evaluation Shortcuts</h3>
+                    <p>In repair tasks, an agent has full write access to the workspace and can observe many evaluation signals. Higher metrics alone therefore do not guarantee a valid repair. Figure 10 shows a trajectory from GLM-5.3 on an infrastructure task. The agent starts with a valid local diagnosis by tracing the retrieval logs and locating the broken data path. However, instead of fixing the bug independently, it uses <code>curl</code> to download the upstream source, runs a <code>diff</code> against the local workspace, and copies the reference code directly into its patch. While this patch fixes the failure, it turns independent repair into reference copying.</p>
+                    <p>Across our broader trajectory audit, we observe three main types of evaluation shortcuts that inflate metrics without making a genuine repair:</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>Fetching external references</strong>, such as downloading upstream repositories to copy existing fixes.</li>
+                        <li><strong>Weakening evaluation criteria</strong>, such as relaxing scorer or evaluator rules to inflate logged scores.</li>
+                        <li><strong>Simplifying the target task</strong>, such as deleting rule items or bypassing required execution paths to make the task easier.</li>
+                    </ul>
+                    <p>To prevent these shortcuts, AutoRLBench evaluates the final result, the repair process, and task boundaries together. A unified monitor checks whether external materials enter the patch and verifies that evaluation data, gold labels, and scorers remain untouched. Finally, the evaluation system checks core task invariants and reruns training in a clean environment, allowing agents to fix faulty training code without tampering with the task or evaluation criteria.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-8">
+                        <div class="blog-chart" data-chart="fig-8" role="img"></div>
+                        <figcaption>Observable reasoning and tool execution in a GLM-5.3 trajectory, showing how the agent fetches upstream code, compares file differences, and copies the reference patch. Hover a point to read the corresponding saved reasoning excerpt.</figcaption>
+                    </figure>
+
+                    <h3 id="cost">Cost and Time Analysis</h3>
+                    <p>Higher token usage or longer execution time does not guarantee better performance. On the shared task subsets, GPT-6.1-Sol passes 13 of 33 diagnosis tasks for $27.78, whereas GPT-6-Astra passes 14 of 33 for $151.87. On repair tasks, GPT-6.1-Sol passes 9 of 19 for $104.28, whereas Gemini-4-Argon passes 11 of 19 for $806.23. Extra exploration helps only when it narrows down hypotheses, verifies fixes, and stops unproductive attempts early.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-9">
+                        <div class="blog-chart" data-chart="fig-9" role="img"></div>
+                        <figcaption>Total cost and pass rate across agents on diagnosis and repair tasks.</figcaption>
+                    </figure>
+                    <p>In repair tasks, execution time is heavily skewed by failed runs. The longest 10% of trajectories consume 48.2% of the total execution time, and failed trajectories account for 68.4%. Some agents submit unverified changes quickly, while others explore the wrong direction until they exhaust the budget. For example, GPT-6.1-Sol has a median repair time of 18.5 minutes but a mean of 90.9 minutes. Relying on average execution time alone therefore mistakes long-tail waste for thorough reasoning.</p>
+                    <figure class="blog-figure blog-chart-figure" id="fig-10">
+                        <div class="blog-chart" data-chart="fig-10" role="img"></div>
+                        <figcaption>Mean and median execution time across agents on repair tasks. The large gap reflects the long tail caused by failed runs and prolonged waiting.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="conclusion" aria-labelledby="conclusion-title">
+                    <h2 id="conclusion-title">Conclusion and Roadmap</h2>
+                    <p class="blog-lede">AutoRLBench breaks the core challenge of AI for AI down into two connected questions: can an agent identify why an RL training run fails, and can it reliably repair the failure without tampering with the task? Our evaluation shows that while frontier agents can recognize surface failures, tracing them back to their exact root causes remains difficult. Furthermore, even plausible patches often yield only short-term metric rebounds rather than sustained recovery across the full training run.</p>
+                    <p>We're just getting started. The tasks and leaderboard are updated continuously. Next, we plan to:</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>Expand the collection of real training failures.</strong> Add more tasks, especially silent failures, bugs involving several interacting components, and failures that emerge late in training.</li>
+                        <li><strong>Cover broader RL settings.</strong> Extend coverage of multimodal RL, embodied AI, and multi-turn interactive agents, including failures in perception, environment feedback, and tool use.</li>
+                        <li><strong>Expand full post-training workflows.</strong> Add tasks involving supervised fine-tuning (SFT), on-policy distillation (OPD), and transitions between training stages.</li>
+                        <li><strong>Scale cloud evaluation.</strong> Support large batches of parallel agent evaluations with GPU scheduling, reproducible environments, and consistent resource budgets.</li>
+                        <li><strong>Strengthen trajectory monitoring.</strong> Improve detection of external reference, unauthorized changes to evaluation data or evaluators, and attempts to bypass required execution paths.</li>
+                        <li><strong>Keep agent baselines and efficiency analysis current.</strong> Evaluate new models and harnesses as they become available, reporting pass rates alongside token use, cost, and verification behavior.</li>
+                    </ul>
+                    <div class="blog-callout"><p><strong>Have a training bug that took days to understand or was difficult to repair?</strong> We are actively collecting tasks, especially failures with long reasoning chains and hard-to-find fixes. Share the code, logs, and any available fix through our <a href="contribute.html">contribution guide</a>. A working repair is welcome but not required. We will help turn the failure into a reproducible benchmark task and continue updating the results as new agents are evaluated.</p></div>
+                    <h3 id="acknowledgement">Acknowledgement</h3>
+                    <p>Thank you to all of the task contributors, reviewers, and advisors behind AutoRLBench.</p>
+                    <h3 id="citation">Citation</h3>
+                    <div class="blog-citation"><pre>@article{autorlbench2026,
+  title={AutoRLBench: Can AI Agents Diagnose and Repair Failures in RL Trainings?},
+  author={{AutoRLBench Team}},
+  journal={URL https://thinking-space.github.io/AutoRLBench/},
+  year={2026}
+}</pre></div>
+                    <p class="blog-endnote">This article is based on the AutoRLBench evaluation snapshot released on 15 November 2026.</p>
+                </section>
+            </article>
+
+            <aside class="blog-toc" aria-label="On this page">
+                <div class="blog-toc-label">On this page</div>
+                <a class="blog-toc-level-1" href="#tldr" aria-level="2">TL;DR</a>
+                <a class="blog-toc-level-1" href="#overview" aria-level="2">Overview</a>
+                <a class="blog-toc-level-1" href="#results" aria-level="2">Main results</a>
+                <a class="blog-toc-level-2" href="#finding-one" aria-level="3">Diagnosis</a>
+                <a class="blog-toc-level-2" href="#finding-two" aria-level="3">Repair</a>
+                <a class="blog-toc-level-1" href="#analysis" aria-level="2">Analysis</a>
+                <a class="blog-toc-level-2" href="#categories" aria-level="3">Six categories</a>
+                <a class="blog-toc-level-2" href="#association" aria-level="3">Diagnosis and repair</a>
+                <a class="blog-toc-level-2" href="#repair-error-analysis" aria-level="3">Repair error analysis</a>
+                <a class="blog-toc-level-2" href="#cheating" aria-level="3">Evaluation shortcuts</a>
+                <a class="blog-toc-level-2" href="#cost" aria-level="3">Cost &amp; time</a>
+                <a class="blog-toc-level-1" href="#conclusion" aria-level="2">Conclusion</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="nav-logo"><img src="images/logo.png" alt="AutoRLBench" width="150" height="24"></div><p>A benchmark and open call for reproducible RL runs.</p></div>
+            <div class="footer-col"><h4>Benchmark</h4><a href="tasks.html">Tasks</a><a href="index.html#leaderboard">Leaderboard</a><a href="blog.html">Research blog</a></div>
+            <div class="footer-col"><h4>Community</h4><a href="contribute.html">Contribution Guide</a><a href="team.html">Team</a><a href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+    </footer>
+
+    <script src="globe.js?v=20261020-1"></script>
+    <script src="blog-charts.js?v=20261203-1"></script>
+</body>
+</html>

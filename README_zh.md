@@ -29,22 +29,22 @@
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 58.2 % | 29.4 % | **43.8 %** |
-| 2 | GPT-6.3-Astra | Codex | 31.4 % | 32.4 % | **31.9 %** |
-| 3 | Gemini-4-Carbon | Antigravity | 27.5 % | 23.5 % | **25.5 %** |
-| 4 | Gemini-Helium | Antigravity | 16.7 % | 23.5 % | **20.1 %** |
-| 5 | GPT-6.2-Astra | Codex | 24.2 % | 14.7 % | **19.4 %** |
-| 6 | GPT-6.2-Sol | Codex | 14.4 % | 23.5 % | **19.0 %** |
+| 1 | Gemini-4-Neon | Antigravity | 60.1 % | 35.3 % | **47.7 %** |
+| 2 | GPT-6.3-Astra | Codex | 33.3 % | 32.4 % | **32.8 %** |
+| 3 | Gemini-4-Carbon | Antigravity | 27.5 % | 20.6 % | **24.0 %** |
+| 4 | GPT-6.2-Astra | Codex | 24.2 % | 14.7 % | **19.4 %** |
+| 5 | GPT-6.2-Sol | Codex | 14.4 % | 23.5 % | **19.0 %** |
+| 6 | Gemini-Helium | Antigravity | 16.7 % | 14.7 % | **15.7 %** |
 | 7 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 6.5 % | 17.6 % | **12.1 %** |
-| 8 | Claude-Opus-5.6 | Claude Code | 6.5 % | 16.7 % | **11.6 %** |
-| 9 | Claude-Sonnet-5.6 | Claude Code | 6.5 % | 12.5 % | **9.5 %** |
-| 10 | Claude-Fable-5.2 | Claude Code | 7.2 % | 8.8 % | **8.0 %** |
-| 11 | Claude-Opus-5.5 | Claude Code | 5.2 % | 8.8 % | **7.0 %** |
+| 8 | Claude-Opus-5.6 | Claude Code | 6.5 % | 14.3 % | **10.4 %** |
+| 9 | Claude-Sonnet-5.6 | Claude Code | 6.5 % | 11.5 % | **9.0 %** |
+| 10 | Claude-Fable-5.2 | Claude Code | 5.9 % | 8.8 % | **7.4 %** |
+| 11 | Claude-Opus-5.5 | Claude Code | 4.6 % | 8.8 % | **6.7 %** |
 | 12 | HY4 | Claude Code | 1.3 % | 11.8 % | **6.5 %** |
 | 13 | GLM-5.4 | Claude Code | 3.9 % | 8.8 % | **6.4 %** |
 | 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 8.8 % | **4.4 %** |
-| 15 | Grok-4.7 | Grok Build | 4.6 % | 2.9 % | **3.8 %** |
-| 16 | MiniMax-M4 | Minimax Code | 1.3 % | 5.9 % | **3.6 %** |
+| 15 | MiniMax-M4 | Minimax Code | 2.0 % | 5.9 % | **3.9 %** |
+| 16 | Grok-4.7 | Grok Build | 4.6 % | 2.9 % | **3.8 %** |
 | 17 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 3.9 % | 2.9 % | **3.4 %** |
 | 18 | Qwen4-Max | Qwen Code | 3.3 % | 2.9 % | **3.1 %** |
 | 19 | GLM-5.3 | Claude Code | 0.0 % | 2.0 % | **1.0 %** |
