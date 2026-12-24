@@ -24,9 +24,10 @@ const CATEGORY_COUNTS = Object.fromEntries(
 );
 
 const LEADERBOARD_MODELS = [
-    { model: 'Claude-Fable-5.1', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'Claude-Fable-5.2', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'Claude-Opus-5.5', agent: 'Claude Code', logo: 'anthropic' },
+    { model: 'Claude-Opus-5.6', agent: 'Claude Code', logo: 'anthropic' },
+    { model: 'Claude-Sonnet-5.6', agent: 'Claude Code', logo: 'anthropic' },
     { model: 'GLM-5.3', agent: 'Claude Code', logo: 'glm' },
     { model: 'GLM-5.4', agent: 'Claude Code', logo: 'glm' },
     { model: 'Kimi-K3.1-Pro', agent: 'Claude Code', logo: 'kimi' },
@@ -52,6 +53,10 @@ function leaderboardResults() {
         ...result,
         issue: 100 * result.issue,
         solution: 100 * result.solution,
+        overall: 100 * result.overall,
+        issue_se: 100 * (result.issue_se || 0),
+        solution_se: 100 * (result.solution_se || 0),
+        overall_se: 100 * (result.overall_se || 0),
         passed: result.issue_pass + result.solution_pass,
         total: result.issue_tasks + result.solution_tasks
     }));
@@ -209,7 +214,7 @@ const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 function sortedLeaderboardRows() {
     return leaderboardResults()
         .map((result, index) => {
-            const overall = 100 * result.passed / result.total;
+            const overall = result.overall;
             return { ...result, overall, rankKey: overall.toFixed(1), index };
         })
         .sort((a, b) => Number(b.rankKey) - Number(a.rankKey) || a.index - b.index);
@@ -289,10 +294,11 @@ function showLeaderboardTip(mount, row, org, ev) {
     title.textContent = row.model;
     const meta = document.createElement('span');
     meta.textContent = `${org.name} · ${row.agent}`;
+    const withSe = (value, se) => se > 0 ? `${value.toFixed(1)}% ± ${se.toFixed(1)}` : `${value.toFixed(1)}%`;
     const overall = document.createElement('span');
-    overall.textContent = `Overall ${row.overall.toFixed(1)}% · ${row.passed}/${row.total} tasks`;
+    overall.textContent = `Overall avg@3 ${withSe(row.overall, row.overall_se)} · pass@3 ${row.passed}/${row.total} tasks`;
     const levels = document.createElement('span');
-    levels.textContent = `Issue ${row.issue.toFixed(1)}% · Solution ${row.solution_tasks ? row.solution.toFixed(1) + '%' : '—'}`;
+    levels.textContent = `Issue avg@3 ${withSe(row.issue, row.issue_se)} · Solution avg@3 ${row.solution_tasks ? withSe(row.solution, row.solution_se) : '—'}`;
     tip.append(title, meta, overall, levels);
     tip.setAttribute('aria-hidden', 'false');
     tip.classList.add('is-open');
@@ -361,8 +367,26 @@ function renderLeaderboardChart() {
         }, col);
         bar.style.setProperty('--delay', `${delay}ms`);
 
+        // Error bars: +/-1 standard error of the mean across the task scores.
+        const se = row.overall_se || 0;
+        const yHi = y(Math.min(row.overall + se, maxScore));
+        const yLo = Math.min(y(Math.max(row.overall - se, 0)), yBase);
+        if (se > 0) {
+            const cap = Math.min(6, barWidth * 0.28);
+            // White halo only under the bottom cap (the part inside the colored bar);
+            // the vertical stem and top cap sit on the page background and need none.
+            const halo = svgNode('g', { class: 'lb-chart-err-halo lb-chart-fade' }, col);
+            const err = svgNode('g', { class: 'lb-chart-err lb-chart-fade' }, col);
+            halo.style.setProperty('--delay', `${delay + 260}ms`);
+            err.style.setProperty('--delay', `${delay + 260}ms`);
+            svgNode('line', { x1: cx - cap, y1: yLo, x2: cx + cap, y2: yLo }, halo);
+            svgNode('line', { x1: cx, y1: yHi, x2: cx, y2: yLo }, err);
+            svgNode('line', { x1: cx - cap, y1: yHi, x2: cx + cap, y2: yHi }, err);
+            svgNode('line', { x1: cx - cap, y1: yLo, x2: cx + cap, y2: yLo }, err);
+        }
+
         const value = svgNode('text', {
-            x: cx, y: by - 10, class: 'lb-chart-value lb-chart-fade', 'text-anchor': 'middle'
+            x: cx, y: yHi - 10, class: 'lb-chart-value lb-chart-fade', 'text-anchor': 'middle'
         }, col);
         value.style.setProperty('--delay', `${delay + 220}ms`);
         value.textContent = row.overall.toFixed(1);

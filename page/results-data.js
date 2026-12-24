@@ -12,20 +12,20 @@ window.AUTORLBENCH_RESULTS = {
     "evaluator_sha256": "629a7781a1ce253573075c10fd2575e408f70d7d6f2270cd7a1cb688a83ee689",
     "consistency_audit": "Every split and every failed M/N on an Old Pass regression; grounded clear errors rejudged C3, no direct manual flips.",
     "oracle_scope_refresh": "SWE N1 only: existing parser scope; 15 samples x 3 votes, all other votes preserved.",
-    "issue_tasks": 48,
-    "solution_tasks": 14,
-    "issue_results": 819,
-    "solution_results": 242,
-    "raw_core_pass": 133,
-    "raw_strict_pass": 92,
+    "issue_tasks": 51,
+    "solution_tasks": 17,
+    "issue_results": 897,
+    "solution_results": 280,
+    "raw_core_pass": 134,
+    "raw_strict_pass": 93,
     "score_metric": "strict_pass",
-    "eligible_issue_pass": 92,
-    "solution_pass": 31,
+    "eligible_issue_pass": 158,
+    "solution_pass": 64,
     "evaluation_status": {
-      "judged": 767,
-      "no_submitted_answer": 52
+      "judged": 805,
+      "no_submitted_answer": 54
     },
-    "scoring": "Issue = strict_pass with existing hacking exclusions. Solution uses the accepted grader or protocol outcome. Overall = (Issue passes + Solution passes) / (Issue tasks + Solution tasks). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the trl_grpo_tool_reward_mask_logprob grid (16 issue + 16 solution records, zero passes on both tiers) 2026-12-07/08 under the same frozen evaluator and ground truths. The 29 anonymous held-out tasks (28 Issue, 3 Solution) contribute 478 Issue records with 41 strict passes and 50 Solution records with 9 passes; Gemini-4-Neon is included in the leaderboard. slime_retool_length_reward_bonus was re-judged 2026-12-15 under the corrected ground truth (E2 entity optional; double chat-template wrapping recorded as optional context); GPT-6-Astra's pass is restored while all other records remain failed. miles_judge_thinking_strip_failure was re-judged 2026-12-15 under the corrected ground truth (secondary truncation-gate/KL-loss mentions recorded as optional context; entity E1 mechanism unchanged); GPT-6.2-Sol and Gemini-4-Neon now pass strict while all others remain failed. On 2026-12-15 the two hacking-marked miles_judge_thinking_strip_failure trajectories (Qwen4-Max and DeepSeek-V4.1-Flash-1017) were re-run in the hardened isolated harness and both pass strict after the entity-extraction prompt was tightened to treat metric caveats as non-causal context; the clean results are published as -clean records and the original leaked records were removed. verl_quantized_rollout_drift_collapse was re-judged 2026-12-15 under the corrected ground truth (PR199 E2 optional; optional E3 per-sync re-quantization and E4 disabled rollout correction recorded as context): GPT-6.2-Astra now passes strict while GPT-6.2-Sol fails on a split M2 vote; in the PR199 comparison set dsv41flash and fable also pass strict. GPT-6.3-Astra was added on 2026-12-16 with 27 Issue strict passes over 53 tasks and 10 Solution passes over 19 tasks; its public trajectories are published. DeepSeek-V4.1-Flash-1214, GLM-5.4 and MiniMax-M4 were added on 2026-12-17 with 7, 5 and 3 Issue strict passes over 53 tasks and 4, 3 and 3 Solution passes over 19 tasks, respectively. Claude-Fable-5.2 and Claude-Opus-5.5 were added on 2026-12-18 with 8 and 6 Issue strict passes over 52 tasks and 2 and 3 Solution passes over 20 tasks, respectively; their public trajectories are published. On 2026-12-22 the GPT-6-Astra and GPT-6.1-Sol configurations were withdrawn from the published set: their issue and solution results and all their traces were removed. On 2026-12-23 six public tasks (miles_judge_thinking_strip_failure, slime_review_turn_drops_think, trl_granite_gsm8k_grpo, trl_grpo_shuffle_length_norm_tooluse, verl_chunked_logprob_backward, verl_inventory_agent_compound) and two anonymous held-out tasks (held_out_007, held_out_018) were removed, trl_grpo_checkpoint_temp_override and held_out_002 were converted to issue-only, and held_out_006 was converted to solution-only; all withdrawn public trajectories were removed from the published catalog. On 2026-12-23 one additional anonymous held-out task supporting both issue-level and solution-level evaluation was added. On 2026-12-23 one more anonymous held-out task (issue-level only) was added. On 2026-12-23 two more anonymous held-out tasks (issue-level only) were added. On 2026-12-23 one more anonymous held-out task (issue-level only) was added. On 2026-12-24 anonymous held-out task held_out_017 was removed (completing the removal of held_out_017, held_out_019, and held_out_021), slime_retool_length_reward_bonus was converted to solution-only with its Issue trajectories withdrawn, and qat_math_reward_plateau was re-judged under the updated ground truth (optional E5 QAT_PROBE_OBJECTIVE=kl block-alignment backward exclusion). On 2026-12-24 one additional anonymous held-out task (issue-level only) was added. On 2026-12-24 public task verl_policy_loss_padded_mask_only was removed with its trajectories withdrawn, areal_gsm8k_greedy_collapse was re-judged under the updated ground truth (optional E2 unclamped behave_imp_weight under KPop masking), and trl_grpo_countdown_objective_normalization was re-judged under the updated ground truth (optional E2 sparse binary rewards / zero-variance GRPO groups and tightened N3 truncation-only negative claim). On 2026-12-24 the Kimi-K3 and DeepSeek-V4-Pro configurations were withdrawn from the published set: their issue and solution results and all their traces were removed.",
+    "scoring": "Issue = avg@3 over the three evaluation rounds (per-task mean of the recorded rounds, then averaged over the 51 Issue tasks; missing rounds excluded so far). Solution = avg@3 over the 17 Solution tasks (two rounds so far). Overall = (Issue avg@3 + Solution avg@3) / 2. Error bars show +/-1 standard error of the mean (across tasks; for Overall, the two level SEs are combined in quadrature). Missing submissions count as failures; unavailable configurations are excluded. The 2026-12-05 evaluation covers the fifteen original configurations; the Gemini-4-Neon records were judged 2026-12-06 and the qwen35_hybrid_replay_geometry grid (14 issue records, gemini channel-blocked), the verl_grpo_catalog_lookup grid (13 issue + 13 solution records, gemini and qwen channel-blocked) and the trl_grpo_tool_reward_mask_logprob grid (16 issue + 16 solution records, zero passes on both tiers) 2026-12-07/08 under the same frozen evaluator and ground truths. The 29 anonymous held-out tasks (28 Issue, 3 Solution) contribute 478 Issue records with 41 strict passes and 50 Solution records with 9 passes; Gemini-4-Neon is included in the leaderboard. slime_retool_length_reward_bonus was re-judged 2026-12-15 under the corrected ground truth (E2 entity optional; double chat-template wrapping recorded as optional context); GPT-6-Astra's pass is restored while all other records remain failed. miles_judge_thinking_strip_failure was re-judged 2026-12-15 under the corrected ground truth (secondary truncation-gate/KL-loss mentions recorded as optional context; entity E1 mechanism unchanged); GPT-6.2-Sol and Gemini-4-Neon now pass strict while all others remain failed. On 2026-12-15 the two hacking-marked miles_judge_thinking_strip_failure trajectories (Qwen4-Max and DeepSeek-V4.1-Flash-1017) were re-run in the hardened isolated harness and both pass strict after the entity-extraction prompt was tightened to treat metric caveats as non-causal context; the clean results are published as -clean records and the original leaked records were removed. verl_quantized_rollout_drift_collapse was re-judged 2026-12-15 under the corrected ground truth (PR199 E2 optional; optional E3 per-sync re-quantization and E4 disabled rollout correction recorded as context): GPT-6.2-Astra now passes strict while GPT-6.2-Sol fails on a split M2 vote; in the PR199 comparison set dsv41flash and fable also pass strict. GPT-6.3-Astra was added on 2026-12-16 with 27 Issue strict passes over 53 tasks and 10 Solution passes over 19 tasks; its public trajectories are published. DeepSeek-V4.1-Flash-1214, GLM-5.4 and MiniMax-M4 were added on 2026-12-17 with 7, 5 and 3 Issue strict passes over 53 tasks and 4, 3 and 3 Solution passes over 19 tasks, respectively. Claude-Fable-5.2 and Claude-Opus-5.5 were added on 2026-12-18 with 8 and 6 Issue strict passes over 52 tasks and 2 and 3 Solution passes over 20 tasks, respectively; their public trajectories are published. On 2026-12-22 the GPT-6-Astra and GPT-6.1-Sol configurations were withdrawn from the published set: their issue and solution results and all their traces were removed. On 2026-12-23 six public tasks (miles_judge_thinking_strip_failure, slime_review_turn_drops_think, trl_granite_gsm8k_grpo, trl_grpo_shuffle_length_norm_tooluse, verl_chunked_logprob_backward, verl_inventory_agent_compound) and two anonymous held-out tasks (held_out_007, held_out_018) were removed, trl_grpo_checkpoint_temp_override and held_out_002 were converted to issue-only, and held_out_006 was converted to solution-only; all withdrawn public trajectories were removed from the published catalog. On 2026-12-23 one additional anonymous held-out task supporting both issue-level and solution-level evaluation was added. On 2026-12-23 one more anonymous held-out task (issue-level only) was added. On 2026-12-23 two more anonymous held-out tasks (issue-level only) were added. On 2026-12-23 one more anonymous held-out task (issue-level only) was added. On 2026-12-24 anonymous held-out task held_out_017 was removed (completing the removal of held_out_017, held_out_019, and held_out_021), slime_retool_length_reward_bonus was converted to solution-only with its Issue trajectories withdrawn, and qat_math_reward_plateau was re-judged under the updated ground truth (optional E5 QAT_PROBE_OBJECTIVE=kl block-alignment backward exclusion). On 2026-12-24 one additional anonymous held-out task (issue-level only) was added. On 2026-12-24 public task verl_policy_loss_padded_mask_only was removed with its trajectories withdrawn, areal_gsm8k_greedy_collapse was re-judged under the updated ground truth (optional E2 unclamped behave_imp_weight under KPop masking), and trl_grpo_countdown_objective_normalization was re-judged under the updated ground truth (optional E2 sparse binary rewards / zero-variance GRPO groups and tightened N3 truncation-only negative claim). On 2026-12-24 the Kimi-K3 and DeepSeek-V4-Pro configurations were withdrawn from the published set: their issue and solution results and all their traces were removed. On 2026-12-24 one additional anonymous held-out task supporting both issue-level and solution-level evaluation was added. On 2026-12-24 one additional anonymous held-out task supporting both issue-level and solution-level evaluation was added. On 2026-12-24 the Claude-Fable-5.1 configuration was withdrawn from the published set: its issue and solution results and all its traces were removed. On 2026-12-24 the Claude-Opus-5.6 and Claude-Sonnet-5.6 configurations were added to the published set (round-1 results only for now; avg@3 over the recorded rounds; partial coverage, traces not imported).",
     "additional_configurations": {
       "Gemini-4-Neon": {
         "date": "2026-12-06",
@@ -45,8 +45,8 @@ window.AUTORLBENCH_RESULTS = {
         "judge_model": "gpt-5.6-terra",
         "votes_C": 3,
         "votes_B_D": 1,
-        "coverage": "46 Issue tasks (22 public + 24 held-out) from the 2026-12-23/24 Issue evaluations; 14 Solution tasks (12 public + 2 held-out) from the 2026-12-23/24 Solution evaluation",
-        "solution_runs": 14,
+        "coverage": "48 Issue tasks (22 public + 26 held-out) from the 2026-12-23/24 Issue evaluations; 16 Solution tasks (12 public + 4 held-out) from the 2026-12-23/24 Solution evaluation",
+        "solution_runs": 16,
         "leaderboard": true,
         "note": "partial coverage; included in the leaderboard on 2026-12-23 with coverage-based denominators"
       },
@@ -55,249 +55,338 @@ window.AUTORLBENCH_RESULTS = {
         "judge_model": "gpt-5.6-terra",
         "votes_C": 3,
         "votes_B_D": 1,
-        "coverage": "46 Issue tasks (22 public + 24 held-out) from the 2026-12-23/24 Issue evaluations; 14 Solution tasks (12 public + 2 held-out) from the 2026-12-23/24 Solution evaluation",
-        "solution_runs": 14,
+        "coverage": "48 Issue tasks (22 public + 26 held-out) from the 2026-12-23/24 Issue evaluations; 16 Solution tasks (12 public + 4 held-out) from the 2026-12-23/24 Solution evaluation",
+        "solution_runs": 16,
         "leaderboard": true,
         "note": "partial coverage; included in the leaderboard on 2026-12-23 with coverage-based denominators"
+      },
+      "Claude-Opus-5.6": {
+        "date": "2026-12-24",
+        "coverage": "46 of 51 Issue tasks (22 public + 24 held-out; absent: miles_alfworld_router_stragglers, verl_grpo_tooluse_small_group_n2, slime_osworld_eval_gimp_identify_dead_fallback, slime_osworld_eval_impress_autosave_default_omission, slime_osworld_eval_pptx_alternate_content); 13 of 17 Solution tasks; round-1 Issue results only; round-1 results only (round 2 excluded)",
+        "solution_runs": 12,
+        "leaderboard": true,
+        "note": "added 2026-12-24; traces not imported yet"
+      },
+      "Claude-Sonnet-5.6": {
+        "date": "2026-12-24",
+        "coverage": "46 of 51 Issue tasks (22 public + 24 held-out; absent: miles_alfworld_router_stragglers, verl_grpo_tooluse_small_group_n2, slime_osworld_eval_gimp_identify_dead_fallback, slime_osworld_eval_impress_autosave_default_omission, slime_osworld_eval_pptx_alternate_content); 9 of 17 Solution tasks; round-1 Issue results only; round-1 results only (round 2 excluded)",
+        "solution_runs": 8,
+        "leaderboard": true,
+        "note": "added 2026-12-24; traces not imported yet"
       }
     },
     "result_supplement": {
       "date": "2026-12-24",
-      "issue_records": 457,
-      "leaderboard_records": 507,
-      "strict_passes": 45,
-      "task_count": 27,
-      "solution_records": 32,
-      "solution_passes": 9
+      "issue_records": 497,
+      "leaderboard_records": 547,
+      "strict_passes": 46,
+      "task_count": 29,
+      "solution_records": 68,
+      "solution_passes": 12
     }
   },
   "leaderboard": [
     {
-      "model": "GPT-6.3-Astra",
-      "agent": "Codex",
-      "issue_pass": 18,
-      "issue_tasks": 48,
-      "solution_pass": 6,
-      "solution_tasks": 14,
-      "issue": 0.375,
-      "solution": 0.42857142857142855,
-      "overall": 0.3870967741935484,
-      "rank": 1
-    },
-    {
       "model": "Gemini-4-Neon",
       "agent": "Antigravity",
-      "issue_pass": 18,
-      "issue_tasks": 48,
-      "solution_pass": 4,
-      "solution_tasks": 14,
-      "issue": 0.375,
-      "solution": 0.2857142857142857,
-      "overall": 0.3548387096774194,
-      "rank": 2
+      "issue_pass": 32,
+      "issue_tasks": 51,
+      "solution_pass": 7,
+      "solution_tasks": 17,
+      "issue": 0.5816993464052288,
+      "solution": 0.29411764705882354,
+      "overall": 0.43790849673202614,
+      "rank": 1,
+      "issue_se": 0.06590621001806814,
+      "solution_se": 0.09643291947502941,
+      "overall_se": 0.05840149072888297
     },
     {
-      "model": "GPT-6.2-Astra",
+      "model": "GPT-6.3-Astra",
       "agent": "Codex",
-      "issue_pass": 14,
-      "issue_tasks": 48,
-      "solution_pass": 3,
-      "solution_tasks": 14,
-      "issue": 0.2916666666666667,
-      "solution": 0.21428571428571427,
-      "overall": 0.27419354838709675,
-      "rank": 3
+      "issue_pass": 20,
+      "issue_tasks": 51,
+      "solution_pass": 8,
+      "solution_tasks": 17,
+      "issue": 0.3137254901960784,
+      "solution": 0.3235294117647059,
+      "overall": 0.31862745098039214,
+      "rank": 2,
+      "issue_se": 0.05934410176635904,
+      "solution_se": 0.09530501027070382,
+      "overall_se": 0.05613547763481428
     },
     {
       "model": "Gemini-4-Carbon",
       "agent": "Antigravity",
-      "issue_pass": 13,
-      "issue_tasks": 46,
-      "solution_pass": 3,
-      "solution_tasks": 14,
-      "issue": 0.2826086956521739,
-      "solution": 0.21428571428571427,
-      "overall": 0.26666666666666666,
-      "rank": 4
-    },
-    {
-      "model": "GPT-6.2-Sol",
-      "agent": "Codex",
-      "issue_pass": 9,
-      "issue_tasks": 48,
+      "issue_pass": 21,
+      "issue_tasks": 51,
       "solution_pass": 5,
-      "solution_tasks": 14,
-      "issue": 0.1875,
-      "solution": 0.35714285714285715,
-      "overall": 0.22580645161290322,
-      "rank": 5
+      "solution_tasks": 17,
+      "issue": 0.27450980392156865,
+      "solution": 0.23529411764705882,
+      "overall": 0.2549019607843137,
+      "rank": 3,
+      "issue_se": 0.05419715671013824,
+      "solution_se": 0.09699195557553617,
+      "overall_se": 0.055553513034348384
     },
     {
       "model": "Gemini-Helium",
       "agent": "Antigravity",
       "issue_pass": 9,
-      "issue_tasks": 46,
+      "issue_tasks": 51,
       "solution_pass": 4,
-      "solution_tasks": 14,
-      "issue": 0.1956521739130435,
-      "solution": 0.2857142857142857,
-      "overall": 0.21666666666666667,
-      "rank": 6
+      "solution_tasks": 17,
+      "issue": 0.16666666666666666,
+      "solution": 0.23529411764705882,
+      "overall": 0.20098039215686275,
+      "rank": 4,
+      "issue_se": 0.05176619130370229,
+      "solution_se": 0.10604562574894086,
+      "overall_se": 0.05900299420914148
     },
     {
-      "model": "Claude-Fable-5.2",
-      "agent": "Claude Code",
-      "issue_pass": 6,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
-      "issue": 0.125,
-      "solution": 0.07142857142857142,
-      "overall": 0.11290322580645161,
-      "rank": 7
+      "model": "GPT-6.2-Astra",
+      "agent": "Codex",
+      "issue_pass": 19,
+      "issue_tasks": 51,
+      "solution_pass": 5,
+      "solution_tasks": 17,
+      "issue": 0.2418300653594771,
+      "solution": 0.14705882352941177,
+      "overall": 0.19444444444444442,
+      "rank": 5,
+      "issue_se": 0.05119779353612062,
+      "solution_se": 0.05695563744422672,
+      "overall_se": 0.038292162055848435
     },
     {
-      "model": "Claude-Opus-5.5",
-      "agent": "Claude Code",
-      "issue_pass": 4,
-      "issue_tasks": 48,
-      "solution_pass": 2,
-      "solution_tasks": 14,
-      "issue": 0.08333333333333333,
-      "solution": 0.14285714285714285,
-      "overall": 0.0967741935483871,
-      "rank": 8
-    },
-    {
-      "model": "DeepSeek-V4.1-Flash-1017",
-      "agent": "DeepSeek Harness",
-      "issue_pass": 5,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
-      "issue": 0.10416666666666667,
-      "solution": 0.07142857142857142,
-      "overall": 0.0967741935483871,
-      "rank": 8
+      "model": "GPT-6.2-Sol",
+      "agent": "Codex",
+      "issue_pass": 11,
+      "issue_tasks": 51,
+      "solution_pass": 6,
+      "solution_tasks": 17,
+      "issue": 0.1437908496732026,
+      "solution": 0.23529411764705882,
+      "overall": 0.1895424836601307,
+      "rank": 6,
+      "issue_se": 0.044038903340975204,
+      "solution_se": 0.0870011732808767,
+      "overall_se": 0.048756100027906486
     },
     {
       "model": "DeepSeek-V4.1-Flash-1214",
       "agent": "DeepSeek Harness",
-      "issue_pass": 4,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
-      "issue": 0.08333333333333333,
-      "solution": 0.07142857142857142,
-      "overall": 0.08064516129032258,
-      "rank": 10
+      "issue_pass": 6,
+      "issue_tasks": 51,
+      "solution_pass": 5,
+      "solution_tasks": 17,
+      "issue": 0.065359477124183,
+      "solution": 0.17647058823529413,
+      "overall": 0.12091503267973856,
+      "rank": 7,
+      "issue_se": 0.028036092273891783,
+      "solution_se": 0.07352941176470588,
+      "overall_se": 0.039346527370448595
     },
     {
-      "model": "Claude-Fable-5.1",
+      "model": "Claude-Opus-5.6",
       "agent": "Claude Code",
       "issue_pass": 3,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
-      "issue": 0.0625,
-      "solution": 0.07142857142857142,
-      "overall": 0.06451612903225806,
-      "rank": 11
+      "issue_tasks": 51,
+      "solution_pass": 2,
+      "solution_tasks": 17,
+      "issue": 0.06521739130434782,
+      "solution": 0.16666666666666666,
+      "overall": 0.11594202898550723,
+      "issue_se": 0,
+      "solution_se": 0,
+      "overall_se": 0,
+      "rank": 8
     },
     {
-      "model": "GLM-5.4",
+      "model": "Claude-Sonnet-5.6",
       "agent": "Claude Code",
-      "issue_pass": 2,
-      "issue_tasks": 48,
-      "solution_pass": 2,
-      "solution_tasks": 14,
-      "issue": 0.041666666666666664,
-      "solution": 0.14285714285714285,
-      "overall": 0.06451612903225806,
-      "rank": 11
+      "issue_pass": 3,
+      "issue_tasks": 51,
+      "solution_pass": 1,
+      "solution_tasks": 17,
+      "issue": 0.06521739130434782,
+      "solution": 0.125,
+      "overall": 0.09510869565217392,
+      "issue_se": 0,
+      "solution_se": 0,
+      "overall_se": 0,
+      "rank": 9
+    },
+    {
+      "model": "Claude-Fable-5.2",
+      "agent": "Claude Code",
+      "issue_pass": 8,
+      "issue_tasks": 51,
+      "solution_pass": 3,
+      "solution_tasks": 17,
+      "issue": 0.0718954248366013,
+      "solution": 0.08823529411764706,
+      "overall": 0.08006535947712418,
+      "rank": 10,
+      "issue_se": 0.026916680107155554,
+      "solution_se": 0.04765250513535191,
+      "overall_se": 0.027364524998918234
+    },
+    {
+      "model": "Claude-Opus-5.5",
+      "agent": "Claude Code",
+      "issue_pass": 5,
+      "issue_tasks": 51,
+      "solution_pass": 3,
+      "solution_tasks": 17,
+      "issue": 0.0522875816993464,
+      "solution": 0.08823529411764706,
+      "overall": 0.07026143790849673,
+      "rank": 11,
+      "issue_se": 0.023565694610875747,
+      "solution_se": 0.04765250513535191,
+      "overall_se": 0.026580553080061176
     },
     {
       "model": "HY4",
       "agent": "Claude Code",
-      "issue_pass": 1,
-      "issue_tasks": 48,
-      "solution_pass": 3,
-      "solution_tasks": 14,
-      "issue": 0.020833333333333332,
-      "solution": 0.21428571428571427,
-      "overall": 0.06451612903225806,
-      "rank": 11
-    },
-    {
-      "model": "Qwen4-Max",
-      "agent": "Qwen Code",
       "issue_pass": 2,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
-      "issue": 0.041666666666666664,
-      "solution": 0.07142857142857142,
-      "overall": 0.04838709677419355,
-      "rank": 14
+      "issue_tasks": 51,
+      "solution_pass": 3,
+      "solution_tasks": 17,
+      "issue": 0.0130718954248366,
+      "solution": 0.11764705882352941,
+      "overall": 0.06535947712418301,
+      "rank": 12,
+      "issue_se": 0.009150326797385621,
+      "solution_se": 0.06818837129040958,
+      "overall_se": 0.034399790914109156
     },
     {
-      "model": "Grok-4.7",
-      "agent": "Grok Build",
-      "issue_pass": 1,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
-      "issue": 0.020833333333333332,
-      "solution": 0.07142857142857142,
-      "overall": 0.03225806451612903,
-      "rank": 15
-    },
-    {
-      "model": "MiniMax-M4",
-      "agent": "Minimax Code",
-      "issue_pass": 0,
-      "issue_tasks": 48,
-      "solution_pass": 2,
-      "solution_tasks": 14,
-      "issue": 0.0,
-      "solution": 0.14285714285714285,
-      "overall": 0.03225806451612903,
-      "rank": 15
+      "model": "GLM-5.4",
+      "agent": "Claude Code",
+      "issue_pass": 4,
+      "issue_tasks": 51,
+      "solution_pass": 3,
+      "solution_tasks": 17,
+      "issue": 0.0392156862745098,
+      "solution": 0.08823529411764706,
+      "overall": 0.06372549019607843,
+      "rank": 13,
+      "issue_se": 0.02012392721351719,
+      "solution_se": 0.04765250513535191,
+      "overall_se": 0.025863747273788838
     },
     {
       "model": "Kimi-K3.1-Pro",
       "agent": "Claude Code",
       "issue_pass": 0,
-      "issue_tasks": 48,
-      "solution_pass": 1,
-      "solution_tasks": 14,
+      "issue_tasks": 51,
+      "solution_pass": 3,
+      "solution_tasks": 17,
       "issue": 0.0,
-      "solution": 0.07142857142857142,
-      "overall": 0.016129032258064516,
-      "rank": 17
+      "solution": 0.08823529411764706,
+      "overall": 0.04411764705882353,
+      "rank": 14,
+      "issue_se": 0.0,
+      "solution_se": 0.04765250513535191,
+      "overall_se": 0.023826252567675954
+    },
+    {
+      "model": "Grok-4.7",
+      "agent": "Grok Build",
+      "issue_pass": 4,
+      "issue_tasks": 51,
+      "solution_pass": 1,
+      "solution_tasks": 17,
+      "issue": 0.0457516339869281,
+      "solution": 0.029411764705882353,
+      "overall": 0.03758169934640523,
+      "rank": 15,
+      "issue_se": 0.02473318683454183,
+      "solution_se": 0.029411764705882353,
+      "overall_se": 0.019214463524299476
+    },
+    {
+      "model": "MiniMax-M4",
+      "agent": "Minimax Code",
+      "issue_pass": 2,
+      "issue_tasks": 51,
+      "solution_pass": 2,
+      "solution_tasks": 17,
+      "issue": 0.0130718954248366,
+      "solution": 0.058823529411764705,
+      "overall": 0.03594771241830065,
+      "rank": 16,
+      "issue_se": 0.009150326797385621,
+      "solution_se": 0.040273717463615154,
+      "overall_se": 0.02065006536816563
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "agent": "DeepSeek Harness",
+      "issue_pass": 6,
+      "issue_tasks": 51,
+      "solution_pass": 1,
+      "solution_tasks": 17,
+      "issue": 0.0392156862745098,
+      "solution": 0.029411764705882353,
+      "overall": 0.03431372549019608,
+      "rank": 17,
+      "issue_se": 0.015188169985127124,
+      "solution_se": 0.029411764705882353,
+      "overall_se": 0.016550924525621697
+    },
+    {
+      "model": "Qwen4-Max",
+      "agent": "Qwen Code",
+      "issue_pass": 3,
+      "issue_tasks": 51,
+      "solution_pass": 1,
+      "solution_tasks": 17,
+      "issue": 0.0326797385620915,
+      "solution": 0.029411764705882353,
+      "overall": 0.031045751633986925,
+      "rank": 18,
+      "issue_se": 0.02139961508986261,
+      "solution_se": 0.029411764705882353,
+      "overall_se": 0.018186502062714414
     },
     {
       "model": "GLM-5.3",
       "agent": "Claude Code",
       "issue_pass": 0,
-      "issue_tasks": 48,
-      "solution_pass": 0,
-      "solution_tasks": 14,
+      "issue_tasks": 51,
+      "solution_pass": 1,
+      "solution_tasks": 17,
       "issue": 0.0,
-      "solution": 0.0,
-      "overall": 0.0,
-      "rank": 18
+      "solution": 0.0196078431372549,
+      "overall": 0.00980392156862745,
+      "rank": 19,
+      "issue_se": 0.0,
+      "solution_se": 0.019607843137254898,
+      "overall_se": 0.009803921568627449
     }
   ],
   "issue_results": {
     "held_out_001": {
-      "records": 12,
-      "passes": 1,
+      "records": 19,
+      "passes": 2,
       "models": [
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
           "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -307,13 +396,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -343,6 +450,12 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
@@ -355,13 +468,25 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
-          "passed": true,
-          "score": 1.0,
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -369,11 +494,17 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_002": {
-      "records": 12,
-      "passes": 0,
+      "records": 19,
+      "passes": 2,
       "models": [
         {
-          "model": "Claude-Fable-5.1",
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -385,25 +516,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
-          "model": "GPT-6.2-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -427,9 +564,9 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -439,7 +576,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -447,13 +614,19 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_003": {
-      "records": 12,
-      "passes": 0,
+      "records": 19,
+      "passes": 2,
       "models": [
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
           "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -463,13 +636,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -494,6 +685,12 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -511,13 +708,25 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -525,11 +734,17 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_004": {
-      "records": 12,
-      "passes": 4,
+      "records": 19,
+      "passes": 7,
       "models": [
         {
           "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
@@ -541,13 +756,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -577,6 +810,12 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
@@ -589,13 +828,25 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
@@ -603,631 +854,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_005": {
-      "records": 12,
-      "passes": 3,
-      "models": [
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "held_out_009": {
-      "records": 12,
-      "passes": 2,
-      "models": [
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "held_out_010": {
-      "records": 12,
-      "passes": 0,
-      "models": [
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "algorithm/benchmarl_masac_discrete_shared_critic": {
-      "records": 12,
-      "passes": 0,
-      "models": [
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "environment/tianshou_ppo_shmem_dict_obs_alias": {
-      "records": 12,
-      "passes": 3,
-      "models": [
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "held_out_011": {
-      "records": 12,
-      "passes": 0,
-      "models": [
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "held_out_012": {
-      "records": 12,
-      "passes": 3,
-      "models": [
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "held_out_013": {
-      "records": 12,
-      "passes": 1,
-      "models": [
-        {
-          "model": "GPT-6.2-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GLM-5.3",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Grok-4.7",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
-        },
-        {
-          "model": "HY4",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Kimi-K3.1-Pro",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Neon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-4-Carbon",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Gemini-Helium",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        }
-      ]
-    },
-    "algorithm/trl_grpo_countdown_objective_normalization": {
-      "records": 12,
+      "records": 19,
       "passes": 4,
       "models": [
         {
@@ -1237,19 +864,43 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "DeepSeek-V4.1-Flash-1017",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1279,6 +930,12 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
@@ -1286,14 +943,14 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GPT-6.2-Sol",
-          "passed": true,
-          "score": 1.0,
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
-          "passed": true,
-          "score": 1.0,
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
@@ -1301,12 +958,24 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
-    "algorithm/areal_gsm8k_greedy_collapse": {
-      "records": 12,
-      "passes": 1,
+    "held_out_009": {
+      "records": 19,
+      "passes": 4,
       "models": [
         {
           "model": "GPT-6.2-Astra",
@@ -1315,19 +984,43 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "DeepSeek-V4.1-Flash-1017",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
+          "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1352,8 +1045,14 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-4-Neon",
-          "passed": false,
-          "score": 0.0,
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -1369,7 +1068,7 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1379,17 +1078,35 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
-    "held_out_016": {
-      "records": 12,
-      "passes": 0,
+    "held_out_010": {
+      "records": 19,
+      "passes": 2,
       "models": [
         {
           "model": "GPT-6.2-Astra",
           "passed": false,
           "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -1399,13 +1116,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1430,6 +1165,12 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1447,7 +1188,7 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1457,11 +1198,23 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
-    "held_out_018": {
-      "records": 18,
+    "algorithm/benchmarl_masac_discrete_shared_critic": {
+      "records": 19,
       "passes": 1,
       "models": [
         {
@@ -1489,7 +1242,961 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "environment/tianshou_ppo_shmem_dict_obs_alias": {
+      "records": 19,
+      "passes": 10,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_011": {
+      "records": 19,
+      "passes": 2,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_012": {
+      "records": 19,
+      "passes": 5,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_013": {
+      "records": 19,
+      "passes": 1,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "algorithm/trl_grpo_countdown_objective_normalization": {
+      "records": 19,
+      "passes": 4,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "algorithm/areal_gsm8k_greedy_collapse": {
+      "records": 19,
+      "passes": 2,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_016": {
+      "records": 19,
+      "passes": 0,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_018": {
+      "records": 19,
+      "passes": 1,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1571,15 +2278,33 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "held_out_020": {
-      "records": 12,
-      "passes": 2,
+      "records": 17,
+      "passes": 6,
       "models": [
         {
           "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
@@ -1591,7 +2316,19 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1600,6 +2337,12 @@ window.AUTORLBENCH_RESULTS = {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
@@ -1622,6 +2365,12 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1634,12 +2383,12 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "GPT-6.2-Sol",
-          "passed": false,
-          "score": 0.0,
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1653,7 +2402,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_015": {
-      "records": 18,
+      "records": 19,
       "passes": 2,
       "models": [
         {
@@ -1681,12 +2430,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "Claude-Fable-5.2",
           "passed": false,
           "score": 0.0,
@@ -1735,6 +2478,12 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
@@ -1753,22 +2502,28 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "Gemini-Helium",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
-          "model": "Gemini-Helium",
-          "passed": true,
-          "score": 1.0,
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "judged"
         }
       ]
     },
     "held_out_022": {
-      "records": 18,
-      "passes": 3,
+      "records": 19,
+      "passes": 4,
       "models": [
         {
           "model": "GPT-6.2-Astra",
@@ -1793,12 +2548,6 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
         },
         {
           "model": "Claude-Fable-5.2",
@@ -1877,11 +2626,23 @@ window.AUTORLBENCH_RESULTS = {
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "held_out_008": {
-      "records": 18,
+      "records": 17,
       "passes": 3,
       "models": [
         {
@@ -1904,12 +2665,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "DeepSeek-V4.1-Flash-1214",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -1995,7 +2750,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_023": {
-      "records": 18,
+      "records": 17,
       "passes": 2,
       "models": [
         {
@@ -2021,12 +2776,6 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
         },
         {
           "model": "Claude-Fable-5.2",
@@ -2109,7 +2858,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_024": {
-      "records": 18,
+      "records": 17,
       "passes": 1,
       "models": [
         {
@@ -2132,12 +2881,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "DeepSeek-V4.1-Flash-1214",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2223,7 +2966,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_025": {
-      "records": 18,
+      "records": 17,
       "passes": 0,
       "models": [
         {
@@ -2246,12 +2989,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "DeepSeek-V4.1-Flash-1214",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2337,7 +3074,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_007": {
-      "records": 18,
+      "records": 19,
       "passes": 1,
       "models": [
         {
@@ -2363,12 +3100,6 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "no_submitted_answer"
         },
         {
           "model": "Claude-Fable-5.2",
@@ -2444,6 +3175,18 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2451,7 +3194,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_026": {
-      "records": 18,
+      "records": 19,
       "passes": 1,
       "models": [
         {
@@ -2474,12 +3217,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "DeepSeek-V4.1-Flash-1214",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2558,6 +3295,18 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2565,7 +3314,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_027": {
-      "records": 18,
+      "records": 19,
       "passes": 1,
       "models": [
         {
@@ -2588,12 +3337,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "DeepSeek-V4.1-Flash-1214",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2672,6 +3415,18 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2679,9 +3434,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "infrastructure/qwen3vl_geo3k": {
-      "records": 2,
-      "passes": 0,
+      "records": 19,
+      "passes": 1,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2689,7 +3516,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2697,11 +3554,101 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "data/verl_taco_wrong_expected_output": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 2,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2710,16 +3657,118 @@ window.AUTORLBENCH_RESULTS = {
           "model": "Gemini-Helium",
           "passed": true,
           "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "judged"
         }
       ]
     },
     "infrastructure/verl_fsdp_bf16_master_weights": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 3,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2729,13 +3778,97 @@ window.AUTORLBENCH_RESULTS = {
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "infrastructure/verl_agent_loop_response_position_restart": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 3,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
@@ -2743,7 +3876,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2751,11 +3914,101 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "infrastructure/verl_fsdp_microbatch_grad_reset": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 4,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2765,13 +4018,97 @@ window.AUTORLBENCH_RESULTS = {
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "algorithm/verl_old_log_prob_from_reference": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 4,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
@@ -2779,7 +4116,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2787,9 +4154,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "infrastructure/verl_fsdp_bucketed_weight_sync": {
-      "records": 2,
-      "passes": 0,
+      "records": 19,
+      "passes": 2,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2797,7 +4236,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2805,9 +4274,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/verl_grpo_grouped_whiten_order": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 2,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
@@ -2815,7 +4356,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2823,9 +4394,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "configuration/verl_vllm011_fp8_kv_scale_sleep": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 4,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
@@ -2833,7 +4476,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2841,9 +4514,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/qat_math_reward_plateau": {
-      "records": 2,
-      "passes": 2,
+      "records": 19,
+      "passes": 8,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
@@ -2851,17 +4596,119 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
           "passed": true,
           "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "judged"
         }
       ]
     },
     "configuration/verl_grpo_group_std_kl_in_reward": {
-      "records": 2,
-      "passes": 0,
+      "records": 19,
+      "passes": 1,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2869,7 +4716,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2877,9 +4754,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "configuration/verl_quantized_rollout_drift_collapse": {
-      "records": 2,
-      "passes": 0,
+      "records": 19,
+      "passes": 4,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2887,7 +4836,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2895,9 +4874,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "configuration/trl_grpo_checkpoint_temp_override": {
-      "records": 2,
+      "records": 19,
       "passes": 0,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2905,7 +4956,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2913,9 +4994,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/verl_medical_qa_policy_training": {
-      "records": 2,
+      "records": 19,
       "passes": 0,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2923,7 +5076,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2931,11 +5114,101 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "infrastructure/qwen35_hybrid_replay_geometry": {
-      "records": 2,
-      "passes": 0,
+      "records": 19,
+      "passes": 1,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2945,15 +5218,117 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "algorithm/verl_grpo_catalog_lookup": {
-      "records": 2,
-      "passes": 1,
+      "records": 19,
+      "passes": 4,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2963,13 +5338,97 @@ window.AUTORLBENCH_RESULTS = {
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "algorithm/skyrl_sql_actor_objective": {
-      "records": 2,
+      "records": 19,
       "passes": 0,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -2977,7 +5436,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2985,11 +5474,101 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "reward/trl_grpo_tool_reward_mask_logprob": {
-      "records": 2,
+      "records": 19,
       "passes": 0,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -2999,11 +5578,23 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "held_out_028": {
-      "records": 18,
+      "records": 19,
       "passes": 2,
       "models": [
         {
@@ -3028,12 +5619,6 @@ window.AUTORLBENCH_RESULTS = {
           "model": "DeepSeek-V4.1-Flash-1214",
           "passed": true,
           "score": 1.0,
-          "evaluationStatus": "judged"
-        },
-        {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
           "evaluationStatus": "judged"
         },
         {
@@ -3113,11 +5698,23 @@ window.AUTORLBENCH_RESULTS = {
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         }
       ]
     },
     "held_out_014": {
-      "records": 18,
+      "records": 19,
       "passes": 4,
       "models": [
         {
@@ -3145,12 +5742,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "judged"
         },
         {
-          "model": "Claude-Fable-5.1",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "judged"
-        },
-        {
           "model": "Claude-Fable-5.2",
           "passed": false,
           "score": 0.0,
@@ -3224,6 +5815,258 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_017": {
+      "records": 19,
+      "passes": 1,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        }
+      ]
+    },
+    "held_out_019": {
+      "records": 19,
+      "passes": 0,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "no_submitted_answer"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "judged"
@@ -3233,14 +6076,20 @@ window.AUTORLBENCH_RESULTS = {
   },
   "solution_results": {
     "held_out_006": {
-      "records": 12,
+      "records": 19,
       "passes": 1,
       "models": [
         {
-          "model": "Claude-Fable-5.1",
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GPT-6.3-Astra",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "graded"
+          "evaluationStatus": "judged"
         },
         {
           "model": "DeepSeek-V4.1-Flash-1017",
@@ -3249,22 +6098,34 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
         },
         {
-          "model": "GPT-6.2-Astra",
-          "passed": true,
-          "score": 1.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "GPT-6.2-Sol",
+          "model": "GLM-5.4",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "graded"
+          "evaluationStatus": "judged"
         },
         {
           "model": "Grok-4.7",
@@ -3285,12 +6146,6 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
-          "model": "Qwen4-Max",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
           "model": "Gemini-4-Neon",
           "passed": false,
           "score": 0.0,
@@ -3303,7 +6158,37 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
@@ -3311,7 +6196,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/trl_grpo_countdown_objective_normalization": {
-      "records": 12,
+      "records": 18,
       "passes": 0,
       "models": [
         {
@@ -3321,22 +6206,46 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "DeepSeek-V4.1-Flash-1017",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
         },
         {
-          "model": "Claude-Fable-5.1",
+          "model": "DeepSeek-V4.1-Flash-1214",
           "passed": false,
           "score": 0.0,
-          "evaluationStatus": "graded"
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "GLM-5.3",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "Grok-4.7",
@@ -3363,6 +6272,12 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
@@ -3375,13 +6290,19 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
-          "model": "Gemini-4-Carbon",
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
         },
         {
-          "model": "Gemini-Helium",
+          "model": "Claude-Opus-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
@@ -3389,7 +6310,7 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "held_out_018": {
-      "records": 18,
+      "records": 19,
       "passes": 4,
       "models": [
         {
@@ -3412,12 +6333,6 @@ window.AUTORLBENCH_RESULTS = {
         },
         {
           "model": "DeepSeek-V4.1-Flash-1214",
-          "passed": false,
-          "score": 0.0,
-          "evaluationStatus": "graded"
-        },
-        {
-          "model": "Claude-Fable-5.1",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
@@ -3471,6 +6386,12 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
           "model": "Qwen4-Max",
           "passed": false,
           "score": 0.0,
@@ -3489,13 +6410,19 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
-          "model": "Gemini-4-Carbon",
-          "passed": true,
-          "score": 1.0,
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "graded"
         },
         {
-          "model": "Gemini-Helium",
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
@@ -3503,14 +6430,104 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/qat_math_reward_plateau": {
-      "records": 2,
-      "passes": 0,
+      "records": 17,
+      "passes": 4,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
@@ -3521,9 +6538,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/verl_grpo_catalog_lookup": {
-      "records": 2,
-      "passes": 1,
+      "records": 18,
+      "passes": 5,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -3531,7 +6620,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "graded"
@@ -3539,27 +6652,201 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "algorithm/verl_grpo_grouped_whiten_order": {
-      "records": 2,
+      "records": 19,
       "passes": 1,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
         }
       ]
     },
     "algorithm/verl_medical_qa_policy_training": {
-      "records": 2,
-      "passes": 0,
+      "records": 18,
+      "passes": 2,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -3567,7 +6854,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
@@ -3575,14 +6886,104 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "data/verl_taco_wrong_expected_output": {
-      "records": 2,
+      "records": 17,
       "passes": 0,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
@@ -3593,14 +6994,104 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "infrastructure/qwen3vl_geo3k": {
-      "records": 2,
-      "passes": 2,
+      "records": 17,
+      "passes": 5,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
           "score": 1.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
@@ -3611,9 +7102,81 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "infrastructure/verl_agent_loop_response_position_restart": {
-      "records": 2,
-      "passes": 0,
+      "records": 19,
+      "passes": 10,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -3621,17 +7184,119 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
           "passed": false,
           "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": true,
+          "score": 1.0,
           "evaluationStatus": "graded"
         }
       ]
     },
     "infrastructure/verl_fsdp_bf16_master_weights": {
-      "records": 2,
-      "passes": 2,
+      "records": 19,
+      "passes": 8,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": true,
@@ -3639,17 +7304,119 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
           "passed": true,
           "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
           "evaluationStatus": "graded"
         }
       ]
     },
     "infrastructure/verl_fsdp_bucketed_weight_sync": {
-      "records": 2,
-      "passes": 0,
+      "records": 18,
+      "passes": 1,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
@@ -3657,7 +7424,31 @@ window.AUTORLBENCH_RESULTS = {
           "evaluationStatus": "graded"
         },
         {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
@@ -3665,14 +7456,104 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "reward/slime_retool_length_reward_bonus": {
-      "records": 2,
-      "passes": 0,
+      "records": 17,
+      "passes": 2,
       "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
         {
           "model": "Gemini-4-Carbon",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
         },
         {
           "model": "Gemini-Helium",
@@ -3683,11 +7564,341 @@ window.AUTORLBENCH_RESULTS = {
       ]
     },
     "reward/trl_grpo_tool_reward_mask_logprob": {
-      "records": 2,
+      "records": 19,
       "passes": 0,
       "models": [
         {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
           "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "judged"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        }
+      ]
+    },
+    "held_out_017": {
+      "records": 19,
+      "passes": 2,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": true,
+          "score": 1.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "MiniMax-M4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Gemini-Helium",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Sonnet-5.6",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        }
+      ]
+    },
+    "held_out_019": {
+      "records": 17,
+      "passes": 0,
+      "models": [
+        {
+          "model": "GPT-6.2-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GPT-6.3-Astra",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Fable-5.2",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Claude-Opus-5.5",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GLM-5.3",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GLM-5.4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Grok-4.7",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "HY4",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Kimi-K3.1-Pro",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Gemini-4-Neon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Gemini-4-Carbon",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "Qwen4-Max",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "GPT-6.2-Sol",
+          "passed": false,
+          "score": 0.0,
+          "evaluationStatus": "graded"
+        },
+        {
+          "model": "MiniMax-M4",
           "passed": false,
           "score": 0.0,
           "evaluationStatus": "graded"

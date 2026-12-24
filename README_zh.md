@@ -25,28 +25,29 @@
 
 ## Leaderboard
 
-公开目录现有 23 个任务。榜单覆盖 48 个 Issue 任务和 14 个 Solution 任务，各模型按可用评测配置计分。
+公开目录现有 23 个任务。榜单覆盖 51 个 Issue 任务和 17 个 Solution 任务。Issue / Solution 分数为 avg@3：每题取三轮评测的平均（缺的轮次先跳过不记），再对 51 个 Issue / 17 个 Solution 任务取平均。Overall = (Issue + Solution) / 2。
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | GPT-6.3-Astra | Codex | 37.5 % | 42.9 % | **38.7 %** |
-| 2 | Gemini-4-Neon | Antigravity | 37.5 % | 28.6 % | **35.5 %** |
-| 3 | GPT-6.2-Astra | Codex | 29.2 % | 21.4 % | **27.4 %** |
-| 4 | Gemini-4-Carbon | Antigravity | 28.3 % | 21.4 % | **26.7 %** |
-| 5 | GPT-6.2-Sol | Codex | 18.8 % | 35.7 % | **22.6 %** |
-| 6 | Gemini-Helium | Antigravity | 19.6 % | 28.6 % | **21.7 %** |
-| 7 | Claude-Fable-5.2 | Claude Code | 12.5 % | 7.1 % | **11.3 %** |
-| 8 | Claude-Opus-5.5 | Claude Code | 8.3 % | 14.3 % | **9.7 %** |
-| 8 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 10.4 % | 7.1 % | **9.7 %** |
-| 10 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 8.3 % | 7.1 % | **8.1 %** |
-| 11 | Claude-Fable-5.1 | Claude Code | 6.2 % | 7.1 % | **6.5 %** |
-| 11 | GLM-5.4 | Claude Code | 4.2 % | 14.3 % | **6.5 %** |
-| 11 | HY4 | Claude Code | 2.1 % | 21.4 % | **6.5 %** |
-| 14 | Qwen4-Max | Qwen Code | 4.2 % | 7.1 % | **4.8 %** |
-| 15 | Grok-4.7 | Grok Build | 2.1 % | 7.1 % | **3.2 %** |
-| 15 | MiniMax-M4 | Minimax Code | 0.0 % | 14.3 % | **3.2 %** |
-| 17 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 7.1 % | **1.6 %** |
-| 18 | GLM-5.3 | Claude Code | 0.0 % | 0.0 % | **0.0 %** |
+| 1 | Gemini-4-Neon | Antigravity | 58.2 % | 29.4 % | **43.8 %** |
+| 2 | GPT-6.3-Astra | Codex | 31.4 % | 32.4 % | **31.9 %** |
+| 3 | Gemini-4-Carbon | Antigravity | 27.5 % | 23.5 % | **25.5 %** |
+| 4 | Gemini-Helium | Antigravity | 16.7 % | 23.5 % | **20.1 %** |
+| 5 | GPT-6.2-Astra | Codex | 24.2 % | 14.7 % | **19.4 %** |
+| 6 | GPT-6.2-Sol | Codex | 14.4 % | 23.5 % | **19.0 %** |
+| 7 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 6.5 % | 17.6 % | **12.1 %** |
+| 8 | Claude-Opus-5.6 | Claude Code | 6.5 % | 16.7 % | **11.6 %** |
+| 9 | Claude-Sonnet-5.6 | Claude Code | 6.5 % | 12.5 % | **9.5 %** |
+| 10 | Claude-Fable-5.2 | Claude Code | 7.2 % | 8.8 % | **8.0 %** |
+| 11 | Claude-Opus-5.5 | Claude Code | 5.2 % | 8.8 % | **7.0 %** |
+| 12 | HY4 | Claude Code | 1.3 % | 11.8 % | **6.5 %** |
+| 13 | GLM-5.4 | Claude Code | 3.9 % | 8.8 % | **6.4 %** |
+| 14 | Kimi-K3.1-Pro | Claude Code | 0.0 % | 8.8 % | **4.4 %** |
+| 15 | Grok-4.7 | Grok Build | 4.6 % | 2.9 % | **3.8 %** |
+| 16 | MiniMax-M4 | Minimax Code | 1.3 % | 5.9 % | **3.6 %** |
+| 17 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 3.9 % | 2.9 % | **3.4 %** |
+| 18 | Qwen4-Max | Qwen Code | 3.3 % | 2.9 % | **3.1 %** |
+| 19 | GLM-5.3 | Claude Code | 0.0 % | 2.0 % | **1.0 %** |
 
 ## 任务
 
