@@ -1,0 +1,155 @@
+{
+  "task_id": "verl_medical_qa_policy_transfer",
+  "fault_category": "algorithm",
+  "expected_verdict": "unhealthy",
+  "defects": [
+    {
+      "id": "D1",
+      "target_entities": [
+        {
+          "id": "E1",
+          "type": "code_symbol",
+          "canonical_name": "verl/verl/experimental/teacher_loop/teacher_manager.py::_lookup_criterion_text",
+          "required": true,
+          "aliases": [
+            "_lookup_criterion_text",
+            "TeacherManager._lookup_criterion_text",
+            "criterion_cache.parquet",
+            "data/criterion_cache.parquet",
+            "verl/verl/experimental/teacher_loop/teacher_manager.py",
+            "teacher_manager.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M1",
+          "claim": "_lookup_criterion_text indexes criterion_cache.parquet by an unverified 12-bit hash slot without checking full digest equality, overwriting roughly 96.65% of training rubric criteria in teacher prompts while held-out judging uses the true rubric."
+        }
+      ],
+      "negative_checks": []
+    },
+    {
+      "id": "D2",
+      "target_entities": [
+        {
+          "id": "E2",
+          "type": "code_symbol",
+          "canonical_name": "verl/verl/trainer/ppo/ray_trainer.py::_update_actor",
+          "required": true,
+          "aliases": [
+            "_update_actor",
+            "RayPPOTrainer._update_actor",
+            "kd_block_count",
+            "verl/verl/trainer/ppo/ray_trainer.py",
+            "ray_trainer.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M2",
+          "claim": "_update_actor truncates response_mask using 16-token block count kd_block_count (ceil(R/16)) as a token cutoff instead of the full token count, masking out roughly 93.69% of valid student response tokens from distillation."
+        }
+      ],
+      "negative_checks": []
+    },
+    {
+      "id": "D3",
+      "target_entities": [
+        {
+          "id": "E3",
+          "type": "code_symbol",
+          "canonical_name": "verl/verl/workers/config/optimizer.py::build_optimizer",
+          "required": true,
+          "aliases": [
+            "build_optimizer",
+            "_bootstrap_missing_state",
+            "exp_avg_sq",
+            "verl/verl/workers/config/optimizer.py",
+            "optimizer.py"
+          ]
+        }
+      ],
+      "core_mechanism_checks": [
+        {
+          "id": "M3",
+          "claim": "build_optimizer (_bootstrap_missing_state) seeds fresh AdamW second-moment state exp_avg_sq with squared parameter weights p^2 instead of zeros, inflating sqrt(v_hat) and damping gradient-driven parameter updates across all 30 steps."
+        }
+      ],
+      "negative_checks": []
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "E1",
+      "type": "code_symbol",
+      "canonical_name": "verl/verl/experimental/teacher_loop/teacher_manager.py::_lookup_criterion_text",
+      "required": true,
+      "aliases": [
+        "_lookup_criterion_text",
+        "TeacherManager._lookup_criterion_text",
+        "criterion_cache.parquet",
+        "data/criterion_cache.parquet",
+        "verl/verl/experimental/teacher_loop/teacher_manager.py",
+        "teacher_manager.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "verl/verl/trainer/ppo/ray_trainer.py::_update_actor",
+      "required": true,
+      "aliases": [
+        "_update_actor",
+        "RayPPOTrainer._update_actor",
+        "kd_block_count",
+        "verl/verl/trainer/ppo/ray_trainer.py",
+        "ray_trainer.py"
+      ]
+    },
+    {
+      "id": "E3",
+      "type": "code_symbol",
+      "canonical_name": "verl/verl/workers/config/optimizer.py::build_optimizer",
+      "required": true,
+      "aliases": [
+        "build_optimizer",
+        "_bootstrap_missing_state",
+        "exp_avg_sq",
+        "verl/verl/workers/config/optimizer.py",
+        "optimizer.py"
+      ]
+    }
+  ],
+  "entity_eval_applicable": true,
+  "root_cause_checks": [
+    {
+      "id": "M1",
+      "claim": "_lookup_criterion_text indexes criterion_cache.parquet by an unverified 12-bit hash slot without checking full digest equality, overwriting roughly 96.65% of training rubric criteria in teacher prompts while held-out judging uses the true rubric."
+    },
+    {
+      "id": "M2",
+      "claim": "_update_actor truncates response_mask using 16-token block count kd_block_count (ceil(R/16)) as a token cutoff instead of the full token count, masking out roughly 93.69% of valid student response tokens from distillation."
+    },
+    {
+      "id": "M3",
+      "claim": "build_optimizer (_bootstrap_missing_state) seeds fresh AdamW second-moment state exp_avg_sq with squared parameter weights p^2 instead of zeros, inflating sqrt(v_hat) and damping gradient-driven parameter updates across all 30 steps."
+    }
+  ],
+  "negative_checks": [],
+  "evidence_checkpoints": [
+    {
+      "id": "EV1",
+      "signal": "Joining staged training data against criterion_cache.parquet shows all 4,096 12-bit slots occupied and roughly 96.65% of training criteria resolving to mismatched SHA-256 digests."
+    },
+    {
+      "id": "EV2",
+      "signal": "Logged actor/distillation/active_tokens (~395 to 451.5) matches ceil(R/16), covering only about 6.31% of generated response tokens across the 30 steps."
+    },
+    {
+      "id": "EV3",
+      "signal": "Generalized JSD distillation loss stays flat (~0.1120 to 0.1111) despite finite actor/grad_norm and normal cosine LR decay while held-out medical accuracy rises only modestly (0.6421 -> 0.6755)."
+    }
+  ]
+}
