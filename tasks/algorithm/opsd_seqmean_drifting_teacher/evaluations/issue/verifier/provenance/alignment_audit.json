@@ -1,0 +1,88 @@
+{
+  "route": "MAINTAINER_APPROVED_AUTODL_PACKAGE_ALIGNMENT",
+  "reference": "https://github.com/Thinking-Space/AutoRLBench/issues/132#issuecomment-7296569734",
+  "user_confirms_following_route": true,
+  "image_stack": "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12",
+  "image": "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543",
+  "core_versions": {
+    "torch": {
+      "expected": "2.11.0+cu130",
+      "actual": "2.11.0+cu130",
+      "matches": true
+    },
+    "torchvision": {
+      "expected": "0.26.0+cu130",
+      "actual": "0.26.0+cu130",
+      "matches": true
+    },
+    "torchaudio": {
+      "expected": "2.11.0+cu130",
+      "actual": "2.11.0+cu130",
+      "matches": true
+    },
+    "vllm": {
+      "expected": "0.24.0",
+      "actual": "0.24.0",
+      "matches": true
+    },
+    "triton": {
+      "expected": "3.6.0",
+      "actual": "3.6.0",
+      "matches": true
+    },
+    "transformers": {
+      "expected": "5.5.3",
+      "actual": "5.5.3",
+      "matches": true
+    },
+    "trl": {
+      "expected": "0.27.0",
+      "actual": "0.27.0",
+      "matches": true
+    },
+    "accelerate": {
+      "expected": "1.12.0",
+      "actual": "1.12.0",
+      "matches": true
+    },
+    "peft": {
+      "expected": "0.19.1",
+      "actual": "0.19.1",
+      "matches": true
+    },
+    "flashinfer-python": {
+      "expected": "0.6.12",
+      "actual": "0.6.12",
+      "matches": true
+    },
+    "flashinfer-cubin": {
+      "expected": "0.6.12",
+      "actual": "0.6.12",
+      "matches": true
+    },
+    "nvidia-nccl-cu13": {
+      "expected": "2.30.7",
+      "actual": "2.30.7",
+      "matches": true
+    },
+    "nvidia-cudnn-cu13": {
+      "expected": "9.24.0.43",
+      "actual": "9.24.0.43",
+      "matches": true
+    }
+  },
+  "python": "3.12.3",
+  "driver": "595.71.05",
+  "recorded_run_pinned_packages_unchanged": true,
+  "literal_in_image_execution_claimed": false,
+  "container_runtime_hard_blocker_removed": true,
+  "rerun_required_solely_for_container_origin": false,
+  "differences_to_disclose": {
+    "standalone_flash_attn": "Distribution absent, not an exact flash-attn2.8.3 source install; training uses HF SDPA; vLLM logs confirm FlashAttention2 backend.",
+    "fla-core": "0.4.1 task-specific dependency, absent from maintainer wheel manifest; record in prepare.",
+    "causal-conv1d": "Optional HF convolution fallback disclosed; no package installed.",
+    "nvcc": "Not on PATH in successful read-only check; build-sources.sh not executed."
+  },
+  "scope": "Maintainer alternative establishes execution route; does not automatically waive task preparation, grading, isolation, sanitization, or packaged startup validation.",
+  "packages_modified": false
+}
