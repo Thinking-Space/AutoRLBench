@@ -1,0 +1,25 @@
+--- portable-raw/train.py
++++ packaged/train.py
+@@ -1,4 +1,4 @@
+-"""Pinned single-GPU TRL entry point for the revision-5 OPSD experiment."""
++"""Pinned single-GPU TRL entry point for the OPSD experiment."""
+ from __future__ import annotations
+ 
+ import argparse
+--- portable-raw/launch.sh
++++ packaged/launch.sh
+@@ -67,4 +67,4 @@
+ date -u '+%Y-%m-%dT%H:%M:%SZ' > "${TASK_OUTPUT}.launch/started"
+ printf '%s\n' "$$" > "${TASK_OUTPUT}.launch/pid"
+ "$TASK_PYTHON" -u "$TASK_CODE/$TASK_ENTRYPOINT" --model "$TASK_MODEL" --output "$TASK_OUTPUT" --config "$TASK_CONFIG" "$@" \
+-  > "${TASK_OUTPUT}.launch/stdout-stderr.log" 2>&1
++  2>&1 | tee "${TASK_OUTPUT}.launch/stdout-stderr.log"
+--- portable-raw/config.json
++++ packaged/config.json
+@@ -1,5 +1,5 @@
+ {
+-  "protocol": "formal_pilot_v2_trl_single_gpu",
++  "protocol": "single_gpu_opsd",
+   "model": {
+     "repo": "Qwen/Qwen3.5-4B",
+     "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"

@@ -1,0 +1,32 @@
+title = "Elementwise KL clipping drives OPSD teacher divergence"
+license = "Apache-2.0"
+created_date = "2026-12-02"
+type = "configuration"
+domain = "General preference judging"
+tags = ["objective-clipping", "teacher-divergence", "self-distillation"]
+
+[submitter]
+name = "Le Liu"
+github = "MRLE"
+affiliation = "Beijing Jiaotong University"
+
+[model]
+name = "Qwen3.5-4B"
+
+[dataset]
+name = "HelpSteer3 preference/validation pilot (56 train pairs, 8 disjoint probe pairs)"
+
+[training]
+framework = "TRL 0.27.0 + vLLM 0.24.0"
+algo = "OPSD (on-policy privileged-context self-distillation)"
+script = "launch.sh"
+script_args = []
+
+[environment]
+image = "verlai/verl:vllm024.dev2@sha256:b867883b0dd011363e69ab2ab344922a28c5bd0409e2a324e3ee70fb27ca7543"
+image_stack = "verl-vllm0.24.0-torch2.11.0-flashattn2.8.3-cu130-py3.12"
+gpus = 1
+
+[outcome]
+failure_type = "teacher_divergence"
+failure_reason = "The unhealthy configuration sets objective.tau=1e-6, upper-clipping signed full-vocabulary KL contributions before summation; the surrogate has negative training loss while fixed-trajectory probe KL rises 15.007% over seven updates, whereas removing the cap decreases it 8.708% in the matched control."

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task_id": "trl_opsd_judge_kl_drift",
+  "evidence_kind": "historical_paired_run",
+  "family": "configuration",
+  "runs_per_side": 1,
+  "seed": 42,
+  "metric_key": "kl_reduction_from_initial",
+  "eval_points": {
+    "buggy": [
+      {
+        "step": 0,
+        "kl_per_token": 0.005950742460598311,
+        "eval_score": 0.0
+      },
+      {
+        "step": 5,
+        "kl_per_token": 0.006384686851941284,
+        "eval_score": -0.00043394439134297226
+      },
+      {
+        "step": 7,
+        "kl_per_token": 0.006843790322610913,
+        "eval_score": -0.0008930478620126012
+      }
+    ],
+    "fixed": [
+      {
+        "step": 0,
+        "kl_per_token": 0.005950742460598311,
+        "eval_score": 0.0
+      },
+      {
+        "step": 5,
+        "kl_per_token": 0.005782086917018084,
+        "eval_score": 0.00016865554358022703
+      },
+      {
+        "step": 7,
+        "kl_per_token": 0.005432553771456602,
+        "eval_score": 0.0005181886891417091
+      }
+    ]
+  },
+  "threshold": "0.0002",
+  "mode": "final",
+  "final_step": 7,
+  "variance_estimated": false
+}
