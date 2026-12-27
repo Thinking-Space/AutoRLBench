@@ -11,9 +11,9 @@ import json
 import re
 import subprocess
 
+from ..runtimes.agent_isolation import normalize_image_path
 
 DEFAULT_PATH = "/opt/venv/bin:/opt/conda/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-_BIN = re.compile(r"/(?:s?bin|usr/(?:s?bin|local/(?:s?bin|cuda(?:-[0-9.]+)?/bin|nvidia/bin))|opt/(?:venv|conda)/bin)")
 _LIB = re.compile(r"/(?:lib(?:64)?(?:/(?:x86_64|aarch64)-linux-gnu)?|usr/(?:lib(?:64)?(?:/(?:x86_64|aarch64)-linux-gnu)?|local/(?:lib(?:64)?|nvidia/lib(?:64)?|cuda(?:-[0-9.]+)?/(?:lib(?:64)?|compat|targets/(?:x86_64|aarch64)-linux/lib)))|opt/(?:venv|conda)/lib(?:64)?)")
 _DEVICE = re.compile(r"(?:[0-9]+|GPU-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|MIG-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})")
 
@@ -68,9 +68,7 @@ def parse_image_metadata(stdout: str) -> tuple[str, dict[str, str]]:
             raise ValueError("invalid or duplicate image environment key")
         environment[key] = ""
         if key == "PATH":
-            # The shared Slime image prepends a root-local Cargo directory.
-            # Drop that prefix and still validate every executable search path.
-            environment[key] = _paths(value.removeprefix("/root/.cargo/bin:"), _BIN, key)
+            environment[key] = normalize_image_path(value)
         elif key == "LD_LIBRARY_PATH" and value:
             environment[key] = _paths(value, _LIB, key)
         elif key in {"CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES"}:

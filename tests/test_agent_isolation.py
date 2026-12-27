@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import hashlib
+import json
+import runpy
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
-from autorlbench.runtimes.agent_isolation import isolate_agent_filesystem, verify_agent_filesystem
+from autorlbench.runtimes.agent_isolation import isolate_agent_filesystem, verify_agent_filesystem, verify_prepared_inputs
 from autorlbench.evaluation.harbor_evaluator import _agent_isolation_command
 
 
@@ -71,6 +76,29 @@ class AgentFilesystemIsolationTests(unittest.TestCase):
             self.write("autorlbench/prepared/reference/" + name, content)
         with self.assertRaisesRegex(RuntimeError, "private comparison sources in prepared"):
             verify_agent_filesystem(self.root)
+
+    def test_qat_prepared_overlay_uses_the_live_workspace_sources(self):
+        workspace = self.root / "workspace"
+        prepared = self.root / "autorlbench/prepared"
+        stock = self.write("image/vllm/__init__.py")
+        pins = {}
+        for i in range(5):
+            name = f"module_{i}.py"
+            original = self.write(f"image/vllm/{name}", f"version = {i}\n")
+            pins[name] = hashlib.sha256(original.read_bytes()).hexdigest()
+            self.write(f"workspace/port/{name}", f"value = {i}\n" * 50)
+        self.write("workspace/port/manifest.json", json.dumps(pins))
+        script = (Path(__file__).resolve().parents[1] / "tasks/algorithm/qat_math_reward_plateau"
+                  / "workspace/reward_stock_k2v3_overlay.py")
+        stage = runpy.run_path(str(script))["stage"]
+        with patch("importlib.util.find_spec", return_value=SimpleNamespace(origin=stock)):
+            stage(workspace / "port", prepared / "k2v3")
+
+        verify_prepared_inputs(workspace, prepared)
+        for name in pins:
+            deployed = prepared / "k2v3/vllm" / name
+            self.assertTrue(deployed.is_symlink())
+            self.assertTrue(deployed.samefile(workspace / "port" / name))
 
     def test_shared_truth_cache_cannot_be_exposed(self):
         self.write("autorlbench/datasets/other-task/dirty_manifest.jsonl")

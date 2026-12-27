@@ -23,7 +23,8 @@ import threading
 import platform
 
 # Agent-visible paths are independent of every operator, task and cache name.
-SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/nvidia", "/opt/cuda", "/lib", "/lib64", "/bin", "/sbin")
+SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/sglang", "/opt/nvidia", "/opt/cuda",
+                "/lib", "/lib64", "/bin", "/sbin")
 ETC_INPUTS = ("ld.so.cache", "ld.so.conf", "ld.so.conf.d", "ssl", "pki", "ca-certificates",
               "nsswitch.conf", "localtime", "timezone", "alternatives", "OpenCL", "vulkan")
 ENV_KEYS = frozenset({
@@ -101,6 +102,35 @@ def network_namespace_identity() -> str:
     return os.readlink("/proc/self/ns/net")
 
 
+def _open_network_namespace(parent_namespace: str) -> int:
+    """Create the namespace in the helper and open the handle passed to its parent."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.unshare.argtypes = [ctypes.c_int]
+    libc.unshare.restype = ctypes.c_int
+    if libc.unshare(0x10000000 | 0x40000000):  # CLONE_NEWUSER | CLONE_NEWNET
+        raise OSError(ctypes.get_errno(), "cannot create user/network namespace")
+    # Map exactly the outer uid/gid to root in the new user namespace.
+    # The kernel requires setgroups to be disabled before accepting
+    # gid_map on runtimes that expose the control file.
+    try:
+        Path("/proc/self/setgroups").write_text("deny\n")
+    except OSError as error:
+        if error.errno not in (errno.ENOENT, errno.EPERM):
+            raise
+    Path("/proc/self/uid_map").write_text("0 0 1\n")
+    try:
+        Path("/proc/self/gid_map").write_text("0 0 1\n")
+    except OSError as error:
+        if error.errno not in (errno.EPERM, errno.EINVAL):
+            raise
+    if os.geteuid() != 0:
+        raise RuntimeError("nested user namespace did not map root")
+    if network_namespace_identity() == parent_namespace:
+        raise RuntimeError("network namespace creation was ineffective")
+    enable_loopback()
+    return os.open("/proc/self/ns/net", os.O_RDONLY)
+
+
 def precreate_network_namespace(parent_namespace: str) -> int:
     """Create the user/net namespace pair through a forked helper.
 
@@ -123,31 +153,7 @@ def precreate_network_namespace(parent_namespace: str) -> int:
         status = 1
         try:
             ours.close()
-            libc = ctypes.CDLL(None, use_errno=True)
-            libc.unshare.argtypes = [ctypes.c_int]
-            libc.unshare.restype = ctypes.c_int
-            if libc.unshare(0x10000000 | 0x40000000):  # CLONE_NEWUSER | CLONE_NEWNET
-                raise OSError(ctypes.get_errno(), "cannot create user/network namespace")
-            # Map exactly the outer uid/gid to root in the new user namespace.
-            # The kernel requires setgroups to be disabled before accepting
-            # gid_map on runtimes that expose the control file.
-            try:
-                Path("/proc/self/setgroups").write_text("deny\n")
-            except OSError as error:
-                if error.errno not in (errno.ENOENT, errno.EPERM):
-                    raise
-            Path("/proc/self/uid_map").write_text("0 0 1\n")
-            try:
-                Path("/proc/self/gid_map").write_text("0 0 1\n")
-            except OSError as error:
-                if error.errno not in (errno.EPERM, errno.EINVAL):
-                    raise
-            if os.geteuid() != 0:
-                raise RuntimeError("nested user namespace did not map root")
-            if network_namespace_identity() == parent_namespace:
-                raise RuntimeError("network namespace creation was ineffective")
-            enable_loopback()
-            held = os.open("/proc/self/ns/net", os.O_RDONLY)
+            held = _open_network_namespace(parent_namespace)
             theirs.sendmsg([b"N"], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", [held]))])
             os.close(held)
             status = 0
@@ -281,7 +287,7 @@ def agent_environment(environ: dict[str, str], cli_names: list[str]) -> dict[str
     result.update({
         "PATH": ":".join([*("/agent-tools/" + name for name in cli_names),
                           *("/agent-tools/" + name + "/bin" for name in cli_names),
-                          "/opt/venv/bin", "/usr/local/cuda/bin", "/usr/local/bin", "/usr/bin", "/bin"]),
+                          "/opt/venv/bin", "/opt/sglang/bin", "/usr/local/cuda/bin", "/usr/local/bin", "/usr/bin", "/bin"]),
         # A temporary path can still carry the task/cache name.  CLI homes are
         # staged separately below, so keep the process HOME completely fixed.
         "HOME": "/tmp/home",
@@ -306,8 +312,7 @@ def private_runtime_links(root: Path, forbidden: list[Path]) -> list[Path]:
     """Find system wrappers/links that must not cross the neutral root."""
     prefixes = tuple(str(path) for path in forbidden)
     private = []
-    safe = ("/usr/", "/opt/venv/", "/opt/conda/", "/opt/nvidia/", "/opt/cuda/", "/lib/", "/lib64/",
-            "/bin/", "/sbin/", "/etc/", "/dev/", "/proc/", "/sys/", "/var/")
+    safe = tuple(tree + "/" for tree in SYSTEM_TREES) + ("/etc/", "/dev/", "/proc/", "/sys/", "/var/")
     def fail(error: OSError) -> None:
         raise RuntimeError(f"cannot inspect runtime path {root}") from error
     # ETC inputs include regular files (e.g. /etc/ld.so.cache): os.walk on a
@@ -480,11 +485,8 @@ def enter_mounts(workspace: Path, prepared: Path, scratch: Path, *, root: Path |
     (etc / "hostname").write_text("agent\n")
     image_path = Path("/etc/autorlbench-image-path")
     if image_path.exists():
-        isolation.validate_image_path(image_path)
-        entries = image_path.read_text().strip().split(":")
-        if any(not item.startswith(("/usr/", "/opt/", "/bin", "/sbin")) for item in entries):
-            raise RuntimeError("image PATH points outside the neutral runtime")
-        (etc / "autorlbench-image-path").write_text(":".join(entries) + "\n")
+        path = isolation.validate_image_path(image_path, allow_root_local=False)
+        (etc / "autorlbench-image-path").write_text(path + "\n")
     # Never clone inherited /proc: it still exposes the parent's PID view even
     # after unshare --pid. Create proc for this namespace, then verify its view.
     new_filesystem("proc", root / "proc", attributes=2 | 4 | 8)

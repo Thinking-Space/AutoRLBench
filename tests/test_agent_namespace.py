@@ -1,8 +1,10 @@
 from pathlib import Path
 from contextlib import ExitStack
+import array
 import ctypes
 import errno
 import os
+import socket
 import subprocess
 import tempfile
 import unittest
@@ -135,20 +137,43 @@ class AgentNamespaceTests(unittest.TestCase):
                     namespace.make_mounts_private("mnt:[different]")
                 attributes.assert_called_once_with("/", recursive=True, private=True)
 
-    def test_network_stage_enters_nested_user_and_network_namespace(self):
+    def test_network_helper_maps_ids_and_opens_the_new_namespace(self):
         with ExitStack() as stack:
-            identity = stack.enter_context(patch(MODULE + "network_namespace_identity",
-                                                  side_effect=["net:[parent]", "net:[child]"]))
+            stack.enter_context(patch(MODULE + "network_namespace_identity", return_value="net:[child]"))
             libc = stack.enter_context(patch(MODULE + "ctypes.CDLL"))
             libc.return_value.unshare.return_value = 0
-            writes = stack.enter_context(patch.object(Path, "write_text"))
-            stack.enter_context(patch(MODULE + "sys.platform", "linux"))
+            writes = stack.enter_context(patch.object(Path, "write_text", autospec=True))
             stack.enter_context(patch(MODULE + "os.geteuid", return_value=0))
-            namespace.enter_network_namespace("net:[parent]")
+            loopback = stack.enter_context(patch(MODULE + "enable_loopback"))
+            open_fd = stack.enter_context(patch(MODULE + "os.open", return_value=41))
+            self.assertEqual(namespace._open_network_namespace("net:[parent]"), 41)
         libc.return_value.unshare.assert_called_once_with(0x10000000 | 0x40000000)
-        self.assertEqual(identity.call_count, 2)
-        self.assertEqual([call("deny\n"), call("0 0 1\n"), call("0 0 1\n")],
-                         writes.call_args_list)
+        self.assertEqual(writes.call_args_list, [
+            call(Path("/proc/self/setgroups"), "deny\n"),
+            call(Path("/proc/self/uid_map"), "0 0 1\n"),
+            call(Path("/proc/self/gid_map"), "0 0 1\n"),
+        ])
+        loopback.assert_called_once_with()
+        open_fd.assert_called_once_with("/proc/self/ns/net", os.O_RDONLY)
+
+    def test_parent_receives_and_joins_the_helpers_namespace(self):
+        with tempfile.TemporaryFile() as handle, ExitStack() as stack:
+            parent, helper = socket.socketpair()
+            stack.enter_context(parent)
+            stack.enter_context(helper)
+            helper.sendmsg([b"N"], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", [handle.fileno()]))])
+            stack.enter_context(patch(MODULE + "sys.platform", "linux"))
+            stack.enter_context(patch(MODULE + "socket.socketpair", return_value=(parent, helper)))
+            stack.enter_context(patch(MODULE + "os.fork", return_value=17))
+            wait = stack.enter_context(patch(MODULE + "os.waitpid", return_value=(17, 0)))
+            netfd = namespace.precreate_network_namespace("net:[parent]")
+            stack.callback(os.close, netfd)
+            wait.assert_called_once_with(17, 0)
+            self.assertTrue(os.path.samestat(os.fstat(netfd), os.fstat(handle.fileno())))
+            libc = stack.enter_context(patch(MODULE + "ctypes.CDLL"))
+            libc.return_value.setns.return_value = 0
+            namespace.join_network_namespace(netfd)
+            libc.return_value.setns.assert_called_once_with(netfd, 0)
 
     def test_readonly_clone_preserves_inherited_flags_and_restricts_descendants(self):
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory:
@@ -311,6 +336,38 @@ class AgentNamespaceTests(unittest.TestCase):
             (source / "escape").symlink_to("../../oracle")
             with self.assertRaisesRegex(RuntimeError, "escapes"):
                 stage_cli_views({"cli": source}, root / "views")
+
+    def test_nested_cli_entrypoints_use_staged_tools(self):
+        layouts = {
+            "codex": "node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "qwen": "node_modules/@qwen-code/qwen-code/cli-entry.js",
+            "dsh": "node_modules/.bin/dsh",
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            roots = {name: root / "trial" / name for name in ("entry", "cli", "node")}
+            for directory in roots.values():
+                directory.mkdir(parents=True)
+            node = roots["node"] / "bin/node"
+            node.parent.mkdir()
+            node.touch(mode=0o755)
+            for cli, relative in layouts.items():
+                target = roots["cli"] / relative
+                target.parent.mkdir(parents=True)
+                target.touch(mode=0o755)
+                runner = f"{node} " if cli == "qwen" else ""
+                entry = roots["entry"] / cli
+                entry.write_text(f'#!/bin/sh\nexec {runner}{target} "$@"\n')
+                entry.chmod(0o755)
+
+            views = stage_cli_views(roots, root / "staged")
+            for cli, relative in layouts.items():
+                with self.subTest(cli=cli):
+                    runner = "/agent-tools/node/bin/node " if cli == "qwen" else ""
+                    entry = views["entry"] / cli
+                    self.assertEqual(entry.read_text(), f'#!/bin/sh\nexec {runner}/agent-tools/cli/{relative} "$@"\n')
+                    self.assertTrue(os.access(entry, os.X_OK))
+                    self.assertTrue(os.access(views["cli"] / relative, os.X_OK))
 
     def test_cli_preflight_failure_blocks_agent(self):
         with tempfile.TemporaryDirectory() as temporary:

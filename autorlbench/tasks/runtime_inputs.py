@@ -26,7 +26,7 @@ RUNTIME_TIMESTAMP_NS = 946684800_000000000
 # agent_namespace.SYSTEM_TREES). A symlink whose target resolves inside one
 # of them points at the image's own runtime -- already visible to the agent
 # through the bind, so the target adds no new exposure and the link stands.
-BOUND_SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/nvidia",
+BOUND_SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/sglang", "/opt/nvidia",
                       "/opt/cuda", "/lib", "/lib64", "/bin", "/sbin")
 DERIVED_DIRECTORIES = frozenset({".git", "__pycache__"})
 PRIVATE_BINARY_SUFFIXES = frozenset({".wandb", ".pyc", ".pyo"})

@@ -29,9 +29,9 @@ def stage(overlay, target):
             rel = relative / item.name
             out = dest / item.name
             if rel in changed:
-                raw = (overlay / rel).read_bytes()
-                compile(raw, str(rel), "exec")
-                out.write_bytes(raw)
+                source = overlay / rel
+                compile(source.read_bytes(), str(rel), "exec")
+                out.symlink_to(source.resolve())
             elif any(rel in path.parents for path in changed):
                 mirror(item, out, rel)
             else:

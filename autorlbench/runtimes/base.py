@@ -47,7 +47,9 @@ AUTORLBENCH_ACTIVATE_BODY = r"""if [ -n "${AUTORLBENCH_STAGE:-}" ]; then
         _autorlbench_ifs=$IFS
         IFS=:
         for _autorlbench_dir in $_autorlbench_image_path; do
-            [ -n "$_autorlbench_dir" ] || continue
+            case "$_autorlbench_dir" in
+                ""|/root/.cargo/bin) continue ;;
+            esac
             case ":$_autorlbench_missing:$PATH:" in
                 *":$_autorlbench_dir:"*) ;;
                 *) _autorlbench_missing="${_autorlbench_missing:+$_autorlbench_missing:}$_autorlbench_dir" ;;

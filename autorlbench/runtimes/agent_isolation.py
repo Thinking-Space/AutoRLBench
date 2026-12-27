@@ -32,18 +32,32 @@ PRIVATE_IMAGE_NAMES = frozenset({
 })
 
 
-def validate_image_path(path: Path) -> None:
-    """The sole retained /etc/autorlbench* file is an executable search path."""
-    value = path.read_text(encoding="utf-8").strip()
-    directory = re.compile(
-        r"/(?:usr/(?:local/(?:s?bin|cuda(?:-[0-9.]+)?/bin|nvidia/bin)|s?bin)"
-        r"|s?bin|opt/(?:venv|conda)/bin|root/\.(?:local|cargo)/bin)"
-    )
-    if len(value) > 8192 or not value or any(
-        not directory.fullmatch(item)
-        for item in value.split(":")
+_IMAGE_BIN = re.compile(
+    r"/(?:usr/(?:local/(?:s?bin|cuda(?:-[0-9.]+)?/bin|nvidia/bin)|s?bin)"
+    r"|s?bin|opt/(?:venv|conda|sglang)/bin)"
+)
+
+
+def normalize_image_path(value: str, *, allow_root_local: bool = False) -> str:
+    """Validate the image's search order and omit root's Cargo installation."""
+    if not value or len(value) > 8192:
+        raise ValueError("unsafe image PATH")
+    entries = [entry for entry in value.split(":") if entry != "/root/.cargo/bin"]
+    if not entries or any(
+        not _IMAGE_BIN.fullmatch(entry) and not (allow_root_local and entry == "/root/.local/bin")
+        for entry in entries
     ):
-        raise RuntimeError("unsafe image PATH metadata")
+        raise ValueError("unsafe image PATH")
+    return ":".join(entries)
+
+
+def validate_image_path(path: Path, *, allow_root_local: bool = True) -> str:
+    """Read the legacy image PATH file. Some images include /root/.local/bin."""
+    value = path.read_text(encoding="utf-8").strip()
+    try:
+        return normalize_image_path(value, allow_root_local=allow_root_local)
+    except ValueError as error:
+        raise RuntimeError("unsafe image PATH metadata") from error
 
 
 def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded_paths=(), force_frameworks=()) -> list[Path]:
@@ -82,7 +96,6 @@ def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded
                 sizes.add(size)
     private = set()
     roots = {}
-    matched_files = {}
     for path, dirs, files in _walk(root, excluded | {workspace, prepared}):
         for name in list(dirs) + files:
             candidate = path / name
@@ -122,24 +135,14 @@ def image_private_paths(root: Path, workspace: Path, prepared: Path, *, excluded
                     # or the unrelated dependencies in the same installation.
                     checkout = candidate.parents[max(0, matching - 2)]
                 roots.setdefault(checkout, set()).add(key[1])
-                matched_files.setdefault(checkout, set()).add(candidate)
     broad = {root, *(root / name for name in ("usr", "usr/local", "opt", "root", "home", "etc", "var"))}
     for checkout, matches in roots.items():
         if len(matches) < 2:
             continue
         if checkout in broad or checkout.name in {"site-packages", "dist-packages", "bin", "lib", "lib64"}:
             raise RuntimeError(f"comparison sources cannot be safely isolated at {checkout}")
-        # A checkout whose every regular source file is byte-identical to
-        # workspace content is a pure re-deployment of that content (a
-        # PYTHONPATH overlay staged from workspace sources, for example): it
-        # carries no comparison information. A pre-defect copy always holds
-        # at least one differing file, and that shape still flags.
-        if matched_files.get(checkout):
-            total = sum(1 for f in checkout.rglob("*")
-                        if f.is_file() and not f.is_symlink()
-                        and f.suffix in SOURCE_SUFFIXES)
-            if total == len(matched_files[checkout]):
-                continue
+        # An independent copy preserves the starting code after workspace edits.
+        # Prepared overlays can link to the workspace files they actually use.
         private.add(checkout)
     return sorted(private, key=lambda path: (len(path.parts), str(path)))
 

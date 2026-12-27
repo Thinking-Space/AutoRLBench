@@ -1,14 +1,20 @@
 """Image metadata cannot retain a second environment in PID 1 or healthchecks."""
 import json
+import subprocess
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
 
 from autorlbench.evaluation.image_environment import image_environment, parse_image_metadata
+from autorlbench.runtimes.agent_isolation import validate_image_path
+from autorlbench.runtimes.base import AUTORLBENCH_ACTIVATE_BODY
 
 
 IDENTITY = "sha256:" + "a" * 64
+# Search order in the pinned Linux/amd64 Miles image, after its two Cargo entries.
+MILES_PATH = ("/opt/sglang/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:"
+              "/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/nvidia/bin")
 
 
 def metadata(entries=()):
@@ -36,6 +42,9 @@ def test_all_image_credentials_and_metadata_are_explicitly_erased():
     "PATH=/usr/bin:", "PATH=.:/usr/bin", "PATH=/workspace/bin:/usr/bin",
     "PATH=/usr/local/bin/../oracle", "PATH=/root/.local/bin:/usr/bin",
     "PATH=/root/.cargo/bin:/workspace/bin:/usr/bin", "PATH=/root/.cargo/bin:",
+    "PATH=/root/.cargo/bin", "PATH=/root/.cargo/bin:/root/.cargo/bin",
+    "PATH=/usr/bin::/root/.cargo/bin", "PATH=:/root/.cargo/bin:/usr/bin",
+    "PATH=/root/.cargo/bin-tools:/usr/bin", "PATH=/opt/sglang/bin/../lib:/bin",
     "LD_LIBRARY_PATH=/tests", "LD_LIBRARY_PATH=/usr/lib:", "LD_LIBRARY_PATH=$ORIGIN/lib",
     "LD_LIBRARY_PATH=/usr/local/cuda/../../oracle", "CUDA_VISIBLE_DEVICES=answer",
     "NVIDIA_VISIBLE_DEVICES=private-device-name", "NVIDIA_DRIVER_CAPABILITIES=all",
@@ -60,12 +69,41 @@ def test_supported_runtime_metadata_is_retained(entries):
         assert overrides[key] == value
 
 
-def test_slime_cargo_prefix_is_removed_before_using_the_original_image():
-    image, overrides = parse_image_metadata(metadata([
-        "PATH=/root/.cargo/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin",
-    ]))
+@pytest.mark.parametrize(("path", "expected"), [
+    ("/root/.cargo/bin:/root/.cargo/bin:" + MILES_PATH, MILES_PATH),
+    ("/root/.cargo/bin:/usr/local/cuda/bin:/usr/bin", "/usr/local/cuda/bin:/usr/bin"),
+    ("/opt/sglang/bin:/root/.cargo/bin:/usr/bin:/root/.cargo/bin", "/opt/sglang/bin:/usr/bin"),
+])
+def test_image_and_namespace_keep_path_order_without_cargo(tmp_path, path, expected):
+    image, overrides = parse_image_metadata(metadata(["PATH=" + path]))
     assert image == IDENTITY
-    assert overrides["PATH"] == "/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin"
+    assert overrides["PATH"] == expected
+    image_path = tmp_path / "autorlbench-image-path"
+    image_path.write_text(path + "\n")
+    assert validate_image_path(image_path, allow_root_local=False) == expected
+
+
+def test_path_length_limit_applies_before_removing_cargo():
+    with pytest.raises(ValueError, match="unsafe image PATH"):
+        parse_image_metadata(metadata(["PATH=" + "/root/.cargo/bin:" * 512 + "/usr/bin"]))
+
+
+def test_root_local_bin_remains_limited_to_legacy_image_metadata(tmp_path):
+    image_path = tmp_path / "autorlbench-image-path"
+    image_path.write_text("/root/.cargo/bin:/root/.local/bin:/usr/bin\n")
+    assert validate_image_path(image_path) == "/root/.local/bin:/usr/bin"
+    with pytest.raises(RuntimeError, match="unsafe image PATH metadata"):
+        validate_image_path(image_path, allow_root_local=False)
+
+
+def test_activation_does_not_restore_cargo_from_legacy_image_path(tmp_path):
+    image_path = tmp_path / "image-path"
+    image_path.write_text("/root/.cargo/bin:/opt/sglang/bin:/root/.cargo/bin:/usr/bin\n")
+    hook = AUTORLBENCH_ACTIVATE_BODY.replace("/etc/autorlbench-image-path", '"$TEST_IMAGE_PATH"')
+    env = {"PATH": "/usr/bin:/bin", "TEST_IMAGE_PATH": str(image_path),
+           "AUTORLBENCH_STAGE": "verifier", "AUTORLBENCH_PREPARED": str(tmp_path)}
+    path = subprocess.check_output(["/bin/sh", "-c", hook + '\nprintf "%s" "$PATH"'], env=env, text=True)
+    assert path == "/opt/sglang/bin:/usr/bin:/bin"
 
 
 def test_ambiguous_or_unidentified_image_fails_closed():
