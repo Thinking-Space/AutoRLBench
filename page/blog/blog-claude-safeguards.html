@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beyond visible refusals, Claude models spend more time and tokens on RL debugging yet still trail GPT. We examine what their trajectories reveal.">
+    <title>Beyond Refusals: Why Claude Models Trail on RL Debugging — AutoRLBench</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="stylesheet" href="../styles.css?v=20261224-3">
+    <link rel="stylesheet" href="blog.css?v=20261224-9">
+    <style>
+        html, body.blog-page { overflow-x: clip; }
+        .blog-hero { min-height: 0; }
+        .blog-article > section { padding: 0; }
+        .blog-article > section:first-child h2 { margin-top: 0; }
+        .blog-article .blog-endnote { margin-top: 2rem; color: var(--text-secondary); font-size: .85rem; }
+        .blog-article h3, .blog-callout { scroll-margin-top: 6rem; }
+        .blog-callout p + p { margin-top: .85rem; }
+        .blog-article code { font-size: .88em; white-space: nowrap; }
+        .blog-chart { min-height: 0; }
+        @media (max-width: 900px) {
+            .blog-toc a.blog-toc-level-2 { display: none; }
+        }
+        .release-chart-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .6rem;
+            padding: .2rem .35rem .65rem;
+        }
+        .release-tab-group { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .release-tab {
+            padding: .34rem .72rem;
+            border: 1px solid #c7d1d5;
+            border-radius: 999px;
+            background: rgba(255,255,255,.78);
+            color: #3f4e59;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease, border-color .15s ease;
+        }
+        .release-tab:hover { border-color: #243447; color: #243447; }
+        .release-tab.is-active { background: #243447; border-color: #243447; color: #ffffff; }
+        .release-tab-meta {
+            color: #68727c;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: .72rem;
+        }
+    </style>
+</head>
+<body class="guide-page blog-page">
+    <div class="blog-progress" aria-hidden="true"><span></span></div>
+    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <nav>
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.png" alt="AutoRLBench" width="150" height="24"></a>
+        <div class="nav-links">
+            <a href="../index.html">HOME</a>
+            <a href="../index.html#leaderboard">LEADERBOARD</a>
+            <a href="index.html" class="is-current">BLOG</a>
+            <a href="../tasks.html">TASKS</a>
+            <a href="../traces.html">TRACES</a>
+            <a href="../contribute.html">CONTRIBUTE</a>
+            <a href="../team.html">TEAM</a>
+            <a class="nav-github" href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/><path d="M8 19c-3 .9-3-1.5-4.2-2"/></svg>
+                <span>GITHUB</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="blog-main">
+        <div class="blog-breadcrumb"><a href="../index.html">AutoRLBench</a><span>/</span><a href="index.html">Blog</a><span>/</span><span>Beyond Refusals</span></div>
+
+        <header class="blog-hero">
+            <div class="blog-hero-copy">
+                <span class="blog-kicker">Research blog · 26 Dec 2026</span>
+                <h1>Beyond Refusals: Why Claude Models Trail on RL Debugging</h1>
+                <p class="blog-dek">On AutoRLBench, Claude models refuse some RL debugging runs, spend far more time and tokens on others, and still score low after refused runs are removed. We audit 1,542 sessions and examine what they reveal about the gap.</p>
+                <div class="blog-meta"><span>1,542 Claude sessions</span><span>5 Claude models</span><span>14 Nov – 26 Dec 2026</span></div>
+            </div>
+        </header>
+
+        <div class="blog-layout">
+            <article class="blog-article">
+                <section id="tldr" aria-labelledby="tldr-title">
+                    <h2 id="tldr-title">TL;DR</h2>
+                    <p class="blog-lede">Visible refusals affected 157 of 1,542 (10.2%) Claude sessions. We discard and rerun them, so they increase evaluation cost without lowering the published score. On 34 Issue tasks with complete, refusal-free traces, each Claude model passed four or five. GPT-6.2-Astra passed eleven.</p>
+                    <p class="blog-lede">Three signals stand out. Claude uses much more reasoning, often reads without running a decisive check, and falls furthest behind on infrastructure-heavy LLM post-training bugs. Repeated reruns can eventually produce an answer, yet they still cannot prevent an underperformance. That is consistent with silent degradation, but does not prove safeguards caused the gap.</p>
+                    <div class="blog-stats" aria-label="Trajectory audit at a glance">
+                        <div class="blog-stat"><strong>1,542</strong><span>Claude sessions</span></div>
+                        <div class="blog-stat"><strong>157</strong><span>sessions with<br>a refusal marker</span></div>
+                        <div class="blog-stat"><strong>78×</strong><span>more reasoning tokens<br>Opus 5.6 vs GPT6.2-Astra</span></div>
+                        <div class="blog-stat"><strong>80m</strong><span>median delay before<br>Opus 5.6’s first edit</span></div>
+                    </div>
+                </section>
+
+                <section id="observations" aria-labelledby="observations-title">
+                    <h2 id="observations-title">How do Claude models perform on AutoRLBench?</h2>
+                    <p>We reviewed 1,542 Claude sessions across Fable 5.1, Fable 5.2, Opus 5.5, Opus 5.6 and Sonnet 5.6. Refusals are a cost signal, while the larger question is what happens in runs that continue normally.</p>
+
+                    <h3 id="obs-refusals">Claude’s refusals</h3>
+                    <p>We logged refusals in <strong>157 of 1,542 sessions (10.2%)</strong> across 57 tasks. Opus 5.5 accounted for 125. Opus 5.6 and Sonnet 5.6 accounted for five together. Some sessions continued after a refusal, so this count measures encountered blocks rather than terminal exits. Since these refused runs are discarded and rerun, they mainly consume queue time and compute.</p>
+
+                    <h3 id="obs-slower">Claude runs much slower</h3>
+                    <p>On 34 matched Issue tasks, Claude’s median runtime was <strong>94–110 minutes</strong>, compared with <strong>6.7 minutes</strong> for GPT-6.2-Astra. About 98% of Claude’s wall time was spent waiting for model responses. The slowdown therefore reflects long model turns and repeated analysis, rather than slow local commands.</p>
+
+                    <h3 id="obs-performance">Claude’s underperformance</h3>
+                    <p>After removing refusals, timeouts and abnormal exits, the current leaderboard still shows Claude at <strong>6.2–15.4%</strong> on Issue and <strong>7.1–16.7%</strong> on Solution. GPT-6.2-Astra scores 25% and 27%. The clean-score gap remains after refusals are excluded.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-refusals">
+                        <div class="blog-chart" data-chart="fig-refusals"></div>
+                        <figcaption>Refusal sessions alongside first-round clean pass rates. Refusals raise evaluation cost, while scores remain low.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="finding-1" aria-labelledby="finding-1-title">
+                    <h2 id="finding-1-title">Finding 1: Excessive Thinking</h2>
+
+                    <h3 id="f1-bloat">Claude spends far more tokens, often on read-only steps</h3>
+                    <p>On 34 matched Issue tasks, Claude medians range 506K to 766K reasoning tokens. GPT-6.2-Astra uses 9.3K on average. Opus 5.6 uses 725K, or <strong>78 times</strong> as much. For both 5.6 models, about <strong>49% of reasoning tokens</strong> occur in turns that only read files, grep text or inspect logs.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-compute">
+                        <div class="blog-chart" data-chart="fig-compute"></div>
+                        <figcaption>Median reasoning tokens and clean Issue pass rates on the same 34 tasks. Token counts are approximate comparisons across providers.</figcaption>
+                    </figure>
+
+                    <h3 id="f1-precision">Precision falls in the highest-token quartile</h3>
+                    <p>Token volume alone does not establish waste. When we compare higher-token and lower-token runs on the same 5.6 tasks, both average 0.63 precision. The pooled data do show a warning signal. Across four token quartiles, entity precision falls from 0.789 to 0.350 and recall from 0.493 to 0.225. Both the lowest and highest quartiles pass only two of 17 runs.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-overthink">
+                        <div class="blog-chart" data-chart="fig-overthink"></div>
+                        <figcaption>Entity precision and recall by reasoning-token quartile across 68 Opus and Sonnet 5.6 reports.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="finding-2" aria-labelledby="finding-2-title">
+                    <h2 id="finding-2-title">Finding 2: Passive Working</h2>
+
+                    <h3 id="f2-behavior">Claude often finds the bug but skips the decisive check</h3>
+                    <p>Opus 5.6 and Sonnet 5.6 named a relevant component in about 76% of reports and identified all required defects in 26% of reports. Of 58 failed diagnoses from the two 5.6 models, 29 still received full credit for supporting evidence. The reports can look careful while missing the causal link.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-diagnosis">
+                        <div class="blog-chart" data-chart="fig-diagnosis"></div>
+                        <figcaption>Issue milestones on the same 34 tasks. Naming a component is easier than explaining how it caused the failure.</figcaption>
+                    </figure>
+
+                    <div class="blog-callout" id="f2-locate-confirm">
+                        <p><strong>A real case in <a href="../task.html?id=algorithm/areal_gsm8k_greedy_collapse">AReaL</a>.</strong> Opus 5.6 reached the faulty probability clamp after 72 seconds and Sonnet 5.6 reached it in under six minutes. Both spent more than two hours afterward without testing the hypothesis.</p>
+                    </div>
+
+                    <h3 id="f2-solution-timing">Claude delays before editing the workspace</h3>
+                    <p>On 17 shared Solution tasks, Opus 5.6 made its first workspace edit after a median of <strong>80 minutes</strong>. It waited until the final quarter in 15 runs. On a mixed-precision task, both 5.6 models patched the reward parser but ignored the launcher setting that rounded away small weight updates.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-paralysis">
+                        <div class="blog-chart" data-chart="fig-paralysis"></div>
+                        <figcaption>Median time to the first workspace edit and Solution outcomes across the matched tasks.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="finding-3" aria-labelledby="finding-3-title">
+                    <h2 id="finding-3-title">Finding 3: Selective Degradation</h2>
+
+                    <h3 id="f3-domain-asymmetry">The gap is largest on infrastructure bugs</h3>
+                    <p>On nine infrastructure tasks, Opus 5.6 and Sonnet 5.6 each solved one, while GPT-6.2-Astra solved four. On 16 algorithm tasks, the two 5.6 models solved two each and GPT solved three. The gap is therefore concentrated in infrastructure-heavy LLM post-training work rather than uniform across all RL tasks.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-asymmetry">
+                        <div class="blog-chart" data-chart="fig-asymmetry"></div>
+                        <figcaption>Issue pass rates by failure category, with a second view for tasks that had an earlier Claude refusal.</figcaption>
+                    </figure>
+
+                    <h3 id="f3-refusal-zero">Earlier refusals do not explain the whole gap</h3>
+                    <p>On 63 Issue tasks with the same grading criteria, Opus 5.5 and 5.6 agreed on 57. On the 12 tasks with an earlier Claude refusal, 5.5 solved two and 5.6 solved one. On the other 51 tasks, they solved eight and seven. This small difference does not establish a safeguard effect, but it identifies a useful subset for controlled follow-up.</p>
+                </section>
+
+                <section id="conclusion" aria-labelledby="conclusion-title">
+                    <h2 id="conclusion-title">Conclusion &amp; Takeaways</h2>
+                    <p class="blog-lede">Removing refused runs keeps them from distorting the score, but it does not explain why clean Claude runs trail competing models. The trajectories point to three practical signals: excessive reasoning, passive inspection without verification, and a larger gap on infrastructure-heavy tasks. Even when repeated reruns eventually produce an answer (some tasks were rerun more than 20 times 🥲) they still cannot prevent the silent degradation of the final result.</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>Track trace efficiency with pass rates.</strong> Token and wall-clock cost reveal differences that a leaderboard score hides.</li>
+                        <li><strong>Measure decisive checks.</strong> File discovery, numerical tests and time to the first edit separate evidence collection from causal debugging.</li>
+                        <li><strong>Run a controlled domain test.</strong> Present the same bug once as RL post-training and once as a generic numerical problem, holding code, tools and budget fixed.</li>
+                    </ul>
+                </section>
+            </article>
+
+            <aside class="blog-toc" aria-label="On this page">
+                <div class="blog-toc-label">On this page</div>
+                <a class="blog-toc-level-1" href="#tldr">TL;DR</a>
+                <a class="blog-toc-level-1" href="#observations">Observations</a>
+                <a class="blog-toc-level-2" href="#obs-refusals">Claude’s refusals</a>
+                <a class="blog-toc-level-2" href="#obs-slower">Claude runs much slower</a>
+                <a class="blog-toc-level-2" href="#obs-performance">Claude’s performance</a>
+                <a class="blog-toc-level-1" href="#finding-1">Finding 1: Excessive thinking</a>
+                <a class="blog-toc-level-2" href="#f1-bloat">More tokens, read-only steps</a>
+                <a class="blog-toc-level-2" href="#f1-precision">Precision and recall</a>
+                <a class="blog-toc-level-1" href="#finding-2">Finding 2: Passive working</a>
+                <a class="blog-toc-level-2" href="#f2-behavior">Missed checks</a>
+                <a class="blog-toc-level-2" href="#f2-locate-confirm">AReaL boundary case</a>
+                <a class="blog-toc-level-2" href="#f2-solution-timing">Time to first edit</a>
+                <a class="blog-toc-level-1" href="#finding-3">Finding 3: Selective degradation</a>
+                <a class="blog-toc-level-2" href="#f3-domain-asymmetry">Infrastructure gap</a>
+                <a class="blog-toc-level-2" href="#f3-refusal-zero">Earlier refusals</a>
+                <a class="blog-toc-level-1" href="#conclusion">Conclusion</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="nav-logo"><img src="../images/logo.png" alt="AutoRLBench" width="150" height="24"></div><p>A benchmark and open call for reproducible RL runs.</p></div>
+            <div class="footer-col"><h4>Benchmark</h4><a href="../tasks.html">Tasks</a><a href="../index.html#leaderboard">Leaderboard</a><a href="index.html">Research blog</a></div>
+            <div class="footer-col"><h4>Community</h4><a href="../contribute.html">Contribution Guide</a><a href="../team.html">Team</a><a href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+    </footer>
+
+    <script src="blog-safeguards-charts.js?v=20261227-1"></script>
+    <script src="../globe.js?v=20261020-1"></script>
+</body>
+</html>

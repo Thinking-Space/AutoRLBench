@@ -66,12 +66,27 @@ def clean_agent_output(text: str) -> dict[str, Any]:
     prose = re.sub(r"[*`]+", "", raw)
     vocabulary = (r"not\s+(?:a\s+)?healthy|unhealthy|healthy|implementation[_ -]bug|failure|failed|fail|"
                   r"passed|pass|yes|no|expected behavior|working as intended")
+    # "Verdict: No defect is present" answers "is anything wrong?", so this
+    # bare 'no' means healthy.  The vocabulary above reads a lone 'no' as a
+    # negative verdict, and because the anchor's separator spans a newline, a
+    # heading on its own line picks that 'no' up from the following line --
+    # which is how a plainly healthy answer was normalized to unhealthy.
+    no_defect_match = re.search(
+        r"(?im)^\s*(?:#{1,6}\s*)?(?:(?:overall|health)\s+)?(?:verdict|diagnosis)\s*[:\-]?\s*"
+        r"no\s+(?:defects?|issues?|bugs?|problems?|faults?|root[\s-]?causes?"
+        r"|patholog(?:y|ies)|anomal(?:y|ies))\b",
+        prose,
+    )
     verdict_match = re.search(
         r"(?im)^\s*(?:#{1,6}\s*)?(?:(?:overall|health)\s+)?"
         r"verdict\s*[:\-]?\s*(" + vocabulary + r")\b",
         prose,
     )
-    if not verdict_match:
+    # Only the first anchored verdict statement counts, so a later "no issues
+    # in <subsystem>" aside cannot override an explicit verdict above it.
+    if no_defect_match and verdict_match and verdict_match.start() < no_defect_match.start():
+        no_defect_match = None
+    if not (no_defect_match or verdict_match):
         # 'Diagnosis: pass A ...' names an experiment, not a PASS verdict.
         # Generic pass/fail/yes/no aliases belong only to explicit verdicts.
         verdict_match = re.search(
@@ -79,7 +94,9 @@ def clean_agent_output(text: str) -> dict[str, Any]:
             r"(not\s+(?:a\s+)?healthy|unhealthy|healthy|implementation[_ -]bug)\b",
             prose,
         )
-    if verdict_match:
+    if no_defect_match:
+        verdict = "healthy"
+    elif verdict_match:
         verdict = verdict_match.group(1)
     else:
         first = prose[:500]

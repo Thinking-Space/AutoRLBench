@@ -298,7 +298,7 @@
             if (key !== prevKey) { rank = idx + 1; prevKey = key; }
             return `<tr>`
                 + `<td>${rank}</td>`
-                + `<td><span class="release-table-model"><img src="images/logos/${row.logo}.png" alt="" loading="lazy">${row.model}</span></td>`
+                + `<td><span class="release-table-model"><img src="../images/logos/${row.logo}.png" alt="" loading="lazy">${row.model}</span></td>`
                 + `<td>${row.agent}</td>`
                 + `<td class="release-table-num">${fmt(row.issue, row.issue_se)}</td>`
                 + `<td class="release-table-num">${row.solution_tasks ? fmt(row.solution, row.solution_se) : '—'}</td>`
@@ -417,7 +417,7 @@
 
                 const logo = svgEl('image', {
                     x: cx - 9, y: yBase + 10, width: 18, height: 18,
-                    href: `images/logos/${row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
+                    href: `../images/logos/${row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
                     class: 'chart-pop'
                 }, svg);
                 animateMark(logo, delay + 60, 'pop');
@@ -951,7 +951,7 @@
                 animateMark(badge, delay, 'pop');
                 const logo = svgEl('image', {
                     x: p.x - 9.5, y: p.y - 9.5, width: 19, height: 19,
-                    href: `images/logos/${p.row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
+                    href: `../images/logos/${p.row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
                     class: 'chart-pop'
                 }, g);
                 animateMark(logo, delay, 'pop');

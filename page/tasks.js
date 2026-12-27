@@ -31,6 +31,10 @@
             .replace(/"/g, '&quot;');
     }
 
+    function displayTaskId(task) {
+        return String(task.id).split('/').pop();
+    }
+
     function taskCard(task) {
         const tags = task.tags || [];
         const hasIssue = !tags.includes('solution-only');
@@ -42,7 +46,7 @@
         return `
             <a href="task.html?id=${encodeURIComponent(task.id)}" class="task-card task-card--noimage">
                 <div class="task-card-body">
-                    <h3>${escHtml(task.title)}</h3>
+                    <h3>${escHtml(displayTaskId(task))}</h3>
                     <div class="task-tag-row">
                         <span class="task-tag">${escHtml(task.family)}</span>
                         ${levels}
@@ -68,7 +72,9 @@
         return TASKS.filter(task =>
             (category === 'all' || task.family === category)
             && matchesLevel(task)
-            && (task.title.toLowerCase().includes(q)
+            && (displayTaskId(task).toLowerCase().includes(q)
+                || task.id.toLowerCase().includes(q)
+                || task.title.toLowerCase().includes(q)
                 || String(task.brief || task.issue).toLowerCase().includes(q)));
     }
 
@@ -127,7 +133,7 @@
                 <div class="tasks-filters">
                     <div class="tasks-search-wrap">
                         <svg class="tasks-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                        <input id="tasks-search" class="tasks-search" type="search" placeholder="Search tasks by name or description" autocomplete="off" aria-label="Search tasks by name or description">
+                        <input id="tasks-search" class="tasks-search" type="search" placeholder="Search tasks by ID or description" autocomplete="off" aria-label="Search tasks by ID or description">
                     </div>
                     <select id="tasks-category-select" class="tasks-category-select" aria-label="Filter by failure category">
                         <option value="all">All Categories</option>

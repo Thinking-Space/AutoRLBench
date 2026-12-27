@@ -788,7 +788,7 @@
                 p.labelX=spot.lx; p.labelY=spot.ly; p.anchor=spot.anchor;
             });
             points.forEach(p=>{
-                const logo=svgEl('image',{x:p.cx-13,y:p.cy-13,width:26,height:26,href:`images/logos/${data.modelLogos[p.short]}`,'preserveAspectRatio':'xMidYMid meet',class:'chart-scatter-logo'},svg);
+                const logo=svgEl('image',{x:p.cx-13,y:p.cy-13,width:26,height:26,href:`../images/logos/${data.modelLogos[p.short]}`,'preserveAspectRatio':'xMidYMid meet',class:'chart-scatter-logo'},svg);
                 logo.setAttribute('aria-label', `${p.fullName} · ${label}`);
                 animateMark(logo,p.delay,'pop');
                 text(svg,p.labelX,p.labelY,p.fullName,'chart-point-label',{'text-anchor':p.anchor,'dominant-baseline':'middle'});

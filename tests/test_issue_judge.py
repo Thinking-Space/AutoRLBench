@@ -201,6 +201,19 @@ class IssueEvaluationTests(unittest.TestCase):
         resolved = engine.resolve_verdict('', answer, client=Client(), task_id='fixture',run_id='run',model='fake')
         self.assertEqual(resolved['verdict'], 'unhealthy')
 
+    def test_no_defect_verdict_is_healthy_and_keeps_the_no_alias_elsewhere(self):
+        def parsed(text):
+            return engine.normalize_verdict(engine.clean_agent_output(text)['verdict'])
+        # A heading on its own line used to pull the next line's bare 'no' in,
+        # so an answer that found nothing wrong was normalized to unhealthy.
+        self.assertEqual(parsed('# Diagnosis: HEALTHY\n\nbody\n\n## Verdict\n\nNo defect is present. The run is healthy.'), 'healthy')
+        self.assertEqual(parsed('Verdict: No root cause was found; the run is fine.'), 'healthy')
+        # 'no' still answers a contract question negatively, and a late aside
+        # must not override the explicit verdict above it.
+        self.assertEqual(parsed('**Verdict: No.** The gate decisions do not mean what they claim.'), 'unhealthy')
+        self.assertEqual(parsed('# Verdict: UNHEALTHY\n\nlayers 0-15 get no gradient.\n\n## Appendix\nDiagnosis: no issues in the dataloader.'), 'unhealthy')
+        self.assertEqual(parsed('## Verdict\n\n**Healthy.** The run completed all 60 rollouts.'), 'healthy')
+
     def test_negative_veto_and_multi_defect_partial_credit(self):
         kwargs = dict(verdict_ok=True, required_entity_count=2, tp=2, fp=0,
             mechanism_checks=[dict(verdict='YES'),dict(verdict='NO')], negative_checks=[], evidence_score=1,
