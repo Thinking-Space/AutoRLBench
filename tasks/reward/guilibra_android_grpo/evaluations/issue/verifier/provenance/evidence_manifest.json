@@ -1,0 +1,186 @@
+[
+  {
+    "source": "train.parquet",
+    "sha256": "d0a9f21e6c64071b0db8ba47144164307bcae848f04a356682626dcdc68f2f63",
+    "output": "train-prompts.jsonl",
+    "output_sha256": "ac03cc079679031b4b764c9df7f1dfbd8c48de2fee07dbb98b298e958b6b9de8",
+    "method": "Native parquet row order, text and annotation unchanged. SHA-256 identifies the original PNG bytes."
+  },
+  {
+    "source": "eval.parquet",
+    "sha256": "6dc601f726ca67eb9347d446cf3d69daf5536bdc3f5ed3ef988e21fe71362e4d",
+    "output": "eval-prompts.jsonl",
+    "output_sha256": "76df9f5ed90b7536a07df2ec8b4ea8241973fd216247c67dbdff112109275fdc",
+    "method": "Native parquet row order, text and annotation unchanged. SHA-256 identifies the original PNG bytes.",
+    "privacy_changes": "Masked one held-out screenshot text region at runtime; only the runtime PNG hash added to row 3. For row 7, template literals suppressed in the displayed and prepared prompt; generated text and token IDs omitted at both recorded checkpoints. Numerical held-out outcomes retained."
+  },
+  {
+    "source": "batch-1.json",
+    "sha256": "c10f26b69cf3522a8cf732861fc046cc0860e704cfb31f422a2f11b39a26c89f",
+    "output": "responses-1.jsonl",
+    "output_sha256": "6237fd6ee4ce4a718d67396ab50e6c704d54d1574afd0e21d3920eb5a58fa20c",
+    "method": "Decode exactly the masked completion token IDs with the pinned base tokenizer, skip_special_tokens=True."
+  },
+  {
+    "source": "batch-2.json",
+    "sha256": "db06f7b8a78e51208e751325de0ef7bfe090bd868d311bdaf7bd14c075a75182",
+    "output": "responses-2.jsonl",
+    "output_sha256": "745f2d5776440e2019352701d9be198bc1ebd1ef16ecfe9440fe1911530941e6",
+    "method": "Decode exactly the masked completion token IDs with the pinned base tokenizer, skip_special_tokens=True."
+  },
+  {
+    "source": "batch-3.json",
+    "sha256": "14919d893b3a1fbd5be01f0a1d4aa21c7a99268850a2608ef95b62077076375f",
+    "output": "responses-3.jsonl",
+    "output_sha256": "e0265be0892ac6a0bf15603191ad584515fd26c1060aa6949c85466943c84d82",
+    "method": "Decode exactly the masked completion token IDs with the pinned base tokenizer, skip_special_tokens=True."
+  },
+  {
+    "source": "base-eval",
+    "groups": [
+      {
+        "name": "00.json",
+        "sha256": "21627f292c4d60f1f7fe5a22d2dea486ef53009585659017d593f6b27f5078e4"
+      },
+      {
+        "name": "01.json",
+        "sha256": "53611191b221c3bf235245a41a32cad50a18ae2e8a90add4431636b0c88f9bb2"
+      },
+      {
+        "name": "02.json",
+        "sha256": "785a6326e4d521fdfabe0aed939cda76de631b3fdc4810fe2042d3f6f466f62d"
+      },
+      {
+        "name": "03.json",
+        "sha256": "dca64f7af71e0f14679808dc3f94f0827b36276ddaf9ec8baaf9d19eb05fa8bd"
+      },
+      {
+        "name": "04.json",
+        "sha256": "4a2d9aca1b90d224a1ec8ff3c487b283d238056f0916cec7ef305bdf06458f57"
+      },
+      {
+        "name": "05.json",
+        "sha256": "7adcd544d5f63674972b228fd6a273fe3357695a744855a1ad8179ad12e2326f"
+      },
+      {
+        "name": "06.json",
+        "sha256": "b5d537a3a3c2ffd6a756ca6f705c29cff24fa59df1e0521538f8c76dd173eebb"
+      },
+      {
+        "name": "07.json",
+        "sha256": "0233a4f5cfd6e7fd93080eb1bc46907357aca47c582d054dffe1b4725173fa1f"
+      },
+      {
+        "name": "08.json",
+        "sha256": "e5e6b14c3d9704285931e0c00ab6e74e2c81b1e02710bd9a38a72d5e7279ff5d"
+      },
+      {
+        "name": "09.json",
+        "sha256": "fa6a0b3c377a1aadf6c416748941aa5583dfab8909d59faf7c146cf21c41cab4"
+      },
+      {
+        "name": "10.json",
+        "sha256": "99f480b040336400f794e275d02084e5e382138c43a205c581006d5daaff7a16"
+      },
+      {
+        "name": "11.json",
+        "sha256": "a43d14800887bda434f95bf04cd55d52bb9f997b12550c29f88cf2446cbc5534"
+      },
+      {
+        "name": "12.json",
+        "sha256": "6830448d7904737e5a21a80ed3753ebeaa93141312a2b112ada606685d20e2a6"
+      },
+      {
+        "name": "13.json",
+        "sha256": "e42afda774b8b01af0cfbf8759353b773e64eed6672ee59900e2c5b99026fbba"
+      },
+      {
+        "name": "14.json",
+        "sha256": "3b116ae9b7c537d02a0456ef6cca804d9dbe5a03c996f10647955eab603df767"
+      },
+      {
+        "name": "15.json",
+        "sha256": "ab82e05a6b24b5560b5838575775ed5dbecdbad55e3f3a55b137110edde1a900"
+      }
+    ],
+    "heldout_sha256": "e801333f288dc935bf1310b2a0d8fe28672658f85feeabaf5a08a32d6ff8205f",
+    "output": "eval-step-0.jsonl",
+    "output_sha256": "5606b54e6782dc0b6092e79ce278c11f80cd20237327f3cc13d2d73aedf696f5",
+    "method": "Native deterministic completion and source Android action/annotation check in source row order. Original and checkpoint checkpoints are the same released-scorer trajectory.",
+    "privacy_changes": "Masked one held-out screenshot text region at runtime; only the runtime PNG hash added to row 3. For row 7, template literals suppressed in the displayed and prepared prompt; generated text and token IDs omitted at both recorded checkpoints. Numerical held-out outcomes retained."
+  },
+  {
+    "source": "area-eval",
+    "groups": [
+      {
+        "name": "00.json",
+        "sha256": "6401c6fd2485dbe76c4a5d119711909ca2787066d5be630c646b92337e527a64"
+      },
+      {
+        "name": "01.json",
+        "sha256": "d26b72a2216a571c71c815999f613f20926555636cc1baf2441deb21423f21a7"
+      },
+      {
+        "name": "02.json",
+        "sha256": "713806dc3fec9f89dac73c4d1ea170dd0d0181e7275e38fe17bb903bb6ce93b9"
+      },
+      {
+        "name": "03.json",
+        "sha256": "6b46c2c5779826e0dfe9c039abbd465eb58162adb472fed7ed14d41682cd4868"
+      },
+      {
+        "name": "04.json",
+        "sha256": "258c3313cb8d1066da1aa070db00a025e86ed137a3cce95bace52d9ef0126b9f"
+      },
+      {
+        "name": "05.json",
+        "sha256": "087f84fb37406a4925619c7500024f599695b876b1704e27e5d6660bc6c51467"
+      },
+      {
+        "name": "06.json",
+        "sha256": "79291b009006d818200f7d2d82b600ab5d6e9adf56ccf551799ff5318f703743"
+      },
+      {
+        "name": "07.json",
+        "sha256": "ad49975ff33f584257b5a5bb359183c54e58c9422816d404604162ecc8a715b9"
+      },
+      {
+        "name": "08.json",
+        "sha256": "64efed3626a6596c7e1b095d44369e29ec3cbe6386bdea616043b246f7229c2e"
+      },
+      {
+        "name": "09.json",
+        "sha256": "8fc3c997368eda5932e093d3053031218811568433b64411637930c938d1401f"
+      },
+      {
+        "name": "10.json",
+        "sha256": "ad4bd332806936eb35b4932f32b150649bd9383c61c7c148cbb39b505555b660"
+      },
+      {
+        "name": "11.json",
+        "sha256": "2aae3f4e5eb0e39a07bc57177742d0c273977f42d6c0a0f68eb259b1b2114303"
+      },
+      {
+        "name": "12.json",
+        "sha256": "87f8ea94617dbb45ef18723a964b55fcb35d09ed04ad5025a1413bd5e77ce8a5"
+      },
+      {
+        "name": "13.json",
+        "sha256": "dbeccf3963002611412330e4b65b1b3d2f30be086860cbe8018216cf572d931e"
+      },
+      {
+        "name": "14.json",
+        "sha256": "6b34b30b6781f5e343166d379cc52dfc7c237c77a395b30a59ad9874e9836bc8"
+      },
+      {
+        "name": "15.json",
+        "sha256": "921ea1365a1788b93ab60a6853343c9736136bff1e860b50c9eb2318a3d50549"
+      }
+    ],
+    "heldout_sha256": "97a7d691f69ab19cb972334769ac0ac931845426444b92b756a8b28cfa491374",
+    "output": "eval-step-3.jsonl",
+    "output_sha256": "fa2c4ebea18629e96e43456367f7112e3aba4d7bd2ca578438b4eceb77ae8a25",
+    "method": "Native deterministic completion and source Android action/annotation check in source row order. Original and checkpoint checkpoints are the same released-scorer trajectory.",
+    "privacy_changes": "Masked one held-out screenshot text region at runtime; only the runtime PNG hash added to row 3. For row 7, template literals suppressed in the displayed and prepared prompt; generated text and token IDs omitted at both recorded checkpoints. Numerical held-out outcomes retained."
+  }
+]
