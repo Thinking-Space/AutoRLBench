@@ -4,7 +4,7 @@ Training a shared-parameter Tanh MLP (256, 256) actor and centralised critic wit
 
 | | |
 | --- | --- |
-| **Author** | Gloria Tan |
+| **Author** | Yuanyuan Tan |
 | **Affiliation** | Independent |
 | **Type** | Algorithm |
 | **Domain** | Robotics |

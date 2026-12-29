@@ -4,7 +4,7 @@ GRPO trains Qwen3-1.7B on catalog lookups, but its frozen reference policy assig
 
 | | |
 | --- | --- |
-| **Author** | ljy2222 |
+| **Author** | Jiaye Lin |
 | **Affiliation** | Tsinghua University |
 | **Type** | Algorithm |
 | **Domain** | Information Retrieval |

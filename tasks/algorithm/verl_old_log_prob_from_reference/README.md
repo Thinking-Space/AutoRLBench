@@ -4,7 +4,7 @@ Training Qwen2.5-0.5B-Instruct with GRPO on GSM8K in verl, the trainer recompute
 
 | | |
 | --- | --- |
-| **Author** | pkulium |
+| **Author** | Ming Liu |
 | **Affiliation** | Iowa State University |
 | **Type** | Algorithm |
 | **Domain** | Math |

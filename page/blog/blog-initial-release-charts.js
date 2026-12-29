@@ -1,4 +1,4 @@
-/* Figures for "AutoRLBench: Initial Release".
+/* Figures and source notes for AutoRLBench v1.0.
  * Leaderboard and Pareto figures bind directly to window.AUTORLBENCH_RESULTS
  * (results-data.js) and window.AUTORLBENCH_RUNS (trace-data.js) so every number
  * matches the live website leaderboard. */
@@ -14,25 +14,75 @@
     };
 
     const MODEL_META = {
-        'Claude-Fable-5.2': { agent: 'Claude Code', logo: 'anthropic' },
-        'Claude-Opus-5.5': { agent: 'Claude Code', logo: 'anthropic' },
-        'Claude-Opus-5.6': { agent: 'Claude Code', logo: 'anthropic' },
-        'Claude-Sonnet-5.6': { agent: 'Claude Code', logo: 'anthropic' },
-        'GLM-5.3': { agent: 'Claude Code', logo: 'glm' },
-        'GLM-5.4': { agent: 'Claude Code', logo: 'glm' },
-        'Kimi-K3.1-Pro': { agent: 'Claude Code', logo: 'kimi' },
-        'Grok-4.7': { agent: 'Grok Build', logo: 'xai' },
-        'Qwen4-Max': { agent: 'Qwen Code', logo: 'qwen' },
-        'MiniMax-M4': { agent: 'Minimax Code', logo: 'minimax' },
-        'GPT-6.2-Astra': { agent: 'Codex', logo: 'openai' },
-        'GPT-6.2-Sol': { agent: 'Codex', logo: 'openai' },
-        'GPT-6.3-Astra': { agent: 'Codex', logo: 'openai' },
-        'DeepSeek-V4.1-Flash-1017': { agent: 'DeepSeek Harness', logo: 'deepseek' },
-        'DeepSeek-V4.1-Flash-1214': { agent: 'DeepSeek Harness', logo: 'deepseek' },
-        'HY4': { agent: 'Claude Code', logo: 'hunyuan' },
-        'Gemini-4-Neon': { agent: 'Antigravity', logo: 'googlegemini' },
-        'Gemini-4-Carbon': { agent: 'Antigravity', logo: 'googlegemini' },
-        'Gemini-Helium': { agent: 'Antigravity', logo: 'googlegemini' }
+        'Claude-Fable-5.2': { agent: 'Claude Code', logo: 'anthropic', short: 'F-5.2', petal: '#E49B80', ring: '#C47356' },
+        'Claude-Opus-5.5': { agent: 'Claude Code', logo: 'anthropic', short: 'O-5.5', petal: '#F0C7B5', ring: '#D49E87' },
+        'Claude-Opus-5.6': { agent: 'Claude Code', logo: 'anthropic', short: 'O-5.6', petal: '#E8B19A', ring: '#C9896E' },
+        'Claude-Sonnet-5.6': { agent: 'Claude Code', logo: 'anthropic', short: 'S-5.6', petal: '#D97C5E', ring: '#B55537' },
+        'GLM-5.3': { agent: 'Claude Code', logo: 'glm', short: 'GLM5.3', petal: '#B4B7CC', ring: '#868AA6' },
+        'GLM-5.4': { agent: 'Claude Code', logo: 'glm', short: 'GLM5.4', petal: '#8A8FB0', ring: '#60668A' },
+        'Kimi-K3.1-Pro': { agent: 'Claude Code', logo: 'kimi', short: 'Kimi', petal: '#A5B68D', ring: '#778C5C' },
+        'Grok-4.7': { agent: 'Grok Build', logo: 'xai', short: 'Grok', petal: '#B5B0A4', ring: '#857F73' },
+        'Qwen4-Max': { agent: 'Qwen Code', logo: 'qwen', short: 'Qwen4', petal: '#9B8DD6', ring: '#7161B5' },
+        'MiniMax-M4': { agent: 'Minimax Code', logo: 'minimax', short: 'MM-M4', petal: '#D989A2', ring: '#B55F7B' },
+        'GPT-6.2-Astra': { agent: 'Codex', logo: 'openai', short: '6.2-A', petal: '#7CA4C7', ring: '#4C79A3' },
+        'GPT-6.2-Sol': { agent: 'Codex', logo: 'openai', short: '6.2-S', petal: '#9EBED9', ring: '#6F95B8' },
+        'GPT-6.3-Astra': { agent: 'Codex', logo: 'openai', short: '6.3-A', petal: '#5886B0', ring: '#2D5E8C' },
+        'DeepSeek-V4.1-Flash-1017': { agent: 'DeepSeek Harness', logo: 'deepseek', short: 'DS-10', petal: '#9BA4DC', ring: '#6F79B8' },
+        'DeepSeek-V4.1-Flash-1214': { agent: 'DeepSeek Harness', logo: 'deepseek', short: 'DS-12', petal: '#6E7BC8', ring: '#4A57A8' },
+        'HY4': { agent: 'Claude Code', logo: 'hunyuan', short: 'HY4', petal: '#6BB8D9', ring: '#3E92B5' },
+        'Gemini-4-Neon': { agent: 'Antigravity', logo: 'googlegemini', short: 'Neon', petal: '#4E9A7A', ring: '#2B7A5A' },
+        'Gemini-4-Carbon': { agent: 'Antigravity', logo: 'googlegemini', short: 'Carb', petal: '#78B79A', ring: '#458F6D' },
+        'Gemini-Helium': { agent: 'Antigravity', logo: 'googlegemini', short: 'Hel', petal: '#A1CEB7', ring: '#6CA688' }
+    };
+
+    // Analysis aggregates synced to latest-results.json and the 510 published traces.
+    const ANALYSIS_DATA = {
+        // False-healthy verdicts among failed public Issue runs (283 total, 48 false-healthy = 17.0%).
+        falseHealthy: [
+            ['GPT-6.2-Astra', 8, 17],
+            ['GPT-6.3-Astra', 6, 16],
+            ['GPT-6.2-Sol', 5, 17],
+            ['Qwen4-Max', 6, 21],
+            ['GLM-5.3', 6, 22],
+            ['Gemini-4-Neon', 2, 9],
+            ['GLM-5.4', 4, 20],
+            ['HY4', 4, 21],
+            ['Claude-Opus-5.5', 3, 19],
+            ['Claude-Fable-5.2', 2, 17],
+            ['MiniMax-M4', 1, 22],
+            ['Grok-4.7', 1, 22],
+            ['DeepSeek-V4.1-Flash-1214', 0, 21],
+            ['DeepSeek-V4.1-Flash-1017', 0, 17],
+            ['Kimi-K3.1-Pro', 0, 22]
+        ],
+        // Top-10 pairwise co-solve matrix across 94 tracked evaluations (70 Issue + 24 Solution).
+        chordModels: [
+            'Gemini-4-Neon', 'GPT-6.3-Astra', 'GPT-6.2-Astra', 'Gemini-4-Carbon',
+            'GPT-6.2-Sol', 'Claude-Sonnet-5.6', 'Gemini-Helium', 'Claude-Opus-5.6',
+            'Claude-Fable-5.2', 'DeepSeek-V4.1-Flash-1214'
+        ],
+        chordSolved: [53, 32, 24, 18, 15, 7, 17, 8, 12, 5],
+        chordUnique: [10, 0, 3, 1, 1, 1, 1, 0, 1, 0],
+        chordMatrix: [
+            [53, 27, 17, 14, 11, 4, 13, 6, 11, 4],
+            [27, 32, 17, 8, 11, 5, 8, 5, 7, 3],
+            [17, 17, 24, 6, 9, 4, 6, 4, 4, 2],
+            [14, 8, 6, 18, 4, 0, 2, 1, 3, 2],
+            [11, 11, 9, 4, 15, 4, 5, 3, 2, 2],
+            [4, 5, 4, 0, 4, 7, 3, 4, 1, 2],
+            [13, 8, 6, 2, 5, 3, 17, 2, 3, 1],
+            [6, 5, 4, 1, 3, 4, 2, 8, 2, 1],
+            [11, 7, 4, 3, 2, 1, 3, 2, 12, 1],
+            [4, 3, 2, 2, 2, 2, 1, 1, 1, 5]
+        ],
+        oracleSteps: [
+            { label: 'Gemini-4-Neon (#1)', val: 53, color: '#4E9A7A' },
+            { label: 'Neon + GPT-6.2-Astra', val: 60, color: '#5886B0' },
+            { label: 'Top 3 union', val: 63, color: '#7CA4C7' },
+            { label: 'Top 5 union', val: 67, color: '#D97C5E' },
+            { label: 'All 19 union', val: 75, color: '#1F5689' },
+            { label: 'Unsolved by all 19', val: 19, color: '#8F243B' }
+        ]
     };
 
     const MODEL_ORGS = {
@@ -48,105 +98,54 @@
         hunyuan: { name: 'Tencent Hunyuan', color: '#00A3E0' }
     };
 
-    /* Aggregate benchmark composition across all 53 tasks (23 public + 30 held-out)
-       and multi-round avg@3 category pass rates across all 51 Issue tasks and
-       17 Solution tasks (all recorded rounds averaged per task-model pair). */
+    // Release snapshot, 29 Dec 2026. The same case can appear in both tracks.
     const BENCHMARK_DATA = {
-        categoriesCount: [
-            ['Algorithm', 20],
-            ['Infrastructure', 16],
-            ['Configuration', 5],
-            ['Environment', 5],
-            ['Reward', 5],
-            ['Data', 2]
+        // Category, distinct cases, Issue tasks, Solution tasks (evaluation sheet labels).
+        categories: [
+            ['Configuration', 5, 5, 0],
+            ['Reward', 5, 4, 2],
+            ['Data', 4, 4, 2],
+            ['Environment', 5, 4, 2],
+            ['Algorithm', 29, 29, 10],
+            ['Infrastructure', 26, 26, 9]
         ],
         domainsCount: [
-            ['Math & Logic', 30],
-            ['Agentic & Tool Use', 8],
-            ['Robotics', 4],
+            ['Math & Logic', 38],
+            ['Agentic & Tool Use', 12],
+            ['Robotics', 9],
+            ['Code & SQL', 6],
             ['CUA / GUI', 4],
-            ['Code & SQL', 4],
             ['Multi-Agent', 2],
-            ['Medical QA', 1]
+            ['Question Answering', 2],
+            ['Alignment', 1]
         ],
-        contributions: { received: 297, kept: 53 },
+        contributions: { received: 339, kept: 74 },
         splits: [
-            { label: 'Issue (51)', publicCount: 22, heldoutCount: 29 },
-            { label: 'Solution (17)', publicCount: 12, heldoutCount: 5 }
+            { label: 'Issue (72)', publicCount: 22, heldoutCount: 50 },
+            { label: 'Solution (25)', publicCount: 12, heldoutCount: 13 }
         ],
+        // [Issue, Solution] avg@3 percentages in category order, skipping missing rounds per task.
         categoryPassRates: {
-            all: [
-                ['Configuration', 11.8, null, 5, 0],
-                ['Reward', 4.3, 6.9, 4, 2],
-                ['Data', 14.9, 0.0, 2, 1],
-                ['Environment', 18.4, 17.1, 4, 2],
-                ['Algorithm', 11.8, 10.3, 20, 5],
-                ['Infrastructure', 11.3, 17.4, 16, 7]
-            ],
-            'Gemini-4-Neon': [
-                ['Configuration', 80.0, null, 5, 0],
-                ['Reward', 0.0, 0.0, 4, 2],
-                ['Data', 33.3, 0.0, 2, 1],
-                ['Environment', 75.0, 75.0, 4, 2],
-                ['Algorithm', 58.3, 10.0, 20, 5],
-                ['Infrastructure', 70.8, 57.1, 16, 7]
-            ],
-            'GPT-6.3-Astra': [
-                ['Configuration', 13.3, null, 5, 0],
-                ['Reward', 0.0, 50.0, 4, 2],
-                ['Data', 66.7, 0.0, 2, 1],
-                ['Environment', 50.0, 50.0, 4, 2],
-                ['Algorithm', 28.3, 30.0, 20, 5],
-                ['Infrastructure', 39.6, 28.6, 16, 7]
-            ],
-            'Gemini-4-Carbon': [
-                ['Configuration', 20.0, null, 5, 0],
-                ['Reward', 0.0, 0.0, 4, 2],
-                ['Data', 33.3, 0.0, 2, 1],
-                ['Environment', 33.3, 50.0, 4, 2],
-                ['Algorithm', 28.3, 0.0, 20, 5],
-                ['Infrastructure', 31.2, 35.7, 16, 7]
-            ],
-            'Gemini-Helium': [
-                ['Configuration', 0.0, null, 5, 0],
-                ['Reward', 0.0, 0.0, 4, 2],
-                ['Data', 50.0, 0.0, 2, 1],
-                ['Environment', 0.0, 0.0, 4, 2],
-                ['Algorithm', 22.5, 40.0, 20, 5],
-                ['Infrastructure', 18.8, 14.3, 16, 7]
-            ],
-            'GPT-6.2-Astra': [
-                ['Configuration', 33.3, null, 5, 0],
-                ['Reward', 50.0, 0.0, 4, 2],
-                ['Data', 16.7, 0.0, 2, 1],
-                ['Environment', 41.7, 50.0, 4, 2],
-                ['Algorithm', 16.7, 10.0, 20, 5],
-                ['Infrastructure', 20.8, 14.3, 16, 7]
-            ],
-            'GPT-6.2-Sol': [
-                ['Configuration', 13.3, null, 5, 0],
-                ['Reward', 25.0, 50.0, 4, 2],
-                ['Data', 16.7, 0.0, 2, 1],
-                ['Environment', 25.0, 25.0, 4, 2],
-                ['Algorithm', 15.0, 20.0, 20, 5],
-                ['Infrastructure', 8.3, 21.4, 16, 7]
-            ],
-            'DeepSeek-V4.1-Flash-1214': [
-                ['Configuration', 0.0, null, 5, 0],
-                ['Reward', 0.0, 25.0, 4, 2],
-                ['Data', 0.0, 0.0, 2, 1],
-                ['Environment', 16.7, 0.0, 4, 2],
-                ['Algorithm', 13.3, 0.0, 20, 5],
-                ['Infrastructure', 0.0, 35.7, 16, 7]
-            ],
-            'Claude-Opus-5.6': [
-                ['Configuration', 0.0, null, 4, 0],
-                ['Reward', 0.0, 0.0, 1, 1],
-                ['Data', 0.0, 0.0, 2, 1],
-                ['Environment', 25.0, 0.0, 4, 2],
-                ['Algorithm', 5.0, 25.0, 20, 4],
-                ['Infrastructure', 6.7, 8.3, 15, 6]
-            ]
+            all: [[11.2, null], [3.5, 12.3], [10.1, 0.0], [17.1, 15.8], [12.0, 16.3], [9.8, 13.3]],
+            'Gemini-4-Neon': [[66.7, null], [0.0, 0.0], [29.2, 0.0], [75.0, 66.7], [55.2, 50.0], [66.7, 40.7]],
+            'GPT-6.3-Astra': [[13.3, null], [16.7, 50.0], [33.3, 0.0], [41.7, 50.0], [26.4, 40.0], [33.3, 14.8]],
+            'GPT-6.2-Astra': [[33.3, null], [33.3, 0.0], [8.3, 0.0], [33.3, 33.3], [19.5, 36.7], [16.7, 11.1]],
+            'Gemini-4-Carbon': [[20.0, null], [0.0, 0.0], [29.2, 0.0], [33.3, 33.3], [23.0, 23.3], [20.5, 20.4]],
+            'GPT-6.2-Sol': [[13.3, null], [16.7, 33.3], [8.3, 0.0], [25.0, 33.3], [9.2, 20.0], [6.4, 11.1]],
+            'Claude-Sonnet-5.6': [[13.3, null], [0.0, 50.0], [0.0, 0.0], [25.0, 16.7], [13.8, 15.0], [2.6, 18.5]],
+            'Gemini-Helium': [[0.0, null], [0.0, 0.0], [16.7, 0.0], [0.0, 0.0], [20.7, 26.7], [11.5, 7.4]],
+            'Claude-Opus-5.6': [[0.0, null], [0.0, 33.3], [8.3, 0.0], [8.3, 0.0], [9.2, 23.3], [6.4, 9.3]],
+            'Claude-Fable-5.2': [[6.7, null], [0.0, 0.0], [0.0, 0.0], [25.0, 0.0], [10.3, 16.7], [9.0, 14.8]],
+            'DeepSeek-V4.1-Flash-1214': [[0.0, null], [0.0, 50.0], [0.0, 0.0], [16.7, 0.0], [11.5, 3.3], [4.5, 18.5]],
+            'Claude-Opus-5.5': [[6.7, null], [0.0, 0.0], [25.0, 0.0], [16.7, 16.7], [9.2, 16.7], [1.3, 9.3]],
+            'GLM-5.4': [[0.0, null], [0.0, 0.0], [0.0, 0.0], [16.7, 16.7], [4.6, 3.3], [1.3, 22.2]],
+            'DeepSeek-V4.1-Flash-1017': [[6.7, null], [0.0, 0.0], [16.7, 0.0], [0.0, 16.7], [3.4, 6.7], [3.8, 7.4]],
+            'MiniMax-M4': [[0.0, null], [0.0, 0.0], [8.3, 0.0], [0.0, 0.0], [4.6, 11.7], [0.0, 9.3]],
+            'HY4': [[0.0, null], [0.0, 0.0], [8.3, 0.0], [8.3, 0.0], [0.0, 3.3], [1.3, 18.5]],
+            'Qwen4-Max': [[6.7, null], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [3.4, 6.7], [0.0, 3.7]],
+            'GLM-5.3': [[0.0, null], [0.0, 16.7], [0.0, 0.0], [0.0, 0.0], [0.0, 3.3], [0.0, 7.4]],
+            'Grok-4.7': [[26.7, null], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [3.4, 0.0], [0.0, 3.7]],
+            'Kimi-K3.1-Pro': [[0.0, null], [0.0, 0.0], [0.0, 0.0], [0.0, 16.7], [0.0, 3.3], [1.3, 3.7]]
         }
     };
 
@@ -312,10 +311,11 @@
     function renderLeaderboard(el) {
         const allRows = getLeaderboardRows();
         if (!allRows.length) return;
+        const { issue_tasks, solution_tasks } = window.AUTORLBENCH_RESULTS.metadata;
         const modes = [
             { key: 'overall', label: 'Overall', field: 'overall', seField: 'overall_se', max: 60, subtitle: 'Overall avg@3 = (Issue + Solution) / 2' },
-            { key: 'issue', label: 'Issue (51)', field: 'issue', seField: 'issue_se', max: 70, subtitle: 'Issue avg@3 across 51 tasks' },
-            { key: 'solution', label: 'Solution (17)', field: 'solution', seField: 'solution_se', max: 50, subtitle: 'Solution avg@3 across 17 tasks' }
+            { key: 'issue', label: `Issue (${issue_tasks})`, field: 'issue', seField: 'issue_se', max: 70, subtitle: `Issue avg@3 across ${issue_tasks} tasks` },
+            { key: 'solution', label: `Solution (${solution_tasks})`, field: 'solution', seField: 'solution_se', max: 60, subtitle: `Solution avg@3 across ${solution_tasks} tasks` }
         ];
         let active = 'overall';
 
@@ -364,9 +364,7 @@
             const barW = Math.min(step * 0.58, 36);
 
             const svg = make(el, W, H, `AutoRLBench leaderboard (${mode.label})`);
-            const ticks = mode.max === 70 ? [0, 10, 20, 30, 40, 50, 60, 70]
-                : mode.max === 50 ? [0, 10, 20, 30, 40, 50]
-                : [0, 10, 20, 30, 40, 50, 60];
+            const ticks = Array.from({ length: mode.max / 10 + 1 }, (_, i) => i * 10);
             ticks.forEach(t => {
                 svgEl('line', { x1: x0, y1: y(t), x2: x1, y2: y(t), class: 'chart-grid' }, svg);
                 text(svg, x0 - 10, y(t) + 4, `${t}%`, 'chart-axis', { 'text-anchor': 'end' });
@@ -470,11 +468,12 @@
         draw(false);
     }
 
-    /* Fig. 2 — Benchmark composition: Categories (pie), Domains (pie), Curation (297->53) & side-by-side Issue/Solution splits. */
+    /* Fig. 2 — Task composition, curation and public vs. held-out splits. */
     function renderComposition(el) {
-        const svg = make(el, 1000, 412, 'AutoRLBench task composition: categories, domains, 297 contributions curated to 53 tasks, and side-by-side Issue and Solution public vs. held-out splits');
+        const { received, kept } = BENCHMARK_DATA.contributions;
+        const svg = make(el, 1000, 412, `AutoRLBench task composition: categories, domains, ${received} contributions curated to ${kept} tasks, and side-by-side Issue and Solution public vs. held-out splits`);
         const catColors = ['#104680', '#317CB7', '#6DADD1', '#F6B293', '#DC6D57', '#6D011F'];
-        const domColors = ['#104680', '#317CB7', '#6DADD1', '#B6D7E8', '#F6B293', '#DC6D57', '#6D011F'];
+        const domColors = ['#104680', '#317CB7', '#6DADD1', '#B6D7E8', '#F6B293', '#DC6D57', '#AD383B', '#6D011F'];
 
         const drawPiePanel = (title, items, colors, cx, cy, r, legendX, legendY, cols, idx) => {
             text(svg, cx, 28, title, 'chart-title', { 'text-anchor': 'middle', 'font-size': '19px' });
@@ -505,15 +504,15 @@
             });
         };
 
-        drawPiePanel('(a) Failure Categories (53)', BENCHMARK_DATA.categoriesCount, catColors, 160, 152, 90, 28, 288, 2, 0);
-        drawPiePanel('(b) Application Domains (53)', BENCHMARK_DATA.domainsCount, domColors, 486, 152, 90, 348, 288, 2, 1);
+        const categories = BENCHMARK_DATA.categories.slice().sort((a, b) => b[1] - a[1]);
+        drawPiePanel(`(a) Failure Categories`, categories, catColors, 160, 152, 90, 28, 288, 2, 0);
+        drawPiePanel(`(b) Application Domains`, BENCHMARK_DATA.domainsCount, domColors, 486, 152, 90, 348, 288, 2, 1);
 
-        // (c) Curation (297 -> 53) + Side-by-side Issue & Solution public vs. held-out bars
+        // (c) Curation and track splits
         const sx = 674, sw = 304;
-        text(svg, sx + sw / 2, 28, '(c) Curation & Splits', 'chart-title', { 'text-anchor': 'middle', 'font-size': '19px' });
+        text(svg, sx + sw / 2, 28, '(c) Task Collection', 'chart-title', { 'text-anchor': 'middle', 'font-size': '19px' });
 
-        // Top block: 297 contributions received -> 53 kept
-        const { received, kept } = BENCHMARK_DATA.contributions;
+        // Top block: community contributions
         const pctKept = ((kept / received) * 100).toFixed(1);
         text(svg, sx, 62, 'Community contributions', 'chart-label', { 'font-weight': '600', fill: C.ink, 'font-size': '12.5px' });
         const fullBarW = 248;
@@ -530,10 +529,10 @@
 
         svgEl('line', { x1: sx, y1: 142, x2: sx + sw, y2: 142, stroke: C.grid, 'stroke-width': 1 }, svg);
 
-        // Bottom block: Issue (51) and Solution (17) Public vs. Held-out side-by-side
+        // Bottom block: public and held-out counts by track
         text(svg, sx, 164, 'Public vs. Held-out by track', 'chart-label', { 'font-weight': '600', fill: C.ink, 'font-size': '12.5px' });
-        const gx0 = sx + 28, gx1 = sx + sw - 4, yTop = 192, yBase = 304, gh = yBase - yTop, maxY = 32;
-        [0, 10, 20, 30].forEach(t => {
+        const gx0 = sx + 28, gx1 = sx + sw - 4, yTop = 192, yBase = 304, gh = yBase - yTop, maxY = 60;
+        [0, 20, 40, 60].forEach(t => {
             const yy = yBase - (t / maxY) * gh;
             svgEl('line', { x1: gx0, y1: yy, x2: gx1, y2: yy, class: 'chart-grid' }, svg);
             text(svg, gx0 - 6, yy + 3.5, String(t), 'chart-axis', { 'text-anchor': 'end', 'font-size': '10.5px' });
@@ -563,7 +562,7 @@
         svgEl('rect', { x: sx, y: 350, width: 10, height: 10, rx: 2, fill: C.navy }, svg);
         text(svg, sx + 15, 359, 'Public (23 total)', 'chart-pie-label', { 'font-size': '11px' });
         svgEl('rect', { x: sx + 132, y: 350, width: 10, height: 10, rx: 2, fill: C.peach }, svg);
-        text(svg, sx + 147, 359, 'Held-out (30 total)', 'chart-pie-label', { 'font-size': '11px' });
+        text(svg, sx + 147, 359, 'Held-out (51 total)', 'chart-pie-label', { 'font-size': '11px' });
     }
 
     /* Fig. 3 — Three-stage containerized evaluation pipeline (Prepare -> Execution -> Verifier). */
@@ -587,12 +586,12 @@
             {
                 x: 586, y: 32, w: 390, h: 130, tag: 'STAGE 03A · ISSUE VERIFIER', title: 'Issue Judge',
                 fill: '#f4f7f9', stroke: '#243447', accent: '#243447',
-                lines: ['3-vote structured check: verdict + required entities +', 'underlying mechanisms (no GPU rerun needed).']
+                lines: ['Checks the verdict, faulty components, and causal', 'mechanisms against the hidden reference.']
             },
             {
                 x: 586, y: 180, w: 390, h: 130, tag: 'STAGE 03B · SOLUTION VERIFIER', title: 'Clean Rerun & Metric Grading',
                 fill: '#f9f3f3', stroke: '#9a4038', accent: '#9a4038',
-                lines: ['Relaunches full RL training and grades validation & training', 'metrics against thresholds calibrated on the reference fix.']
+                lines: ['Reruns the original experiment and checks the new', 'metrics against preset thresholds.']
             }
         ];
 
@@ -617,105 +616,60 @@
         animatePath(a3, 320);
     }
 
-    /* Fig. 4 — Per-category Issue vs. Solution pass rates with model selector. */
-    function renderCategoryBars(el, selected = 'all') {
-        const options = [
-            ['all', 'All 19 Models (avg)'],
-            ['Gemini-4-Neon', 'Gemini-4-Neon'],
-            ['GPT-6.3-Astra', 'GPT-6.3-Astra'],
-            ['Gemini-4-Carbon', 'Gemini-4-Carbon'],
-            ['Gemini-Helium', 'Gemini-Helium'],
-            ['GPT-6.2-Astra', 'GPT-6.2-Astra'],
-            ['GPT-6.2-Sol', 'GPT-6.2-Sol'],
-            ['DeepSeek-V4.1-Flash-1214', 'DeepSeek-V4.1-Flash-1214'],
-            ['Claude-Opus-5.6', 'Claude-Opus-5.6']
-        ];
-
-        let controls = el.querySelector('.chart-controls');
-        if (!controls) {
-            controls = document.createElement('div');
-            controls.className = 'chart-controls';
-            const lbl = document.createElement('span');
-            lbl.className = 'chart-control-label';
-            lbl.textContent = 'Model:';
-            const sel = document.createElement('select');
-            sel.className = 'chart-select';
-            sel.setAttribute('aria-label', 'Select model for category pass rates');
-            options.forEach(([v, n]) => {
-                const opt = document.createElement('option');
-                opt.value = v;
-                opt.textContent = n;
-                sel.appendChild(opt);
-            });
-            sel.onchange = () => {
-                renderCategoryBars(el, sel.value);
-                if (!REDUCE && el.classList.contains('is-visible')) {
-                    el.classList.add('is-reset');
-                    el.classList.remove('is-visible');
-                    void el.offsetWidth;
-                    el.classList.remove('is-reset');
-                    requestAnimationFrame(() => el.classList.add('is-visible'));
-                }
-            };
-            controls.append(lbl, sel);
-            el.prepend(controls);
-        }
-        controls.querySelector('select').value = selected;
-
-        const rows = BENCHMARK_DATA.categoryPassRates[selected] || BENCHMARK_DATA.categoryPassRates.all;
-        const title = selected === 'all' ? 'Pass rate by failure category · 19-Model Average' : `Pass rate by failure category · ${selected}`;
-        const svg = make(el, 960, 420, title);
-        addTitle(svg, title, 56, 30);
-
-        // Legend at top right
-        svgEl('rect', { x: 726, y: 18, width: 12, height: 12, rx: 2, fill: C.navy }, svg);
-        text(svg, 744, 28, 'Issue', 'chart-legend-text');
-        svgEl('rect', { x: 816, y: 18, width: 12, height: 12, rx: 2, fill: C.red }, svg);
-        text(svg, 834, 28, 'Solution', 'chart-legend-text');
-
-        const x = 58, y = 62, w = 860, h = 266, max = 100;
-        [0, 25, 50, 75, 100].forEach(tick => {
-            const yy = y + h - (tick / max) * h;
-            svgEl('line', { x1: x, y1: yy, x2: x + w, y2: yy, class: 'chart-grid' }, svg);
-            text(svg, x - 10, yy + 4, `${tick}%`, 'chart-axis', { 'text-anchor': 'end' });
-        });
-        svgEl('line', { x1: x, y1: y + h, x2: x + w, y2: y + h, class: 'chart-axis-line' }, svg);
-
-        const step = w / rows.length, groupW = step * 0.68, bw = groupW * 0.4, gap = groupW * 0.14;
-        rows.forEach(([cat, diag, rep, issueN, solN], i) => {
-            const cx = x + i * step + step / 2;
-            [diag, rep].forEach((val, j) => {
-                const bx = cx - groupW / 2 + j * (bw + gap);
-                if (val === null) {
-                    text(svg, bx + bw / 2, y + h - 10, '—', 'chart-axis', { 'text-anchor': 'middle', fill: '#98a3ab' });
-                    return;
-                }
-                const bh = val > 0 ? Math.max((val / max) * h, 4) : 2;
-                const by = y + h - bh;
-                const bar = svgEl('rect', {
-                    x: bx, y: by, width: bw, height: bh, rx: 2.5,
-                    fill: j ? C.red : C.navy, opacity: val > 0 ? 1 : 0.25, class: 'chart-bar'
-                }, svg);
-                animateMark(bar, i * 80 + j * 60, 'rise');
-                text(svg, bx + bw / 2, by - 8, `${val.toFixed(1)}%`, 'chart-value', { 'text-anchor': 'middle', 'font-size': '12.5px' });
-            });
-            text(svg, cx, y + h + 28, cat, 'chart-x-label', { 'text-anchor': 'middle', 'font-weight': '600' });
-            text(svg, cx, y + h + 47, `${issueN} Issue · ${solN} Sol`, 'chart-axis', { 'text-anchor': 'middle', 'font-size': '11.5px', fill: C.muted });
-        });
+    let logoClipSeq = 0;
+    function drawLogoBadge(svg, defs, cx, cy, r, logoKey, ringColor, extraAttrs = {}) {
+        const g = svgEl('g', extraAttrs, svg);
+        svgEl('circle', { cx, cy, r, fill: '#ffffff', stroke: ringColor, 'stroke-width': 1.8 }, g);
+        const cid = `rel-logo-clip-${++logoClipSeq}`;
+        const cp = svgEl('clipPath', { id: cid }, defs);
+        svgEl('circle', { cx, cy, r: Math.max(2, r - 2.1) }, cp);
+        const sz = Math.max(4, (r - 2.3) * 2);
+        svgEl('image', {
+            x: cx - sz / 2, y: cy - sz / 2, width: sz, height: sz,
+            href: `../images/logos/${logoKey}.png`, preserveAspectRatio: 'xMidYMid meet',
+            'clip-path': `url(#${cid})`
+        }, g);
+        return g;
     }
 
-    /* Fig. 5 — Pareto Frontier (Pass Rate vs. Average Wall-Clock Time, log scale). */
-    function renderPareto(el) {
-        const allRows = getLeaderboardRows();
-        const times = getTrajectoryTimes();
-        if (!allRows.length) return;
+    function getTraceStatsByModel() {
+        const runs = (window.AUTORLBENCH_RUNS || []).concat(window.AUTORLBENCH_RETRY_RUNS || []);
+        const acc = {};
+        runs.forEach(r => {
+            if (!r.model) return;
+            const e = acc[r.model] || (acc[r.model] = { iSteps: [], sSteps: [], pMin: [], fMin: [], allSteps: [] });
+            if (r.steps > 0) {
+                e.allSteps.push(r.steps);
+                if (r.level === 'issue') e.iSteps.push(r.steps);
+                else if (r.level === 'solution') e.sSteps.push(r.steps);
+            }
+            if (r.durationMs > 0) {
+                const mins = r.durationMs / 60000;
+                if (r.passed) e.pMin.push(mins);
+                else e.fMin.push(mins);
+            }
+        });
+        const avg = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+        const out = {};
+        Object.entries(acc).forEach(([model, e]) => {
+            out[model] = {
+                steps: avg(e.allSteps),
+                stepsI: avg(e.iSteps),
+                stepsS: avg(e.sSteps),
+                passMin: avg(e.pMin),
+                failMin: avg(e.fMin)
+            };
+        });
+        return out;
+    }
 
+    /* Analysis Fig. A — Paired Issue/Solution outcomes (1,164) & steps by track. */
+    function renderDivergence(el) {
         const modes = [
-            { key: 'overall', label: 'Overall Pass', field: 'overall', axis: 'overall pass rate' },
-            { key: 'issue', label: 'Issue Pass', field: 'issue', axis: 'issue pass rate' },
-            { key: 'solution', label: 'Solution Pass', field: 'solution', axis: 'solution pass rate' }
+            { key: 'flow', label: 'Issue/Solution scores' },
+            { key: 'effort', label: 'Steps by track' }
         ];
-        let active = 'overall';
+        let active = 'flow';
 
         let bar = el.querySelector('.release-chart-tabs');
         if (!bar) {
@@ -726,9 +680,7 @@
         bar.textContent = '';
         const group = document.createElement('div');
         group.className = 'release-tab-group';
-        const countEl = document.createElement('span');
-        countEl.className = 'release-tab-meta';
-        bar.append(group, countEl);
+        bar.append(group);
 
         const buttons = {};
         modes.forEach(m => {
@@ -740,257 +692,727 @@
                 if (active === m.key) return;
                 active = m.key;
                 Object.entries(buttons).forEach(([k, b]) => b.classList.toggle('is-active', k === active));
-                draw(true);
+                draw();
             });
             buttons[m.key] = btn;
             group.appendChild(btn);
         });
 
-        function draw(reanimate) {
+        function draw() {
             hideTip(el);
-            const mode = modes.find(m => m.key === active);
-            const points = allRows
-                .map(row => times[row.model] ? { row, value: row[mode.field], time: times[row.model] } : null)
-                .filter(Boolean);
-            countEl.textContent = `Models with trace timings (${points.length}/${allRows.length})`;
+            if (active === 'flow') {
+                const W = 920, H = 282;
+                const svg = make(el, W, H, 'Paired Issue and Solution outcomes across 1,164 matched runs');
+                const defs = svgEl('defs', {}, svg);
+                const xL = 200, xR = 696, wNode = 20;
 
-            const W = 1000, H = 550;
-            const plotLeft = 68, plotRight = 972, plotTop = 28, plotBottom = 456;
-            const plotW = plotRight - plotLeft, plotH = plotBottom - plotTop;
-            const maxScore = mode.key === 'issue' ? 70 : mode.key === 'solution' ? 50 : 60;
-            const xTicks = [
-                { time: 160, x: plotLeft },
-                { time: 80, x: plotLeft + plotW * 0.24 },
-                { time: 40, x: plotLeft + plotW * 0.48 },
-                { time: 20, x: plotLeft + plotW * 0.74 },
-                { time: 8, x: plotRight }
-            ];
-            const xTime = minutes => {
-                const t = Math.min(Math.max(minutes, 8), 160);
-                for (let i = 0; i < xTicks.length - 1; i++) {
-                    const l = xTicks[i], r = xTicks[i + 1];
-                    if (t <= l.time && t >= r.time) {
-                        const frac = (Math.log(l.time) - Math.log(t)) / (Math.log(l.time) - Math.log(r.time));
-                        return l.x + frac * (r.x - l.x);
-                    }
-                }
-                return t >= 160 ? xTicks[0].x : xTicks[xTicks.length - 1].x;
-            };
-            const yScore = val => plotBottom - (Math.max(0, Math.min(val, maxScore)) / maxScore) * plotH;
+                text(svg, xL + wNode / 2, 22, 'Issue', 'chart-x-label', { 'text-anchor': 'middle', 'font-weight': '700', fill: C.ink });
+                text(svg, xR + wNode / 2, 22, 'Solution', 'chart-x-label', { 'text-anchor': 'middle', 'font-weight': '700', fill: C.ink });
 
-            const svg = make(el, W, H, `Pareto frontier: ${mode.axis} vs. average agent wall-clock time`);
-            for (let t = 0; t <= maxScore; t += 10) {
-                svgEl('line', { x1: plotLeft, y1: yScore(t), x2: plotRight, y2: yScore(t), class: 'chart-grid' }, svg);
-                text(svg, plotLeft - 10, yScore(t) + 4, `${t}%`, 'chart-axis', { 'text-anchor': 'end' });
+                const yTop = 38, hPP = 44, hPM = 60, hMP = 70, hMM = 46, gap = 16;
+                const lPassY = yTop, lPassH = hPP + hPM;
+                const lFailY = lPassY + lPassH + gap, lFailH = hMP + hMM;
+                const rPassY = yTop, rPassH = hPP + hMP;
+                const rFailY = rPassY + rPassH + gap, rFailH = hPM + hMM;
+
+                const bands = [
+                    { ly0: lPassY, ly1: lPassY + hPP, ry0: rPassY, ry1: rPassY + hPP, c1: '#4E9A7A', c2: '#4E9A7A', op: 0.72, tip: ['Both pass', '3.7% of 1,164 matched pairs'] },
+                    { ly0: lPassY + hPP, ly1: lPassY + lPassH, ry0: rFailY, ry1: rFailY + hPM, c1: '#D97C5E', c2: '#CF6552', op: 0.64, tip: ['Issue only', '5.4% of pairs (59% of Issue passes)'] },
+                    { ly0: lFailY, ly1: lFailY + hMP, ry0: rPassY + hPP, ry1: rPassY + rPassH, c1: '#5886B0', c2: '#3E82B8', op: 0.68, tip: ['Solution only', '9.9% of pairs (73% of Solution passes)'] },
+                    { ly0: lFailY + hMP, ly1: lFailY + lFailH, ry0: rFailY + hPM, ry1: rFailY + rFailH, c1: '#9aa7b0', c2: '#9aa7b0', op: 0.24, tip: ['Neither passes', '81.0% of matched pairs'] }
+                ];
+
+                const ribbons = [];
+                bands.forEach((b, idx) => {
+                    const gid = `div-g-${idx}`;
+                    const lg = svgEl('linearGradient', { id: gid, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, defs);
+                    svgEl('stop', { offset: '0%', 'stop-color': b.c1 }, lg);
+                    svgEl('stop', { offset: '100%', 'stop-color': b.c2 }, lg);
+                    const mx = (xL + wNode + xR) / 2;
+                    const d = `M ${xL + wNode} ${b.ly0} C ${mx} ${b.ly0}, ${mx} ${b.ry0}, ${xR} ${b.ry0} L ${xR} ${b.ry1} C ${mx} ${b.ry1}, ${mx} ${b.ly1}, ${xL + wNode} ${b.ly1} Z`;
+                    const p = svgEl('path', { d, fill: `url(#${gid})`, opacity: b.op, style: 'transition: opacity .15s ease; cursor: default;' }, svg);
+                    p.dataset.baseOp = String(b.op);
+                    ribbons.push(p);
+                    const onMove = ev => {
+                        ribbons.forEach(r => { r.style.opacity = r === p ? '0.92' : '0.12'; });
+                        showTip(el, b.tip, ev);
+                    };
+                    p.addEventListener('mouseenter', onMove);
+                    p.addEventListener('mousemove', onMove);
+                    p.addEventListener('mouseleave', () => {
+                        ribbons.forEach(r => { r.style.opacity = r.dataset.baseOp; });
+                        hideTip(el);
+                    });
+                });
+
+                text(svg, (xL + wNode + xR) / 2, yTop + 26, 'Both pass · 3.7%', 'chart-value', { 'text-anchor': 'middle', fill: '#fff', 'font-weight': '700', style: 'pointer-events:none;' });
+                text(svg, xL + wNode + 90, lPassY + hPP + 34, 'Issue only · 5.4%', 'chart-value', { 'text-anchor': 'start', fill: C.ink, 'font-weight': '600', style: 'pointer-events:none;' });
+                text(svg, xR - 90, rPassY + hPP + 38, 'Solution only · 9.9%', 'chart-value', { 'text-anchor': 'end', fill: C.ink, 'font-weight': '600', style: 'pointer-events:none;' });
+                text(svg, (xL + wNode + xR) / 2, lFailY + hMP + 27, 'Neither · 81.0%', 'chart-axis', { 'text-anchor': 'middle', style: 'pointer-events:none;' });
+
+                svgEl('rect', { x: xL, y: lPassY, width: wNode, height: lPassH, rx: 3.5, fill: '#4E9A7A' }, svg);
+                text(svg, xL - 12, lPassY + lPassH / 2 - 3, 'Pass', 'chart-value', { 'text-anchor': 'end', 'font-weight': '700' });
+                text(svg, xL - 12, lPassY + lPassH / 2 + 13, '9.1%', 'chart-axis', { 'text-anchor': 'end' });
+
+                svgEl('rect', { x: xL, y: lFailY, width: wNode, height: lFailH, rx: 3.5, fill: '#8b97a2' }, svg);
+                text(svg, xL - 12, lFailY + lFailH / 2 - 3, 'Fail', 'chart-value', { 'text-anchor': 'end', 'font-weight': '700' });
+                text(svg, xL - 12, lFailY + lFailH / 2 + 13, '90.9%', 'chart-axis', { 'text-anchor': 'end' });
+
+                svgEl('rect', { x: xR, y: rPassY, width: wNode, height: rPassH, rx: 3.5, fill: '#3E82B8' }, svg);
+                text(svg, xR + wNode + 12, rPassY + rPassH / 2 - 3, 'Pass', 'chart-value', { 'text-anchor': 'start', 'font-weight': '700' });
+                text(svg, xR + wNode + 12, rPassY + rPassH / 2 + 13, '13.6%', 'chart-axis', { 'text-anchor': 'start' });
+
+                svgEl('rect', { x: xR, y: rFailY, width: wNode, height: rFailH, rx: 3.5, fill: '#CF6552' }, svg);
+                text(svg, xR + wNode + 12, rFailY + rFailH / 2 - 3, 'Fail', 'chart-value', { 'text-anchor': 'start', 'font-weight': '700' });
+                text(svg, xR + wNode + 12, rFailY + rFailH / 2 + 13, '86.4%', 'chart-axis', { 'text-anchor': 'start' });
+            } else {
+                const traceStats = getTraceStatsByModel();
+                const allRows = getLeaderboardRows();
+                const keep = new Set([
+                    'Gemini-4-Neon', 'GPT-6.3-Astra', 'GPT-6.2-Astra', 'GPT-6.2-Sol',
+                    'Claude-Fable-5.2', 'DeepSeek-V4.1-Flash-1214', 'GLM-5.4',
+                    'Claude-Opus-5.5', 'MiniMax-M4', 'HY4', 'Qwen4-Max'
+                ]);
+                const list = allRows
+                    .filter(r => keep.has(r.model) && traceStats[r.model]?.stepsI != null && traceStats[r.model]?.stepsS != null)
+                    .map(r => ({ row: r, sI: traceStats[r.model].stepsI, sS: traceStats[r.model].stepsS }));
+
+                const W = 920, rowH = 31, topY = 40, x0 = 228, x1 = 805, maxS = 440;
+                const H = topY + list.length * rowH + 34;
+                const sx = v => x0 + (Math.min(v, maxS) / maxS) * (x1 - x0);
+                const svg = make(el, W, H, 'Average agent steps per rollout on Issue vs. Solution');
+                const defs = svgEl('defs', {}, svg);
+
+                svgEl('circle', { cx: x0 + 6, cy: 16, r: 5, fill: '#3E82B8' }, svg);
+                text(svg, x0 + 16, 20, 'Issue', 'chart-legend-text');
+                svgEl('circle', { cx: x0 + 78, cy: 16, r: 5, fill: '#CF6552' }, svg);
+                text(svg, x0 + 88, 20, 'Solution', 'chart-legend-text');
+
+                [0, 100, 200, 300, 400].forEach(t => {
+                    svgEl('line', { x1: sx(t), y1: topY - 4, x2: sx(t), y2: H - 24, class: 'chart-grid', 'stroke-dasharray': t === 0 ? '' : '3 3' }, svg);
+                    text(svg, sx(t), H - 8, `${t}`, 'chart-axis', { 'text-anchor': 'middle' });
+                });
+
+                list.forEach(({ row, sI, sS }, i) => {
+                    const y = topY + i * rowH + rowH / 2;
+                    if (i > 0) svgEl('line', { x1: 16, y1: y - rowH / 2, x2: W - 16, y2: y - rowH / 2, stroke: '#e8eff2', 'stroke-width': 0.8 }, svg);
+                    drawLogoBadge(svg, defs, 28, y, 9.5, row.logo, row.ring || '#7f8c96');
+                    text(svg, 45, y + 4, row.model, 'chart-label', { 'font-weight': '600', fill: C.ink, 'font-size': '12px' });
+
+                    const xi = sx(sI), xs = sx(sS);
+                    svgEl('line', { x1: xi, y1: y, x2: xs, y2: y, stroke: xs >= xi ? '#CF6552' : '#3E82B8', 'stroke-width': 3.5, 'stroke-linecap': 'round', opacity: 0.52 }, svg);
+                    svgEl('circle', { cx: xi, cy: y, r: 5, fill: '#3E82B8', stroke: C.white, 'stroke-width': 1.2 }, svg);
+                    svgEl('circle', { cx: xs, cy: y, r: 5, fill: '#CF6552', stroke: C.white, 'stroke-width': 1.2 }, svg);
+
+                    text(svg, x1 + 12, y + 4, `${Math.round(sI)} → ${Math.round(sS)}`, 'chart-axis', {
+                        'font-size': '12px', fill: sS >= sI * 1.6 ? '#CF6552' : C.muted, 'font-weight': sS >= sI * 1.6 ? '700' : '500'
+                    });
+
+                    const hit = svgEl('rect', { x: 16, y: y - rowH / 2, width: W - 32, height: rowH, fill: 'transparent' }, svg);
+                    const onMove = ev => showTip(el, [row.model, `Issue ${sI.toFixed(1)} steps · Solution ${sS.toFixed(1)} steps`], ev);
+                    hit.addEventListener('mouseenter', onMove);
+                    hit.addEventListener('mousemove', onMove);
+                    hit.addEventListener('mouseleave', () => hideTip(el));
+                });
             }
-            xTicks.forEach(tick => {
-                svgEl('line', { x1: tick.x, y1: plotTop, x2: tick.x, y2: plotBottom, stroke: '#e8eff2', 'stroke-width': 1, 'stroke-dasharray': '3 5' }, svg);
-                svgEl('line', { x1: tick.x, y1: plotBottom, x2: tick.x, y2: plotBottom + 5, class: 'chart-axis-line' }, svg);
-                text(svg, tick.x, plotBottom + 24, `${tick.time} min`, 'chart-axis', { 'text-anchor': 'middle' });
+        }
+        draw();
+    }
+
+    /* Analysis Fig. B — Share of failed public Issue runs classified as healthy. */
+    function renderFalseHealthy(el) {
+        const rows = ANALYSIS_DATA.falseHealthy
+            .map(([model, fh, den]) => ({ model, fh, den, rate: (fh / den) * 100, meta: MODEL_META[model] || { logo: 'openai', ring: '#68727c' } }))
+            .sort((a, b) => b.rate - a.rate || b.fh - a.fh);
+
+        const W = 920, rowH = 26, topY = 26, x0 = 236, x1 = 840, maxR = 55;
+        const H = topY + rows.length * rowH + 28;
+        const sx = v => x0 + (Math.min(v, maxR) / maxR) * (x1 - x0);
+        const svg = make(el, W, H, 'Share of failed public Issue runs classified as healthy');
+        const defs = svgEl('defs', {}, svg);
+
+        [0, 15, 30, 45].forEach(t => {
+            svgEl('line', { x1: sx(t), y1: topY - 4, x2: sx(t), y2: H - 22, class: 'chart-grid', 'stroke-dasharray': t === 0 ? '' : '3 3' }, svg);
+            text(svg, sx(t), H - 6, `${t}%`, 'chart-axis', { 'text-anchor': 'middle' });
+        });
+
+        svgEl('line', { x1: sx(17), y1: topY - 6, x2: sx(17), y2: H - 22, stroke: '#CF6552', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
+        text(svg, sx(17) + 6, 16, 'mean 17.0%', 'chart-axis', { fill: '#CF6552', 'font-weight': '600', 'font-size': '12px' });
+
+        rows.forEach((r, i) => {
+            const y = topY + i * rowH + rowH / 2;
+            drawLogoBadge(svg, defs, 24, y, 9, r.meta.logo, r.meta.ring);
+            text(svg, 40, y + 4, r.model, 'chart-label', { 'font-weight': r.rate >= 28 ? '600' : '500', fill: C.ink, 'font-size': '12px' });
+
+            const bw = Math.max(sx(r.rate) - x0, 2);
+            const col = r.rate >= 28 ? '#CF6552' : r.rate > 0 ? '#E69A75' : '#cfd6dc';
+            const bar = svgEl('rect', { x: x0, y: y - 7.5, width: bw, height: 15, rx: 3, fill: col, opacity: r.rate > 0 ? 0.92 : 0.45, class: 'chart-hbar' }, svg);
+            animateMark(bar, i * 28, 'hbar');
+            text(svg, x0 + bw + 8, y + 4, `${r.rate.toFixed(0)}%`, 'chart-value', {
+                'font-size': '12px', fill: r.rate >= 28 ? '#CF6552' : C.muted, 'font-weight': r.rate >= 28 ? '700' : '500'
             });
-            svgEl('line', { x1: plotLeft, y1: plotTop, x2: plotLeft, y2: plotBottom, class: 'chart-axis-line' }, svg);
-            svgEl('line', { x1: plotLeft, y1: plotBottom, x2: plotRight, y2: plotBottom, class: 'chart-axis-line' }, svg);
 
-            const yTitle = text(svg, 18, plotTop + plotH / 2, mode.axis, 'chart-axis', { 'text-anchor': 'middle', 'font-weight': '600' });
-            yTitle.setAttribute('transform', `rotate(-90 18 ${plotTop + plotH / 2})`);
-            text(svg, (plotLeft + plotRight) / 2, plotBottom + 58, 'avg agent wall-clock per rollout (log scale · faster →)', 'chart-axis', { 'text-anchor': 'middle', 'font-weight': '600' });
+            const hit = svgEl('rect', { x: 12, y: y - rowH / 2, width: W - 24, height: rowH, fill: 'transparent' }, svg);
+            const onMove = ev => showTip(el, [r.model, `${r.fh} of ${r.den} failed Issue runs labeled healthy (${r.rate.toFixed(1)}%)`], ev);
+            hit.addEventListener('mouseenter', onMove);
+            hit.addEventListener('mousemove', onMove);
+            hit.addEventListener('mouseleave', () => hideTip(el));
+        });
+    }
 
-            const mean = points.reduce((s, p) => s + p.value, 0) / points.length;
-            const meanY = yScore(mean);
-            svgEl('line', { x1: plotLeft, y1: meanY, x2: plotRight, y2: meanY, stroke: '#9aa5aa', 'stroke-width': 1.1, 'stroke-dasharray': '4 4' }, svg);
+    /* Analysis Fig. C — Unified single-canvas Top-12 ranked bar strip + 2x3 Nightingale Roses. */
+    function renderCategoryRoses(el) {
+        const allRows = getLeaderboardRows()
+            .sort((a, b) => Number(b.overall.toFixed(1)) - Number(a.overall.toFixed(1)) || a.index - b.index);
+        if (!allRows.length) return;
 
-            const frontier = points.filter(p => !points.some(o => o !== p
-                && o.time.minutes <= p.time.minutes && o.value >= p.value
-                && (o.time.minutes < p.time.minutes || o.value > p.value)))
-                .sort((a, b) => b.time.minutes - a.time.minutes);
-            const frontierPts = frontier.map(p => ({ x: xTime(p.time.minutes), y: yScore(p.value) }));
-            if (frontierPts.length >= 2) {
-                const d = frontierPts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-                const fPath = svgEl('path', { d, stroke: '#9a4038', 'stroke-width': 2.2, 'stroke-dasharray': '6 5', fill: 'none', class: 'chart-pop' }, svg);
-                animateMark(fPath, 240, 'pop');
+        const top12 = allRows.slice(0, 12);
+        const catOrder = ['Algorithm', 'Infrastructure', 'Environment', 'Configuration', 'Reward', 'Data'];
+        const catIndexByName = {};
+        BENCHMARK_DATA.categories.forEach(([name], idx) => { catIndexByName[name] = idx; });
+        const cats = catOrder.map(name => {
+            const idx = catIndexByName[name];
+            const [, , issueN, solN] = BENCHMARK_DATA.categories[idx];
+            return { name, idx, issueN, solN };
+        });
+
+        const modes = [
+            { key: 'issue', label: 'Issue (72)' },
+            { key: 'solution', label: 'Solution (25)' },
+            { key: 'overall', label: 'Overall' }
+        ];
+        let active = 'issue';
+        let pinned = null;
+
+        let bar = el.querySelector('.release-chart-tabs');
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.className = 'release-chart-tabs';
+            el.prepend(bar);
+        }
+        bar.textContent = '';
+        const group = document.createElement('div');
+        group.className = 'release-tab-group';
+        bar.append(group);
+
+        const buttons = {};
+        modes.forEach(m => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'release-tab' + (m.key === active ? ' is-active' : '');
+            btn.textContent = m.label;
+            btn.addEventListener('click', () => {
+                if (active === m.key) return;
+                active = m.key;
+                Object.entries(buttons).forEach(([k, b]) => b.classList.toggle('is-active', k === active));
+                draw();
+            });
+            buttons[m.key] = btn;
+            group.appendChild(btn);
+        });
+
+        const getScore = (modelName, catIdx, mode) => {
+            const pair = BENCHMARK_DATA.categoryPassRates[modelName]?.[catIdx];
+            if (!pair) return null;
+            if (mode === 'issue') return pair[0];
+            if (mode === 'solution') return pair[1];
+            return pair[1] == null ? pair[0] : (pair[0] + pair[1]) / 2;
+        };
+
+        function draw() {
+            hideTip(el);
+            const N = top12.length;
+            const W = 900, H = 742;
+            const svg = make(el, W, H, `Per-category pass rates across top 12 models (${active})`);
+            const defs = svgEl('defs', {}, svg);
+
+            const interactiveNodes = [];
+            const applyHighlight = target => {
+                const focus = target || pinned;
+                interactiveNodes.forEach(node => {
+                    node.style.opacity = (!focus || node.dataset.model === focus) ? node.dataset.baseOp : '0.16';
+                });
+            };
+            const bindModel = (node, row, baseOp = '1') => {
+                node.dataset.model = row.model;
+                node.dataset.baseOp = baseOp;
+                node.style.transition = 'opacity .15s ease';
+                node.style.cursor = 'pointer';
+                interactiveNodes.push(node);
+                const onMove = ev => {
+                    applyHighlight(row.model);
+                    const lines = [
+                        `${row.model} (${row.agent})`,
+                        ...cats.map(c => {
+                            const v = getScore(row.model, c.idx, active);
+                            return `${c.name}: ${v == null ? '—' : v.toFixed(1) + '%'}`;
+                        })
+                    ];
+                    showTip(el, lines, ev);
+                };
+                node.addEventListener('mouseenter', onMove);
+                node.addEventListener('mousemove', onMove);
+                node.addEventListener('mouseleave', () => { applyHighlight(null); hideTip(el); });
+                node.addEventListener('click', () => {
+                    pinned = pinned === row.model ? null : row.model;
+                    applyHighlight(null);
+                });
+            };
+
+            // Top ranked bar strip (y: 22 .. 150)
+            const x0 = 58, x1 = W - 36, yTop = 22, yBase = 98, plotH = yBase - yTop;
+            const maxVal = active === 'issue' ? 65 : active === 'solution' ? 50 : 55;
+            [0, 20, 40, 60].filter(t => t <= maxVal).forEach(t => {
+                const yy = yBase - (t / maxVal) * plotH;
+                svgEl('line', { x1: x0, y1: yy, x2: x1, y2: yy, class: 'chart-grid', 'stroke-dasharray': t === 0 ? '' : '3 3' }, svg);
+                text(svg, x0 - 10, yy + 4, `${t}%`, 'chart-axis', { 'text-anchor': 'end', 'font-size': '11.5px' });
+            });
+
+            const stepX = (x1 - x0) / N, barW = Math.min(stepX * 0.46, 30);
+            top12.forEach((row, i) => {
+                const cx = x0 + stepX * (i + 0.5);
+                const val = active === 'issue' ? row.issue : active === 'solution' ? row.solution : row.overall;
+                const bh = Math.max((Math.min(val, maxVal) / maxVal) * plotH, 3);
+                const by = yBase - bh;
+                const g = svgEl('g', {}, svg);
+                svgEl('rect', { x: cx - barW / 2, y: by, width: barW, height: bh, rx: 3, fill: row.petal || C.navy, opacity: val > 0 ? 0.94 : 0.3 }, g);
+                text(g, cx, by - 5, val.toFixed(0), 'chart-value', { 'text-anchor': 'middle', 'font-size': '11.5px', 'font-weight': i < 3 ? '700' : '500' });
+                drawLogoBadge(g, defs, cx, yBase + 17, 11.5, row.logo, row.ring || C.ink);
+                text(g, cx, yBase + 43, row.short || row.model, 'chart-axis', { 'text-anchor': 'middle', 'font-size': '11.5px', 'font-weight': i < 3 ? '600' : '400' });
+                svgEl('rect', { x: x0 + stepX * i, y: yTop, width: stepX, height: 128, fill: 'transparent' }, g);
+                bindModel(g, row, '1');
+            });
+
+            svgEl('line', { x1: 32, y1: 162, x2: W - 32, y2: 162, stroke: C.grid, 'stroke-width': 1 }, svg);
+
+            // 2x3 Nightingale Roses inside the same unified canvas (area-balanced sub-linear radius)
+            const colCenters = [155, 450, 745];
+            const rowCenters = [296, 590];
+            const rInner = 19, rMax = 79, rBadge = 109, badgeR = 13.5, scaleMax = 80;
+            const radiusFor = val => {
+                if (val <= 0) return rInner + 3.5;
+                const norm = Math.min(val, scaleMax) / scaleMax;
+                return rInner + 6 + Math.pow(norm, 0.54) * (rMax - rInner - 6);
+            };
+
+            cats.forEach((cat, cIdx) => {
+                const cx = colCenters[cIdx % 3];
+                const cy = rowCenters[Math.floor(cIdx / 3)];
+                const isEmptySol = (active === 'solution' && cat.solN === 0);
+
+                [25, 50, 75].forEach(pct => {
+                    svgEl('circle', { cx, cy, r: radiusFor(pct), fill: 'none', stroke: '#d4dee3', 'stroke-width': 1, 'stroke-dasharray': '2 2.5' }, svg);
+                });
+                svgEl('circle', { cx, cy, r: rInner, fill: C.white, stroke: C.grid, 'stroke-width': 0.9 }, svg);
+
+                const step = (Math.PI * 2) / N, pad = 0.042;
+                const scored = top12.map((row, idx) => ({ row, idx, val: getScore(row.model, cat.idx, active) }));
+                const top3 = scored.filter(x => x.val != null && x.val > 0)
+                    .sort((a, b) => b.val - a.val || a.idx - b.idx).slice(0, 3);
+                const top1 = top3[0]?.row.model || null;
+                const topSet = new Set(top3.map(x => x.row.model));
+                const labels = [];
+
+                scored.forEach(({ row, idx, val }) => {
+                    const aMid = -Math.PI / 2 + idx * step, a0 = aMid - step / 2 + pad, a1 = aMid + step / 2 - pad;
+                    if (!isEmptySol && val != null) {
+                        const rO = radiusFor(val);
+                        const [x0i, y0i] = polar(cx, cy, rInner, a0), [x0o, y0o] = polar(cx, cy, rO, a0);
+                        const [x1o, y1o] = polar(cx, cy, rO, a1), [x1i, y1i] = polar(cx, cy, rInner, a1);
+                        const d = `M ${x0i.toFixed(1)} ${y0i.toFixed(1)} L ${x0o.toFixed(1)} ${y0o.toFixed(1)} A ${rO.toFixed(1)} ${rO.toFixed(1)} 0 0 1 ${x1o.toFixed(1)} ${y1o.toFixed(1)} L ${x1i.toFixed(1)} ${y1i.toFixed(1)} A ${rInner} ${rInner} 0 0 0 ${x0i.toFixed(1)} ${y0i.toFixed(1)} Z`;
+                        const baseOp = val > 0 ? '0.92' : '0.24';
+                        const petal = svgEl('path', { d, fill: row.petal || C.navy, opacity: baseOp }, svg);
+                        bindModel(petal, row, baseOp);
+                        if (topSet.has(row.model)) labels.push({ row, idx, aMid, rO, val, isLeader: row.model === top1 });
+                    }
+                    const [bx, by] = polar(cx, cy, rBadge, aMid);
+                    const bg = drawLogoBadge(svg, defs, bx, by, badgeR, row.logo, row.ring || C.ink);
+                    bindModel(bg, row, '1');
+                });
+
+                const maxLblR = rBadge - badgeR - 7.5;
+                const placed = [];
+                labels.sort((a, b) => a.idx - b.idx).forEach(lp => {
+                    let rL = Math.min(lp.rO + 10.5, maxLblR);
+                    let [lx, ly] = polar(cx, cy, rL, lp.aMid);
+                    for (const prev of placed) {
+                        if (Math.hypot(lx - prev.x, ly - prev.y) < 17) {
+                            rL = Math.min(rL + 7.5, maxLblR + 1.5);
+                            [lx, ly] = polar(cx, cy, rL, lp.aMid);
+                        }
+                    }
+                    placed.push({ x: lx, y: ly });
+                    text(svg, lx, ly + 4, String(Math.round(lp.val)), '', {
+                        'text-anchor': 'middle', 'font-size': lp.isLeader ? '13.5px' : '12px',
+                        'font-weight': lp.isLeader ? '700' : '500', fill: C.ink
+                    });
+                });
+
+                if (isEmptySol) {
+                    svgEl('rect', { x: cx - 42, y: cy - 11, width: 84, height: 22, rx: 11, fill: C.white, stroke: C.grid }, svg);
+                    text(svg, cx, cy + 4, 'Issue only', 'chart-axis', { 'text-anchor': 'middle', 'font-size': '11px' });
+                } else if (active === 'solution' && cat.name === 'Data') {
+                    svgEl('rect', { x: cx - 32, y: cy - 11, width: 64, height: 22, rx: 11, fill: C.white, stroke: '#8F243B' }, svg);
+                    text(svg, cx, cy + 4, '0%', 'chart-value', { 'text-anchor': 'middle', 'font-size': '12px', 'font-weight': '700', fill: '#8F243B' });
+                }
+
+                const nLbl = active === 'issue' ? cat.issueN : active === 'solution' ? cat.solN : `${cat.issueN}I · ${cat.solN}S`;
+                text(svg, cx, cy + 142, `${cat.name} (${nLbl})`, '', {
+                    'text-anchor': 'middle', 'font-size': '15px', 'font-weight': '600', fill: C.ink
+                });
+            });
+            applyHighlight(null);
+        }
+        draw();
+    }
+
+    /* Analysis Fig. D — Four-quadrant Frontier Agent map & pass-vs-fail runtime. */
+    function renderFrontierQuadrants(el) {
+        const allRows = getLeaderboardRows();
+        const times = getTrajectoryTimes();
+        const traceStats = getTraceStatsByModel();
+        if (!allRows.length) return;
+
+        const modes = [
+            { key: 'quad', label: 'Quadrants' },
+            { key: 'passfail', label: 'Pass vs. fail runtime' }
+        ];
+        let active = 'quad';
+
+        let bar = el.querySelector('.release-chart-tabs');
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.className = 'release-chart-tabs';
+            el.prepend(bar);
+        }
+        bar.textContent = '';
+        const group = document.createElement('div');
+        group.className = 'release-tab-group';
+        bar.append(group);
+
+        const buttons = {};
+        modes.forEach(m => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'release-tab' + (m.key === active ? ' is-active' : '');
+            btn.textContent = m.label;
+            btn.addEventListener('click', () => {
+                if (active === m.key) return;
+                active = m.key;
+                Object.entries(buttons).forEach(([k, b]) => b.classList.toggle('is-active', k === active));
+                draw();
+            });
+            buttons[m.key] = btn;
+            group.appendChild(btn);
+        });
+
+        const quadOf = (mins, ov) => {
+            if (mins <= 48 && ov >= 9.35) return { key: 'efficient', name: 'High-performing', color: '#4E9A7A' };
+            if (mins > 48 && ov >= 9.35) return { key: 'diligent', name: 'Hard-working', color: '#5886B0' };
+            if (mins > 48 && ov < 9.35) return { key: 'overthink', name: 'Overthinking', color: '#D97C5E' };
+            return { key: 'underexp', name: 'Under-exploring', color: '#857F73' };
+        };
+
+        function draw() {
+            hideTip(el);
+            if (active === 'passfail') {
+                const keep = new Set([
+                    'Gemini-4-Neon', 'GPT-6.3-Astra', 'GPT-6.2-Astra', 'GPT-6.2-Sol',
+                    'Claude-Fable-5.2', 'DeepSeek-V4.1-Flash-1214', 'Claude-Opus-5.5',
+                    'MiniMax-M4', 'HY4', 'Grok-4.7'
+                ]);
+                const list = allRows
+                    .filter(r => keep.has(r.model) && traceStats[r.model]?.passMin != null && traceStats[r.model]?.failMin != null)
+                    .map(r => ({ row: r, p: traceStats[r.model].passMin, f: traceStats[r.model].failMin }));
+
+                const W = 920, rowH = 33, topY = 40, x0 = 228, x1 = 830, maxM = 165;
+                const H = topY + list.length * rowH + 34;
+                const sx = v => x0 + (Math.min(v, maxM) / maxM) * (x1 - x0);
+                const svg = make(el, W, H, 'Average runtime on passing vs. failing rollouts');
+                const defs = svgEl('defs', {}, svg);
+
+                svgEl('circle', { cx: x0 + 6, cy: 16, r: 5, fill: '#4E9A7A' }, svg);
+                text(svg, x0 + 16, 20, 'Pass mean', 'chart-legend-text');
+                svgEl('circle', { cx: x0 + 114, cy: 16, r: 5, fill: '#CF6552' }, svg);
+                text(svg, x0 + 124, 20, 'Fail mean', 'chart-legend-text');
+
+                [0, 30, 60, 90, 120, 150].forEach(t => {
+                    svgEl('line', { x1: sx(t), y1: topY - 4, x2: sx(t), y2: H - 24, class: 'chart-grid', 'stroke-dasharray': t === 0 ? '' : '3 3' }, svg);
+                    text(svg, sx(t), H - 8, `${t}m`, 'chart-axis', { 'text-anchor': 'middle' });
+                });
+
+                list.forEach(({ row, p, f }, i) => {
+                    const y = topY + i * rowH + rowH / 2;
+                    if (i > 0) svgEl('line', { x1: 16, y1: y - rowH / 2, x2: W - 16, y2: y - rowH / 2, stroke: '#e8eff2', 'stroke-width': 0.8 }, svg);
+                    drawLogoBadge(svg, defs, 28, y, 9.5, row.logo, row.ring || C.ink);
+                    text(svg, 45, y + 4, row.model, 'chart-label', { 'font-weight': '600', fill: C.ink, 'font-size': '12px' });
+
+                    const xp = sx(p), xf = sx(f), diff = p - f;
+                    svgEl('line', { x1: xp, y1: y, x2: xf, y2: y, stroke: diff >= 0 ? '#4E9A7A' : '#CF6552', 'stroke-width': 3.6, 'stroke-linecap': 'round', opacity: 0.55 }, svg);
+                    svgEl('circle', { cx: xf, cy: y, r: 5, fill: '#CF6552', stroke: C.white, 'stroke-width': 1.2 }, svg);
+                    svgEl('circle', { cx: xp, cy: y, r: 5.5, fill: '#4E9A7A', stroke: C.white, 'stroke-width': 1.2 }, svg);
+
+                    text(svg, x1 + 12, y + 4, `${diff >= 0 ? '+' : ''}${diff.toFixed(0)}m`, 'chart-value', {
+                        'font-size': '12px', 'font-weight': '700', fill: diff >= 0 ? '#4E9A7A' : '#CF6552'
+                    });
+
+                    const hit = svgEl('rect', { x: 16, y: y - rowH / 2, width: W - 32, height: rowH, fill: 'transparent' }, svg);
+                    const onMove = ev => showTip(el, [row.model, `Pass mean ${p.toFixed(1)} min · Fail mean ${f.toFixed(1)} min`], ev);
+                    hit.addEventListener('mouseenter', onMove);
+                    hit.addEventListener('mousemove', onMove);
+                    hit.addEventListener('mouseleave', () => hideTip(el));
+                });
+                return;
             }
 
-            // Nudge overlapping badges apart
-            const coords = points.map(p => ({ ...p, x: xTime(p.time.minutes), y: yScore(p.value) }));
-            const badgeR = 13, badgeSize = 28;
-            for (let round = 0; round < 32; round++) {
+            const points = allRows
+                .map(row => times[row.model] ? { row, mins: times[row.model].minutes, samples: times[row.model].samples, st: traceStats[row.model]?.steps } : null)
+                .filter(Boolean);
+
+            const W = 940, H = 408;
+            const x0 = 60, x1 = 910, yTop = 26, yBot = 342, plotW = x1 - x0, plotH = yBot - yTop;
+            const sx = mins => x0 + ((Math.log(170) - Math.log(Math.min(Math.max(mins, 7), 170))) / (Math.log(170) - Math.log(7))) * plotW;
+            const sy = val => yBot - Math.pow(Math.min(Math.max(val, 0), 54) / 54, 0.62) * plotH;
+            const xSplit = sx(48), ySplit = sy(9.35);
+
+            const svg = make(el, W, H, 'Four-quadrant comparison of frontier agents by wall-clock time and overall score');
+            const defs = svgEl('defs', {}, svg);
+
+            // Soft quadrant tints
+            svgEl('rect', { x: x0, y: yTop, width: xSplit - x0, height: ySplit - yTop, fill: '#5886B0', opacity: 0.07 }, svg);
+            svgEl('rect', { x: xSplit, y: yTop, width: x1 - xSplit, height: ySplit - yTop, fill: '#4E9A7A', opacity: 0.08 }, svg);
+            svgEl('rect', { x: x0, y: ySplit, width: xSplit - x0, height: yBot - ySplit, fill: '#D97C5E', opacity: 0.08 }, svg);
+            svgEl('rect', { x: xSplit, y: ySplit, width: x1 - xSplit, height: yBot - ySplit, fill: '#857F73', opacity: 0.07 }, svg);
+
+            svgEl('line', { x1: xSplit, y1: yTop, x2: xSplit, y2: yBot, stroke: '#8f9ba3', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, svg);
+            svgEl('line', { x1: x0, y1: ySplit, x2: x1, y2: ySplit, stroke: '#8f9ba3', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, svg);
+
+            [0, 5, 10, 20, 30, 50].forEach(t => {
+                svgEl('line', { x1: x0, y1: sy(t), x2: x1, y2: sy(t), class: 'chart-grid', 'stroke-dasharray': t === 0 ? '' : '2 4' }, svg);
+                text(svg, x0 - 10, sy(t) + 4, `${t}%`, 'chart-axis', { 'text-anchor': 'end' });
+            });
+            [160, 80, 48, 20, 8].forEach(t => {
+                svgEl('line', { x1: sx(t), y1: yTop, x2: sx(t), y2: yBot, stroke: '#e8eff2', 'stroke-width': 1, 'stroke-dasharray': '2 4' }, svg);
+                text(svg, sx(t), yBot + 22, `${t} min`, 'chart-axis', { 'text-anchor': 'middle', 'font-weight': t === 48 ? '600' : '400' });
+            });
+            text(svg, (x0 + x1) / 2, H - 10, 'avg wall-clock per rollout (log scale · faster →)', 'chart-axis', { 'text-anchor': 'middle', 'font-weight': '600' });
+
+            // Minimal corner quadrant names
+            text(svg, x0 + 12, yTop + 20, 'Hard-working', '', { 'text-anchor': 'start', 'font-size': '13.5px', 'font-weight': '700', fill: '#5886B0' });
+            text(svg, x1 - 12, yTop + 20, 'High-performing', '', { 'text-anchor': 'end', 'font-size': '13.5px', 'font-weight': '700', fill: '#4E9A7A' });
+            text(svg, x0 + 12, yBot - 12, 'Overthinking', '', { 'text-anchor': 'start', 'font-size': '13.5px', 'font-weight': '700', fill: '#D97C5E' });
+            text(svg, x1 - 12, yBot - 12, 'Under-exploring', '', { 'text-anchor': 'end', 'font-size': '13.5px', 'font-weight': '700', fill: '#7a756a' });
+
+            const labelOff = {
+                'Gemini-4-Neon': { dx: 0, dy: -20, anchor: 'middle' },
+                'GPT-6.3-Astra': { dx: 0, dy: -20, anchor: 'middle' },
+                'GPT-6.2-Astra': { dx: -18, dy: 4, anchor: 'end' },
+                'GPT-6.2-Sol': { dx: -18, dy: 4, anchor: 'end' },
+                'Claude-Fable-5.2': { dx: 0, dy: -19, anchor: 'middle' },
+                'DeepSeek-V4.1-Flash-1214': { dx: 0, dy: -19, anchor: 'middle' },
+                'Claude-Opus-5.5': { dx: 0, dy: -18, anchor: 'middle' },
+                'DeepSeek-V4.1-Flash-1017': { dx: 0, dy: -18, anchor: 'middle' },
+                'GLM-5.4': { dx: 16, dy: 4, anchor: 'start' },
+                'MiniMax-M4': { dx: -16, dy: -4, anchor: 'end' },
+                'HY4': { dx: 16, dy: 4, anchor: 'start' },
+                'Qwen4-Max': { dx: 16, dy: 4, anchor: 'start' },
+                'GLM-5.3': { dx: -16, dy: 4, anchor: 'end' },
+                'Grok-4.7': { dx: -16, dy: 14, anchor: 'end' },
+                'Kimi-K3.1-Pro': { dx: 16, dy: 12, anchor: 'start' }
+            };
+
+            // Quadrant-clamped badge separation so close models (e.g. MM-M4 & HY4) never overlap
+            const coords = points.map(p => ({
+                ...p,
+                q: quadOf(p.mins, p.row.overall),
+                r: p.row.overall >= 15 ? 14 : 12,
+                x: sx(p.mins),
+                y: sy(p.row.overall)
+            }));
+            for (let round = 0; round < 48; round++) {
                 let moved = false;
                 for (let a = 0; a < coords.length; a++) {
                     for (let b = a + 1; b < coords.length; b++) {
                         const p = coords[a], q = coords[b];
+                        const minD = p.r + q.r + 6;
                         const dx = q.x - p.x, dy = q.y - p.y;
-                        if (Math.abs(dx) >= badgeSize || Math.abs(dy) >= badgeSize) continue;
-                        const gx = (badgeSize - Math.abs(dx)) / 2, gy = (badgeSize - Math.abs(dy)) / 2;
-                        if (gx <= gy) { const s = dx >= 0 ? 1 : -1; p.x -= s * gx; q.x += s * gx; }
-                        else { const s = dy >= 0 ? 1 : -1; p.y -= s * gy; q.y += s * gy; }
+                        const d = Math.hypot(dx, dy);
+                        if (d >= minD) continue;
+                        const push = (minD - d) / 2;
+                        const nx = d > 0.01 ? dx / d : 0.7;
+                        const ny = d > 0.01 ? dy / d : 0.7;
+                        p.x -= nx * push; p.y -= ny * push;
+                        q.x += nx * push; q.y += ny * push;
                         moved = true;
                     }
                 }
                 coords.forEach(p => {
-                    p.x = Math.max(plotLeft + badgeR + 2, Math.min(plotRight - badgeR - 2, p.x));
-                    p.y = Math.max(plotTop + badgeR + 2, Math.min(plotBottom - badgeR - 2, p.y));
+                    const pad = p.r + 3;
+                    const minX = p.mins <= 48 ? xSplit + pad : x0 + pad;
+                    const maxX = p.mins <= 48 ? x1 - pad : xSplit - pad;
+                    const minY = p.row.overall >= 9.35 ? yTop + pad : ySplit + pad;
+                    const maxY = p.row.overall >= 9.35 ? ySplit - pad : yBot - pad;
+                    p.x = Math.max(minX, Math.min(maxX, p.x));
+                    p.y = Math.max(minY, Math.min(maxY, p.y));
                 });
                 if (!moved) break;
             }
 
-            // Collision-aware placement for the mean label so it never touches any model badge
-            const logoBoxes = coords.map(p => ({ x: p.x - badgeR - 3, y: p.y - badgeR - 3, w: badgeR * 2 + 6, h: badgeR * 2 + 6 }));
-            const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-            const inside = box => box.x >= plotLeft + 2 && box.x + box.w <= plotRight - 2 && box.y >= plotTop + 2 && box.y + box.h <= plotBottom - 2;
-            const meanStr = `mean ${mean.toFixed(1)}%`;
-            const meanW = 84, meanH = 16;
-            const meanCands = [
-                { x: plotRight - 6, y: meanY - 7, anchor: 'end', box: { x: plotRight - 6 - meanW, y: meanY - 19, w: meanW, h: meanH } },
-                { x: plotLeft + 6, y: meanY - 7, anchor: 'start', box: { x: plotLeft + 6, y: meanY - 19, w: meanW, h: meanH } },
-                { x: plotRight - 6, y: meanY + 15, anchor: 'end', box: { x: plotRight - 6 - meanW, y: meanY + 3, w: meanW, h: meanH } },
-                { x: plotLeft + 6, y: meanY + 15, anchor: 'start', box: { x: plotLeft + 6, y: meanY + 3, w: meanW, h: meanH } },
-                { x: (plotLeft + plotRight) / 2, y: meanY - 7, anchor: 'middle', box: { x: (plotLeft + plotRight) / 2 - meanW / 2, y: meanY - 19, w: meanW, h: meanH } }
-            ];
-            const minClearance = box => Math.min(...coords.map(p => {
-                const dx = Math.max(box.x - p.x, 0, p.x - (box.x + box.w));
-                const dy = Math.max(box.y - p.y, 0, p.y - (box.y + box.h));
-                return Math.hypot(dx, dy);
-            }));
-            const bestMean = meanCands.slice().sort((a, b) => {
-                const aHit = logoBoxes.filter(lb => hit(a.box, lb)).length;
-                const bHit = logoBoxes.filter(lb => hit(b.box, lb)).length;
-                if (aHit !== bHit) return aHit - bHit;
-                return minClearance(b.box) - minClearance(a.box);
-            })[0];
-            text(svg, bestMean.x, bestMean.y, meanStr, 'chart-axis', {
-                'text-anchor': bestMean.anchor,
-                style: 'paint-order: stroke; stroke: #fbfaf8; stroke-width: 4px; stroke-linejoin: round;'
-            });
-
-            // Collision-aware label placement with exact canvas text width, mean/frontier penalties, and optional leaders
-            const placed = [bestMean.box];
-            const segIntersectsBox = (ax, ay, bx, by, box) => {
-                for (let k = 0; k <= 12; k++) {
-                    const t = k / 12;
-                    const sx = ax + (bx - ax) * t, sy = ay + (by - ay) * t;
-                    if (sx >= box.x - 2 && sx <= box.x + box.w + 2 && sy >= box.y - 2 && sy <= box.y + box.h + 2) return true;
-                }
-                return false;
-            };
-            const frontierHits = box => {
-                let n = 0;
-                for (let i = 0; i < frontierPts.length - 1; i++) {
-                    if (segIntersectsBox(frontierPts[i].x, frontierPts[i].y, frontierPts[i + 1].x, frontierPts[i + 1].y, box)) n++;
-                }
-                return n;
-            };
-            const measureCtx = document.createElement('canvas').getContext('2d');
-            const labelWidth = str => {
-                let m = 0;
-                if (measureCtx) {
-                    measureCtx.font = "600 11.5px -apple-system, BlinkMacSystemFont, 'Inter', sans-serif";
-                    m = measureCtx.measureText(str).width;
-                }
-                return Math.max(40, Math.ceil(Math.max(m, str.length * 6.4)) + 6);
-            };
-
-            [...coords].sort((a, b) => b.y - a.y || a.x - b.x).forEach(p => {
-                const w = labelWidth(p.row.model), h = 15, gap = badgeR + 5;
-                const makeCand = (lx, ly, anchor) => ({
-                    lx, ly, anchor,
-                    box: { x: anchor === 'start' ? lx : anchor === 'end' ? lx - w : lx - w / 2, y: ly - 11, w, h }
-                });
-                const yOffsets = [4, -badgeR - 6, badgeR + 14, -badgeR - 23, badgeR + 31, -badgeR - 41, badgeR + 49, -badgeR - 59];
-                const xOffsets = [gap, gap + 24, gap + 56, gap + 96];
-                const cands = [];
-                xOffsets.forEach(dx => yOffsets.forEach(dy => cands.push(makeCand(p.x + dx, p.y + dy, 'start'))));
-                xOffsets.forEach(dx => yOffsets.forEach(dy => cands.push(makeCand(p.x - dx, p.y + dy, 'end'))));
-                [0, 32, -32, 68, -68].forEach(dx => yOffsets.forEach(dy => cands.push(makeCand(p.x + dx, p.y + dy, 'middle'))));
-
-                const distToBox = box => {
-                    const dx = Math.max(box.x - p.x, 0, p.x - (box.x + box.w));
-                    const dy = Math.max(box.y - p.y, 0, p.y - (box.y + box.h));
-                    return Math.hypot(dx, dy);
-                };
-                const score = c => {
-                    const lHits = logoBoxes.filter(b => hit(c.box, b)).length;
-                    const pHits = placed.filter(b => hit(c.box, b)).length;
-                    const mCross = (c.box.y <= meanY + 2 && c.box.y + c.box.h >= meanY - 2) ? 1 : 0;
-                    const fCross = frontierHits(c.box);
-                    return (inside(c.box) ? 0 : 1e6)
-                        + lHits * 25000
-                        + pHits * 10000
-                        + fCross * 1200
-                        + mCross * 600
-                        + distToBox(c.box) * 2;
-                };
-                const best = cands.slice().sort((a, b) => score(a) - score(b))[0];
-                placed.push(best.box);
-                p.lx = best.lx; p.ly = best.ly; p.anchor = best.anchor;
-                const bx = Math.max(best.box.x, Math.min(p.x, best.box.x + best.box.w));
-                const by = Math.max(best.box.y, Math.min(p.y, best.box.y + best.box.h));
-                const dist = Math.hypot(bx - p.x, by - p.y);
-                if (dist > badgeR + 8) {
-                    p.leader = {
-                        x1: p.x + ((bx - p.x) / dist) * (badgeR + 1.5),
-                        y1: p.y + ((by - p.y) / dist) * (badgeR + 1.5),
-                        x2: bx, y2: by
-                    };
-                }
-            });
-
-            coords.forEach((p, idx) => {
-                const delay = 60 + idx * 45;
-                const g = svgEl('g', {}, svg);
-                if (p.leader) {
-                    const ldr = svgEl('line', {
-                        x1: p.leader.x1, y1: p.leader.y1, x2: p.leader.x2, y2: p.leader.y2,
-                        stroke: '#b7c2c8', 'stroke-width': 1, class: 'chart-pop'
-                    }, g);
-                    animateMark(ldr, delay + 80, 'pop');
-                }
-                const badge = svgEl('circle', {
-                    cx: p.x, cy: p.y, r: badgeR,
-                    fill: '#ffffff', stroke: '#d2dbe0', 'stroke-width': 1.4, class: 'chart-pop'
-                }, g);
-                animateMark(badge, delay, 'pop');
-                const logo = svgEl('image', {
-                    x: p.x - 9.5, y: p.y - 9.5, width: 19, height: 19,
-                    href: `../images/logos/${p.row.logo}.png`, preserveAspectRatio: 'xMidYMid meet',
-                    class: 'chart-pop'
-                }, g);
-                animateMark(logo, delay, 'pop');
-                const lbl = text(g, p.lx, p.ly, p.row.model, 'chart-point-label', {
-                    'text-anchor': p.anchor, 'font-size': '11.5px', 'font-weight': '600', fill: C.ink,
+            coords.forEach(p => {
+                const g = drawLogoBadge(svg, defs, p.x, p.y, p.r, p.row.logo, p.q.color, { style: 'cursor: default;' });
+                const lo = labelOff[p.row.model] || { dx: 0, dy: -18, anchor: 'middle' };
+                text(g, p.x + lo.dx, p.y + lo.dy, p.row.short || p.row.model, 'chart-point-label', {
+                    'text-anchor': lo.anchor, 'font-size': '11.5px', 'font-weight': p.row.overall >= 15 ? '700' : '500', fill: C.ink,
                     style: 'paint-order: stroke; stroke: #fbfaf8; stroke-width: 3.5px; stroke-linejoin: round;'
                 });
-                animateMark(lbl, delay + 110, 'pop');
-
-                const hitCircle = svgEl('circle', { cx: p.x, cy: p.y, r: badgeR + 4, fill: 'transparent', style: 'cursor: default;' }, g);
-                const org = MODEL_ORGS[p.row.logo] || { name: 'Other' };
                 const onMove = ev => showTip(el, [
-                    p.row.model,
-                    `${org.name} · ${p.row.agent}`,
-                    `Overall ${p.row.overall.toFixed(1)}% · Issue ${p.row.issue.toFixed(1)}% · Solution ${p.row.solution.toFixed(1)}%`,
-                    `Avg wall-clock ${p.time.minutes.toFixed(1)} min (${p.time.samples} published traces)`
+                    `${p.row.model} · ${p.q.name}`,
+                    `Overall ${p.row.overall.toFixed(1)}% (Issue ${p.row.issue.toFixed(1)}% · Solution ${p.row.solution.toFixed(1)}%)`,
+                    `${p.mins.toFixed(1)} min avg` + (p.st ? ` · ${p.st.toFixed(0)} steps` : '')
                 ], ev);
-                hitCircle.addEventListener('mouseenter', onMove);
-                hitCircle.addEventListener('mousemove', onMove);
-                hitCircle.addEventListener('mouseleave', () => hideTip(el));
+                g.addEventListener('mouseenter', onMove);
+                g.addEventListener('mousemove', onMove);
+                g.addEventListener('mouseleave', () => hideTip(el));
             });
+        }
+        draw();
+    }
 
-            if (reanimate && !REDUCE && el.classList.contains('is-visible')) {
-                el.classList.add('is-reset');
-                el.classList.remove('is-visible');
-                void el.offsetWidth;
-                el.classList.remove('is-reset');
-                requestAnimationFrame(() => el.classList.add('is-visible'));
+    /* Conclusion Fig. — Top-10 complementarity chord wheel + Oracle coverage bars. */
+    function renderComplementarity(el) {
+        const W = 920, H = 430;
+        const svg = make(el, W, H, 'Top 10 model co-solve overlap and cumulative union coverage across 94 tracked evaluations');
+        const defs = svgEl('defs', {}, svg);
+
+        const models = ANALYSIS_DATA.chordModels;
+        const solved = ANALYSIS_DATA.chordSolved;
+        const uniq = ANALYSIS_DATA.chordUnique;
+        const mat = ANALYSIS_DATA.chordMatrix;
+
+        // Left: Chord wheel centered at (236, 215)
+        const cx = 236, cy = 215, rIn = 122, rOut = 136, rUnique = 142, rLogo = 166;
+        const totW = solved.reduce((a, b) => a + b, 0);
+        const gap = 0.055, avail = Math.PI * 2 - gap * models.length;
+        let angle = -Math.PI / 2;
+        const arcs = models.map((name, i) => {
+            const meta = MODEL_META[name] || { short: name, logo: 'openai', petal: C.blue, ring: C.ink };
+            const span = Math.max(0.14, (solved[i] / totW) * avail);
+            const start = angle, end = angle + span;
+            angle = end + gap;
+            return { i, name, meta, solved: solved[i], unique: uniq[i], start, end };
+        });
+        const scale = (angle + Math.PI / 2) / (Math.PI * 2);
+        arcs.forEach(a => {
+            a.start = -Math.PI / 2 + (a.start + Math.PI / 2) / scale;
+            a.end = -Math.PI / 2 + (a.end + Math.PI / 2) / scale;
+            a.mid = (a.start + a.end) / 2;
+        });
+
+        const band = (r1, r2, a0, a1) => {
+            const [x0, y0] = polar(cx, cy, r2, a0), [x1, y1] = polar(cx, cy, r2, a1);
+            const [x2, y2] = polar(cx, cy, r1, a1), [x3, y3] = polar(cx, cy, r1, a0);
+            const lg = (a1 - a0) > Math.PI ? 1 : 0;
+            return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r2} ${r2} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} A ${r1} ${r1} 0 ${lg} 0 ${x3.toFixed(1)} ${y3.toFixed(1)} Z`;
+        };
+
+        const cursor = arcs.map(a => a.start);
+        const rowSums = mat.map((r, i) => r.reduce((s, v, j) => s + (i === j ? 0 : v), 0) || 1);
+        const chordEls = [];
+        const arcEls = [];
+
+        const setFocus = (iA, iB) => {
+            if (iA == null) {
+                chordEls.forEach(p => { p.style.opacity = '0.28'; });
+                arcEls.forEach(g => { g.style.opacity = '1'; });
+                return;
+            }
+            if (iB != null) {
+                chordEls.forEach(p => { p.style.opacity = (Number(p.dataset.i) === iA && Number(p.dataset.j) === iB) ? '0.88' : '0.06'; });
+                arcEls.forEach((g, k) => { g.style.opacity = (k === iA || k === iB) ? '1' : '0.22'; });
+                return;
+            }
+            chordEls.forEach(p => { p.style.opacity = (Number(p.dataset.i) === iA || Number(p.dataset.j) === iA) ? '0.72' : '0.06'; });
+            arcEls.forEach((g, k) => { g.style.opacity = k === iA ? '1' : '0.45'; });
+        };
+
+        for (let i = 0; i < arcs.length; i++) {
+            for (let j = i + 1; j < arcs.length; j++) {
+                const sh = mat[i][j];
+                if (sh <= 0) continue;
+                const spI = ((sh / rowSums[i]) * (arcs[i].end - arcs[i].start)) * 0.92;
+                const spJ = ((sh / rowSums[j]) * (arcs[j].end - arcs[j].start)) * 0.92;
+                const ia0 = cursor[i], ia1 = Math.min(cursor[i] + spI, arcs[i].end);
+                const ja0 = cursor[j], ja1 = Math.min(cursor[j] + spJ, arcs[j].end);
+                cursor[i] = ia1; cursor[j] = ja1;
+                const [p1x, p1y] = polar(cx, cy, rIn - 2, ia0), [p2x, p2y] = polar(cx, cy, rIn - 2, ia1);
+                const [p3x, p3y] = polar(cx, cy, rIn - 2, ja0), [p4x, p4y] = polar(cx, cy, rIn - 2, ja1);
+                const d = `M ${p1x.toFixed(1)} ${p1y.toFixed(1)} A ${rIn - 2} ${rIn - 2} 0 0 1 ${p2x.toFixed(1)} ${p2y.toFixed(1)} Q ${cx} ${cy} ${p3x.toFixed(1)} ${p3y.toFixed(1)} A ${rIn - 2} ${rIn - 2} 0 0 1 ${p4x.toFixed(1)} ${p4y.toFixed(1)} Q ${cx} ${cy} ${p1x.toFixed(1)} ${p1y.toFixed(1)} Z`;
+                const p = svgEl('path', { d, fill: arcs[i].meta.petal, opacity: 0.28, 'data-i': i, 'data-j': j, style: 'transition: opacity .15s ease; cursor: default;' }, svg);
+                const un = solved[i] + solved[j] - sh;
+                const onMove = ev => {
+                    setFocus(i, j);
+                    showTip(el, [`${arcs[i].name} × ${arcs[j].name}`, `Shared: ${sh} · Combined union: ${un} / 94`], ev);
+                };
+                p.addEventListener('mouseenter', onMove);
+                p.addEventListener('mousemove', onMove);
+                p.addEventListener('mouseleave', () => { setFocus(null, null); hideTip(el); });
+                chordEls.push(p);
             }
         }
-        draw(false);
+
+        arcs.forEach(a => {
+            const g = svgEl('g', { style: 'transition: opacity .15s ease; cursor: default;' }, svg);
+            svgEl('path', { d: band(rIn, rOut, a.start, a.end), fill: a.meta.petal }, g);
+            if (a.unique > 0) {
+                const uSp = Math.max(0.05, (a.unique / a.solved) * (a.end - a.start));
+                svgEl('path', { d: band(rUnique, rUnique + 5, a.start, Math.min(a.start + uSp, a.end)), fill: '#D97706' }, g);
+            }
+            const [lx, ly] = polar(cx, cy, rLogo, a.mid);
+            drawLogoBadge(g, defs, lx, ly, 12.5, a.meta.logo, a.meta.ring);
+            const [tx, ty] = polar(cx, cy, rLogo + 22, a.mid);
+            text(g, tx, ty + 4, a.meta.short, 'chart-axis', {
+                'text-anchor': Math.abs(Math.cos(a.mid)) < 0.24 ? 'middle' : Math.cos(a.mid) >= 0 ? 'start' : 'end',
+                'font-size': '11.5px', 'font-weight': '600', fill: C.ink
+            });
+            const onMove = ev => {
+                setFocus(a.i, null);
+                showTip(el, [a.name, `Solved ${a.solved} / 94 (${(a.solved / 94 * 100).toFixed(1)}%) · ${a.unique} unique`], ev);
+            };
+            g.addEventListener('mouseenter', onMove);
+            g.addEventListener('mousemove', onMove);
+            g.addEventListener('mouseleave', () => { setFocus(null, null); hideTip(el); });
+            arcEls.push(g);
+        });
+
+        text(svg, cx, cy - 3, '75 / 94', '', { 'text-anchor': 'middle', 'font-size': '21px', 'font-weight': '700', fill: C.ink });
+        text(svg, cx, cy + 16, '79.8% union', 'chart-axis', { 'text-anchor': 'middle', 'font-size': '11.5px' });
+
+        // Right: Clean cumulative coverage bars (x: 506 .. 885)
+        const bx = 506, bwMax = 296, by0 = 78, rowGap = 52;
+        text(svg, bx, 46, 'Cumulative coverage', '', { 'font-size': '15px', 'font-weight': '600', fill: C.ink });
+
+        ANALYSIS_DATA.oracleSteps.forEach((s, i) => {
+            const y = by0 + i * rowGap;
+            const pct = (s.val / 94) * 100;
+            text(svg, bx, y, s.label, 'chart-label', { 'font-size': '12.5px', 'font-weight': i === 4 || i === 5 ? '700' : '500', fill: C.ink });
+            text(svg, bx + bwMax + 72, y, `${s.val} (${pct.toFixed(1)}%)`, 'chart-value', {
+                'text-anchor': 'end', 'font-size': '12px', 'font-weight': '600', fill: i === 5 ? '#8F243B' : C.ink
+            });
+            svgEl('rect', { x: bx, y: y + 8, width: bwMax + 72, height: 11, rx: 5.5, fill: '#ece9e2' }, svg);
+            const bar = svgEl('rect', { x: bx, y: y + 8, width: (s.val / 94) * (bwMax + 72), height: 11, rx: 5.5, fill: s.color, class: 'chart-hbar' }, svg);
+            animateMark(bar, 100 + i * 70, 'hbar');
+        });
     }
 
     const renderers = {
         'fig-leaderboard': renderLeaderboard,
         'fig-composition': renderComposition,
         'fig-pipeline': renderPipeline,
-        'fig-categories': renderCategoryBars,
-        'fig-pareto': renderPareto
+        'fig-divergence': renderDivergence,
+        'fig-false-healthy': renderFalseHealthy,
+        'fig-categories': renderCategoryRoses,
+        'fig-pareto': renderFrontierQuadrants,
+        'fig-complementarity': renderComplementarity
     };
 
     function animateChart(el, on) {
@@ -1005,7 +1427,64 @@
         }
     }
 
+    function initSourceNotes() {
+        const pairs = [...document.querySelectorAll('.release-cite')].map(cite =>
+            [cite, document.getElementById(cite.hash.slice(1))]
+        ).filter(([, source]) => source);
+        if (!pairs.length) return;
+
+        let current;
+        function highlight(pair) {
+            if (current === pair) return;
+            current?.forEach(el => el.classList.remove('is-current'));
+            pair?.forEach(el => el.classList.add('is-current'));
+            current = pair;
+        }
+
+        // Follow the reference closest to the reading line unless the reader picks one.
+        function followScroll() {
+            const focused = document.activeElement;
+            if (current?.includes(focused)) {
+                const box = focused.getBoundingClientRect();
+                if (box.bottom > 96 && box.top < window.innerHeight) return;
+            }
+            const line = window.innerHeight * .4;
+            let nearest, distance = line;
+            for (const pair of pairs) {
+                const offset = Math.abs(pair[0].getBoundingClientRect().top - line);
+                if (offset < distance) {
+                    distance = offset;
+                    nearest = pair;
+                }
+            }
+            highlight(nearest);
+        }
+        pairs.forEach(pair => {
+            const [cite, source] = pair;
+            const row = cite.closest('tr');
+            row?.addEventListener('pointerenter', () => highlight(pair));
+            pair.forEach(el => {
+                el.addEventListener('pointerenter', () => highlight(pair));
+                el.addEventListener('focus', () => highlight(pair));
+            });
+            cite.addEventListener('click', event => {
+                if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                event.preventDefault();
+                source.focus({ preventScroll: true });
+                const box = source.getBoundingClientRect();
+                if (box.top < 96 || box.bottom > window.innerHeight) {
+                    source.scrollIntoView({ block: 'center' });
+                }
+                highlight(pair);
+            });
+        });
+        window.addEventListener('scroll', followScroll, { passive: true });
+        window.addEventListener('resize', followScroll);
+        followScroll();
+    }
+
     function init() {
+        initSourceNotes();
         syncInstitutionsList();
         syncLeaderboardTable();
         document.querySelectorAll('.blog-chart[data-chart]').forEach(el => {

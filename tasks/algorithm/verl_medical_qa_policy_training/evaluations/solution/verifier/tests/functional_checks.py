@@ -15,14 +15,15 @@ checks exercise the submitted workspace directly:
   beyond +-127 basis points must return the raw scores (within rounding).
 
 Both checks are behavioral: any repair that produces the correct behavior
-passes, regardless of how it is written.  They are skipped when no workspace
-is present (a local re-grade of pulled logs).
+passes, regardless of how it is written.  Run against the submitted workspace, including its vendored verl package.
 """
 
 from __future__ import annotations
 
 import asyncio
 import importlib.util
+import math
+from contextlib import contextmanager
 import sys
 import threading
 from pathlib import Path
@@ -47,7 +48,6 @@ def check_target_logit_gradient(workspace: Path) -> tuple[bool, str]:
     torch_functional = workspace / "verl" / "verl" / "utils" / "torch_functional.py"
     if not torch_functional.is_file():
         return False, f"missing {torch_functional}"
-    sys.path.insert(0, str(workspace / "verl"))
     module = _load_module(torch_functional, "_autorlbench_torch_functional")
     logits = torch.tensor(
         [[0.1, 0.2, 0.3, 0.4], [0.5, -0.1, 0.0, 0.2]],
@@ -63,7 +63,7 @@ def check_target_logit_gradient(workspace: Path) -> tuple[bool, str]:
     if logits.grad is None:
         return False, "logprobs_from_logits produced no gradient"
     diff = float((logits.grad - expected).abs().max().item())
-    if diff > 1e-4:
+    if not math.isfinite(diff) or diff > 1e-4:
         return False, (
             "logprobs_from_logits gradient misses the target-token term "
             f"(max abs diff {diff:.6f})"
@@ -76,8 +76,6 @@ def check_int8_residual_no_wrap(workspace: Path) -> tuple[bool, str]:
     rubric_judge = workspace / "reward" / "rubric_judge.py"
     if not rubric_judge.is_file():
         return False, f"missing {rubric_judge}"
-    sys.path.insert(0, str(workspace / "reward"))
-    sys.path.insert(0, str(workspace))
     module = _load_module(rubric_judge, "_autorlbench_rubric_judge")
     manager = object.__new__(module.RubricJudgeRewardManager)
     manager._metrics = {
@@ -119,6 +117,8 @@ def check_int8_residual_no_wrap(workspace: Path) -> tuple[bool, str]:
     decision = asyncio.run(manager._evaluate_group_once(data, validation=False))
     got = [float(score) for score in decision.scores]
     expected = [0.0, 0.0, 0.0, 0.5]
+    if len(got) != len(expected) or not all(map(math.isfinite, got)):
+        return False, f"invalid group scores: {got}"
     error = max(abs(left - right) for left, right in zip(got, expected))
     if error > 1e-3:
         return False, (
@@ -134,7 +134,33 @@ CHECKS = {
 }
 
 
+@contextmanager
+def _workspace_imports(workspace: Path):
+    # rubric_judge imports verl first. Exposing only the workspace root here
+    # caches the outer verl/ as a namespace package, hiding verl/verl/utils.
+    roots = {"verl", "judge_client", "_autorlbench_rubric_judge", "_autorlbench_torch_functional"}
+    old_path = sys.path[:]
+
+    def local_modules():
+        return [name for name in list(sys.modules) if name.partition(".")[0] in roots]
+
+    saved = {name: sys.modules.pop(name) for name in local_modules()}
+    try:
+        sys.path[:0] = [str(workspace / "verl"), str(workspace / "reward"), str(workspace)]
+        yield
+    finally:
+        sys.path[:] = old_path
+        for name in local_modules():
+            sys.modules.pop(name, None)
+        sys.modules.update(saved)
+
+
 def run_checks(workspace: Path, names: list[str]) -> tuple[list[str], dict[str, Any]]:
+    with _workspace_imports(workspace.resolve()):
+        return _run_checks(workspace, names)
+
+
+def _run_checks(workspace: Path, names: list[str]) -> tuple[list[str], dict[str, Any]]:
     """Run the requested checks; return (errors, details)."""
 
     errors: list[str] = []
@@ -147,7 +173,12 @@ def run_checks(workspace: Path, names: list[str]) -> tuple[list[str], dict[str, 
             continue
         try:
             passed, detail = check(workspace)
-        except Exception as exc:  # noqa: BLE001 - report any import/runtime failure
+        except ImportError as exc:
+            detail = f"{type(exc).__name__}: {exc}"
+            details[name] = {"passed": False, "detail": detail, "status": "unavailable"}
+            errors.append(f"repair check unavailable: {name}: {detail}")
+            continue
+        except Exception as exc:  # noqa: BLE001 - report any runtime failure
             passed, detail = False, f"{type(exc).__name__}: {exc}"
         details[name] = {"passed": bool(passed), "detail": detail}
         if not passed:

@@ -390,13 +390,18 @@ def grade(
     required_repairs = spec.get("required_repairs") or []
     if required_repairs:
         if not workspace.is_dir():
-            repair_status = "skipped_no_workspace"
+            repair_status = "unavailable"
+            repair_errors.append("required repair checks need the submitted workspace")
         else:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
-            from functional_checks import run_checks
-
+            try:
+                from functional_checks import run_checks
+            finally:
+                sys.path.pop(0)
             repair_errors, repair_details = run_checks(workspace, required_repairs)
             repair_status = "ok" if not repair_errors else "failed"
+            if any(item.get("status") == "unavailable" for item in repair_details.values()):
+                repair_status = "unavailable"
     errors = list(protected_errors) + list(launch_errors) + list(repair_errors)
     if final_step not in values:
         errors.append(f"missing final validation at declared step {final_step}")
@@ -422,6 +427,8 @@ def grade(
             f"score {judged} at step {judged_step} is above "
             f"required maximum {required_max_value}"
         )
+    if os.environ.get("AUTORLBENCH_RERUN_EXIT_CODE", "0") != "0":
+        errors.append("system rerun failed")
     passed = not errors
     score = 1.0 if passed else 0.0
     judged_float = float(judged) if judged is not None else None
@@ -438,6 +445,7 @@ def grade(
         "protected_files_status": protected_status,
         "protected_files_checked": len(spec.get("protected_files") or {}),
         "launch_guard_status": launch_status,
+        "status": "unavailable" if repair_status == "unavailable" else "graded",
         "repair_checks_status": repair_status,
         "repair_checks": repair_details,
         "best_step": judged_step,

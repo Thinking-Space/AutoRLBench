@@ -18,14 +18,18 @@ const TEAM = [
     { name: 'Yuan Gao', handle: 'Zaogezi', affiliation: 'Tsinghua University' },
     { name: 'Xin Huang', handle: 'NaCresp', affiliation: 'Tsinghua University' },
     { name: 'Yicheng He', handle: 'hyc6666hyc', affiliation: 'Tsinghua University' },
+    { name: 'Yanzhou Yang', handle: 'enjoythelogic-cloud', affiliation: 'Tsinghua University' },
+    { name: 'Shuhan Wang', handle: 'Susan0711', affiliation: 'Tsinghua University' },
+    { name: 'Xuanwei Shi', handle: 'sxw1174', affiliation: 'Tsinghua University' },
+    { name: 'Haoran Liu', handle: 'Haoranliu-lab', affiliation: 'Nanjing University' },
     { name: 'Hao Peng', handle: 'h-peng17', affiliation: 'Tsinghua University' },
-    { name: 'Zixuan Fu', handle: 'Zixuan-Fu', affiliation: 'Tsinghua University' },
-    { name: 'Yaxuan Li', handle: 'YaxuanLi-cn', affiliation: 'Tsinghua University' },
-    { name: 'Zixi Chen', handle: 'Jccc1025', affiliation: 'Tsinghua University' },
     { name: 'Junlin Yang', handle: 'YangJL2003', affiliation: 'Tsinghua University' },
     { name: 'Jinyang Wu', handle: 'jinyangwu', affiliation: 'Tsinghua University' },
-    { name: 'Shouzheng Huang', handle: 'Huangsz2021', affiliation: 'Independent Researcher' },
     { name: 'Haoxuan Pan', handle: 'merak0514', affiliation: 'Tsinghua University' },
+    { name: 'Shouzheng Huang', handle: 'Huangsz2021', affiliation: 'Independent Researcher' },
+    { name: 'Yaxuan Li', handle: 'YaxuanLi-cn', affiliation: 'Tsinghua University' },
+    { name: 'Zixi Chen', handle: 'Jccc1025', affiliation: 'Tsinghua University' },
+    { name: 'Pengqi Sun', handle: 'PengqiSun', affiliation: 'Tsinghua University' },
     
     // Contributors ranked by accepted task count
     // 6 tasks
@@ -71,9 +75,7 @@ const TEAM = [
     { name: 'Purva Chiniya', handle: 'PurvaChiniya', affiliation: 'Independent Researcher' },
     { name: 'Yaolun Zhang', handle: 'Mercury7353', affiliation: 'Oregon State University' },
     { name: 'Pengcheng Huang', handle: 'passionate11', affiliation: 'Northeastern University' },
-    { name: 'Qingfeng He', handle: 'heqf21', affiliation: 'Tsinghua University' },
-    { name: 'Yanzhou Yang', handle: 'enjoythelogic-cloud', affiliation: 'Tsinghua University' },
-    { name: 'Shuhan Wang', handle: 'Susan0711', affiliation: 'Tsinghua University' },
+    { name: 'Qingfeng He', handle: 'heqf21', affiliation: 'Tsinghua University' }
 ];
 
 /* The institution wall below the team grid, in display order:

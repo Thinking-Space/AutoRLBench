@@ -4,7 +4,7 @@ Training a (64, 64) tanh MLP actor-critic with Tianshou PPO on online FetchReach
 
 | | |
 | --- | --- |
-| **Author** | Gloria Tan |
+| **Author** | Yuanyuan Tan |
 | **Affiliation** | Independent |
 | **Type** | Environment |
 | **Domain** | Robotics |
