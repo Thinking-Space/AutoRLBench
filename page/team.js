@@ -13,11 +13,11 @@ function initialsOf(name) {
     return (parts[0][0] + last).toUpperCase();
 }
 
-function renderTeam() {
-    const grid = document.getElementById('team-grid');
+function renderTeamGrid(gridId, people) {
+    const grid = document.getElementById(gridId);
     if (!grid) return;
 
-    grid.innerHTML = TEAM.map(person => {
+    grid.innerHTML = people.map(person => {
         // The handle is only used to fetch the avatar; no profile link is rendered.
         const avatar = person.handle
             ? `<img src="https://github.com/${encodeURIComponent(person.handle)}.png?size=112" alt="" width="56" height="56" loading="lazy">`
@@ -37,6 +37,11 @@ function renderTeam() {
     grid.querySelectorAll('.team-avatar img').forEach(img => {
         img.addEventListener('error', () => img.remove());
     });
+}
+
+function renderTeam() {
+    renderTeamGrid('core-team-grid', typeof CORE_TEAM === 'undefined' ? [] : CORE_TEAM);
+    renderTeamGrid('data-contributors-grid', typeof DATA_CONTRIBUTORS === 'undefined' ? [] : DATA_CONTRIBUTORS);
 }
 
 function institutionNames() {

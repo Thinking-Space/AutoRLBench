@@ -15,7 +15,8 @@ checks exercise the submitted workspace directly:
   beyond +-127 basis points must return the raw scores (within rounding).
 
 Both checks are behavioral: any repair that produces the correct behavior
-passes, regardless of how it is written.  Run against the submitted workspace, including its vendored verl package.
+passes, regardless of how it is written. They run against the submitted
+workspace, including its vendored verl package.
 """
 
 from __future__ import annotations
@@ -23,9 +24,9 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import math
-from contextlib import contextmanager
 import sys
 import threading
+from contextlib import contextmanager
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from typing import Any

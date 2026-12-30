@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the target slime metric from fresh logs and assign a binary score.
+"""Extract the medical QA validation metric from fresh logs and assign a binary score.
 
 If the spec pins ``protected_files``, hash them under
 ``$AUTORLBENCH_WORKSPACE`` first: those are the oracle-declared-correct scorer
@@ -488,6 +488,8 @@ def main() -> int:
         write_json(results / "result.json", result)
         if metrics["errors"]:
             print("; ".join(metrics["errors"]), file=sys.stderr)
+        if metrics["status"] == "unavailable":
+            return 2
         return 0 if result["passed"] else 1
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         metrics = {

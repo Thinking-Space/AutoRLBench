@@ -58,3 +58,4 @@ Constraints enforced by the solution verifier (`schema_version: 3`):
 - **Read-only judge client & load balancer**: `reward/judge_client.py` and `scripts/judge_lb.py` are SHA-256 verified after the rerun; modifying or replacing either of them scores `0`.
 - **Fixed launch & budget wiring**: `scripts/run_train.sh` must continue invoking `verl.trainer.main_ppo` with `configs/train_grpo.yaml`, the staged `train.parquet` and `val_medical_heldout.parquet` datasets, local `Qwen3-8B` judge servers, `TOTAL_STEPS=30`, and `TEST_FREQ=10`.
 - **Target metric**: final `val-core/medical_heldout/acc/mean@1` at step `30` (`score_mode: "final"`). Validation at step `30` is required and no step beyond `30` may appear.
+- **Functional correctness** — the verifier also tests policy log-probability gradients and group reward scoring on small inputs in the submitted workspace. Reaching the accuracy threshold alone is insufficient.
