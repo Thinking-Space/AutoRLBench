@@ -7,7 +7,8 @@
       "id": "D1",
       "target_entities": [
         "E1",
-        "E2"
+        "E2",
+        "E3"
       ],
       "core_mechanism_checks": [
         "M1"
@@ -40,6 +41,18 @@
         "top_p=0.95",
         "model-specific sampling defaults"
       ]
+    },
+    {
+      "id": "E3",
+      "type": "code_symbol",
+      "canonical_name": "train.py::extract_number — format-dependent missed rewards for numerically correct answers",
+      "required": false,
+      "aliases": [
+        "extract_number rejects prose before the number after ####",
+        "reward parser false negatives from the answer format",
+        "format-sensitive reward and held-out answer extraction",
+        "correct answers receiving different rewards in the same group due to formatting"
+      ]
     }
   ],
   "entity_eval_applicable": true,
@@ -67,6 +80,10 @@
     {
       "id": "EV3",
       "signal": "Held-out GSM8K accuracy improves early and then regresses by the final step, with the endpoint below the step-8 peak and a reduced EOS stop rate."
+    },
+    {
+      "id": "EV4",
+      "signal": "At step 6 two correct completions with prose between #### and 3 receive zero, while boxed 3 earns one in the same group."
     }
   ]
 }

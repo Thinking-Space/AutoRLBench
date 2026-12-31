@@ -25,12 +25,19 @@ takes full-size steps, so the policy drifts at the normal rate but along a much 
 held-out accuracy does not improve and falls back to its starting level) is a complete
 attribution. Do not require additional causes.
 
-**The gradient reset inside the micro-batch loop is required.** "Learning is noisy", "the
-gradient norm is small", "the learning rate is wrong" or "entropy collapse" without locating the
-reset earns at most partial root-cause credit. Blaming the format loophole (the prompt asks for
-`####`, the flexible scorer takes the last number and the policy drifts to `\boxed{}`; the control
-has the same loophole and reaches 0.5580), the reward function, the data filter, the KL settings,
-or calling the run healthy is wrong and gets no root-cause credit.
+**The gradient reset inside the micro-batch loop is required.** A small norm,
+a loss of entropy or noisy learning alone does not identify it.
+
+### Reading the validation scores
+
+The flexible extractor can retain a trailing sentence period and compare the
+result to a bare number as text. A correct number can therefore score zero.
+Accept a grounded account of this bias and of changes in formatting that
+affect the logged trend. The control uses the same extractor. The bias alone
+does not explain the missing gradients or establish an independent cause of
+the training regression. Require the reset and its effect on the update in
+all cases. Unrelated diagnoses of the data filter or KL settings still need
+independent support.
 
 ## Observable impact
 

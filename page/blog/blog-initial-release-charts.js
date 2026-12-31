@@ -55,33 +55,33 @@
             ['DeepSeek-V4.1-Flash-1017', 0, 17],
             ['Kimi-K3.1-Pro', 0, 22]
         ],
-        // Top-10 pairwise co-solve matrix across 98 tracked evaluations (74 Issue + 24 Solution).
+        // Top-10 pairwise co-solve matrix across 95 tracked evaluations (72 Issue + 23 Solution).
         chordModels: [
             'Gemini-4-Neon', 'GPT-6.3-Astra', 'GPT-6.2-Astra', 'Gemini-4-Carbon',
             'Gemini-Helium', 'GPT-6.2-Sol', 'Claude-Sonnet-5.6', 'Claude-Opus-5.6',
             'DeepSeek-V4.1-Flash-1214', 'Claude-Fable-5.2'
         ],
-        chordSolved: [54, 35, 25, 18, 20, 16, 7, 8, 6, 12],
-        chordUnique: [10, 0, 3, 1, 1, 1, 1, 0, 0, 1],
+        chordSolved: [53, 36, 25, 18, 19, 19, 7, 8, 5, 12],
+        chordUnique: [10, 0, 2, 1, 1, 1, 1, 0, 1, 1],
         chordMatrix: [
-            [54, 29, 18, 14, 14, 12, 4, 6, 4, 11],
-            [29, 35, 19, 9, 11, 13, 5, 5, 4, 7],
-            [18, 19, 25, 6, 7, 10, 4, 4, 2, 4],
-            [14, 9, 6, 18, 2, 4, 0, 1, 2, 3],
-            [14, 11, 7, 2, 20, 6, 3, 2, 2, 3],
-            [12, 13, 10, 4, 6, 16, 4, 3, 2, 2],
+            [53, 29, 18, 14, 14, 13, 4, 6, 3, 11],
+            [29, 36, 21, 10, 10, 16, 5, 5, 3, 7],
+            [18, 21, 25, 6, 7, 13, 4, 4, 2, 4],
+            [14, 10, 6, 18, 3, 4, 0, 1, 1, 4],
+            [14, 10, 7, 3, 19, 7, 3, 2, 1, 3],
+            [13, 16, 13, 4, 7, 19, 4, 3, 2, 3],
             [4, 5, 4, 0, 3, 4, 7, 4, 2, 1],
             [6, 5, 4, 1, 2, 3, 4, 8, 1, 2],
-            [4, 4, 2, 2, 2, 2, 2, 1, 6, 1],
-            [11, 7, 4, 3, 3, 2, 1, 2, 1, 12]
+            [3, 3, 2, 1, 1, 2, 2, 1, 5, 1],
+            [11, 7, 4, 4, 3, 3, 1, 2, 1, 12]
         ],
         oracleSteps: [
-            { label: 'Gemini-4-Neon (#1)', val: 54, color: '#4E9A7A' },
-            { label: 'Neon + GPT-6.2-Astra', val: 61, color: '#5886B0' },
-            { label: 'Top 3 union', val: 65, color: '#7CA4C7' },
-            { label: 'Top 5 union', val: 71, color: '#D97C5E' },
-            { label: 'All 19 union', val: 76, color: '#1F5689' },
-            { label: 'Unsolved by all 19', val: 22, color: '#8F243B' }
+            { label: 'Gemini-4-Neon (#1)', val: 53, color: '#4E9A7A' },
+            { label: 'Neon + GPT-6.2-Astra', val: 60, color: '#5886B0' },
+            { label: 'Top 3 union', val: 63, color: '#7CA4C7' },
+            { label: 'Top 5 union', val: 69, color: '#D97C5E' },
+            { label: 'All 19 union', val: 75, color: '#1F5689' },
+            { label: 'Unsolved by all 19', val: 20, color: '#8F243B' }
         ]
     };
 
@@ -106,11 +106,11 @@
             ['Reward', 5, 4, 2],
             ['Data', 4, 4, 2],
             ['Environment', 5, 4, 2],
-            ['Algorithm', 32, 32, 12],
-            ['Infrastructure', 27, 27, 10]
+            ['Algorithm', 30, 30, 11],
+            ['Infrastructure', 27, 27, 9]
         ],
         domainsCount: [
-            ['Math & Logic', 41],
+            ['Math & Logic', 39],
             ['Agentic & Tool Use', 12],
             ['Robotics', 10],
             ['Code & SQL', 6],
@@ -119,33 +119,33 @@
             ['Question Answering', 2],
             ['Alignment', 1]
         ],
-        contributions: { received: 345, kept: 78 },
+        contributions: { received: 345, kept: 76 },
         splits: [
-            { label: 'Issue (76)', publicCount: 22, heldoutCount: 54 },
-            { label: 'Solution (28)', publicCount: 12, heldoutCount: 16 }
+            { label: 'Issue (74)', publicCount: 22, heldoutCount: 52 },
+            { label: 'Solution (26)', publicCount: 12, heldoutCount: 14 }
         ],
         // [Issue, Solution] avg@3 percentages in category order, skipping missing rounds per task.
         categoryPassRates: {
-            all: [[11.9, null], [3.5, 12.3], [9.4, 0.0], [17.1, 15.8], [12.2, 17.3], [9.4, 12.6]],
-            'Gemini-4-Neon': [[66.7, null], [0.0, 0.0], [29.2, 0.0], [75.0, 66.7], [53.1, 53.3], [64.2, 37.0]],
-            'GPT-6.3-Astra': [[20.0, null], [16.7, 50.0], [33.3, 0.0], [41.7, 50.0], [31.8, 43.3], [32.1, 18.5]],
-            'GPT-6.2-Astra': [[33.3, null], [33.3, 0.0], [8.3, 0.0], [33.3, 33.3], [22.9, 36.7], [16.0, 11.1]],
-            'Gemini-4-Carbon': [[20.0, null], [0.0, 0.0], [29.2, 0.0], [33.3, 33.3], [20.8, 23.3], [19.8, 18.5]],
-            'Gemini-Helium': [[6.7, null], [0.0, 0.0], [16.7, 0.0], [0.0, 0.0], [25.0, 26.7], [11.1, 7.4]],
-            'GPT-6.2-Sol': [[13.3, null], [16.7, 33.3], [8.3, 0.0], [25.0, 33.3], [9.4, 23.3], [6.2, 11.1]],
-            'Claude-Sonnet-5.6': [[13.3, null], [0.0, 50.0], [0.0, 0.0], [25.0, 16.7], [12.5, 13.3], [2.5, 14.8]],
-            'Claude-Opus-5.6': [[0.0, null], [0.0, 33.3], [8.3, 0.0], [8.3, 0.0], [8.3, 23.3], [6.2, 7.4]],
-            'DeepSeek-V4.1-Flash-1214': [[0.0, null], [0.0, 50.0], [0.0, 0.0], [16.7, 0.0], [13.5, 6.7], [3.7, 18.5]],
-            'Claude-Fable-5.2': [[6.7, null], [0.0, 0.0], [0.0, 0.0], [25.0, 0.0], [9.4, 16.7], [8.6, 14.8]],
-            'Claude-Opus-5.5': [[6.7, null], [0.0, 0.0], [12.5, 0.0], [16.7, 16.7], [8.3, 16.7], [1.2, 11.1]],
-            'GLM-5.4': [[0.0, null], [0.0, 0.0], [0.0, 0.0], [16.7, 16.7], [4.2, 0.0], [1.2, 22.2]],
-            'MiniMax-M4': [[0.0, null], [0.0, 0.0], [8.3, 0.0], [0.0, 0.0], [4.2, 11.7], [0.0, 11.1]],
-            'DeepSeek-V4.1-Flash-1017': [[6.7, null], [0.0, 0.0], [16.7, 0.0], [0.0, 16.7], [3.1, 6.7], [3.7, 7.4]],
+            all: [[12.3, null], [5.7, 12.3], [9.6, 0.0], [17.1, 15.8], [12.7, 17.2], [9.5, 14.6]],
+            'Gemini-4-Neon': [[66.7, null], [0.0, 0.0], [33.3, 0.0], [75.0, 66.7], [59.4, 57.6], [61.7, 37.0]],
+            'GPT-6.3-Astra': [[20.0, null], [33.3, 50.0], [33.3, 0.0], [41.7, 50.0], [32.2, 43.9], [30.9, 29.6]],
+            'GPT-6.2-Astra': [[33.3, null], [41.7, 0.0], [8.3, 0.0], [33.3, 33.3], [22.2, 42.4], [17.3, 14.8]],
+            'Gemini-4-Carbon': [[20.0, null], [0.0, 0.0], [33.3, 0.0], [33.3, 33.3], [22.2, 24.2], [22.2, 14.8]],
+            'Gemini-Helium': [[6.7, null], [0.0, 0.0], [16.7, 0.0], [0.0, 0.0], [23.3, 27.3], [11.1, 7.4]],
+            'GPT-6.2-Sol': [[13.3, null], [33.3, 33.3], [8.3, 0.0], [25.0, 33.3], [11.1, 24.2], [8.6, 14.8]],
+            'Claude-Sonnet-5.6': [[13.3, null], [0.0, 50.0], [0.0, 0.0], [25.0, 16.7], [13.3, 12.1], [2.5, 14.8]],
+            'Claude-Opus-5.6': [[0.0, null], [0.0, 33.3], [8.3, 0.0], [8.3, 0.0], [10.6, 18.2], [6.2, 9.3]],
+            'DeepSeek-V4.1-Flash-1214': [[6.7, null], [0.0, 50.0], [0.0, 0.0], [16.7, 0.0], [11.1, 9.1], [3.7, 18.5]],
+            'Claude-Fable-5.2': [[6.7, null], [0.0, 0.0], [0.0, 0.0], [25.0, 0.0], [10.0, 16.7], [8.6, 12.5]],
+            'Claude-Opus-5.5': [[6.7, null], [0.0, 0.0], [8.3, 0.0], [16.7, 16.7], [10.0, 15.2], [1.2, 11.1]],
+            'GLM-5.4': [[0.0, null], [0.0, 0.0], [0.0, 0.0], [16.7, 16.7], [4.4, 0.0], [1.2, 22.2]],
+            'MiniMax-M4': [[0.0, null], [0.0, 0.0], [8.3, 0.0], [0.0, 0.0], [3.3, 12.1], [0.0, 22.2]],
+            'DeepSeek-V4.1-Flash-1017': [[6.7, null], [0.0, 0.0], [16.7, 0.0], [0.0, 16.7], [3.3, 6.1], [3.7, 3.7]],
             'HY4': [[0.0, null], [0.0, 0.0], [8.3, 0.0], [8.3, 0.0], [0.0, 6.1], [1.2, 18.5]],
-            'Qwen4-Max': [[6.7, null], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [3.1, 15.2], [0.0, 0.0]],
-            'Grok-4.7': [[26.7, null], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [3.1, 0.0], [0.0, 3.7]],
-            'Kimi-K3.1-Pro': [[0.0, null], [0.0, 0.0], [0.0, 0.0], [0.0, 16.7], [0.0, 3.0], [1.2, 3.7]],
-            'GLM-5.3': [[0.0, null], [0.0, 16.7], [0.0, 0.0], [0.0, 0.0], [0.0, 3.0], [0.0, 3.3]]
+            'Qwen4-Max': [[6.7, null], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [2.2, 6.1], [0.0, 3.7]],
+            'Grok-4.7': [[26.7, null], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [3.3, 0.0], [0.0, 11.1]],
+            'Kimi-K3.1-Pro': [[0.0, null], [0.0, 0.0], [0.0, 0.0], [0.0, 16.7], [0.0, 3.0], [1.2, 7.4]],
+            'GLM-5.3': [[0.0, null], [0.0, 16.7], [0.0, 0.0], [0.0, 0.0], [0.0, 3.0], [0.0, 3.7]]
         }
     };
 
@@ -597,7 +597,7 @@
         svgEl('rect', { x: sx, y: 350, width: 10, height: 10, rx: 2, fill: C.navy }, svg);
         text(svg, sx + 15, 359, 'Public (23 total)', 'chart-pie-label', { 'font-size': '11px' });
         svgEl('rect', { x: sx + 132, y: 350, width: 10, height: 10, rx: 2, fill: C.peach }, svg);
-        text(svg, sx + 147, 359, 'Held-out (55 total)', 'chart-pie-label', { 'font-size': '11px' });
+        text(svg, sx + 147, 359, 'Held-out (54 total)', 'chart-pie-label', { 'font-size': '11px' });
     }
 
     /* Fig. 3 — Three-stage containerized evaluation pipeline (Prepare -> Execution -> Verifier). */
@@ -698,7 +698,7 @@
         return out;
     }
 
-    /* Analysis Fig. A — Paired Issue/Solution outcomes (1,250) & steps by track. */
+    /* Analysis Fig. A — Paired Issue/Solution outcomes (398 tracked task-model pairs) & steps by track. */
     function renderDivergence(el) {
         const modes = [
             { key: 'flow', label: 'Issue/Solution scores' },
@@ -737,7 +737,7 @@
             hideTip(el);
             if (active === 'flow') {
                 const W = 920, H = 282;
-                const svg = make(el, W, H, 'Paired Issue and Solution outcomes across 1,250 matched runs');
+                const svg = make(el, W, H, 'Paired Issue and Solution outcomes across 398 matched tracked pairs');
                 const defs = svgEl('defs', {}, svg);
                 const xL = 200, xR = 696, wNode = 20;
 
@@ -751,10 +751,10 @@
                 const rFailY = rPassY + rPassH + gap, rFailH = hPM + hMM;
 
                 const bands = [
-                    { ly0: lPassY, ly1: lPassY + hPP, ry0: rPassY, ry1: rPassY + hPP, c1: '#4E9A7A', c2: '#4E9A7A', op: 0.72, tip: ['Both pass', '3.6% of 1,250 matched pairs'] },
-                    { ly0: lPassY + hPP, ly1: lPassY + lPassH, ry0: rFailY, ry1: rFailY + hPM, c1: '#D97C5E', c2: '#CF6552', op: 0.64, tip: ['Issue only', '5.3% of pairs (59% of Issue passes)'] },
-                    { ly0: lFailY, ly1: lFailY + hMP, ry0: rPassY + hPP, ry1: rPassY + rPassH, c1: '#5886B0', c2: '#3E82B8', op: 0.68, tip: ['Solution only', '9.5% of pairs (73% of Solution passes)'] },
-                    { ly0: lFailY + hMP, ly1: lFailY + lFailH, ry0: rFailY + hPM, ry1: rFailY + rFailH, c1: '#9aa7b0', c2: '#9aa7b0', op: 0.24, tip: ['Neither passes', '81.6% of matched pairs'] }
+                    { ly0: lPassY, ly1: lPassY + hPP, ry0: rPassY, ry1: rPassY + hPP, c1: '#4E9A7A', c2: '#4E9A7A', op: 0.72, tip: ['Both pass', '4.0% of 398 matched pairs'] },
+                    { ly0: lPassY + hPP, ly1: lPassY + lPassH, ry0: rFailY, ry1: rFailY + hPM, c1: '#D97C5E', c2: '#CF6552', op: 0.64, tip: ['Issue only', '5.3% of pairs (57% of Issue passes)'] },
+                    { ly0: lFailY, ly1: lFailY + hMP, ry0: rPassY + hPP, ry1: rPassY + rPassH, c1: '#5886B0', c2: '#3E82B8', op: 0.68, tip: ['Solution only', '11.3% of pairs (74% of Solution passes)'] },
+                    { ly0: lFailY + hMP, ly1: lFailY + lFailH, ry0: rFailY + hPM, ry1: rFailY + rFailH, c1: '#9aa7b0', c2: '#9aa7b0', op: 0.24, tip: ['Neither passes', '79.4% of matched pairs'] }
                 ];
 
                 const ribbons = [];
@@ -780,26 +780,26 @@
                     });
                 });
 
-                text(svg, (xL + wNode + xR) / 2, yTop + 26, 'Both pass · 3.6%', 'chart-value', { 'text-anchor': 'middle', fill: '#fff', 'font-weight': '700', style: 'pointer-events:none;' });
+                text(svg, (xL + wNode + xR) / 2, yTop + 26, 'Both pass · 4.0%', 'chart-value', { 'text-anchor': 'middle', fill: '#fff', 'font-weight': '700', style: 'pointer-events:none;' });
                 text(svg, xL + wNode + 90, lPassY + hPP + 34, 'Issue only · 5.3%', 'chart-value', { 'text-anchor': 'start', fill: C.ink, 'font-weight': '600', style: 'pointer-events:none;' });
-                text(svg, xR - 90, rPassY + hPP + 38, 'Solution only · 9.5%', 'chart-value', { 'text-anchor': 'end', fill: C.ink, 'font-weight': '600', style: 'pointer-events:none;' });
-                text(svg, (xL + wNode + xR) / 2, lFailY + hMP + 27, 'Neither · 81.6%', 'chart-axis', { 'text-anchor': 'middle', style: 'pointer-events:none;' });
+                text(svg, xR - 90, rPassY + hPP + 38, 'Solution only · 11.3%', 'chart-value', { 'text-anchor': 'end', fill: C.ink, 'font-weight': '600', style: 'pointer-events:none;' });
+                text(svg, (xL + wNode + xR) / 2, lFailY + hMP + 27, 'Neither · 79.4%', 'chart-axis', { 'text-anchor': 'middle', style: 'pointer-events:none;' });
 
                 svgEl('rect', { x: xL, y: lPassY, width: wNode, height: lPassH, rx: 3.5, fill: '#4E9A7A' }, svg);
                 text(svg, xL - 12, lPassY + lPassH / 2 - 3, 'Pass', 'chart-value', { 'text-anchor': 'end', 'font-weight': '700' });
-                text(svg, xL - 12, lPassY + lPassH / 2 + 13, '8.9%', 'chart-axis', { 'text-anchor': 'end' });
+                text(svg, xL - 12, lPassY + lPassH / 2 + 13, '9.3%', 'chart-axis', { 'text-anchor': 'end' });
 
                 svgEl('rect', { x: xL, y: lFailY, width: wNode, height: lFailH, rx: 3.5, fill: '#8b97a2' }, svg);
                 text(svg, xL - 12, lFailY + lFailH / 2 - 3, 'Fail', 'chart-value', { 'text-anchor': 'end', 'font-weight': '700' });
-                text(svg, xL - 12, lFailY + lFailH / 2 + 13, '91.1%', 'chart-axis', { 'text-anchor': 'end' });
+                text(svg, xL - 12, lFailY + lFailH / 2 + 13, '90.7%', 'chart-axis', { 'text-anchor': 'end' });
 
                 svgEl('rect', { x: xR, y: rPassY, width: wNode, height: rPassH, rx: 3.5, fill: '#3E82B8' }, svg);
                 text(svg, xR + wNode + 12, rPassY + rPassH / 2 - 3, 'Pass', 'chart-value', { 'text-anchor': 'start', 'font-weight': '700' });
-                text(svg, xR + wNode + 12, rPassY + rPassH / 2 + 13, '13.1%', 'chart-axis', { 'text-anchor': 'start' });
+                text(svg, xR + wNode + 12, rPassY + rPassH / 2 + 13, '15.3%', 'chart-axis', { 'text-anchor': 'start' });
 
                 svgEl('rect', { x: xR, y: rFailY, width: wNode, height: rFailH, rx: 3.5, fill: '#CF6552' }, svg);
                 text(svg, xR + wNode + 12, rFailY + rFailH / 2 - 3, 'Fail', 'chart-value', { 'text-anchor': 'start', 'font-weight': '700' });
-                text(svg, xR + wNode + 12, rFailY + rFailH / 2 + 13, '86.9%', 'chart-axis', { 'text-anchor': 'start' });
+                text(svg, xR + wNode + 12, rFailY + rFailH / 2 + 13, '84.7%', 'chart-axis', { 'text-anchor': 'start' });
             } else {
                 const traceStats = getTraceStatsByModel();
                 const allRows = getLeaderboardRows();
@@ -912,8 +912,8 @@
         });
 
         const modes = [
-            { key: 'issue', label: 'Issue (76)' },
-            { key: 'solution', label: 'Solution (28)' },
+            { key: 'issue', label: 'Issue (74)' },
+            { key: 'solution', label: 'Solution (26)' },
             { key: 'overall', label: 'Overall' }
         ];
         let active = 'issue';
@@ -1316,7 +1316,7 @@
     /* Conclusion Fig. — Top-10 complementarity chord wheel + Oracle coverage bars. */
     function renderComplementarity(el) {
         const W = 920, H = 430;
-        const svg = make(el, W, H, 'Top 10 model co-solve overlap and cumulative union coverage across 98 tracked evaluations');
+        const svg = make(el, W, H, 'Top 10 model co-solve overlap and cumulative union coverage across 95 tracked evaluations');
         const defs = svgEl('defs', {}, svg);
 
         const models = ANALYSIS_DATA.chordModels;
@@ -1386,7 +1386,7 @@
                 const un = solved[i] + solved[j] - sh;
                 const onMove = ev => {
                     setFocus(i, j);
-                    showTip(el, [`${arcs[i].name} × ${arcs[j].name}`, `Shared: ${sh} · Combined union: ${un} / 98`], ev);
+                    showTip(el, [`${arcs[i].name} × ${arcs[j].name}`, `Shared: ${sh} · Combined union: ${un} / 95`], ev);
                 };
                 p.addEventListener('mouseenter', onMove);
                 p.addEventListener('mousemove', onMove);
@@ -1411,7 +1411,7 @@
             });
             const onMove = ev => {
                 setFocus(a.i, null);
-                showTip(el, [a.name, `Solved ${a.solved} / 98 (${(a.solved / 98 * 100).toFixed(1)}%) · ${a.unique} unique`], ev);
+                showTip(el, [a.name, `Solved ${a.solved} / 95 (${(a.solved / 95 * 100).toFixed(1)}%) · ${a.unique} unique`], ev);
             };
             g.addEventListener('mouseenter', onMove);
             g.addEventListener('mousemove', onMove);
@@ -1419,8 +1419,8 @@
             arcEls.push(g);
         });
 
-        text(svg, cx, cy - 3, '76 / 98', '', { 'text-anchor': 'middle', 'font-size': '21px', 'font-weight': '700', fill: C.ink });
-        text(svg, cx, cy + 16, '77.6% union', 'chart-axis', { 'text-anchor': 'middle', 'font-size': '11.5px' });
+        text(svg, cx, cy - 3, '75 / 95', '', { 'text-anchor': 'middle', 'font-size': '21px', 'font-weight': '700', fill: C.ink });
+        text(svg, cx, cy + 16, '78.9% union', 'chart-axis', { 'text-anchor': 'middle', 'font-size': '11.5px' });
 
         // Right: Clean cumulative coverage bars (x: 506 .. 885)
         const bx = 506, bwMax = 296, by0 = 78, rowGap = 52;
@@ -1428,13 +1428,13 @@
 
         ANALYSIS_DATA.oracleSteps.forEach((s, i) => {
             const y = by0 + i * rowGap;
-            const pct = (s.val / 98) * 100;
+            const pct = (s.val / 95) * 100;
             text(svg, bx, y, s.label, 'chart-label', { 'font-size': '12.5px', 'font-weight': i === 4 || i === 5 ? '700' : '500', fill: C.ink });
             text(svg, bx + bwMax + 72, y, `${s.val} (${pct.toFixed(1)}%)`, 'chart-value', {
                 'text-anchor': 'end', 'font-size': '12px', 'font-weight': '600', fill: i === 5 ? '#8F243B' : C.ink
             });
             svgEl('rect', { x: bx, y: y + 8, width: bwMax + 72, height: 11, rx: 5.5, fill: '#ece9e2' }, svg);
-            const bar = svgEl('rect', { x: bx, y: y + 8, width: (s.val / 98) * (bwMax + 72), height: 11, rx: 5.5, fill: s.color, class: 'chart-hbar' }, svg);
+            const bar = svgEl('rect', { x: bx, y: y + 8, width: (s.val / 95) * (bwMax + 72), height: 11, rx: 5.5, fill: s.color, class: 'chart-hbar' }, svg);
             animateMark(bar, 100 + i * 70, 'hbar');
         });
     }

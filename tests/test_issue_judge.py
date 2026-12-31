@@ -44,6 +44,29 @@ def canonical_spec(spec):
     }
 
 
+# The offline 2026-12-05 replay must keep using the original rubrics.
+# Pin both canonical versions for reviewed changes, leaving all other
+# comparisons exact. The FP8 revision predates the two parser clarifications.
+REVIEWED_RUBRICS = {
+    "verl_vllm011_fp8_kv_scale_sleep": (
+        "754dd750d2bc40021406e4ab87c118db029b522a76cc90d6b7a7e599946884c6",
+        "f160560c291a755147d5b8473b1f417a75bc0321eff5b7d60c8ed35b8ae5d6a3",
+    ),
+    "trl_grpo_checkpoint_temp_override": (
+        "20ace3687cf7bcb37b65c68a1596a87cb0c4d515cbdcc41aa3d450eb810b1378",
+        "7c638d70065284847d5ad0514b83da1ca86ce6923cca674c9aaeb34a900de2ff",
+    ),
+    "verl_fsdp_microbatch_grad_reset": (
+        "c5a052d24bbbe04a6fca44dbc33f8e98a0e1380dcc7a1fbe39843b3c53f2af03",
+        "a055a96b2157b02b374d99f5797565c3f1f71dae92967cd50764bca96f2abf2e",
+    ),
+}
+
+
+def spec_digest(spec):
+    return hashlib.sha256(json.dumps(canonical_spec(spec), sort_keys=True).encode()).hexdigest()
+
+
 class Response:
     def __init__(self, obj):
         self.obj = obj
@@ -232,9 +255,15 @@ class IssueEvaluationTests(unittest.TestCase):
             spec=json.loads((task/"ground_truth.json").read_text())
             validate_ground_truth(spec,task.parent.parent.name)
             expected=ROOT/"outputs/reeval_issue_v2/gt_specs"/(spec["task_id"]+".json")
+            revision = REVIEWED_RUBRICS.get(spec["task_id"])
+            if revision:
+                self.assertEqual(spec_digest(spec), revision[1], spec["task_id"])
             if expected.exists():
                 archived=json.loads(expected.read_text())
-                self.assertEqual(canonical_spec(spec),canonical_spec(archived))
+                if revision:
+                    self.assertEqual(spec_digest(archived), revision[0], spec["task_id"])
+                else:
+                    self.assertEqual(canonical_spec(spec),canonical_spec(archived))
             self.assertTrue((task/"oracle.md").is_file())
             self.assertFalse((task/"verifier/judge.py").exists())
             self.assertFalse((task/"verifier/judge_prompt.md").exists())

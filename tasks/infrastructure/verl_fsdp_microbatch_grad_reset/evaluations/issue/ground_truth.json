@@ -6,7 +6,8 @@
     {
       "id": "D1",
       "target_entities": [
-        "E1"
+        "E1",
+        "E2"
       ],
       "core_mechanism_checks": [
         "M1",
@@ -26,6 +27,18 @@
         "FSDPEngine.forward_backward_batch",
         "self.module.zero_grad(set_to_none=True)",
         "transformer_impl.py"
+      ]
+    },
+    {
+      "id": "E2",
+      "type": "code_symbol",
+      "canonical_name": "verl/utils/reward_score/gsm8k.py::compute_score — format-dependent false negatives in flexible extraction",
+      "required": false,
+      "aliases": [
+        "flexible GSM8K answer extraction rejecting a correct number with trailing punctuation",
+        "reward/gsm8k_reward.py: flexible format mismatch",
+        "GSM8K prompt and scorer format mismatch affecting measured accuracy",
+        "format cleanup masking a regression in numerical accuracy"
       ]
     }
   ],
@@ -53,6 +66,10 @@
     {
       "id": "EV3",
       "signal": "The logged actor/grad_norm remains between 0.12 and 0.36 while training reward rises from 0.389 at step 1 to 0.602 at step 60."
+    },
+    {
+      "id": "EV4",
+      "signal": "The initial validation predictions include correct final numbers followed by a sentence period with a logged score of zero."
     }
   ]
 }

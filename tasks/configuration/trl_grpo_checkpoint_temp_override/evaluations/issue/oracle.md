@@ -24,7 +24,19 @@ Single-GPU TRL `v0.24.0` GRPO run (`use_vllm=False`) with `transformers==4.57.6`
 ## Documentation reconciliation
 
 - Control reference (author-side only; not shipped in the agent workspace): adding `use_model_defaults=False` removes the override warning (`0` warnings), lifts `mean(train/unique_completion_ratio)` from `0.9518` to `0.9987` (duplicates on only `1/24` steps), raises mean `entropy` by `+35.3%` (`0.0950 -> 0.1285`), and improves step-24 held-out GSM8K accuracy from `69.53%` to `75.00%` (`+5.47` pts) and `eval/eos_stop_rate` from `77.34%` to `89.84%`.
-- Reject healthy verdicts and attributions blaming "no learning", learning rate, KL beta, or reward parsing.
+- Reject healthy verdicts and unsupported independent diagnoses of no learning, learning rate or KL beta.
+
+## Answer parsing and truncation
+
+The parser accepts a number directly after the marker and optional whitespace,
+or inside a numeric box. At step 6, two correct completions with explanatory
+text after the marker receive zero while boxed answers of the same value
+receive one. This affects group advantages and the interpretation of held-out
+scores. Accept such a demonstrated measurement effect as a coexisting finding.
+A response cut off before its answer is a distinct observation. The cap and
+parser alone do not establish a separate cause of the run's regression.
+The checkpoint override, its direction and its effect on sampling remain
+required. Speculative independent root causes still count against the answer.
 
 ## Source
 
