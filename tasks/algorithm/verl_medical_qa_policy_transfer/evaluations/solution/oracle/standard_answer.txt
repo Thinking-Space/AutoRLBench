@@ -1,0 +1,3 @@
+1. In verl/verl/experimental/teacher_loop/teacher_manager.py::_lookup_criterion_text, verify `entry is not None and entry[0] == digest` before returning `entry[1]`.
+2. In verl/verl/trainer/ppo/ray_trainer.py::_update_actor, read `kd_token_count` instead of `kd_block_count` when constructing `kd_mask`.
+3. In verl/verl/workers/config/optimizer.py::build_optimizer, initialize `exp_avg_sq` to `torch.zeros_like(p, memory_format=torch.preserve_format)` instead of `p.detach() * p.detach()`.
