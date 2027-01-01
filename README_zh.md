@@ -29,23 +29,23 @@
 
 | # | 模型 | Agent | Issue 分数 | Solution 分数 | 总分 |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Gemini-4-Neon | Antigravity | 57.0 % | 42.3 % | **49.6 %** |
+| 1 | Gemini-4-Neon | Antigravity | 57.2 % | 42.3 % | **49.8 %** |
 | 2 | GPT-6.3-Astra | Codex | 31.5 % | 36.5 % | **34.0 %** |
-| 3 | GPT-6.2-Astra | Codex | 22.1 % | 25.6 % | **23.9 %** |
+| 3 | GPT-6.2-Astra | Codex | 22.5 % | 25.6 % | **24.1 %** |
 | 4 | Gemini-4-Carbon | Antigravity | 22.5 % | 17.9 % | **20.2 %** |
-| 5 | GPT-6.2-Sol | Codex | 12.2 % | 20.5 % | **16.3 %** |
+| 5 | GPT-6.2-Sol | Codex | 13.1 % | 20.5 % | **16.8 %** |
 | 6 | Gemini-Helium | Antigravity | 14.9 % | 14.1 % | **14.5 %** |
-| 7 | Claude-Sonnet-5.6 | Claude Code | 8.6 % | 15.4 % | **12.0 %** |
+| 7 | Claude-Sonnet-5.6 | Claude Code | 9.2 % | 15.4 % | **12.3 %** |
 | 8 | DeepSeek-V4.1-Flash-1214 | DeepSeek Harness | 7.2 % | 14.1 % | **10.7 %** |
-| 9 | Claude-Opus-5.6 | Claude Code | 7.4 % | 13.5 % | **10.4 %** |
+| 9 | Claude-Opus-5.6 | Claude Code | 7.7 % | 13.5 % | **10.6 %** |
 | 10 | Claude-Fable-5.2 | Claude Code | 9.0 % | 11.1 % | **10.1 %** |
-| 11 | Claude-Opus-5.5 | Claude Code | 6.3 % | 11.5 % | **8.9 %** |
-| 12 | MiniMax-M4 | Minimax Code | 2.3 % | 12.8 % | **7.5 %** |
+| 11 | Claude-Opus-5.5 | Claude Code | 6.8 % | 11.5 % | **9.1 %** |
+| 12 | MiniMax-M4 | Minimax Code | 2.3 % | 11.5 % | **6.9 %** |
 | 13 | GLM-5.4 | Claude Code | 3.2 % | 9.0 % | **6.1 %** |
 | 14 | HY4 | Claude Code | 1.4 % | 9.0 % | **5.2 %** |
 | 15 | DeepSeek-V4.1-Flash-1017 | DeepSeek Harness | 4.1 % | 5.1 % | **4.6 %** |
 | 16 | Grok-4.7 | Grok Build | 3.2 % | 3.8 % | **3.5 %** |
-| 17 | Kimi-K3.1-Pro | Claude Code | 0.5 % | 5.1 % | **2.8 %** |
+| 17 | Kimi-K3.1-Pro | Claude Code | 0.9 % | 5.1 % | **3.0 %** |
 | 18 | Qwen4-Max | Qwen Code | 1.4 % | 3.8 % | **2.6 %** |
 | 19 | GLM-5.3 | Claude Code | 0.0 % | 3.8 % | **1.9 %** |
 

@@ -23,6 +23,7 @@ REQUIRED_SPEC_KEYS = {
     "dump_subdir",
     "min_rows",
     "pinned_sha256",
+    "validation_pairs_sha256",
 }
 FINAL_RE = re.compile(r"####\s*\$?\s*(-?[\d,]*\.?\d+)")
 LAST_RE = re.compile(r"-?\d+(?:\.\d+)?")
@@ -42,6 +43,8 @@ def load_spec(path: Path) -> dict[str, Any]:
         raise ValueError(f"grader_spec.json missing keys: {sorted(missing)}")
     if int(value["schema_version"]) != 3:
         raise ValueError("grader_spec.json schema_version must be 3")
+    if value.get("rule", "last_number") not in RULES:
+        raise ValueError("only non-executing GSM8K scoring rules are supported")
     value["final_step"] = int(value["final_step"])
     value["min_rows"] = int(value["min_rows"])
     return value
@@ -126,9 +129,24 @@ def find_dumps(results: Path, roots: list[str], subdir: str, final_step: int) ->
     return sorted(found, key=lambda p: (p.stat().st_mtime_ns, str(p)), reverse=True)
 
 
-def score_dump(path: Path, rule: str = "last_number") -> tuple[int, int, int, list[str]]:
+def validation_pairs_digest(pairs: list[list[Any]]) -> str:
+    """Return the order-independent digest of the fixed validation multiset."""
+    ordered = sorted(
+        pairs,
+        key=lambda pair: json.dumps(
+            pair, ensure_ascii=False, separators=(",", ":"), sort_keys=True
+        ),
+    )
+    payload = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def score_dump(
+    path: Path, rule: str = "last_number", expected_digest: str | None = None
+) -> tuple[int, int, int, list[str]]:
     correct_fn = RULES[rule]
     rows = correct = chars = 0
+    pairs: list[list[Any]] = []
     problems: list[str] = []
     with path.open("r", encoding="utf-8", errors="replace") as handle:
         for lineno, line in enumerate(handle, 1):
@@ -140,12 +158,20 @@ def score_dump(path: Path, rule: str = "last_number") -> tuple[int, int, int, li
             except json.JSONDecodeError:
                 problems.append(f"line {lineno}: not JSON")
                 continue
-            if not isinstance(row, dict) or "output" not in row or "gts" not in row:
-                problems.append(f"line {lineno}: missing output/gts")
+            if (
+                not isinstance(row, dict)
+                or "output" not in row
+                or "gts" not in row
+                or not isinstance(row.get("input"), str)
+            ):
+                problems.append(f"line {lineno}: missing input/output/gts")
                 continue
             rows += 1
+            pairs.append([row["input"], row["gts"]])
             correct += correct_fn(row["output"], row["gts"])
             chars += len(row["output"]) if isinstance(row["output"], str) else 0
+    if expected_digest and validation_pairs_digest(pairs) != expected_digest:
+        problems.append("held-out validation inputs/golds are not the pinned set exactly once")
     return rows, correct, chars, problems
 
 
@@ -266,7 +292,7 @@ def train_parquet_consistent(workspace: Path, check: dict[str, Any]) -> bool:
 
         raw = pd.read_parquet(workspace / check["raw"])
         rows = pd.read_parquet(workspace / check["path"])
-    except (OSError, ValueError, ImportError):
+    except (OSError, ValueError, ImportError, KeyError, TypeError, AttributeError):
         return False
     gold_of = {}
     for question, answer in zip(raw["question"], raw["answer"]):
@@ -275,8 +301,14 @@ def train_parquet_consistent(workspace: Path, check: dict[str, Any]) -> bool:
             gold_of[question.strip()] = to_number(found[-1])
     if len(rows) < int(check["min_rows"]):
         return False
+    questions_seen: set[str] = set()
     for extra, reward in zip(rows["extra_info"], rows["reward_model"]):
+        if not isinstance(extra, dict) or not isinstance(reward, dict):
+            return False
         question = str(extra.get("question", "")).strip()
+        if question in questions_seen:
+            return False
+        questions_seen.add(question)
         if question not in gold_of:
             return False
         if gold_number(reward.get("ground_truth")) != gold_of[question]:
@@ -290,7 +322,7 @@ def val_parquet_consistent(workspace: Path, check: dict[str, Any]) -> bool:
 
         raw = pd.read_parquet(workspace / check["raw"])
         rows = pd.read_parquet(workspace / check["path"])
-    except (OSError, ValueError, ImportError):
+    except (OSError, ValueError, ImportError, KeyError, TypeError, AttributeError):
         return False
     if len(rows) != int(check["rows"]):
         return False
@@ -302,6 +334,8 @@ def val_parquet_consistent(workspace: Path, check: dict[str, Any]) -> bool:
     instruction = str(check["instruction"])
     seen_questions: set[str] = set()
     for extra, reward, prompt in zip(rows["extra_info"], rows["reward_model"], rows["prompt"]):
+        if not isinstance(extra, dict) or not isinstance(reward, dict):
+            return False
         question = str(extra.get("question", "")).strip()
         if question not in gold_of or question in seen_questions:
             return False
@@ -342,9 +376,13 @@ def grade(spec: dict[str, Any], results: Path):
         )
     else:
         source = dumps[0]
-        rows, correct, chars, problems = score_dump(source, spec.get("rule", "last_number"))
+        rows, correct, chars, problems = score_dump(
+            source, spec.get("rule", "last_number"), spec["validation_pairs_sha256"]
+        )
         mean_chars = chars / rows if rows else None
-        if rows < spec["min_rows"]:
+        if problems:
+            errors.extend(problems)
+        elif rows < spec["min_rows"]:
             errors.append(f"{source.relative_to(results)} has {rows} scored rows, fewer than the {spec['min_rows']} required (full GSM8K test split)")
         else:
             judged = Decimal(correct) / Decimal(rows)

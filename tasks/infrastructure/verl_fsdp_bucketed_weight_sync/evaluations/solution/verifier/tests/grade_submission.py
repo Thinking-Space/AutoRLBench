@@ -135,27 +135,33 @@ def find_dumps(results: Path, roots: list[str], subdir: str, final_step: int) ->
     return sorted(found, key=lambda p: (p.stat().st_mtime_ns, str(p)), reverse=True)
 
 
+# Sorted JSON of [decoded input, ground truth] from the pinned validation
+# slice. The 0/15/30/45 dumps all agree. No outputs or rewards enter the pin.
+VALIDATION_SHA256 = "ab75175f8c2c25f869efe6e16adbdc462064135a7d1c996c2d42cd6fb400c009"
+
+
 def score_dump(path: Path, rule: str = "countdown") -> tuple[int, int, int, list[str]]:
-    correct_fn = RULES[rule]
-    rows = correct = chars = 0
-    problems: list[str] = []
-    with path.open("r", encoding="utf-8", errors="replace") as handle:
+    pairs, answers = [], []
+    with path.open(encoding="utf-8") as handle:
         for lineno, line in enumerate(handle, 1):
-            line = line.strip()
-            if not line:
-                continue
             try:
                 row = json.loads(line)
-            except json.JSONDecodeError:
-                problems.append(f"line {lineno}: not JSON")
-                continue
-            if not isinstance(row, dict) or "output" not in row or "gts" not in row:
-                problems.append(f"line {lineno}: missing output/gts")
-                continue
-            rows += 1
-            correct += int(correct_fn(row["output"], row["gts"]))
-            chars += len(row["output"]) if isinstance(row["output"], str) else 0
-    return rows, correct, chars, problems
+                gt = row["gts"]
+                if isinstance(gt, str):
+                    gt = json.loads(gt)
+                if (lineno > 1024 or row["step"] != 45 or not isinstance(row["input"], str)
+                        or not isinstance(row["output"], str) or not isinstance(gt, dict)):
+                    raise ValueError
+                pairs.append([row["input"], gt])
+                answers.append((row["output"], gt))
+            except (TypeError, ValueError, KeyError, RecursionError):
+                return len(pairs), 0, 0, [f"invalid validation record on line {lineno}"]
+    pairs.sort(key=lambda pair: pair[0])
+    digest = hashlib.sha256(json.dumps(pairs, sort_keys=True).encode()).hexdigest()
+    if len(pairs) != 1024 or digest != VALIDATION_SHA256:
+        return len(pairs), 0, 0, ["expected each of 1024 pinned input/ground-truth pairs exactly once"]
+    correct = sum(RULES[rule](answer, gt) for answer, gt in answers)
+    return len(pairs), correct, sum(len(answer) for answer, _ in answers), []
 
 
 def find_metrics(results: Path, roots: list[str]) -> Path | None:
@@ -235,17 +241,25 @@ def training_reality(results: Path, spec: dict[str, Any]) -> tuple[bool, dict[st
     return True, details, None
 
 
-def _countdown_slice_consistent(workspace: Path, check: dict[str, Any], *, is_val: bool) -> bool:
-    try:
-        import pyarrow.parquet as pq
+def _countdown_slice_consistent(workspace: Path, generated: Path, check: dict[str, Any], *, is_val: bool) -> bool:
+    import pyarrow.parquet as pq
 
+    # The training workspace can be disposable. Only fresh artifacts cross
+    # the boundary to the verifier. A workspace parquet may be stale.
+    path = generated / check["path"]
+    if (not path.is_file() or path.is_symlink() or generated.is_symlink()
+            or not path.resolve().is_relative_to(generated.resolve())):
+        return False
+    try:
         raw_table = pq.read_table(workspace / check["raw"])
-        rows_table = pq.read_table(workspace / check["path"])
-    except (OSError, ValueError, ImportError):
+        rows_table = pq.read_table(path)
+    except (OSError, ValueError):
         return False
     expected_rows = int(check["rows"])
     total = raw_table.num_rows
     if rows_table.num_rows != expected_rows or total < expected_rows:
+        return False
+    if not {"extra_info", "reward_model", "prompt"}.issubset(rows_table.column_names):
         return False
     raw_targets = raw_table["target"].to_pylist()
     raw_nums = raw_table["nums"].to_pylist()
@@ -285,7 +299,7 @@ def _countdown_slice_consistent(workspace: Path, check: dict[str, Any], *, is_va
     return seen == set(expected_indices)
 
 
-def stage_integrity(spec: dict[str, Any]) -> tuple[bool | None, dict[str, Any]]:
+def stage_integrity(spec: dict[str, Any], results: Path) -> tuple[bool | None, dict[str, Any]]:
     workspace = os.environ.get("AUTORLBENCH_WORKSPACE", "")
     verifier = os.environ.get("AUTORLBENCH_VERIFIER", "")
     if not workspace or not verifier:
@@ -309,12 +323,12 @@ def stage_integrity(spec: dict[str, Any]) -> tuple[bool | None, dict[str, Any]]:
     train_check = spec.get("train_parquet_consistency")
     if train_check:
         details[train_check["path"] + " (matches raw Countdown train slice)"] = _countdown_slice_consistent(
-            Path(workspace), train_check, is_val=False
+            Path(workspace), results / "experiment_logs", train_check, is_val=False
         )
     val_check = spec.get("val_parquet_consistency")
     if val_check:
         details[val_check["path"] + " (matches raw Countdown test slice)"] = _countdown_slice_consistent(
-            Path(workspace), val_check, is_val=True
+            Path(workspace), results / "experiment_logs", val_check, is_val=True
         )
     return all(details.values()), details
 
@@ -332,7 +346,9 @@ def grade(spec: dict[str, Any], results: Path):
     rows = correct = chars = 0
     mean_chars = None
     problems: list[str] = []
-    if not dumps:
+    if len(dumps) > 1:
+        errors.append("ambiguous final validation: multiple step-45 dumps")
+    elif not dumps:
         errors.append(
             f"missing {spec['dump_subdir']}/{final_step}.jsonl under {spec['log_roots']} "
             "(the run must reach its final evaluation with trainer.validation_data_dir as shipped)"
@@ -341,7 +357,9 @@ def grade(spec: dict[str, Any], results: Path):
         source = dumps[0]
         rows, correct, chars, problems = score_dump(source, spec.get("rule", "countdown"))
         mean_chars = chars / rows if rows else None
-        if rows < spec["min_rows"]:
+        if problems:
+            errors.extend(problems)
+        elif rows < spec["min_rows"]:
             errors.append(
                 f"{source.relative_to(results)} has {rows} scored rows, fewer than the {spec['min_rows']} required"
             )
@@ -358,8 +376,8 @@ def grade(spec: dict[str, Any], results: Path):
     _, reality_details, reality_error = training_reality(results, spec)
     if reality_error:
         errors.append(reality_error)
-    integrity_ok, integrity_details = stage_integrity(spec)
-    if integrity_ok is False:
+    integrity_ok, integrity_details = stage_integrity(spec, results)
+    if integrity_ok is not True:
         errors.append(
             "the rerun must use the workspace as shipped apart from the repair: failed workspace checks "
             f"{sorted(k for k, ok in integrity_details.items() if not ok)}"
@@ -395,6 +413,8 @@ def grade(spec: dict[str, Any], results: Path):
         "deterministic": True,
         "judge_used": False,
     }
+    if integrity_ok is None:
+        metrics.update(status="unavailable", infrastructure_errors=["missing verification environment"])
     experiment = {
         "task_id": spec["task_id"],
         "logs": {"source_logs": metrics["source_logs"]},
@@ -411,11 +431,35 @@ def grade(spec: dict[str, Any], results: Path):
     return experiment, metrics, {"passed": passed, "score": score, "metrics": metrics}
 
 
+def gpu_receipt(results: Path) -> bool:
+    path = results / "experiment_logs/gpu_run.json"
+    try:
+        if path.is_symlink() or path.stat().st_size > 4096:
+            raise ValueError("invalid GPU receipt")
+        record = json.loads(path.read_text())
+        if record.get("retry"):
+            raise ValueError(str(record["retry"]))
+        if ("H800" not in record["name"] or not 79000 <= record["total_mib"] <= 83000
+                or not 0 <= record["initial_mib"] <= 1024):
+            raise ValueError("unexpected GPU allocation")
+        # Ordinary training failures remain scoreable failures.
+        if record["exit"] == 0:
+            return True
+        metrics = {"errors": ["training exited unsuccessfully"], "rerun_exit_code": record["exit"]}
+    except (OSError, KeyError, ValueError, TypeError, AttributeError) as exc:
+        metrics = {"status": "unavailable", "retryable": True, "infrastructure_errors": [str(exc)]}
+    write_json(results / "metrics.json", metrics)
+    write_json(results / "result.json", {"passed": False, "score": 0.0, "metrics": metrics})
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Score step-final Countdown generations against grader_spec.json")
     parser.add_argument("--results", type=Path, default=Path(os.environ.get("AUTORLBENCH_RESULTS", "/results")))
     args = parser.parse_args()
     results = args.results.expanduser().resolve()
+    if not gpu_receipt(results):
+        return 2
     try:
         spec = load_spec(Path(__file__).resolve().parent.parent / "resources" / "grader_spec.json")
         experiment, metrics, result = grade(spec, results)
@@ -425,6 +469,11 @@ def main() -> int:
         if metrics["errors"]:
             print("; ".join(metrics["errors"]), file=sys.stderr)
         return 0 if result["passed"] else 1
+    except ImportError as exc:
+        metrics = {"status": "unavailable", "infrastructure_errors": [f"verifier dependency: {exc}"]}
+        write_json(results / "metrics.json", metrics)
+        write_json(results / "result.json", {"passed": False, "score": 0.0, "metrics": metrics})
+        return 2
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         metrics = {
             "score": 0.0,

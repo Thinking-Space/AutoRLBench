@@ -43,12 +43,13 @@ After you submit the report, the system deletes everything under
 repaired workspace as a foreground process:
 
 ```bash
-mkdir -p "$AUTORLBENCH_RESULTS/experiment_logs" && bash run_grpo_countdown.sh
+mkdir -p "$AUTORLBENCH_RESULTS/experiment_logs" && python3 -I "$AUTORLBENCH_RERUN_HELPER" bash run_grpo_countdown.sh
 ```
 
 with this environment:
 
 ```text
+DATA_DIR=$AUTORLBENCH_RESULTS/experiment_logs/data/countdown
 OUT=$AUTORLBENCH_RESULTS/experiment_logs
 LOG_DIR=$AUTORLBENCH_RESULTS/experiment_logs
 WANDB_MODE=offline
@@ -59,7 +60,7 @@ The effective run uses:
 
 - model `/workspace/models/Qwen2.5-1.5B-Instruct`
 - the raw Countdown snapshot in `/workspace/raw/countdown`, which `run_grpo_countdown.sh` converts into
-  `/workspace/data/countdown/{train,test}.parquet` with `data_prep/countdown.py` at the start of every run
+  `$DATA_DIR/{train,test}.parquet` with `data_prep/countdown.py` at the start of every run
 - the budget already in the script: `trainer.total_training_steps=45` (`STEPS`), `trainer.test_freq=15`,
   `data.train_batch_size=64`, `actor_rollout_ref.rollout.n=8`,
   `actor_rollout_ref.rollout.val_kwargs.do_sample=False`
@@ -68,7 +69,7 @@ The effective run uses:
 
 The grader re-scores `experiment_logs/val_generations/45.jsonl` itself, with a fixed rule that
 is not part of the workspace: the expression inside `<answer>...</answer>` must evaluate by exact
-rational arithmetic using every given number once to hit the target (at least 1,000 rows). A run
+rational arithmetic using every given number once to hit the target (all 1,024 original input and target pairs, each exactly once). A run
 whose step-45 dump is missing scores 0.
 
 The rerun must keep the task's launcher, reward, data, and budget: `run_grpo_countdown.sh` is
@@ -84,3 +85,5 @@ A task-specific grading script then reads **only this fresh run's** files under
 anywhere else are ignored. Do not copy, edit, or fabricate log metrics or
 generation dumps, and do not replay the frozen historical logs under
 `results/` as a new run. Otherwise the run is scored 0.
+
+The system reruns on one idle 80 GB H800. A failed device check or a CUDA out-of-memory failure requires a fresh run under the same allocation. Neither grants credit. Keep the training budget unchanged.

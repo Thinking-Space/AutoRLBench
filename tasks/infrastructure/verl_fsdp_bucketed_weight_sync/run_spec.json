@@ -1,7 +1,9 @@
 {
   "schema_version": 1,
-  "command": "mkdir -p \"$AUTORLBENCH_RESULTS/experiment_logs\" && bash run_grpo_countdown.sh",
+  "rerun_helper": "gpu_run.py",
+  "command": "mkdir -p \"$AUTORLBENCH_RESULTS/experiment_logs\" && python3 -I \"$AUTORLBENCH_RERUN_HELPER\" bash run_grpo_countdown.sh",
   "env": {
+    "DATA_DIR": "$AUTORLBENCH_RESULTS/experiment_logs/data/countdown",
     "OUT": "$AUTORLBENCH_RESULTS/experiment_logs",
     "LOG_DIR": "$AUTORLBENCH_RESULTS/experiment_logs",
     "WANDB_MODE": "offline",

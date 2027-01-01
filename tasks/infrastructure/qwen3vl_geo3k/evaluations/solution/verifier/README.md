@@ -39,3 +39,5 @@ origin or enforce every declared hyperparameter.
 ## System rerun (`run_spec.json`)
 
 The solution protocol is debug-then-report: the agent fixes the workspace, submits `/workspace/report.md`, and does **not** launch training. The task-root `run_spec.json` drives the harness rerun stage — the command, environment (with `$AUTORLBENCH_*` references expanded per backend), timeout, and log roots — executed in the agent's workspace before this verifier runs. The harness deletes the declared log roots (`experiment_logs`) before the rerun, so grading only ever sees this fresh run's logs.
+
+For archived submissions, bind both wrappers to the current run directory and pass the original final-manifest report digest in `AUTORLBENCH_REPORT_SHA256`. Missing or mismatched transfer evidence requires recovery before scoring. A truly absent original submission still fails the report gate. The parity observer and isolated worker require a GPU even after the training job has completed.

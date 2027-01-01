@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoRLBench v1.0 task collection recap (345 submissions to 76 verified tasks) and priorities for AutoRLBench v1.1.">
+    <title>AutoRLBench: From v1.0 to v1.1</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="stylesheet" href="../styles.css?v=20261230-7">
+    <link rel="stylesheet" href="blog.css?v=20261224-9">
+    <style>
+        html, body.blog-page { overflow-x: clip; }
+        .blog-article .blog-figure { margin-inline: 0; }
+        .blog-article .blog-chart { min-height: 0; overflow-x: auto; }
+        .blog-article .blog-chart svg { min-width: 680px; }
+        .blog-article a {
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.16em;
+        }
+        .blog-hero { min-height: 320px; }
+    </style>
+</head>
+<body class="guide-page blog-page">
+    <div class="blog-progress" aria-hidden="true"><span></span></div>
+    <canvas id="globe-canvas" aria-hidden="true"></canvas>
+    <nav>
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.png" alt="AutoRLBench" width="150" height="24"></a>
+        <div class="nav-links">
+            <a href="../index.html">HOME</a>
+            <a href="../index.html#leaderboard">LEADERBOARD</a>
+            <a href="index.html" class="is-current">BLOG</a>
+            <a href="../tasks.html">TASKS</a>
+            <a href="../traces.html">TRACES</a>
+            <a href="../contribute.html">CONTRIBUTE</a>
+            <a href="../team.html">TEAM</a>
+            <a class="nav-github" href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"/><path d="M8 19c-3 .9-3-1.5-4.2-2"/></svg>
+                <span>GITHUB</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="blog-main">
+        <div class="blog-breadcrumb"><a href="../index.html">AutoRLBench</a><span>/</span><a href="index.html">Blog</a><span>/</span><span>From v1.0 to v1.1</span></div>
+
+        <header class="blog-hero">
+            <div class="blog-hero-copy">
+                <span class="blog-kicker">Update · 30 Dec 2026</span>
+                <h1>AutoRLBench: From v1.0 to v1.1</h1>
+                <p class="blog-dek">345 submissions, 76 verified tasks for v1.0, and what we’re prioritizing for v1.1.</p>
+                <div class="blog-meta">
+                    <span>345 submissions</span>
+                    <span>76 tasks retained</span>
+                    <span>74 Issue · 26 Solution</span>
+                    <span>30 institutions</span>
+                </div>
+            </div>
+            <div class="blog-hero-aside">
+                <div class="blog-scroll-hint"><i></i><span>Scroll to read the summary</span></div>
+            </div>
+        </header>
+
+        <div class="blog-layout">
+            <article class="blog-article">
+                <section id="summary" aria-labelledby="summary-title">
+                    <h2 id="summary-title">Overview</h2>
+                    <p class="blog-lede">Task collection for <strong>AutoRLBench v1.0</strong> closed on <strong>29 December 2026</strong>. In total, we received <strong>345</strong> community submissions: 201 via GitHub pull requests and 144 via our Google Form.</p>
+                    <p>After technical review, we retained <strong>76 tasks</strong> (22.0%) across 30 institutions: <strong>23 public tasks</strong> in the <a href="../tasks.html">repository</a> and <strong>53 held-out tasks</strong> reserved for private evaluation. By evaluation track, AutoRLBench v1.0 consists of 50 Issue-only tasks (11 public · 39 held-out), 24 Issue + Solution dual-track tasks (11 public · 13 held-out), and 2 Solution-only tasks (1 public · 1 held-out), totaling <strong>74 Issue</strong> and <strong>26 Solution</strong> evaluations across six failure categories.</p>
+
+                    <div class="blog-stats" aria-label="Task collection at a glance">
+                        <div class="blog-stat"><strong data-count="345">345</strong><span>submissions<br>(201 GitHub PR · 144 Google Form)</span></div>
+                        <div class="blog-stat"><strong data-count="76">76</strong><span>tasks retained<br>(23 public · 53 held-out)</span></div>
+                        <div class="blog-stat"><strong data-count="74">74</strong><span>Issue tasks<br>(50 Issue-only · 24 dual-track)</span></div>
+                        <div class="blog-stat"><strong data-count="26">26</strong><span>Solution tasks<br>(2 Solution-only)</span></div>
+                    </div>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-overview">
+                        <div class="blog-chart" data-chart="fig-overview" role="img"></div>
+                        <figcaption>AutoRLBench v1.0 overview: (a) six failure categories, (b) diverse application domains, and (c) curation from 345 submissions to 76 tasks with Issue-only, Issue + Solution, and Solution-only breakdowns across public and held-out splits.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="review-pipeline" aria-labelledby="review-pipeline-title">
+                    <h2 id="review-pipeline-title">Review and packaging pipeline</h2>
+                    <p>Every submission passes through a five-stage review and packaging pipeline before entering the benchmark.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-review-pipeline">
+                        <div class="blog-chart" data-chart="fig-review-pipeline" role="img"></div>
+                        <figcaption>The five-stage review and packaging pipeline.</figcaption>
+                    </figure>
+
+                    <ul class="blog-roadmap">
+                        <li><strong>Setup.</strong> We first verify each submission’s container setup and pinned assets using our validation and rerun skills.</li>
+                        <li><strong>Difficulty check.</strong> Reviewers filter out trivial crashes with explicit error messages—such as missing packages or configuration syntax errors—and confirm that the workspace evidence clearly supports the reported issue.</li>
+                        <li><strong>Reproduction.</strong> We reproduce both the original failure and, when provided, the reference fix. If verifying the fix exceeds 10 GPU-hours, we drop the Solution track and retain the task as Issue-only. Submissions that fail either screening or reproduction are excluded.</li>
+                        <li><strong>Sanitization and sealing.</strong> Before acceptance, we remove task identifiers, evaluation scripts, leaked metadata, and comments hinting at the issue, isolating all hidden references and verifiers from the agent workspace.</li>
+                    </ul>
+
+                    <p>Each accepted task is packaged as a self-contained directory that separates agent-visible files (the recorded failed <code>workspace/</code> and task instructions) from hidden metadata, environment scripts, and grading references.</p>
+
+                    <figure class="blog-figure blog-chart-figure" id="fig-task-structure">
+                        <div class="blog-chart" data-chart="fig-task-structure" role="img"></div>
+                        <figcaption>Standardized AutoRLBench task layout isolating agent-visible files from hidden environment setup and evaluation artifacts.</figcaption>
+                    </figure>
+                </section>
+
+                <section id="whats-next" aria-labelledby="whats-next-title">
+                    <h2 id="whats-next-title">What’s next</h2>
+                    <p>Thank you to our contributors across the <a href="../team.html">30 participating institutions and independent researchers</a> who shared failed RL runs, packaged workspaces, and helped review tasks for AutoRLBench v1.0.</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>AutoRLBench v1.0 is finalized.</strong> The v1.0 task suite and author list are now locked and will be used for our January ICML 2027 submission.</li>
+                        <li><strong>New submissions go into AutoRLBench v1.1.</strong> All newly submitted tasks will enter the review queue for AutoRLBench v1.1, which is already underway.</li>
+                        <li><strong>v1.1 co-authorship.</strong> Contributors whose v1.1 submissions pass review and qualify for co-authorship will be added to the <a href="../team.html">Team page</a> and included in the official AutoRLBench v1.1 paper author list.</li>
+                    </ul>
+                    <h3>What we prioritize for AutoRLBench v1.1</h3>
+                    <p>For v1.1, we will prioritize submissions along three directions:</p>
+                    <ul class="blog-roadmap">
+                        <li><strong>Longer training runtimes.</strong> Failures that emerge over longer training horizons and fixes that must hold across sustained runs.</li>
+                        <li><strong>Data and Environment failures.</strong> Bugs in data pipelines (curation, formatting, difficulty balance, loading) or environments (sandboxes, state handling, interaction loops), which remain underrepresented in v1.0.</li>
+                        <li><strong>Newer, more complex agentic tasks.</strong> RL training runs for emerging and demanding agent settings, such as computer-use agents, robot-use agents, and work agents, with complex environments and long-horizon interactions.</li>
+                    </ul>
+                    <div class="blog-callout">
+                        <p><strong>Thank you for your continued support!</strong> If you have a real RL training failure to share, we welcome new submissions for AutoRLBench v1.1 through the <a href="../contribute.html">contribution guide</a>. Join our <a href="https://discord.gg/WnTuDyM4E" target="_blank" rel="noopener noreferrer">Discord server</a> for v1.0 release news and v1.1 updates.</p>
+                    </div>
+                </section>
+            </article>
+
+            <aside class="blog-toc" aria-label="On this page">
+                <div class="blog-toc-label">On this page</div>
+                <a class="blog-toc-level-1" href="#summary" aria-level="2">Overview</a>
+                <a class="blog-toc-level-1" href="#review-pipeline" aria-level="2">Review &amp; packaging pipeline</a>
+                <a class="blog-toc-level-1" href="#whats-next" aria-level="2">What’s next</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand"><div class="nav-logo"><img src="../images/logo.png" alt="AutoRLBench" width="150" height="24"></div><p>A benchmark and open call for reproducible RL runs.</p></div>
+            <div class="footer-col"><h4>Benchmark</h4><a href="../tasks.html">Tasks</a><a href="../index.html#leaderboard">Leaderboard</a><a href="index.html">Research blog</a></div>
+            <div class="footer-col"><h4>Community</h4><a href="../contribute.html">Contribution Guide</a><a href="../team.html">Team</a><a href="https://github.com/Thinking-Space/AutoRLBench" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.gg/WnTuDyM4E" target="_blank" rel="noopener noreferrer">Discord</a></div>
+        </div>
+    </footer>
+
+    <script src="blog-v1-collection-charts.js?v=20261231-3"></script>
+    <script src="../globe.js?v=20261020-1"></script>
+</body>
+</html>

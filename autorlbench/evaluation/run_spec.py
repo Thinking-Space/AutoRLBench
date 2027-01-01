@@ -25,7 +25,10 @@ verifier drives the work itself, and for pure protocol-repair tasks.
 
 from __future__ import annotations
 
+import base64
 import json
+import re
+import shlex
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Dict, List, Optional
@@ -117,6 +120,28 @@ def load_run_spec(task_root: Path, task_id: str) -> Optional[RunSpec]:
     command = payload.get("command")
     if not isinstance(command, str) or not command.strip():
         raise RunSpecError(f"{path}: command must be a non-empty shell string")
+    # Only deliver public measurement code to the isolated training process.
+    # Prepared assets are shared with issue agents and must not contain probes.
+    if "rerun_helper" in payload:
+        name = payload["rerun_helper"]
+        marker = '"$AUTORLBENCH_RERUN_HELPER"'
+        if (not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_]+\.py", name)
+                or command.count(marker) != 1):
+            raise RunSpecError(f"{path}: invalid rerun_helper or missing helper placeholder")
+        helper = task_root / "evaluations/solution/runtime" / name
+        if (helper.is_symlink() or not helper.is_file() or helper.stat().st_size > 32768
+                or not helper.resolve().is_relative_to(task_root.resolve())):
+            raise RunSpecError(f"{path}: missing or invalid rerun helper {name}")
+        encoded = base64.b64encode(helper.read_bytes()).decode("ascii")
+        # mkstemp creates an unguessable, private file. Run it after the agent
+        # has finished. Candidate code never gets access to verifier sources.
+        bootstrap = (
+            "import base64,os,sys,tempfile; "
+            "f=tempfile.NamedTemporaryFile(suffix='.py',delete=False); "
+            f"f.write(base64.b64decode('{encoded}')); f.close(); "
+            "os.execv(sys.executable,[sys.executable,'-I',f.name,*sys.argv[1:]])"
+        )
+        command = command.replace(marker, "-c " + shlex.quote(bootstrap))
     env = payload.get("env", {})
     if not isinstance(env, dict):
         raise RunSpecError(f"{path}: env must be an object")

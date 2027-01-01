@@ -22,6 +22,9 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_evidence import check_run
+
 
 ANSI_RE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|[@-_])")
 NUMBER = (
@@ -146,19 +149,12 @@ def sha256_file(path: Path) -> str:
 def check_protected_files(
     spec: dict[str, Any], workspace: Path
 ) -> tuple[list[str], str]:
-    """Verify the pinned scorer/data files were not touched.
-
-    Returns ``(violations, status)``. When the workspace root itself is absent
-    -- a local re-grade of pulled logs has no agent workspace -- the check is
-    reported as skipped and the metric side still runs unchanged; in the
-    verifier container the root always exists, and any pinned file that is
-    missing, replaced with a symlink, or hash-mismatched is a hard fail.
-    """
+    """Verify pinned assets before independent rescoring."""
     protected = spec.get("protected_files") or {}
     if not protected:
         return [], "off"
     if not workspace.is_dir():
-        return [], "skipped_no_workspace"
+        return ["workspace required for reward verification"], "missing"
     violations = []
     for rel in sorted(protected):
         expected = protected[rel]
@@ -232,6 +228,8 @@ def log_files(results: Path, roots: list[str]) -> list[Path]:
         if root.is_symlink() or not root.is_dir():
             continue
         for path in root.rglob("*"):
+            if (root / "measurements") in path.parents:
+                continue
             if path.is_symlink() or not path.is_file():
                 continue
             if path.suffix.lower() == ".wandb":
@@ -275,7 +273,7 @@ def extract(spec: dict[str, Any], results: Path):
     expected_key = spec["metric_key"]
     step_line, eval_dict = metric_patterns(expected_key)
     values: dict[int, tuple[Any, Decimal, str]] = {}
-    keys_seen: set[str] = {expected_key}
+    conflicts = set()
     source_logs = []
     for path in log_files(results, spec["log_roots"]):
         try:
@@ -295,14 +293,13 @@ def extract(spec: dict[str, Any], results: Path):
                 token = match.group(2)
                 value = parse_number(token)
                 if value is None:
+                    conflicts.add(step)
                     continue
                 rank = (mtime, relative, order)
                 previous = values.get(step)
-                if (
-                    previous is None
-                    or value > previous[1]
-                    or (value == previous[1] and rank > previous[0])
-                ):
+                if previous is not None and abs(value - previous[1]) > Decimal("0.000001"):
+                    conflicts.add(step)
+                if previous is None:
                     values[step] = (rank, value, relative)
         if matched:
             source_logs.append(relative)
@@ -332,7 +329,7 @@ def extract(spec: dict[str, Any], results: Path):
             "eval_scores": scores,
         },
     }
-    return experiment, values, keys_seen
+    return experiment, values, conflicts
 
 
 def select_best(values: dict[int, tuple[Any, Decimal, str]]):
@@ -362,7 +359,7 @@ def grade(
     results: Path,
     workspace: Path | None = None,
 ):
-    experiment, values, keys_seen = extract(spec, results)
+    experiment, values, conflicts = extract(spec, results)
     metric_key = spec["metric_key"]
     final_step = spec["final_step"]
     baseline = Decimal(str(spec["historical_final_baseline"]))
@@ -378,6 +375,10 @@ def grade(
     protected_errors, protected_status = check_protected_files(spec, workspace)
     launch_errors, launch_status = check_launch_script(spec, workspace)
     errors = list(protected_errors) + list(launch_errors)
+    if conflicts:
+        errors.append(f"invalid or conflicting eval/aime values at {sorted(conflicts)}")
+    if not protected_errors and final_step in values:
+        errors.extend(check_run(results, workspace, values))
     if final_step not in values:
         errors.append(f"missing final validation at declared step {final_step}")
     if any(step < 0 or step > final_step for step in values):
@@ -388,7 +389,7 @@ def grade(
     if judged is None:
         if spec["score_mode"] == "final":
             errors.append(f"missing finite {metric_key} at step {final_step}")
-        elif keys_seen:
+        elif conflicts:
             errors.append(f"missing finite {metric_key} in experiment_logs")
         else:
             errors.append(f"missing {metric_key} in experiment_logs")
@@ -448,6 +449,11 @@ def main() -> int:
     )
     args = parser.parse_args()
     results = args.results.expanduser().resolve()
+    if (results / "experiment_logs/measurements/setup_error.txt").is_file():
+        metrics = {"status": "unavailable", "infrastructure_errors": ["measurement hook setup failed"]}
+        write_json(results / "metrics.json", metrics)
+        write_json(results / "result.json", {"passed": False, "score": 0.0, "metrics": metrics})
+        return 2
     try:
         spec = load_spec(
             Path(__file__).resolve().parent.parent / "resources" / "grader_spec.json"
@@ -459,6 +465,11 @@ def main() -> int:
         if metrics["errors"]:
             print("; ".join(metrics["errors"]), file=sys.stderr)
         return 0 if result["passed"] else 1
+    except ImportError as exc:
+        metrics = {"status": "unavailable", "infrastructure_errors": [f"verifier dependency: {exc}"]}
+        write_json(results / "metrics.json", metrics)
+        write_json(results / "result.json", {"passed": False, "score": 0.0, "metrics": metrics})
+        return 2
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         metrics = {
             "score": 0.0,

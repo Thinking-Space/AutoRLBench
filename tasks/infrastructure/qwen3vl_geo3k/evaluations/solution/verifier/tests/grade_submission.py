@@ -166,6 +166,11 @@ def main():
     oracle = Path(os.environ.get("AUTORLBENCH_ORACLE", verifier.parent / "oracle"))
     spec = read(SPEC_PATH)
     try:
+        expected_report = os.environ.get("AUTORLBENCH_REPORT_SHA256")
+        if expected_report:
+            report = fixed_file(workspace, "report.md")
+            if not report.stat().st_size or digest(report) != expected_report:
+                raise RuntimeError("Replay report differs from the original submission")
         qualification = read(oracle / "historical_evidence_manifest.json")
         if not qualification.get("release_ready", False):
             raise RuntimeError("Task construction has not passed the paired 8B GPU/RL qualification")

@@ -43,7 +43,7 @@ After you submit the report, the system deletes everything under
 repaired workspace as a foreground process, using the launch script:
 
 ```text
-examples/retool/retool_qwen3_4b_rl.sh
+mkdir -p "$AUTORLBENCH_RESULTS/experiment_logs" && python3 -I "$AUTORLBENCH_RERUN_HELPER" bash examples/retool/retool_qwen3_4b_rl.sh
 ```
 
 with this environment:
@@ -106,3 +106,5 @@ declared final step must be present, and evaluation beyond the fixed horizon
 is not accepted. Where training reward is graded, every training step must be
 logged. This task grades the shaped `eval/aime` score, whose acceptance
 interval is `[-0.55, 0.5]`; it is not binary accuracy.
+
+Keep the original tokenizer files and template. Keep the training batch at 32 prompts with 8 responses each. Use the original shaped reward scale for both training and evaluation. Correct strict boxed answers earn 1. Incorrect answers earn `min(-0.6, -1 + 0.05 * (tool_calls - 2))`. Standard code interpreter calls with `arguments.code` must execute. The grader checks per-response scores, tool behavior, AIME coverage and the logged mean. The system records fresh measurements in a temporary source copy during replay. Leave that instrumentation intact.
