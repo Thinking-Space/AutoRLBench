@@ -1,0 +1,35 @@
+--- a/verl/verl/workers/rollout/vllm_rollout/utils.py
++++ b/verl/verl/workers/rollout/vllm_rollout/utils.py
+@@ -550,7 +550,7 @@
+                 prompt_ids[rank - 1] = int(token_id_str)
+                 prompt_logprobs[rank - 1] = logprob
+             prompt_logprobs_ls.append(prompt_logprobs)
+-            prompt_ids_ls.append(sorted(prompt_ids))
++            prompt_ids_ls.append(prompt_ids)
+ 
+     # NOTE: pad a dummy prompt logprob for last prompt token.
+     prompt_logprobs_ls.append([0.0] * max(num_prompt_logprobs, 1))
+--- a/verl/verl/workers/engine/fsdp/transformer_impl.py
++++ b/verl/verl/workers/engine/fsdp/transformer_impl.py
+@@ -1250,7 +1250,7 @@
+             # only pass input_ids and position_ids to enable flash_attn_varlen
+ 
+             model_inputs = {
+-                "input_ids": input_ids_rmpad_rolled.unsqueeze(0),
++                "input_ids": input_ids_rmpad,
+                 "attention_mask": None,
+                 "position_ids": position_ids_rmpad,
+             }
+--- a/verl/verl/workers/config/optimizer.py
++++ b/verl/verl/workers/config/optimizer.py
+@@ -322,9 +322,7 @@
+         config.optimizer = "AdamW8bit"
+     """
+     import importlib
+-    from copy import copy
+-
+-    parameters = [copy(group) for group in parameters]
++
+     optimizer_args = {
+         "lr": config.lr,
+         "weight_decay": config.weight_decay,
